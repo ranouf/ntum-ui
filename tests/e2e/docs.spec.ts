@@ -65,6 +65,15 @@ test('documents working button variants', async ({ page }, testInfo) => {
   await page.getByRole('button', { name: 'Show password' }).click();
   await expect(password).toHaveAttribute('type', 'text');
   await expect(page.getByRole('button', { name: 'Hide password' })).toBeVisible();
+  const contactPhone = page.getByRole('textbox', { name: 'Contact phone' });
+  await contactPhone.fill('+15145550123');
+  await expect(contactPhone).toHaveValue('+15145550123');
+  const searchQuery = page.getByRole('searchbox', { name: 'Search components' });
+  await searchQuery.fill('button');
+  await searchQuery.press('Enter');
+  await expect(page.getByText('Last search: button')).toBeVisible();
+  await page.getByRole('button', { name: 'Clear search' }).click();
+  await expect(searchQuery).toHaveValue('');
   await expect(page.locator('.theme-swatch')).toHaveCSS('background-color', 'rgb(15, 118, 110)');
   await expect(page.locator('.theme-swatch')).toHaveCSS('color', 'rgb(255, 255, 255)');
   await expect(page.locator('.theme-swatch')).toHaveCSS(

@@ -271,6 +271,18 @@ try {
   );
   if ((await password.getAttribute('type')) !== 'text')
     throw new Error('Packaged password visibility control did not reveal the native input');
+  const contactPhone = page.getByRole('textbox', { name: 'Contact phone' });
+  if ((await contactPhone.inputValue()) !== '+14165550123')
+    throw new Error('Packaged phone input did not receive the typed form value');
+  await contactPhone.fill('+15145550123');
+  if ((await contactPhone.inputValue()) !== '+15145550123')
+    throw new Error('Packaged phone input did not respond to native input');
+  const searchQuery = page.getByRole('searchbox', { name: 'Search projects' });
+  if ((await searchQuery.inputValue()) !== 'Angular')
+    throw new Error('Packaged search input did not receive the typed form value');
+  await page.getByRole('button', { name: 'Clear search' }).click();
+  if ((await searchQuery.inputValue()) !== '')
+    throw new Error('Packaged search input did not clear the native field');
   const occupied = join(facade, 'components', 'button', 'button.component.ts');
   await mkdir(join(facade, 'components', 'button'), { recursive: true });
   await writeFile(occupied, '// Existing consumer content.\n');

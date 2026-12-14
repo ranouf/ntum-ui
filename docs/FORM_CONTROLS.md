@@ -182,3 +182,27 @@ Use `npx ntum-ui add email-input` to customize the source locally and `npx ntum-
 ```
 
 Use `npx ntum-ui add password-input` to customize the source locally and `npx ntum-ui remove password-input` to restore the packaged implementation.
+
+## Phone input
+
+`NtumPhoneInputComponent` (`ntum-phone-input`, CLI name `phone-input`) uses a native `type="tel"` field with telephone input mode and autocomplete. It accepts a required `label` and optional `id`, `placeholder`, `pattern`, `required`, `disabled` and `error` inputs. The component contributes `required` validation to `FormControl<string>`; when the application supplies a pattern, it also contributes Angular Forms `pattern` validation. No regional phone format is imposed by default.
+
+```html
+<ntum-phone-input label="Contact phone" [formControl]="phoneControl" [required]="true" />
+```
+
+Use `npx ntum-ui add phone-input` to customize the source locally and `npx ntum-ui remove phone-input` to restore the packaged implementation.
+
+## Search input
+
+`NtumSearchInputComponent` (`ntum-search-input`, CLI name `search-input`) uses a native search field for `FormControl<string>`. It accepts a required `label` and optional `id`, `placeholder`, `required`, `disabled` and `error` inputs. Pressing Enter emits `submitted: string`; the application can use that value to start a search. Its named Clear button sets the form value to an empty string and returns focus to the field. Required validation and linked error text are supported.
+
+```html
+<ntum-search-input
+  label="Search projects"
+  [formControl]="queryControl"
+  (submitted)="search($event)"
+/>
+```
+
+Use `npx ntum-ui add search-input` to customize the source locally and `npx ntum-ui remove search-input` to restore the packaged implementation.

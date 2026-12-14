@@ -210,6 +210,25 @@
       />
       <pre><code>&lt;ntum-password-input label="Account password" [formControl]="passwordControl" /&gt;</code></pre>
     </section>
+    <section class="component-preview" aria-labelledby="phone-input-title">
+      <h2 id="phone-input-title">Phone input</h2>
+      <p>A telephone field with an optional application pattern.</p>
+      <ntum-phone-input label="Contact phone" [formControl]="phoneControl" [required]="true" />
+      <pre><code>&lt;ntum-phone-input label="Contact phone" [formControl]="phoneControl" /&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="search-input-title">
+      <h2 id="search-input-title">Search input</h2>
+      <p>A search field with a clear action and Enter submission.</p>
+      <ntum-search-input
+        label="Search components"
+        [formControl]="searchControl"
+        (submitted)="submitSearch($event)"
+      />
+      @if (lastSearch$ | async; as lastSearch) {
+        <p>Last search: {{ lastSearch }}</p>
+      }
+      <pre><code>&lt;ntum-search-input label="Search components" [formControl]="searchControl" (submitted)="onSearch($event)" /&gt;</code></pre>
+    </section>
     <section class="component-preview" aria-labelledby="field-title">
       <h2 id="field-title">Field</h2>
       <p>A visible label and hint for a projected form control.</p>

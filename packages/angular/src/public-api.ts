@@ -33,3 +33,5 @@ export { NtumNumberInputComponent } from './lib/components/number-input/number-i
 export { NtumTextInputComponent } from './lib/components/text-input/text-input.component';
 export { NtumEmailInputComponent } from './lib/components/email-input/email-input.component';
 export { NtumPasswordInputComponent } from './lib/components/password-input/password-input.component';
+export { NtumPhoneInputComponent } from './lib/components/phone-input/phone-input.component';
+export { NtumSearchInputComponent } from './lib/components/search-input/search-input.component';
