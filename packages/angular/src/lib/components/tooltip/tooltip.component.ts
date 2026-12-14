@@ -13,10 +13,10 @@ let nextTooltipId = 0;
       tabindex="0"
       [attr.aria-describedby]="tooltipId"
       (mouseenter)="show()"
-      (mouseleave)="hide()"
+      (mouseleave)="leave()"
       (focus)="show()"
-      (blur)="hide()"
-      (keydown.escape)="hide()"
+      (blur)="leave()"
+      (keydown.escape)="dismiss()"
     >
       <ng-content />
       <span class="ntum-tooltip-bubble" [id]="tooltipId" role="tooltip" [hidden]="!visible">{{
@@ -59,16 +59,23 @@ export class NtumTooltipComponent {
   @Input({ required: true }) public text!: string;
   @Input() public id = `ntum-tooltip-${++nextTooltipId}`;
   protected visible = false;
+  private dismissedByEscape = false;
 
   protected get tooltipId(): string {
     return `${this.id}-hint`;
   }
 
   protected show(): void {
-    this.visible = true;
+    if (!this.dismissedByEscape) this.visible = true;
   }
 
-  protected hide(): void {
+  protected leave(): void {
     this.visible = false;
+    this.dismissedByEscape = false;
+  }
+
+  protected dismiss(): void {
+    this.visible = false;
+    this.dismissedByEscape = true;
   }
 }

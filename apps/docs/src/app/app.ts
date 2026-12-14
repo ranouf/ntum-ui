@@ -1,7 +1,15 @@
 import { AsyncPipe, DOCUMENT } from '@angular/common';
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import {
+  AfterViewInit,
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  HostListener,
+  inject,
+} from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { BehaviorSubject, startWith } from 'rxjs';
+import { catalog, type CatalogComponent } from './catalog';
 import {
   NtumAvatarComponent,
   NtumAlertComponent,
@@ -164,7 +172,17 @@ import {
   templateUrl: './app.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class App {
+export class App implements AfterViewInit {
+  protected readonly catalog = catalog;
+  protected readonly catalogCount = catalog.reduce(
+    (total, category) => total + category.components.length,
+    0,
+  );
+  protected searchTerm = '';
+  protected selectedSlug = 'button';
+  protected primaryColor = '#2563eb';
+  protected readonly copyStatus$ = new BehaviorSubject('');
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   protected readonly variants = NtumButtonVariant;
   protected readonly theme$ = new BehaviorSubject<'light' | 'dark'>('light');
   protected readonly language$ = new BehaviorSubject('en');
@@ -284,6 +302,133 @@ export class App {
   });
   protected readonly lastSearch$ = new BehaviorSubject<string | null>(null);
   private readonly document = inject(DOCUMENT);
+
+  public constructor() {
+    this.selectFromHash();
+  }
+
+  @HostListener('window:hashchange')
+  protected selectFromHash(): void {
+    const slug = this.document.defaultView?.location.hash.slice(1).replace(/-title$/, '');
+    if (
+      slug &&
+      this.catalog.some((category) => category.components.some((entry) => entry.slug === slug))
+    ) {
+      this.selectedSlug = slug;
+    }
+  }
+
+  protected get selectedComponent(): CatalogComponent | undefined {
+    return this.catalog
+      .flatMap((category) => category.components)
+      .find((entry) => entry.slug === this.selectedSlug);
+  }
+
+  protected get visibleCount(): number {
+    return this.catalog.reduce(
+      (total, category) =>
+        total + category.components.filter((entry) => this.matches(entry)).length,
+      0,
+    );
+  }
+
+  public ngAfterViewInit(): void {
+    this.applySearch();
+  }
+
+  protected matches(entry: CatalogComponent): boolean {
+    const term = this.searchTerm.trim().toLowerCase();
+    return (
+      !term ||
+      [
+        entry.title,
+        entry.slug,
+        entry.selector,
+        entry.exportName,
+        ...entry.inputs.map((input) => input.name),
+      ].some((value) => value.toLowerCase().includes(term))
+    );
+  }
+
+  protected onCatalogSearch(event: Event): void {
+    this.searchTerm = (event.target as HTMLInputElement).value;
+    this.applySearch();
+  }
+
+  protected selectComponent(slug: string): void {
+    this.selectedSlug = slug;
+  }
+
+  protected onGalleryClick(event: Event): void {
+    const panel = (event.target as HTMLElement).closest<HTMLElement>(
+      '.component-preview[aria-labelledby]',
+    );
+    const slug = panel?.getAttribute('aria-labelledby')?.replace(/-title$/, '');
+    if (
+      slug &&
+      this.catalog.some((category) => category.components.some((entry) => entry.slug === slug))
+    ) {
+      this.selectedSlug = slug;
+    }
+  }
+
+  protected async copySelectedExample(): Promise<void> {
+    const panel = this.host.nativeElement.querySelector<HTMLElement>(
+      `[aria-labelledby="${this.selectedSlug}-title"]`,
+    );
+    const example = panel?.querySelector('pre code')?.textContent?.trim();
+    if (example) await this.copy(example);
+  }
+
+  protected async copyCliCommand(): Promise<void> {
+    await this.copy(`npx ntum-ui add ${this.selectedSlug}`);
+  }
+
+  protected setPrimaryColor(event: Event): void {
+    const color = (event.target as HTMLInputElement).value;
+    if (!/^#[0-9a-f]{6}$/i.test(color)) return;
+    this.primaryColor = color;
+    const channels = [1, 3, 5].map((index) => parseInt(color.slice(index, index + 2), 16) / 255);
+    const linear = channels.map((channel) =>
+      channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4,
+    );
+    const luminance = linear[0] * 0.2126 + linear[1] * 0.7152 + linear[2] * 0.0722;
+    this.document.documentElement.style.setProperty('--ntum-primary', color);
+    this.document.documentElement.style.setProperty(
+      '--ntum-primary-foreground',
+      luminance > 0.179 ? '#000000' : '#ffffff',
+    );
+  }
+
+  protected resetPrimaryColor(): void {
+    this.primaryColor = '#2563eb';
+    this.document.documentElement.style.removeProperty('--ntum-primary');
+    this.document.documentElement.style.removeProperty('--ntum-primary-foreground');
+  }
+
+  private async copy(value: string): Promise<void> {
+    try {
+      await this.document.defaultView?.navigator.clipboard.writeText(value);
+      this.copyStatus$.next('Copied to clipboard');
+    } catch {
+      this.copyStatus$.next('Clipboard unavailable');
+    }
+  }
+
+  private applySearch(): void {
+    const entries = new Map(
+      this.catalog.flatMap((category) =>
+        category.components.map((entry) => [entry.slug, entry] as const),
+      ),
+    );
+    this.host.nativeElement
+      .querySelectorAll<HTMLElement>('.component-preview[aria-labelledby]')
+      .forEach((panel) => {
+        const slug = panel.getAttribute('aria-labelledby')?.replace(/-title$/, '') ?? '';
+        const entry = entries.get(slug);
+        if (entry) panel.hidden = !this.matches(entry);
+      });
+  }
 
   protected toggleTheme(): void {
     const nextTheme = this.theme$.value === 'light' ? 'dark' : 'light';
