@@ -41,6 +41,10 @@ try {
   const archive = join(temporaryRoot, packResult[0].filename);
   await run(['install', '--no-audit', '--no-fund'], temporaryRoot);
   await run(['install', '--no-save', '--no-audit', '--no-fund', archive], temporaryRoot);
+  const componentList = await run(['exec', '--', 'ntum-ui', 'list'], temporaryRoot);
+  if (componentList.trim() !== 'button') {
+    throw new Error(`The installed CLI did not read its packaged registry: ${componentList}`);
+  }
 
   const installedPackage = await realpath(join(temporaryRoot, 'node_modules', 'ntum-ui'));
   if (!installedPackage.startsWith(`${temporaryRoot}${sep}`)) {

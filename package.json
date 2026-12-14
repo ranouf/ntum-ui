@@ -4,7 +4,7 @@
   "scripts": {
     "ng": "ng",
     "build": "npm run build:lib && npm run build:docs && npm run build:playground",
-    "build:lib": "ng-packagr -p packages/angular/ng-package.json -c packages/angular/tsconfig.lib.json",
+    "build:lib": "ng-packagr -p packages/angular/ng-package.json -c packages/angular/tsconfig.lib.json && node scripts/build-distribution.mjs",
     "build:docs": "ng build docs",
     "build:playground": "ng build playground",
     "start:docs": "npm run build:lib && ng serve docs",

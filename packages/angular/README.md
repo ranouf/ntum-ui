@@ -14,4 +14,4 @@ Place application-owned token overrides after this import. If the application us
 import { NtumButtonComponent } from 'ntum-ui';
 ```
 
-The `@ntum-ui` application-local facade and customization CLI are planned but not implemented in this package version. See the [project roadmap](https://github.com/ranouf/ntum-ui) for current status.
+The CLI currently supports `ntum-ui list` from a versioned source registry. The application-local `@ntum-ui` facade and customization commands are still in development. See the [project roadmap](https://github.com/ranouf/ntum-ui) for current status.

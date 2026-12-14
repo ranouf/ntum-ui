@@ -1,0 +1,11 @@
+{
+  "components": {
+    "button": {
+      "sourceDirectory": "packages/angular/src/lib/components/button",
+      "entry": "button.component.ts",
+      "files": ["button.component.ts", "button.types.ts", "button.component.spec.ts"],
+      "componentExport": "NtumButtonComponent",
+      "stableExports": ["NtumButtonSize", "NtumButtonVariant"]
+    }
+  }
+}
