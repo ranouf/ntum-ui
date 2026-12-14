@@ -347,6 +347,7 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
     <ntum-percent-input label="Completion" [formControl]="completion" [step]="0.5" />
     <ntum-money-input label="Budget" currency="CAD" [formControl]="budget" [min]="0" />
     <ntum-text-input label="Code name" [formControl]="codeName" [minLength]="3" [maxLength]="8" />
+    <ntum-text-input label="Chat message" variant="chat" [formControl]="chatMessage" />
     <ntum-email-input label="Contact email" [formControl]="contactEmail" [required]="true" />
     <ntum-password-input label="Password" [formControl]="password" [minLength]="8" />
     <ntum-phone-input label="Contact phone" [formControl]="contactPhone" />
@@ -464,6 +465,7 @@ class App {
   protected readonly completion = new FormControl<number | null>(42.5);
   protected readonly budget = new FormControl<number | null>(125.75);
   protected readonly codeName = new FormControl('NTUM', { nonNullable: true });
+  protected readonly chatMessage = new FormControl('Hello team', { nonNullable: true });
   protected readonly contactEmail = new FormControl('ada@example.com', { nonNullable: true });
   protected readonly password = new FormControl('secret123', { nonNullable: true });
   protected readonly contactPhone = new FormControl('+14165550123', { nonNullable: true });

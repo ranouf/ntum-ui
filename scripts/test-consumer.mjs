@@ -473,6 +473,13 @@ try {
   await codeName.fill('CODE');
   if ((await codeName.inputValue()) !== 'CODE')
     throw new Error('Packaged text input did not respond to native input');
+  const chatMessage = page.getByRole('textbox', { name: 'Chat message' });
+  if ((await chatMessage.getAttribute('data-variant')) !== 'chat')
+    throw new Error('Packaged text input did not expose its chat variant');
+  await chatMessage.fill('  Hello team  ');
+  await chatMessage.press('Tab');
+  if ((await chatMessage.inputValue()) !== 'Hello team')
+    throw new Error('Packaged text input did not trim its value on blur');
   const contactEmail = page.getByRole('textbox', { name: 'Contact email' });
   if ((await contactEmail.inputValue()) !== 'ada@example.com')
     throw new Error('Packaged email input did not receive the typed form value');

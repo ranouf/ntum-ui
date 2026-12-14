@@ -496,6 +496,14 @@ test('documents working button variants', async ({ page }, testInfo) => {
   const codeName = page.getByRole('textbox', { name: 'Code name' });
   await codeName.fill('APP');
   await expect(codeName).toHaveValue('APP');
+  const chatMessage = page.getByRole('textbox', { name: 'Chat message' });
+  await expect(chatMessage).toHaveAttribute('data-variant', 'chat');
+  await chatMessage.fill('  Hello world  ');
+  await chatMessage.press('Tab');
+  await expect(chatMessage).toHaveValue('Hello world');
+  const referenceValue = page.getByRole('textbox', { name: 'Reference value' });
+  await expect(referenceValue).toHaveAttribute('data-variant', 'value');
+  await expect(referenceValue).toHaveAttribute('readonly', '');
   const contactEmail = page.getByRole('textbox', { name: 'Contact email' });
   await contactEmail.fill('grace@example.com');
   await expect(contactEmail).toHaveValue('grace@example.com');

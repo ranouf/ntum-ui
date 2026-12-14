@@ -742,12 +742,19 @@ npx ntum-ui doctor</code></pre>
       </section>
       <section class="component-preview" aria-labelledby="text-input-title">
         <h2 id="text-input-title">Text input</h2>
-        <p>A single-line field with length validation.</p>
+        <p>A single-line field with length validation, chat and readonly value variants.</p>
         <ntum-text-input
           label="Code name"
           [formControl]="projectCodeControl"
           [minLength]="3"
           [maxLength]="8"
+        />
+        <ntum-text-input label="Chat message" variant="chat" [formControl]="chatMessageControl" />
+        <ntum-text-input
+          label="Reference value"
+          variant="value"
+          [readOnly]="true"
+          [formControl]="projectCodeControl"
         />
         <pre><code>&lt;ntum-text-input label="Code name" [formControl]="projectCodeControl" [minLength]="3" /&gt;</code></pre>
       </section>

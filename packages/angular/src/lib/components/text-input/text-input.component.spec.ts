@@ -12,11 +12,16 @@ import { NtumTextInputComponent } from './text-input.component';
     [minLength]="3"
     [maxLength]="8"
     [error]="error"
+    name="project-code"
+    [variant]="variant"
+    [readOnly]="readOnly"
   />`,
 })
 class TestHost {
   public readonly code = new FormControl('', { nonNullable: true });
   public error: string | null = null;
+  public variant: 'default' | 'chat' | 'value' = 'default';
+  public readOnly = false;
 }
 
 describe('NtumTextInputComponent', () => {
@@ -55,5 +60,29 @@ describe('NtumTextInputComponent', () => {
     const error = fixture.nativeElement.querySelector('[role="alert"]') as HTMLElement;
     expect(input.getAttribute('aria-invalid')).toBe('true');
     expect(input.getAttribute('aria-describedby')).toBe(error.id);
+  });
+
+  it('supports reference variants, readonly mode and trimming on blur', async () => {
+    await TestBed.configureTestingModule({ imports: [TestHost] }).compileComponents();
+    const fixture = TestBed.createComponent(TestHost);
+    fixture.componentInstance.variant = 'chat';
+    fixture.detectChanges();
+    const input = fixture.nativeElement.querySelector('input') as HTMLInputElement;
+    expect(input.dataset['variant']).toBe('chat');
+    expect(input.name).toBe('project-code');
+    input.value = '  ABC  ';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    input.dispatchEvent(new Event('blur'));
+    fixture.detectChanges();
+    expect(input.value).toBe('ABC');
+    expect(fixture.componentInstance.code.value).toBe('ABC');
+    const readonlyFixture = TestBed.createComponent(NtumTextInputComponent);
+    readonlyFixture.componentRef.setInput('label', 'Reference');
+    readonlyFixture.componentRef.setInput('variant', 'value');
+    readonlyFixture.componentRef.setInput('readOnly', true);
+    readonlyFixture.detectChanges();
+    const readonlyInput = readonlyFixture.nativeElement.querySelector('input') as HTMLInputElement;
+    expect(readonlyInput.dataset['variant']).toBe('value');
+    expect(readonlyInput.readOnly).toBe(true);
   });
 });
