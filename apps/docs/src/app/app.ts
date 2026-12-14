@@ -20,6 +20,8 @@ import {
   NtumInputComponent,
   NtumLinkComponent,
   NtumNumberInputComponent,
+  NtumPercentInputComponent,
+  NtumMoneyInputComponent,
   NtumPasswordInputComponent,
   NtumPhoneInputComponent,
   NtumRadioGroupComponent,
@@ -54,6 +56,8 @@ import {
     NtumInputComponent,
     NtumLinkComponent,
     NtumNumberInputComponent,
+    NtumPercentInputComponent,
+    NtumMoneyInputComponent,
     NtumPasswordInputComponent,
     NtumPhoneInputComponent,
     NtumRadioGroupComponent,
@@ -95,6 +99,8 @@ export class App {
     { value: 'mail', label: 'Mail' },
   ];
   protected readonly quantityControl = new FormControl<number | null>(2.5);
+  protected readonly percentControl = new FormControl<number | null>(42.5);
+  protected readonly moneyControl = new FormControl<number | null>(125.75);
   protected readonly projectCodeControl = new FormControl('NTUM', { nonNullable: true });
   protected readonly emailControl = new FormControl('ada@example.com', { nonNullable: true });
   protected readonly passwordControl = new FormControl('secret123', { nonNullable: true });

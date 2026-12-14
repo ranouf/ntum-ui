@@ -250,6 +250,18 @@ try {
   await quantity.fill('4.5');
   if ((await quantity.inputValue()) !== '4.5')
     throw new Error('Packaged number input did not respond to native input');
+  const completion = page.getByRole('spinbutton', { name: /Completion \(%\)/ });
+  if ((await completion.inputValue()) !== '42.5')
+    throw new Error('Packaged percent input did not receive the typed form value');
+  await completion.fill('62.5');
+  if ((await completion.inputValue()) !== '62.5')
+    throw new Error('Packaged percent input did not respond to native input');
+  const budget = page.getByRole('spinbutton', { name: /Budget \(CAD\)/ });
+  if ((await budget.inputValue()) !== '125.75')
+    throw new Error('Packaged money input did not receive the typed form value');
+  await budget.fill('150.25');
+  if ((await budget.inputValue()) !== '150.25')
+    throw new Error('Packaged money input did not respond to native input');
   const codeName = page.getByRole('textbox', { name: 'Code name' });
   if ((await codeName.inputValue()) !== 'NTUM')
     throw new Error('Packaged text input did not receive the typed form value');

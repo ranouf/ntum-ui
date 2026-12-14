@@ -54,6 +54,12 @@ test('documents working button variants', async ({ page }, testInfo) => {
   const quantity = page.getByRole('spinbutton', { name: /Quantity/ });
   await quantity.fill('3.5');
   await expect(quantity).toHaveValue('3.5');
+  const completion = page.getByRole('spinbutton', { name: /Completion \(%\)/ });
+  await completion.fill('62.5');
+  await expect(completion).toHaveValue('62.5');
+  const budget = page.getByRole('spinbutton', { name: /Budget \(CAD\)/ });
+  await budget.fill('150.25');
+  await expect(budget).toHaveValue('150.25');
   const codeName = page.getByRole('textbox', { name: 'Code name' });
   await codeName.fill('APP');
   await expect(codeName).toHaveValue('APP');

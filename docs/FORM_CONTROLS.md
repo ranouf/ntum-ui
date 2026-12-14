@@ -206,3 +206,23 @@ Use `npx ntum-ui add phone-input` to customize the source locally and `npx ntum-
 ```
 
 Use `npx ntum-ui add search-input` to customize the source locally and `npx ntum-ui remove search-input` to restore the packaged implementation.
+
+## Percent input
+
+`NtumPercentInputComponent` (`ntum-percent-input`, CLI name `percent-input`) uses a native numeric field for `FormControl<number | null>`. Values are percentages on the 0 to 100 scale: `25` means 25%, not `0.25`. The visible label and accessible name include `%`. `min` and `max` default to 0 and 100, and can be changed for other percentage ranges. `step` defaults to `'any'`. The component reports `required`, `min`, `max` and `step` validation errors and connects visible error text to the field.
+
+```html
+<ntum-percent-input label="Completion" [formControl]="completionControl" [step]="0.5" />
+```
+
+Use `npx ntum-ui add percent-input` to customize the source locally and `npx ntum-ui remove percent-input` to restore the packaged implementation.
+
+## Money input
+
+`NtumMoneyInputComponent` (`ntum-money-input`, CLI name `money-input`) uses a native numeric field for `FormControl<number | null>`. Values are currency **major units**: `125.75` means 125 dollars and 75 cents for `currency="CAD"`. The currency code is shown beside the field and included in its accessible name. `currency` defaults to `CAD`; `step` defaults to `0.01`, while optional `min` and `max` constrain the amount. The component reports `required`, `min`, `max` and `step` validation errors. Its `error` input shows linked alert text. Applications requiring exact accounting should convert to integer minor units at their data boundary.
+
+```html
+<ntum-money-input label="Budget" currency="CAD" [formControl]="budgetControl" [min]="0" />
+```
+
+Use `npx ntum-ui add money-input` to customize the source locally and `npx ntum-ui remove money-input` to restore the packaged implementation.
