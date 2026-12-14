@@ -143,6 +143,93 @@
       <ntum-skeleton label="Loading project" width="12rem" height="1.5rem" />
       <pre><code>&lt;ntum-skeleton label="Loading project" width="12rem" /&gt;</code></pre>
     </section>
+    <section class="component-preview" aria-labelledby="alert-title">
+      <h2 id="alert-title">Alert</h2>
+      <p>A contextual message with an assertive error variant.</p>
+      <ntum-alert title="Changes saved" variant="success">Your profile is up to date.</ntum-alert>
+      <pre><code>&lt;ntum-alert title="Saved" variant="success"&gt;Done.&lt;/ntum-alert&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="progress-bar-title">
+      <h2 id="progress-bar-title">Progress bar</h2>
+      <p>A labelled percentage with matching visual and announced values.</p>
+      <ntum-progress-bar label="Upload progress" [value]="65" />
+      <pre><code>&lt;ntum-progress-bar label="Upload" [value]="65" /&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="spinner-title">
+      <h2 id="spinner-title">Spinner</h2>
+      <p>A labelled loading status that respects reduced motion.</p>
+      <ntum-spinner label="Loading gallery" />
+      <pre><code>&lt;ntum-spinner label="Loading gallery" /&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="tooltip-title">
+      <h2 id="tooltip-title">Tooltip</h2>
+      <p>Hover or focus the trigger to read a short hint; Escape dismisses it.</p>
+      <ntum-tooltip text="Available in the settings page">More information</ntum-tooltip>
+      <pre><code>&lt;ntum-tooltip text="Helpful detail"&gt;More information&lt;/ntum-tooltip&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="loading-overlay-title">
+      <h2 id="loading-overlay-title">Loading overlay</h2>
+      <p>The content stays visible but cannot be used during a pending operation.</p>
+      <ntum-loading-overlay [loading]="true" label="Refreshing gallery">
+        <ntum-card>Report content</ntum-card>
+      </ntum-loading-overlay>
+      <pre><code>&lt;ntum-loading-overlay [loading]="busy" label="Refreshing report"&gt;...&lt;/ntum-loading-overlay&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="toast-title">
+      <h2 id="toast-title">Toast</h2>
+      <p>A transient message with a named dismiss action.</p>
+      <ntum-toast title="Profile updated" message="Your changes were saved" variant="success" />
+      <pre><code>&lt;ntum-toast title="Saved" message="Profile updated" (dismissed)="onDismiss()" /&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="popover-title">
+      <h2 id="popover-title">Popover</h2>
+      <p>A nonmodal panel opened by a native button and dismissed with Escape.</p>
+      <ntum-popover label="Project details"><p>Created today</p></ntum-popover>
+      <pre><code>&lt;ntum-popover label="Project details"&gt;...&lt;/ntum-popover&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="dialog-title">
+      <h2 id="dialog-title">Dialog</h2>
+      <p>A native modal with focus management and a named close action.</p>
+      <button type="button" (click)="dialogOpen$.next(true)">Open gallery dialog</button>
+      <ntum-dialog
+        title="Gallery dialog"
+        [open]="(dialogOpen$ | async) ?? false"
+        (openChange)="dialogOpen$.next($event)"
+      >
+        <p>Review the current theme and components.</p>
+      </ntum-dialog>
+      <pre><code>&lt;ntum-dialog title="Details" [open]="open" (openChange)="open = $event"&gt;...&lt;/ntum-dialog&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="confirmation-dialog-title">
+      <h2 id="confirmation-dialog-title">Confirmation dialog</h2>
+      <p>A named question with a safe cancel action and explicit confirmation.</p>
+      <button type="button" (click)="confirmationOpen$.next(true)">Open confirmation</button>
+      <ntum-confirmation-dialog
+        title="Delete project?"
+        message="This action cannot be undone."
+        confirmLabel="Delete"
+        [danger]="true"
+        [open]="(confirmationOpen$ | async) ?? false"
+        (openChange)="confirmationOpen$.next($event)"
+        (confirmed)="lastConfirmation$.next('Deleted')"
+        (cancelled)="lastConfirmation$.next('Cancelled')"
+      />
+      <p aria-live="polite">{{ lastConfirmation$ | async }}</p>
+      <pre><code>&lt;ntum-confirmation-dialog title="Delete?" message="Cannot be undone" [(open)]="open" (confirmed)="delete()" /&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="drawer-title">
+      <h2 id="drawer-title">Drawer</h2>
+      <p>A native modal side panel with a named close action.</p>
+      <button type="button" (click)="drawerOpen$.next(true)">Open gallery drawer</button>
+      <ntum-drawer
+        title="Gallery drawer"
+        [open]="(drawerOpen$ | async) ?? false"
+        (openChange)="drawerOpen$.next($event)"
+      >
+        <p>Theme and component settings.</p>
+      </ntum-drawer>
+      <pre><code>&lt;ntum-drawer title="Settings" [(open)]="open"&gt;...&lt;/ntum-drawer&gt;</code></pre>
+    </section>
     <section class="component-preview" aria-labelledby="table-title">
       <h2 id="table-title">Table</h2>
       <p>A semantic read-only table with explicit columns and row headings.</p>
