@@ -1,5 +1,41 @@
 {
   "components": {
+    "autocomplete": {
+      "sourceDirectory": "packages/angular/src/lib/components/autocomplete",
+      "entry": "autocomplete.component.ts",
+      "files": ["autocomplete.component.ts", "autocomplete.component.spec.ts"],
+      "componentExport": "NtumAutocompleteComponent",
+      "stableExports": []
+    },
+    "date-picker": {
+      "sourceDirectory": "packages/angular/src/lib/components/date-picker",
+      "entry": "date-picker.component.ts",
+      "files": ["date-picker.component.ts", "date-picker.component.spec.ts"],
+      "componentExport": "NtumDatePickerComponent",
+      "stableExports": []
+    },
+    "date-range-picker": {
+      "sourceDirectory": "packages/angular/src/lib/components/date-range-picker",
+      "entry": "date-range-picker.component.ts",
+      "files": ["date-range-picker.component.ts", "date-range-picker.component.spec.ts"],
+      "componentExport": "NtumDateRangePickerComponent",
+      "stableExports": [],
+      "stableTypeExports": ["NtumDateRange"]
+    },
+    "file-upload": {
+      "sourceDirectory": "packages/angular/src/lib/components/file-upload",
+      "entry": "file-upload.component.ts",
+      "files": ["file-upload.component.ts", "file-upload.component.spec.ts"],
+      "componentExport": "NtumFileUploadComponent",
+      "stableExports": []
+    },
+    "time-picker": {
+      "sourceDirectory": "packages/angular/src/lib/components/time-picker",
+      "entry": "time-picker.component.ts",
+      "files": ["time-picker.component.ts", "time-picker.component.spec.ts"],
+      "componentExport": "NtumTimePickerComponent",
+      "stableExports": []
+    },
     "avatar": {
       "sourceDirectory": "packages/angular/src/lib/components/avatar",
       "entry": "avatar.component.ts",
@@ -35,6 +71,13 @@
       "componentExport": "NtumCardComponent",
       "stableExports": []
     },
+    "checkbox": {
+      "sourceDirectory": "packages/angular/src/lib/components/checkbox",
+      "entry": "checkbox.component.ts",
+      "files": ["checkbox.component.ts", "checkbox.component.spec.ts"],
+      "componentExport": "NtumCheckboxComponent",
+      "stableExports": []
+    },
     "chip": {
       "sourceDirectory": "packages/angular/src/lib/components/chip",
       "entry": "chip.component.ts",
@@ -47,6 +90,27 @@
       "entry": "field-value.component.ts",
       "files": ["field-value.component.ts", "field-value.component.spec.ts"],
       "componentExport": "NtumFieldValueComponent",
+      "stableExports": []
+    },
+    "email-input": {
+      "sourceDirectory": "packages/angular/src/lib/components/email-input",
+      "entry": "email-input.component.ts",
+      "files": ["email-input.component.ts", "email-input.component.spec.ts"],
+      "componentExport": "NtumEmailInputComponent",
+      "stableExports": []
+    },
+    "field": {
+      "sourceDirectory": "packages/angular/src/lib/components/field",
+      "entry": "field.component.ts",
+      "files": ["field.component.ts", "field.component.spec.ts"],
+      "componentExport": "NtumFieldComponent",
+      "stableExports": []
+    },
+    "form-error-message": {
+      "sourceDirectory": "packages/angular/src/lib/components/form-error-message",
+      "entry": "form-error-message.component.ts",
+      "files": ["form-error-message.component.ts", "form-error-message.component.spec.ts"],
+      "componentExport": "NtumFormErrorMessageComponent",
       "stableExports": []
     },
     "icon": {
@@ -63,11 +127,68 @@
       "componentExport": "NtumIconButtonComponent",
       "stableExports": []
     },
+    "input": {
+      "sourceDirectory": "packages/angular/src/lib/components/input",
+      "entry": "input.component.ts",
+      "files": ["input.component.ts", "input.component.spec.ts"],
+      "componentExport": "NtumInputComponent",
+      "stableExports": []
+    },
     "link": {
       "sourceDirectory": "packages/angular/src/lib/components/link",
       "entry": "link.component.ts",
       "files": ["link.component.ts", "link.component.spec.ts"],
       "componentExport": "NtumLinkComponent",
+      "stableExports": []
+    },
+    "number-input": {
+      "sourceDirectory": "packages/angular/src/lib/components/number-input",
+      "entry": "number-input.component.ts",
+      "files": ["number-input.component.ts", "number-input.component.spec.ts"],
+      "componentExport": "NtumNumberInputComponent",
+      "stableExports": []
+    },
+    "percent-input": {
+      "sourceDirectory": "packages/angular/src/lib/components/percent-input",
+      "entry": "percent-input.component.ts",
+      "files": ["percent-input.component.ts", "percent-input.component.spec.ts"],
+      "componentExport": "NtumPercentInputComponent",
+      "stableExports": []
+    },
+    "money-input": {
+      "sourceDirectory": "packages/angular/src/lib/components/money-input",
+      "entry": "money-input.component.ts",
+      "files": ["money-input.component.ts", "money-input.component.spec.ts"],
+      "componentExport": "NtumMoneyInputComponent",
+      "stableExports": []
+    },
+    "password-input": {
+      "sourceDirectory": "packages/angular/src/lib/components/password-input",
+      "entry": "password-input.component.ts",
+      "files": ["password-input.component.ts", "password-input.component.spec.ts"],
+      "componentExport": "NtumPasswordInputComponent",
+      "stableExports": []
+    },
+    "phone-input": {
+      "sourceDirectory": "packages/angular/src/lib/components/phone-input",
+      "entry": "phone-input.component.ts",
+      "files": ["phone-input.component.ts", "phone-input.component.spec.ts"],
+      "componentExport": "NtumPhoneInputComponent",
+      "stableExports": []
+    },
+    "radio-group": {
+      "sourceDirectory": "packages/angular/src/lib/components/radio-group",
+      "entry": "radio-group.component.ts",
+      "files": ["radio-group.component.ts", "radio-group.component.spec.ts"],
+      "componentExport": "NtumRadioGroupComponent",
+      "stableExports": [],
+      "stableTypeExports": ["NtumRadioOption"]
+    },
+    "search-input": {
+      "sourceDirectory": "packages/angular/src/lib/components/search-input",
+      "entry": "search-input.component.ts",
+      "files": ["search-input.component.ts", "search-input.component.spec.ts"],
+      "componentExport": "NtumSearchInputComponent",
       "stableExports": []
     },
     "separator": {
@@ -77,11 +198,40 @@
       "componentExport": "NtumSeparatorComponent",
       "stableExports": []
     },
+    "select": {
+      "sourceDirectory": "packages/angular/src/lib/components/select",
+      "entry": "select.component.ts",
+      "files": ["select.component.ts", "select.component.spec.ts"],
+      "componentExport": "NtumSelectComponent",
+      "stableExports": [],
+      "stableTypeExports": ["NtumSelectOption"]
+    },
+    "switch": {
+      "sourceDirectory": "packages/angular/src/lib/components/switch",
+      "entry": "switch.component.ts",
+      "files": ["switch.component.ts", "switch.component.spec.ts"],
+      "componentExport": "NtumSwitchComponent",
+      "stableExports": []
+    },
+    "text-input": {
+      "sourceDirectory": "packages/angular/src/lib/components/text-input",
+      "entry": "text-input.component.ts",
+      "files": ["text-input.component.ts", "text-input.component.spec.ts"],
+      "componentExport": "NtumTextInputComponent",
+      "stableExports": []
+    },
     "title": {
       "sourceDirectory": "packages/angular/src/lib/components/title",
       "entry": "title.component.ts",
       "files": ["title.component.ts", "title.component.spec.ts"],
       "componentExport": "NtumTitleComponent",
+      "stableExports": []
+    },
+    "textarea": {
+      "sourceDirectory": "packages/angular/src/lib/components/textarea",
+      "entry": "textarea.component.ts",
+      "files": ["textarea.component.ts", "textarea.component.spec.ts"],
+      "componentExport": "NtumTextareaComponent",
       "stableExports": []
     }
   }

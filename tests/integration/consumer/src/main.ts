@@ -1,16 +1,148 @@
 import { Component } from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
-import { NtumAvatarComponent, NtumBadgeComponent, NtumButtonComponent } from '@ntum-ui';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import {
+  NtumAvatarComponent,
+  NtumAutocompleteComponent,
+  NtumDatePickerComponent,
+  NtumDateRangePickerComponent,
+  NtumFileUploadComponent,
+  NtumTimePickerComponent,
+  NtumBadgeComponent,
+  NtumButtonComponent,
+  NtumCheckboxComponent,
+  NtumEmailInputComponent,
+  NtumInputComponent,
+  NtumNumberInputComponent,
+  NtumPercentInputComponent,
+  NtumMoneyInputComponent,
+  NtumPasswordInputComponent,
+  NtumPhoneInputComponent,
+  NtumFieldComponent,
+  NtumFormErrorMessageComponent,
+  NtumRadioGroupComponent,
+  NtumSearchInputComponent,
+  NtumSelectComponent,
+  NtumSwitchComponent,
+  NtumTextInputComponent,
+  NtumTextareaComponent,
+} from '@ntum-ui';
+import type { NtumRadioOption, NtumSelectOption } from '@ntum-ui';
+import type { NtumDateRange } from '@ntum-ui';
 
 @Component({
   selector: 'app-root',
-  imports: [NtumAvatarComponent, NtumBadgeComponent, NtumButtonComponent],
+  imports: [
+    ReactiveFormsModule,
+    NtumAvatarComponent,
+    NtumAutocompleteComponent,
+    NtumDatePickerComponent,
+    NtumDateRangePickerComponent,
+    NtumFileUploadComponent,
+    NtumTimePickerComponent,
+    NtumBadgeComponent,
+    NtumButtonComponent,
+    NtumCheckboxComponent,
+    NtumEmailInputComponent,
+    NtumInputComponent,
+    NtumNumberInputComponent,
+    NtumPercentInputComponent,
+    NtumMoneyInputComponent,
+    NtumPasswordInputComponent,
+    NtumPhoneInputComponent,
+    NtumFieldComponent,
+    NtumFormErrorMessageComponent,
+    NtumRadioGroupComponent,
+    NtumSearchInputComponent,
+    NtumSelectComponent,
+    NtumSwitchComponent,
+    NtumTextInputComponent,
+    NtumTextareaComponent,
+  ],
   template: `
     <ntum-button>Packaged button</ntum-button>
     <ntum-badge variant="success">Ready</ntum-badge>
     <ntum-avatar name="Ada Lovelace" />
+    <ntum-input label="Name" [formControl]="name" [required]="true" />
+    <ntum-textarea label="Notes" [formControl]="notes" />
+    <ntum-checkbox label="Accept terms" [formControl]="accepted" [required]="true" />
+    <ntum-switch label="Notifications" [formControl]="notifications" />
+    <ntum-field label="Project code" forId="consumer-project-code" hint="Use 3 to 8 letters">
+      <input
+        id="consumer-project-code"
+        aria-describedby="consumer-project-code-hint consumer-project-code-error"
+        aria-invalid="true"
+      />
+    </ntum-field>
+    <ntum-form-error-message
+      messageId="consumer-project-code-error"
+      message="Enter a project code"
+    />
+    <ntum-select
+      label="Region"
+      [options]="regionOptions"
+      [formControl]="region"
+      [required]="true"
+    />
+    <ntum-radio-group
+      label="Delivery method"
+      [options]="deliveryOptions"
+      [formControl]="delivery"
+      [required]="true"
+    />
+    <ntum-number-input
+      label="Quantity"
+      [formControl]="quantity"
+      [min]="0"
+      [max]="10"
+      [step]="0.5"
+    />
+    <ntum-percent-input label="Completion" [formControl]="completion" [step]="0.5" />
+    <ntum-money-input label="Budget" currency="CAD" [formControl]="budget" [min]="0" />
+    <ntum-text-input label="Code name" [formControl]="codeName" [minLength]="3" [maxLength]="8" />
+    <ntum-email-input label="Contact email" [formControl]="contactEmail" [required]="true" />
+    <ntum-password-input label="Password" [formControl]="password" [minLength]="8" />
+    <ntum-phone-input label="Contact phone" [formControl]="contactPhone" />
+    <ntum-search-input label="Search projects" [formControl]="searchQuery" />
+    <ntum-autocomplete label="Framework" [formControl]="framework" [options]="frameworkOptions" />
+    <ntum-date-picker label="Start date" [formControl]="startDate" />
+    <ntum-time-picker label="Start time" [formControl]="startTime" />
+    <ntum-date-range-picker label="Trip dates" [formControl]="tripDates" />
+    <ntum-file-upload label="Attachments" [formControl]="attachments" [multiple]="true" />
   `,
 })
-class App {}
+class App {
+  protected readonly name = new FormControl('Ada', { nonNullable: true });
+  protected readonly notes = new FormControl('Consumer notes', { nonNullable: true });
+  protected readonly accepted = new FormControl(false, { nonNullable: true });
+  protected readonly notifications = new FormControl(false, { nonNullable: true });
+  protected readonly region = new FormControl('north', { nonNullable: true });
+  protected readonly regionOptions: readonly NtumSelectOption[] = [
+    { value: 'north', label: 'North' },
+    { value: 'south', label: 'South' },
+  ];
+  protected readonly delivery = new FormControl('pickup', { nonNullable: true });
+  protected readonly deliveryOptions: readonly NtumRadioOption[] = [
+    { value: 'pickup', label: 'Pickup' },
+    { value: 'mail', label: 'Mail' },
+  ];
+  protected readonly quantity = new FormControl<number | null>(2.5);
+  protected readonly completion = new FormControl<number | null>(42.5);
+  protected readonly budget = new FormControl<number | null>(125.75);
+  protected readonly codeName = new FormControl('NTUM', { nonNullable: true });
+  protected readonly contactEmail = new FormControl('ada@example.com', { nonNullable: true });
+  protected readonly password = new FormControl('secret123', { nonNullable: true });
+  protected readonly contactPhone = new FormControl('+14165550123', { nonNullable: true });
+  protected readonly searchQuery = new FormControl('Angular', { nonNullable: true });
+  protected readonly framework = new FormControl('Angular', { nonNullable: true });
+  protected readonly frameworkOptions = ['Angular', 'React', 'Vue'];
+  protected readonly startDate = new FormControl('2026-12-14', { nonNullable: true });
+  protected readonly startTime = new FormControl('09:30', { nonNullable: true });
+  protected readonly tripDates = new FormControl<NtumDateRange | null>({
+    start: '2026-12-14',
+    end: '2026-12-20',
+  });
+  protected readonly attachments = new FormControl<readonly File[]>([], { nonNullable: true });
+}
 
 bootstrapApplication(App);

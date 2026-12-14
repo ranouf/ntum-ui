@@ -117,5 +117,185 @@
       <ntum-field-value label="Open tasks" [value]="42" />
       <pre><code>&lt;ntum-field-value label="Open tasks" [value]="42" /&gt;</code></pre>
     </section>
+    <section class="component-preview" aria-labelledby="input-title">
+      <h2 id="input-title">Input</h2>
+      <p>A required text field connected to a typed reactive form.</p>
+      <ntum-input
+        label="Your name"
+        [formControl]="nameControl"
+        [required]="true"
+        [error]="nameControl.invalid && nameControl.touched ? 'Enter your name' : null"
+      />
+      <p>Value: {{ nameValue$ | async }}</p>
+      <pre><code>&lt;ntum-input label="Your name" [formControl]="nameControl" [required]="true" /&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="textarea-title">
+      <h2 id="textarea-title">Textarea</h2>
+      <p>A multiline field connected to a typed reactive form.</p>
+      <ntum-textarea label="Project notes" [formControl]="notesControl" [rows]="4" />
+      <pre><code>&lt;ntum-textarea label="Project notes" [formControl]="notesControl" /&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="checkbox-title">
+      <h2 id="checkbox-title">Checkbox</h2>
+      <p>A native boolean control with a required validator.</p>
+      <ntum-checkbox label="Accept the terms" [formControl]="acceptedControl" [required]="true" />
+      <pre><code>&lt;ntum-checkbox label="Accept the terms" [formControl]="acceptedControl" /&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="switch-title">
+      <h2 id="switch-title">Switch</h2>
+      <p>A native checkbox presented as an on/off setting.</p>
+      <ntum-switch label="Notifications" [formControl]="notificationsControl" />
+      <pre><code>&lt;ntum-switch label="Notifications" [formControl]="notificationsControl" /&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="select-title">
+      <h2 id="select-title">Select</h2>
+      <p>A native list of choices connected to a typed reactive form.</p>
+      <ntum-select
+        label="Region"
+        [options]="regionOptions"
+        [formControl]="regionControl"
+        [required]="true"
+      />
+      <pre><code>&lt;ntum-select label="Region" [options]="regionOptions" [formControl]="regionControl" /&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="radio-group-title">
+      <h2 id="radio-group-title">Radio group</h2>
+      <p>A native fieldset of one-of-many choices.</p>
+      <ntum-radio-group
+        label="Delivery method"
+        [options]="deliveryOptions"
+        [formControl]="deliveryControl"
+        [required]="true"
+      />
+      <pre><code>&lt;ntum-radio-group label="Delivery method" [options]="deliveryOptions" [formControl]="deliveryControl" /&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="number-input-title">
+      <h2 id="number-input-title">Number input</h2>
+      <p>A numeric field with minimum, maximum and step validation.</p>
+      <ntum-number-input
+        label="Quantity"
+        [formControl]="quantityControl"
+        [required]="true"
+        [min]="0"
+        [max]="10"
+        [step]="0.5"
+      />
+      <pre><code>&lt;ntum-number-input label="Quantity" [formControl]="quantityControl" [step]="0.5" /&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="percent-input-title">
+      <h2 id="percent-input-title">Percent input</h2>
+      <p>A percentage in the 0 to 100 scale with boundary validation.</p>
+      <ntum-percent-input label="Completion" [formControl]="percentControl" [step]="0.5" />
+      <pre><code>&lt;ntum-percent-input label="Completion" [formControl]="percentControl" /&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="money-input-title">
+      <h2 id="money-input-title">Money input</h2>
+      <p>A currency amount in major units with cent precision.</p>
+      <ntum-money-input label="Budget" currency="CAD" [formControl]="moneyControl" [min]="0" />
+      <pre><code>&lt;ntum-money-input label="Budget" currency="CAD" [formControl]="moneyControl" /&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="text-input-title">
+      <h2 id="text-input-title">Text input</h2>
+      <p>A single-line field with length validation.</p>
+      <ntum-text-input
+        label="Code name"
+        [formControl]="projectCodeControl"
+        [minLength]="3"
+        [maxLength]="8"
+      />
+      <pre><code>&lt;ntum-text-input label="Code name" [formControl]="projectCodeControl" [minLength]="3" /&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="email-input-title">
+      <h2 id="email-input-title">Email input</h2>
+      <p>An email field with format validation.</p>
+      <ntum-email-input label="Contact email" [formControl]="emailControl" [required]="true" />
+      <pre><code>&lt;ntum-email-input label="Contact email" [formControl]="emailControl" /&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="password-input-title">
+      <h2 id="password-input-title">Password input</h2>
+      <p>A password field with a named show or hide control.</p>
+      <ntum-password-input
+        label="Account password"
+        [formControl]="passwordControl"
+        [required]="true"
+        [minLength]="8"
+      />
+      <pre><code>&lt;ntum-password-input label="Account password" [formControl]="passwordControl" /&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="phone-input-title">
+      <h2 id="phone-input-title">Phone input</h2>
+      <p>A telephone field with an optional application pattern.</p>
+      <ntum-phone-input label="Contact phone" [formControl]="phoneControl" [required]="true" />
+      <pre><code>&lt;ntum-phone-input label="Contact phone" [formControl]="phoneControl" /&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="search-input-title">
+      <h2 id="search-input-title">Search input</h2>
+      <p>A search field with a clear action and Enter submission.</p>
+      <ntum-search-input
+        label="Search components"
+        [formControl]="searchControl"
+        (submitted)="submitSearch($event)"
+      />
+      @if (lastSearch$ | async; as lastSearch) {
+        <p>Last search: {{ lastSearch }}</p>
+      }
+      <pre><code>&lt;ntum-search-input label="Search components" [formControl]="searchControl" (submitted)="onSearch($event)" /&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="autocomplete-title">
+      <h2 id="autocomplete-title">Autocomplete</h2>
+      <p>A free-text field with filtered suggestions and keyboard selection.</p>
+      <ntum-autocomplete
+        label="Framework"
+        [formControl]="frameworkControl"
+        [options]="frameworkOptions"
+      />
+      <pre><code>&lt;ntum-autocomplete label="Framework" [formControl]="frameworkControl" [options]="frameworkOptions" /&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="date-picker-title">
+      <h2 id="date-picker-title">Date picker</h2>
+      <p>A native calendar field with an ISO date value.</p>
+      <ntum-date-picker label="Start date" [formControl]="startDateControl" min="2026-01-01" />
+      <pre><code>&lt;ntum-date-picker label="Start date" [formControl]="startDateControl" /&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="time-picker-title">
+      <h2 id="time-picker-title">Time picker</h2>
+      <p>A native time field with a 24-hour value.</p>
+      <ntum-time-picker label="Start time" [formControl]="startTimeControl" min="09:00" />
+      <pre><code>&lt;ntum-time-picker label="Start time" [formControl]="startTimeControl" /&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="date-range-picker-title">
+      <h2 id="date-range-picker-title">Date range picker</h2>
+      <p>Two native calendars with one typed start and end value.</p>
+      <ntum-date-range-picker label="Trip dates" [formControl]="tripDatesControl" />
+      <pre><code>&lt;ntum-date-range-picker label="Trip dates" [formControl]="tripDatesControl" /&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="file-upload-title">
+      <h2 id="file-upload-title">File upload</h2>
+      <p>A native file picker with file count and size validation.</p>
+      <ntum-file-upload label="Attachments" [formControl]="attachmentsControl" [multiple]="true" />
+      <pre><code>&lt;ntum-file-upload label="Attachments" [formControl]="attachmentsControl" /&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="field-title">
+      <h2 id="field-title">Field</h2>
+      <p>A visible label and hint for a projected form control.</p>
+      <ntum-field label="Project code" forId="gallery-project-code" hint="Use 3 to 8 letters">
+        <input id="gallery-project-code" aria-describedby="gallery-project-code-hint" />
+      </ntum-field>
+      <pre><code>&lt;ntum-field label="Project code" forId="project-code" hint="Use 3 to 8 letters"&gt;...&lt;/ntum-field&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="form-error-message-title">
+      <h2 id="form-error-message-title">Form error message</h2>
+      <p>A validation alert that can be referenced by a control.</p>
+      <input
+        id="gallery-error-input"
+        aria-describedby="gallery-error-input-message"
+        aria-invalid="true"
+      />
+      <ntum-form-error-message
+        messageId="gallery-error-input-message"
+        message="Enter a project code"
+      />
+      <pre><code>&lt;ntum-form-error-message messageId="project-code-error" message="Enter a project code" /&gt;</code></pre>
+    </section>
   </div>
 </main>
