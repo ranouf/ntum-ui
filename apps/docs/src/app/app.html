@@ -200,6 +200,36 @@
       </ntum-dialog>
       <pre><code>&lt;ntum-dialog title="Details" [open]="open" (openChange)="open = $event"&gt;...&lt;/ntum-dialog&gt;</code></pre>
     </section>
+    <section class="component-preview" aria-labelledby="confirmation-dialog-title">
+      <h2 id="confirmation-dialog-title">Confirmation dialog</h2>
+      <p>A named question with a safe cancel action and explicit confirmation.</p>
+      <button type="button" (click)="confirmationOpen$.next(true)">Open confirmation</button>
+      <ntum-confirmation-dialog
+        title="Delete project?"
+        message="This action cannot be undone."
+        confirmLabel="Delete"
+        [danger]="true"
+        [open]="(confirmationOpen$ | async) ?? false"
+        (openChange)="confirmationOpen$.next($event)"
+        (confirmed)="lastConfirmation$.next('Deleted')"
+        (cancelled)="lastConfirmation$.next('Cancelled')"
+      />
+      <p aria-live="polite">{{ lastConfirmation$ | async }}</p>
+      <pre><code>&lt;ntum-confirmation-dialog title="Delete?" message="Cannot be undone" [(open)]="open" (confirmed)="delete()" /&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="drawer-title">
+      <h2 id="drawer-title">Drawer</h2>
+      <p>A native modal side panel with a named close action.</p>
+      <button type="button" (click)="drawerOpen$.next(true)">Open gallery drawer</button>
+      <ntum-drawer
+        title="Gallery drawer"
+        [open]="(drawerOpen$ | async) ?? false"
+        (openChange)="drawerOpen$.next($event)"
+      >
+        <p>Theme and component settings.</p>
+      </ntum-drawer>
+      <pre><code>&lt;ntum-drawer title="Settings" [(open)]="open"&gt;...&lt;/ntum-drawer&gt;</code></pre>
+    </section>
     <section class="component-preview" aria-labelledby="table-title">
       <h2 id="table-title">Table</h2>
       <p>A semantic read-only table with explicit columns and row headings.</p>

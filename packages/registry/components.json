@@ -56,6 +56,20 @@
       "componentExport": "NtumDialogComponent",
       "stableExports": []
     },
+    "confirmation-dialog": {
+      "sourceDirectory": "packages/angular/src/lib/components/confirmation-dialog",
+      "entry": "confirmation-dialog.component.ts",
+      "files": ["confirmation-dialog.component.ts", "confirmation-dialog.component.spec.ts"],
+      "componentExport": "NtumConfirmationDialogComponent",
+      "stableExports": []
+    },
+    "drawer": {
+      "sourceDirectory": "packages/angular/src/lib/components/drawer",
+      "entry": "drawer.component.ts",
+      "files": ["drawer.component.ts", "drawer.component.spec.ts"],
+      "componentExport": "NtumDrawerComponent",
+      "stableExports": []
+    },
     "pagination": {
       "sourceDirectory": "packages/angular/src/lib/components/pagination",
       "entry": "pagination.component.ts",
