@@ -590,11 +590,14 @@ try {
   await cp(packageRoot, nextPackageRoot, { recursive: true });
   const nextPackagePath = join(nextPackageRoot, 'package.json');
   const nextPackage = JSON.parse(await readFile(nextPackagePath, 'utf8'));
-  nextPackage.version = '0.0.2';
+  const nextVersionParts = nextPackage.version.split('.');
+  nextVersionParts[2] = String(Number(nextVersionParts[2]) + 1);
+  const nextVersion = nextVersionParts.join('.');
+  nextPackage.version = nextVersion;
   await writeFile(nextPackagePath, JSON.stringify(nextPackage));
   const nextManifestPath = join(nextPackageRoot, 'registry', 'manifest.json');
   const nextManifest = JSON.parse(await readFile(nextManifestPath, 'utf8'));
-  nextManifest.version = '0.0.2';
+  nextManifest.version = nextVersion;
   await writeFile(nextManifestPath, JSON.stringify(nextManifest));
   const nextPack = JSON.parse(
     await run(
@@ -608,7 +611,8 @@ try {
     temporaryRoot,
   );
   const updatedConfig = JSON.parse(await readFile(join(facade, 'ntum-ui.json'), 'utf8'));
-  if (updatedConfig.version !== '0.0.2') throw new Error('Update did not synchronize the version');
+  if (updatedConfig.version !== nextVersion)
+    throw new Error('Update did not synchronize the version');
   if (!(await readFile(localButton, 'utf8')).includes('#dc2626')) {
     throw new Error('Update changed a local override');
   }

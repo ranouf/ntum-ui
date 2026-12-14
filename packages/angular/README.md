@@ -1,6 +1,6 @@
 # NtumUI Angular package
 
-NtumUI is an in-progress Angular component library with twelve visual components, twelve typed reactive form controls and two form helpers. The package exports the official components and stable public types. See the [visual component API](https://github.com/ranouf/ntum-ui/blob/main/docs/COMPONENTS.md) and [form control API](https://github.com/ranouf/ntum-ui/blob/main/docs/FORM_CONTROLS.md) for selectors and inputs.
+NtumUI provides 65 accessible Angular components, semantic light/dark tokens, Tailwind 4 integration, and a CLI for reversible local source overrides. The package exports official components and stable public types. Browse the [interactive catalog](https://ranouf.github.io/ntum-ui/) for working examples, selectors, inputs, outputs, and CLI commands.
 
 Import theme tokens once in the application's global stylesheet:
 
@@ -17,3 +17,5 @@ import { NtumBadgeComponent, NtumButtonComponent } from '@ntum-ui';
 ```
 
 Run `npx ntum-ui list` for the versioned source registry. `npx ntum-ui add badge` copies a component into the application while keeping the import above; `npx ntum-ui remove badge` restores the npm implementation and backs up local edits. See the [CLI guide](https://github.com/ranouf/ntum-ui/blob/main/docs/CLI.md).
+
+NtumUI requires Angular 22 and RxJS 7. The CLI uses the Angular application's TypeScript installation to check local component contracts during `doctor`, `sync`, and `update`. The package is licensed under [MIT](https://github.com/ranouf/ntum-ui/blob/main/LICENSE).
