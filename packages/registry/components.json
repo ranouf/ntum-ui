@@ -98,6 +98,13 @@
       "componentExport": "NtumLinkComponent",
       "stableExports": []
     },
+    "number-input": {
+      "sourceDirectory": "packages/angular/src/lib/components/number-input",
+      "entry": "number-input.component.ts",
+      "files": ["number-input.component.ts", "number-input.component.spec.ts"],
+      "componentExport": "NtumNumberInputComponent",
+      "stableExports": []
+    },
     "radio-group": {
       "sourceDirectory": "packages/angular/src/lib/components/radio-group",
       "entry": "radio-group.component.ts",

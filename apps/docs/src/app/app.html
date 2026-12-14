@@ -169,6 +169,19 @@
       />
       <pre><code>&lt;ntum-radio-group label="Delivery method" [options]="deliveryOptions" [formControl]="deliveryControl" /&gt;</code></pre>
     </section>
+    <section class="component-preview" aria-labelledby="number-input-title">
+      <h2 id="number-input-title">Number input</h2>
+      <p>A numeric field with minimum, maximum and step validation.</p>
+      <ntum-number-input
+        label="Quantity"
+        [formControl]="quantityControl"
+        [required]="true"
+        [min]="0"
+        [max]="10"
+        [step]="0.5"
+      />
+      <pre><code>&lt;ntum-number-input label="Quantity" [formControl]="quantityControl" [step]="0.5" /&gt;</code></pre>
+    </section>
     <section class="component-preview" aria-labelledby="field-title">
       <h2 id="field-title">Field</h2>
       <p>A visible label and hint for a projected form control.</p>

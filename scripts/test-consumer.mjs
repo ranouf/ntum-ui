@@ -244,6 +244,12 @@ try {
   await deliveryGroup.getByRole('radio', { name: 'Mail' }).check();
   if (!(await deliveryGroup.getByRole('radio', { name: 'Mail' }).isChecked()))
     throw new Error('Packaged radio group did not respond to native interaction');
+  const quantity = page.getByRole('spinbutton', { name: 'Quantity' });
+  if ((await quantity.inputValue()) !== '2.5')
+    throw new Error('Packaged number input did not receive the typed form value');
+  await quantity.fill('4.5');
+  if ((await quantity.inputValue()) !== '4.5')
+    throw new Error('Packaged number input did not respond to native input');
   const occupied = join(facade, 'components', 'button', 'button.component.ts');
   await mkdir(join(facade, 'components', 'button'), { recursive: true });
   await writeFile(occupied, '// Existing consumer content.\n');

@@ -127,3 +127,23 @@ readonly deliveryOptions: readonly NtumRadioOption[] = [
 ```
 
 The `NtumRadioOption` type remains available from `@ntum-ui` after `npx ntum-ui add radio-group`; `remove` restores the packaged implementation.
+
+## Number input
+
+`NtumNumberInputComponent` (`ntum-number-input`, CLI name `number-input`) uses a native numeric input with a typed `FormControl<number | null>`. Empty input produces `null`; a numeric entry produces a number. It accepts a required `label` and optional `id`, `placeholder`, `min`, `max`, `step`, `required`, `disabled` and `error` inputs. `step` defaults to `'any'`; a positive numeric step is validated from `min` or zero. The component reports `required`, `min`, `max` and `step` errors through Angular Forms, and connects visible error text to the native input.
+
+```ts
+readonly quantityControl = new FormControl<number | null>(null);
+```
+
+```html
+<ntum-number-input
+  label="Quantity"
+  [formControl]="quantityControl"
+  [min]="0"
+  [max]="10"
+  [step]="0.5"
+/>
+```
+
+Use `npx ntum-ui add number-input` to customize the source locally and `npx ntum-ui remove number-input` to restore the packaged implementation.
