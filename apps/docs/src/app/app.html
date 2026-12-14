@@ -161,6 +161,20 @@
       <ntum-spinner label="Loading gallery" />
       <pre><code>&lt;ntum-spinner label="Loading gallery" /&gt;</code></pre>
     </section>
+    <section class="component-preview" aria-labelledby="tooltip-title">
+      <h2 id="tooltip-title">Tooltip</h2>
+      <p>Hover or focus the trigger to read a short hint; Escape dismisses it.</p>
+      <ntum-tooltip text="Available in the settings page">More information</ntum-tooltip>
+      <pre><code>&lt;ntum-tooltip text="Helpful detail"&gt;More information&lt;/ntum-tooltip&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="loading-overlay-title">
+      <h2 id="loading-overlay-title">Loading overlay</h2>
+      <p>The content stays visible but cannot be used during a pending operation.</p>
+      <ntum-loading-overlay [loading]="true" label="Refreshing gallery">
+        <ntum-card>Report content</ntum-card>
+      </ntum-loading-overlay>
+      <pre><code>&lt;ntum-loading-overlay [loading]="busy" label="Refreshing report"&gt;...&lt;/ntum-loading-overlay&gt;</code></pre>
+    </section>
     <section class="component-preview" aria-labelledby="table-title">
       <h2 id="table-title">Table</h2>
       <p>A semantic read-only table with explicit columns and row headings.</p>

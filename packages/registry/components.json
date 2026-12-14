@@ -21,6 +21,20 @@
       "componentExport": "NtumSpinnerComponent",
       "stableExports": []
     },
+    "tooltip": {
+      "sourceDirectory": "packages/angular/src/lib/components/tooltip",
+      "entry": "tooltip.component.ts",
+      "files": ["tooltip.component.ts", "tooltip.component.spec.ts"],
+      "componentExport": "NtumTooltipComponent",
+      "stableExports": []
+    },
+    "loading-overlay": {
+      "sourceDirectory": "packages/angular/src/lib/components/loading-overlay",
+      "entry": "loading-overlay.component.ts",
+      "files": ["loading-overlay.component.ts", "loading-overlay.component.spec.ts"],
+      "componentExport": "NtumLoadingOverlayComponent",
+      "stableExports": []
+    },
     "pagination": {
       "sourceDirectory": "packages/angular/src/lib/components/pagination",
       "entry": "pagination.component.ts",

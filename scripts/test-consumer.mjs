@@ -214,6 +214,18 @@ try {
     throw new Error('Packaged progress bar did not announce its value');
   if (!(await page.getByRole('status', { name: 'Loading external data' }).isVisible()))
     throw new Error('Packaged spinner did not announce loading');
+  const consumerTooltip = page.locator('ntum-tooltip .ntum-tooltip-trigger');
+  await consumerTooltip.focus();
+  if (!(await page.getByRole('tooltip').isVisible()))
+    throw new Error('Packaged tooltip did not appear on focus');
+  await consumerTooltip.press('Escape');
+  await page.locator('ntum-tooltip [role="tooltip"]').waitFor({ state: 'hidden' });
+  const loadingRegion = page.locator('ntum-loading-overlay .ntum-loading-region');
+  if (
+    (await loadingRegion.getAttribute('aria-busy')) !== 'true' ||
+    (await loadingRegion.locator('.ntum-loading-content').getAttribute('inert')) !== ''
+  )
+    throw new Error('Packaged loading overlay did not block pending content');
   const projectPages = page.getByRole('navigation', { name: 'Project pages' });
   if (!(await projectPages.textContent()).includes('Page 1 of 3'))
     throw new Error('Packaged pagination did not render the initial page');

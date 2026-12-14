@@ -40,6 +40,14 @@ test('documents working button variants', async ({ page }, testInfo) => {
     '65',
   );
   await expect(page.getByRole('status', { name: 'Loading gallery' })).toBeVisible();
+  const tooltipTrigger = page.locator('ntum-tooltip .ntum-tooltip-trigger');
+  await tooltipTrigger.focus();
+  await expect(page.getByRole('tooltip')).toBeVisible();
+  await tooltipTrigger.press('Escape');
+  await expect(page.getByRole('tooltip')).toBeHidden();
+  const loadingRegion = page.locator('ntum-loading-overlay .ntum-loading-region');
+  await expect(loadingRegion).toHaveAttribute('aria-busy', 'true');
+  await expect(loadingRegion.locator('.ntum-loading-content')).toHaveAttribute('inert', '');
   const projectTable = page.getByRole('table', { name: 'Project summary' });
   await expect(projectTable.getByRole('rowheader', { name: 'Atlas' })).toBeVisible();
   await expect(projectTable.getByRole('columnheader', { name: 'Tasks' })).toBeVisible();

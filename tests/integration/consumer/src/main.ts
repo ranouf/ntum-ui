@@ -6,6 +6,8 @@ import {
   NtumAlertComponent,
   NtumProgressBarComponent,
   NtumSpinnerComponent,
+  NtumTooltipComponent,
+  NtumLoadingOverlayComponent,
   NtumPaginationComponent,
   NtumEmptyStateComponent,
   NtumSkeletonComponent,
@@ -61,6 +63,8 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
     NtumAlertComponent,
     NtumProgressBarComponent,
     NtumSpinnerComponent,
+    NtumTooltipComponent,
+    NtumLoadingOverlayComponent,
     NtumPaginationComponent,
     NtumEmptyStateComponent,
     NtumSkeletonComponent,
@@ -105,6 +109,10 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
     <ntum-alert title="External consumer ready" variant="success">Package works.</ntum-alert>
     <ntum-progress-bar label="Consumer upload" [value]="65" />
     <ntum-spinner label="Loading external data" />
+    <ntum-tooltip text="Consumer hint">More info</ntum-tooltip>
+    <ntum-loading-overlay [loading]="true" label="Loading consumer content"
+      ><button>Pending action</button></ntum-loading-overlay
+    >
     <ntum-pagination
       label="Project pages"
       [totalItems]="23"
