@@ -19,6 +19,9 @@ import {
   NtumSectionComponent,
   NtumSidebarComponent,
   NtumToolbarComponent,
+  NtumCalendarComponent,
+  NtumDateRangeComponent,
+  NtumChartComponent,
   NtumPaginationComponent,
   NtumEmptyStateComponent,
   NtumSkeletonComponent,
@@ -87,6 +90,9 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
     NtumSectionComponent,
     NtumSidebarComponent,
     NtumToolbarComponent,
+    NtumCalendarComponent,
+    NtumDateRangeComponent,
+    NtumChartComponent,
     NtumPaginationComponent,
     NtumEmptyStateComponent,
     NtumSkeletonComponent,
@@ -142,6 +148,15 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
       ><button type="button">Save item</button
       ><button type="button">Share item</button></ntum-toolbar
     >
+    <ntum-calendar label="Consumer schedule" [(value)]="calendarDate" />
+    <ntum-date-range label="Consumer period" [(value)]="range" />
+    <ntum-chart
+      label="Consumer chart"
+      [points]="[
+        { label: 'Atlas', value: 10 },
+        { label: 'Boreal', value: 5 },
+      ]"
+    />
     <ntum-theme-toggle [(theme)]="theme" />
     <ntum-language-switcher
       [languages]="[
@@ -280,6 +295,8 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
   `,
 })
 class App {
+  protected calendarDate = '2026-12-14';
+  protected range = { start: '2026-12-01', end: '2026-12-14' };
   protected theme: 'light' | 'dark' = 'light';
   protected language = 'en';
   protected dialogOpen = false;

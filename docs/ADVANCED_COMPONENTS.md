@@ -56,4 +56,28 @@ readonly languages: readonly NtumLanguageOption[] = [
 <ntum-toolbar label="Editor actions"><button>Save</button><button>Share</button></ntum-toolbar>
 ```
 
-The public `NtumLanguageOption` and `NtumSidebarItem` types remain importable through `@ntum-ui` after local overrides. Run `npx ntum-ui add <name>` to copy a component's matching source version, and `npx ntum-ui remove <name>` to restore the package implementation.
+## Calendar
+
+`NtumCalendarComponent` (`ntum-calendar`, CLI name `calendar`) displays a month grid with native day buttons. The required `label` names the calendar; `value` is an ISO `YYYY-MM-DD` date and `valueChange` emits a selected date. `min` and `max` optionally disable dates outside a range. `locale` controls month, weekday and full date labels (default `en-CA`). The month buttons change the visible month. Arrow keys move focus by one day or week, including across month boundaries. The selected day exposes `aria-pressed`, and today exposes `aria-current="date"`.
+
+```html
+<ntum-calendar label="Schedule date" [(value)]="date" min="2026-01-01" />
+```
+
+## Date range
+
+`NtumDateRangeComponent` (`ntum-date-range`, CLI name `date-range`) combines two native date fields with Today and Last 7 days presets. `label` is required; `value: NtumDateRangeValue` has `start` and `end` ISO strings. `valueChange` emits the current pair. If the end precedes the start, both fields expose `aria-invalid` and a visible alert explains the error. Unlike `NtumDateRangePickerComponent`, this advanced component includes presets and is controlled directly rather than implementing `ControlValueAccessor`.
+
+```html
+<ntum-date-range label="Report period" [(value)]="range" />
+```
+
+## Chart
+
+`NtumChartComponent` (`ntum-chart`, CLI name `chart`) renders an accessible horizontal bar chart. `label` is required; `points: readonly NtumChartPoint[]` contains `{ label, value }` entries. Each value remains visible as text beside its bar; the bar is decorative. Values below zero or nonfinite values display as zero. `locale` controls number formatting (default `en-CA`). An empty chart displays `No data`.
+
+```html
+<ntum-chart label="Tasks by project" [points]="points" />
+```
+
+The public `NtumLanguageOption`, `NtumSidebarItem`, `NtumDateRangeValue` and `NtumChartPoint` types remain importable through `@ntum-ui` after local overrides. Run `npx ntum-ui add <name>` to copy a component's matching source version, and `npx ntum-ui remove <name>` to restore the package implementation.

@@ -236,6 +236,15 @@ try {
       .evaluate((element) => element.ownerDocument.activeElement === element))
   )
     throw new Error('Packaged toolbar did not move focus with ArrowRight');
+  const consumerCalendar = page.locator('ntum-calendar');
+  await consumerCalendar.locator('[data-date="2026-12-16"]').click();
+  await consumerCalendar.locator('[data-date="2026-12-16"][aria-pressed="true"]').waitFor();
+  const consumerRange = page.locator('ntum-date-range');
+  await consumerRange.getByRole('button', { name: 'Last 7 days' }).click();
+  if (!(await consumerRange.locator('input[type="date"]').first().inputValue()))
+    throw new Error('Packaged date range preset did not set a start date');
+  if (!(await page.locator('ntum-chart').textContent()).includes('Boreal'))
+    throw new Error('Packaged chart did not expose its values');
   if (!(await page.getByRole('status').filter({ hasText: 'External consumer ready' }).isVisible()))
     throw new Error('Packaged alert did not render its message');
   const upload = page.getByRole('progressbar', { name: 'Consumer upload' });
