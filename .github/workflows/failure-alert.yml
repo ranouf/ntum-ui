@@ -35,7 +35,7 @@ jobs:
           diagnostic=''
           if [[ "$WORKFLOW_NAME" == 'Auto-merge validated updates' &&
                 "$failed_steps" == *'Refresh outdated branches with an authorized identity'* ]]; then
-            diagnostic='Branch refresh needs the DEPENDABOT_REBASE_TOKEN repository secret. Add a fine-grained GitHub token or GitHub App token with contents and pull-request write access, then rerun the workflow. If the secret is already set, check its permissions and the linked logs.'
+            diagnostic='Branch refresh needs the DEPENDABOT_REBASE_TOKEN repository secret. Add a fine-grained personal access token with Pull requests write access for this repository, then rerun the workflow. A GitHub App token also needs Contents write access to the head repository. If the secret is already set, check its permissions and the linked logs.'
           fi
           body=$(cat <<EOF
           The automated update or deployment failed on branch \`$HEAD_BRANCH\`.
