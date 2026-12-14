@@ -178,6 +178,17 @@
       />
       <pre><code>&lt;ntum-active-filters [filters]="activeFilters" (removed)="removeFilter($event)" /&gt;</code></pre>
     </section>
+    <section class="component-preview" aria-labelledby="tabs-title">
+      <h2 id="tabs-title">Tabs</h2>
+      <p>Keyboard-accessible sections with linked panels.</p>
+      <ntum-tabs
+        label="Project sections"
+        [tabs]="projectTabs"
+        [activeId]="(activeTab$ | async) ?? 'overview'"
+        (activeIdChange)="changeActiveTab($event)"
+      />
+      <pre><code>&lt;ntum-tabs label="Project sections" [tabs]="tabs" [(activeId)]="activeId" /&gt;</code></pre>
+    </section>
     <section class="component-preview" aria-labelledby="input-title">
       <h2 id="input-title">Input</h2>
       <p>A required text field connected to a typed reactive form.</p>

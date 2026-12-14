@@ -23,6 +23,8 @@ import {
   NtumFilterBarComponent,
   NtumActiveFiltersComponent,
   type NtumActiveFilter,
+  NtumTabsComponent,
+  type NtumTab,
   type NtumDataGridColumn,
   type NtumDataGridRow,
   type NtumTableColumn,
@@ -75,6 +77,7 @@ import {
     NtumDataGridComponent,
     NtumFilterBarComponent,
     NtumActiveFiltersComponent,
+    NtumTabsComponent,
     NtumCheckboxComponent,
     NtumChipComponent,
     NtumFieldValueComponent,
@@ -151,6 +154,11 @@ export class App {
     { key: 'region', label: 'Region', value: 'North' },
     { key: 'status', label: 'Status', value: 'Open' },
   ]);
+  protected readonly projectTabs: readonly NtumTab[] = [
+    { id: 'overview', label: 'Overview', content: 'Project overview' },
+    { id: 'activity', label: 'Activity', content: 'Recent activity' },
+  ];
+  protected readonly activeTab$ = new BehaviorSubject('overview');
   protected readonly percentControl = new FormControl<number | null>(42.5);
   protected readonly moneyControl = new FormControl<number | null>(125.75);
   protected readonly projectCodeControl = new FormControl('NTUM', { nonNullable: true });
@@ -208,5 +216,9 @@ export class App {
 
   protected clearActiveFilters(): void {
     this.activeFilters$.next([]);
+  }
+
+  protected changeActiveTab(id: string): void {
+    this.activeTab$.next(id);
   }
 }

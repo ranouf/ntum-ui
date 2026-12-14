@@ -79,6 +79,26 @@ readonly filters: readonly NtumActiveFilter[] = [
 
 The type remains available through `@ntum-ui` after a local override. Use `npx ntum-ui add active-filters` to customize the source and `npx ntum-ui remove active-filters` to restore the package version.
 
+## Tabs
+
+`NtumTabsComponent` (`ntum-tabs`, CLI name `tabs`) renders a named tab list and linked panels. Each `NtumTab` has a unique `id`, visible `label`, and either `content` text or an Angular `TemplateRef` for rich content. Optional `disabled` tabs are skipped by keyboard navigation. Left and right arrows wrap between enabled tabs; Home and End select the first or last enabled tab. The component emits `activeIdChange` and supports two-way binding with `[(activeId)]`.
+
+```ts
+import type { NtumTab } from '@ntum-ui';
+
+readonly tabs: readonly NtumTab[] = [
+  { id: 'overview', label: 'Overview', content: 'Project overview' },
+  { id: 'activity', label: 'Activity', content: 'Recent activity' },
+];
+activeId = 'overview';
+```
+
+```html
+<ntum-tabs label="Project sections" [tabs]="tabs" [(activeId)]="activeId" />
+```
+
+For rich content, declare `<ng-template #details>...</ng-template>` and pass `template: details` in the tab list. The `NtumTab` type remains available through `@ntum-ui` after a local override. Use `npx ntum-ui add tabs` to customize the source and `npx ntum-ui remove tabs` to restore the package version.
+
 ## Pagination
 
 `NtumPaginationComponent` (`ntum-pagination`, CLI name `pagination`) provides native Previous and Next buttons inside a named navigation region. Pages are one-based. Set `totalItems`, `pageSize`, and the current `page`; update `page` when `pageChange` emits. The component clamps the displayed page to the available range. An empty collection displays page 1 of 1 with both buttons disabled. Use `disabled` to prevent navigation.
