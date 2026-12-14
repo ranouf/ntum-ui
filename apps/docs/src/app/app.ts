@@ -183,6 +183,16 @@ export class App implements AfterViewInit {
   protected searchTerm = '';
   protected selectedSlug = 'button';
   protected primaryColor = '#2563eb';
+  protected selectedPalette = 'default';
+  protected readonly palettes = [
+    { id: 'default', label: 'Classic', category: 'Core', preview: '#2563eb' },
+    { id: 'navy', label: 'Navy', category: 'Corporate', preview: '#1d4ed8' },
+    { id: 'forest', label: 'Forest', category: 'Corporate', preview: '#166534' },
+    { id: 'plum', label: 'Plum', category: 'Artistic', preview: '#7e22ce' },
+    { id: 'terracotta', label: 'Terracotta', category: 'Artistic', preview: '#9a3412' },
+    { id: 'candy', label: 'Candy', category: 'Playful', preview: '#be185d' },
+    { id: 'citrus', label: 'Citrus', category: 'Playful', preview: '#365314' },
+  ] as const;
   protected readonly copyStatus$ = new BehaviorSubject('');
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   protected readonly variants = NtumButtonVariant;
@@ -405,9 +415,26 @@ export class App implements AfterViewInit {
   }
 
   protected resetPrimaryColor(): void {
-    this.primaryColor = '#2563eb';
     this.document.documentElement.style.removeProperty('--ntum-primary');
     this.document.documentElement.style.removeProperty('--ntum-primary-foreground');
+    this.syncPrimaryColor();
+  }
+
+  protected setPalette(palette: (typeof this.palettes)[number]['id']): void {
+    const root = this.document.documentElement;
+    this.resetPrimaryColor();
+    if (palette === 'default') delete root.dataset['palette'];
+    else root.dataset['palette'] = palette;
+    this.selectedPalette = palette;
+    this.syncPrimaryColor();
+  }
+
+  private syncPrimaryColor(): void {
+    const color = this.document.defaultView
+      ?.getComputedStyle(this.document.documentElement)
+      .getPropertyValue('--ntum-primary')
+      .trim();
+    if (color && /^#[0-9a-f]{6}$/i.test(color)) this.primaryColor = color;
   }
 
   private async copy(value: string): Promise<void> {
@@ -442,6 +469,7 @@ export class App implements AfterViewInit {
   protected setTheme(nextTheme: 'light' | 'dark'): void {
     this.document.documentElement.dataset['theme'] = nextTheme;
     this.theme$.next(nextTheme);
+    this.syncPrimaryColor();
   }
 
   protected increment(): void {

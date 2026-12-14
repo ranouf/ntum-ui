@@ -6,15 +6,14 @@ The `pages.yml` workflow builds the library and the Angular catalog with `/ntum-
 
 ## npm package
 
-The public package is `ntum-ui`. The source version in `packages/angular/package.json`, the workspace lockfile, and the release tag must agree. The `release.yml` workflow validates the tag, builds the Angular Package Format archive, checks its files, runs unit tests, publishes unpublished versions with npm provenance, and creates a GitHub release with generated notes.
+The public package is `ntum-ui`. After each merge to `main`, `release.yml` computes the next version, builds the Angular Package Format archive, runs tests, creates the tag, publishes through npm Trusted Publishing with provenance, tests the public package in a fresh Angular consumer, and creates a GitHub release with generated notes. No npm token is stored in the repository.
 
-Before the first release, verify that the npm name is available and publish the initial version from an authenticated npm account that should own the package. The first publish creates its npm package settings page. Then configure a GitHub Actions trusted publisher for user `ranouf`, repository `ntum-ui`, and workflow filename `release.yml` in the package's npm settings. Push the matching tag after that; the workflow verifies the existing package and creates the GitHub release without trying to republish it. Later versions publish through OIDC with provenance and need no long-lived npm token. Use a new semantic version for every publish; npm versions cannot be republished.
+The initial `1.0.0` was published manually by `ranouf` and has no npm provenance attestation. The package now trusts GitHub Actions from user `ranouf`, repository `ntum-ui`, and workflow filename `release.yml`. Later versions use OIDC and include provenance.
 
-For a release after trusted publishing is configured:
+The version formula matches HealthPulse: the major version comes from `packages/angular/package.json`; the minor version is one greater than the highest existing tag for that major; the patch version is the number of commits reachable from the release commit. The first `main` merge after `v1.0.0` produces `v1.1.<commit count>`. The workflow sets this version in the package and lockfile during its run, so a release tag points at the reviewed source commit without a separate version-bump commit. Update the source major version when beginning a new major series.
 
-1. Merge the reviewed changes into `main` and wait for PR validation.
-2. Update `packages/angular/package.json` and `package-lock.json` to the release version, and verify `npm run build:lib`, `npm run check:package`, `npm test`, `npm run test:consumer`, and `npm run test:e2e`.
-3. Tag that commit as `vX.Y.Z` and push the tag. The release workflow publishes the matching package and generates a GitHub release.
-4. Confirm the workflow succeeds, `npm view ntum-ui@X.Y.Z` returns the published version, and run `npm run test:public-consumer -- X.Y.Z` to install that registry package in a fresh Angular application, run `ng add`, build, and render it.
+1. Merge reviewed changes into `main`. The PR workflow validates the build, package, tests, and browser behavior; the release workflow then runs automatically.
+2. Confirm the release workflow succeeds, `npm view ntum-ui@X.Y.Z` returns the published version, and the public consumer test passed.
+3. If a release fails after its tag was pushed, run `Publish npm release` manually with the existing `vX.Y.Z` tag to retry that commit and version. The workflow skips a version already visible on npm and does not recreate an existing GitHub release.
 
-The initial publish requires interactive npm authentication because Trusted Publishing cannot be configured before the package exists. Never add credentials to the repository or workflow files.
+Never add credentials to the repository or workflow files. npm versions cannot be republished.

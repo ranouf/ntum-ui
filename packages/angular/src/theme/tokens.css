@@ -62,3 +62,161 @@
   --ntum-shadow: 0 1px 3px rgb(0 0 0 / 0.25);
   --ntum-shadow-overlay: 0 20px 45px rgb(0 0 0 / 0.4);
 }
+
+/* Select a palette with data-palette on the document root. Later application CSS
+   can override these tokens with the same selector specificity. */
+:root:where([data-palette='navy']) {
+  --ntum-primary: #1d4ed8;
+  --ntum-primary-foreground: #ffffff;
+  --ntum-secondary: #334155;
+  --ntum-secondary-foreground: #ffffff;
+  --ntum-background: #f8fafc;
+  --ntum-surface: #ffffff;
+  --ntum-foreground: #0f172a;
+  --ntum-border: #cbd5e1;
+  --ntum-muted: #475569;
+  --ntum-focus: #b45309;
+}
+
+:root:where([data-palette='navy'][data-theme='dark']) {
+  --ntum-primary: #93c5fd;
+  --ntum-primary-foreground: #0b1d35;
+  --ntum-secondary: #cbd5e1;
+  --ntum-secondary-foreground: #0f172a;
+  --ntum-background: #0b1220;
+  --ntum-surface: #172337;
+  --ntum-foreground: #f1f5f9;
+  --ntum-border: #475569;
+  --ntum-muted: #cbd5e1;
+  --ntum-focus: #fbbf24;
+}
+
+:root:where([data-palette='forest']) {
+  --ntum-primary: #166534;
+  --ntum-primary-foreground: #ffffff;
+  --ntum-secondary: #3f6212;
+  --ntum-secondary-foreground: #ffffff;
+  --ntum-background: #f7faf8;
+  --ntum-surface: #ffffff;
+  --ntum-foreground: #102017;
+  --ntum-border: #cbd5ce;
+  --ntum-muted: #475b4f;
+  --ntum-focus: #b45309;
+}
+
+:root:where([data-palette='forest'][data-theme='dark']) {
+  --ntum-primary: #86efac;
+  --ntum-primary-foreground: #052e16;
+  --ntum-secondary: #bef264;
+  --ntum-secondary-foreground: #1a2e05;
+  --ntum-background: #0c1a13;
+  --ntum-surface: #182b20;
+  --ntum-foreground: #f0fdf4;
+  --ntum-border: #4b6652;
+  --ntum-muted: #bbd4c1;
+  --ntum-focus: #fbbf24;
+}
+
+:root:where([data-palette='plum']) {
+  --ntum-primary: #7e22ce;
+  --ntum-primary-foreground: #ffffff;
+  --ntum-secondary: #9d174d;
+  --ntum-secondary-foreground: #ffffff;
+  --ntum-background: #fdfaff;
+  --ntum-surface: #f7effa;
+  --ntum-foreground: #27142f;
+  --ntum-border: #d8c6df;
+  --ntum-muted: #65556b;
+  --ntum-focus: #c2410c;
+}
+
+:root:where([data-palette='plum'][data-theme='dark']) {
+  --ntum-primary: #d8b4fe;
+  --ntum-primary-foreground: #3b0764;
+  --ntum-secondary: #f9a8d4;
+  --ntum-secondary-foreground: #500724;
+  --ntum-background: #1d1025;
+  --ntum-surface: #30203a;
+  --ntum-foreground: #faf5ff;
+  --ntum-border: #694b77;
+  --ntum-muted: #d4bfdc;
+  --ntum-focus: #fdba74;
+}
+
+:root:where([data-palette='terracotta']) {
+  --ntum-primary: #9a3412;
+  --ntum-primary-foreground: #ffffff;
+  --ntum-secondary: #7c2d12;
+  --ntum-secondary-foreground: #ffffff;
+  --ntum-background: #fffaf6;
+  --ntum-surface: #fff1e6;
+  --ntum-foreground: #2f1b12;
+  --ntum-border: #e7c9b5;
+  --ntum-muted: #755b4b;
+  --ntum-focus: #1d4ed8;
+}
+
+:root:where([data-palette='terracotta'][data-theme='dark']) {
+  --ntum-primary: #fdba74;
+  --ntum-primary-foreground: #431407;
+  --ntum-secondary: #fda4af;
+  --ntum-secondary-foreground: #4c0519;
+  --ntum-background: #241712;
+  --ntum-surface: #39251d;
+  --ntum-foreground: #fff7ed;
+  --ntum-border: #755143;
+  --ntum-muted: #dbc0b0;
+  --ntum-focus: #93c5fd;
+}
+
+:root:where([data-palette='candy']) {
+  --ntum-primary: #be185d;
+  --ntum-primary-foreground: #ffffff;
+  --ntum-secondary: #6d28d9;
+  --ntum-secondary-foreground: #ffffff;
+  --ntum-background: #fff8fc;
+  --ntum-surface: #fff0f6;
+  --ntum-foreground: #341325;
+  --ntum-border: #e8b9ce;
+  --ntum-muted: #704357;
+  --ntum-focus: #0f766e;
+}
+
+:root:where([data-palette='candy'][data-theme='dark']) {
+  --ntum-primary: #f9a8d4;
+  --ntum-primary-foreground: #500724;
+  --ntum-secondary: #c4b5fd;
+  --ntum-secondary-foreground: #2e1065;
+  --ntum-background: #270e20;
+  --ntum-surface: #3e1b34;
+  --ntum-foreground: #fdf2f8;
+  --ntum-border: #7f4969;
+  --ntum-muted: #e9bfd5;
+  --ntum-focus: #5eead4;
+}
+
+:root:where([data-palette='citrus']) {
+  --ntum-primary: #365314;
+  --ntum-primary-foreground: #ffffff;
+  --ntum-secondary: #854d0e;
+  --ntum-secondary-foreground: #ffffff;
+  --ntum-background: #fefff5;
+  --ntum-surface: #f3f9d8;
+  --ntum-foreground: #253016;
+  --ntum-border: #d5dfa7;
+  --ntum-muted: #53613d;
+  --ntum-focus: #a21caf;
+}
+
+:root:where([data-palette='citrus'][data-theme='dark']) {
+  --ntum-primary: #bef264;
+  --ntum-primary-foreground: #1a2e05;
+  --ntum-secondary: #fde047;
+  --ntum-secondary-foreground: #422006;
+  --ntum-background: #18200c;
+  --ntum-surface: #293518;
+  --ntum-foreground: #f7fee7;
+  --ntum-border: #60733c;
+  --ntum-muted: #d0dfb0;
+  --ntum-focus: #f0abfc;
+}

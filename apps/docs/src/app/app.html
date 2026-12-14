@@ -1,7 +1,7 @@
 <a class="skip-link" href="#main-content">Skip to content</a>
 <div class="docs-layout">
   <aside class="docs-sidebar" aria-label="Documentation">
-    <a class="docs-brand" href="#main-content">NtumUI</a>
+    <a class="docs-brand" href="#main-content"><img src="favicon.svg" alt="" />NtumUI</a>
     <label for="catalog-search">Search components</label>
     <input
       id="catalog-search"
@@ -47,7 +47,7 @@
   </aside>
   <main id="main-content" class="site-shell" (click)="onGalleryClick($event)">
     <header class="site-header">
-      <strong>NtumUI</strong>
+      <strong class="header-brand"><img src="favicon.svg" alt="" />NtumUI</strong>
       <span>Use it. Customize it. Own it.</span>
       <ntum-button [variant]="variants.Outline" (click)="toggleTheme()">
         {{ (theme$ | async) === 'dark' ? 'Light mode' : 'Dark mode' }}
@@ -57,7 +57,7 @@
       <p class="eyebrow">Angular component library</p>
       <h1>Build your interface. Own the details.</h1>
       <p>Accessible components with local themes and source customization.</p>
-      <span class="theme-swatch bg-ntum-primary text-ntum-primary-foreground">Local theme</span>
+      <span class="theme-swatch bg-ntum-primary text-ntum-primary-foreground">Live palette</span>
       <div class="actions">
         <ntum-button>Get started</ntum-button>
         <ntum-button [variant]="variants.Outline">Explore components</ntum-button>
@@ -66,8 +66,8 @@
     <section id="installation" class="guide-panel" aria-labelledby="installation-title">
       <h2 id="installation-title">Installation</h2>
       <p>
-        NtumUI is developed as an Angular Package Format library. Install the public npm package
-        after its 1.0 release, then initialize the local façade in your Angular application.
+        NtumUI is an Angular Package Format library. Install the public npm package, then initialize
+        the local façade in your Angular application.
       </p>
       <pre><code>npm install ntum-ui
 npx ntum-ui init</code></pre>
@@ -79,11 +79,35 @@ npx ntum-ui init</code></pre>
     <section id="theming-guide" class="guide-panel" aria-labelledby="theming-guide-title">
       <h2 id="theming-guide-title">Theming</h2>
       <p>
-        Import the packaged semantic tokens, then override any <code>--ntum-*</code> property in
-        your application. Toggle light and dark mode in the header to preview both token sets.
+        Import the packaged semantic tokens, choose a palette on the document root, then override
+        any <code>--ntum-*</code> property in your application. Toggle light and dark mode in the
+        header to preview both token sets.
       </p>
-      <pre><code>{{ '@' }}import 'ntum-ui/theme/tokens.css';
-:root {{ '{' }} --ntum-primary: #2563eb; {{ '}' }}</code></pre>
+      <pre><code>{{ '@' }}import 'ntum-ui/theme/tokens.css';</code></pre>
+      <p>
+        For example, use <code>data-palette="plum"</code> and <code>data-theme="dark"</code> on the
+        document root.
+      </p>
+      <div class="palette-grid" role="group" aria-label="Color palettes">
+        @for (palette of palettes; track palette.id) {
+          <button
+            type="button"
+            class="palette-option"
+            [attr.aria-pressed]="selectedPalette === palette.id"
+            (click)="setPalette(palette.id)"
+          >
+            <span
+              class="palette-option-swatch"
+              [style.background-color]="palette.preview"
+              aria-hidden="true"
+            ></span>
+            <span class="palette-option-copy">
+              <strong>{{ palette.label }}</strong>
+              <small>{{ palette.category }}</small>
+            </span>
+          </button>
+        }
+      </div>
       <label for="primary-color">Try a primary color</label>
       <input
         id="primary-color"

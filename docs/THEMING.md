@@ -19,6 +19,22 @@ For example, a local file can replace the brand color without rebuilding `ntum-u
 
 Set `data-theme="dark"` on the document root to use the dark token set. A local override can target `:root`, `[data-theme='dark']`, or both. The package supplies colors, typography, spacing, radii, shadows, control heights, focus, transition and overlay stacking tokens. See `theme/tokens.css` in the installed package for the full contract.
 
+## Built-in color palettes
+
+Set `data-palette` on the document root to use one of six palettes. Each has light and dark colors. Omit the attribute for the classic blue palette.
+
+| Style     | Palettes             |
+| --------- | -------------------- |
+| Corporate | `navy`, `forest`     |
+| Artistic  | `plum`, `terracotta` |
+| Playful   | `candy`, `citrus`    |
+
+```html
+<html data-palette="plum" data-theme="dark"></html>
+```
+
+Changing either attribute updates components and Tailwind semantic utilities without rebuilding the application. Because the palette selectors have the same specificity as `:root`, application-owned CSS imported later can still override individual tokens.
+
 ## Tailwind 4
 
 Applications that use Tailwind 4 can opt into semantic utilities and packaged-source scanning:
