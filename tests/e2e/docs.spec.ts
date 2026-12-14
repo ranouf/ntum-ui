@@ -58,7 +58,7 @@ test('uses projected table cells, sorting, selection, actions and keyboard order
 
 test('selects dates in the compact range picker', async ({ page }, testInfo) => {
   await page.goto('/');
-  const picker = page.locator('ntum-date-range-picker');
+  const picker = page.locator('ntum-date-range-picker').last();
   const trigger = picker.locator('.ntum-date-range-picker-trigger');
   await expect(trigger).toContainText('Dec 14, 2026');
   await trigger.click();
@@ -294,7 +294,9 @@ test('documents working button variants', async ({ page }, testInfo) => {
   await expect(page.getByText('Selected date: 2026-12-16')).toBeVisible();
   const dateRange = page.locator('ntum-date-range');
   await dateRange.getByRole('button', { name: 'Last 7 days' }).click();
-  await expect(dateRange.locator('input[type="date"]').first()).not.toHaveValue('');
+  await expect(dateRange.locator('.ntum-date-range-picker-trigger')).not.toContainText(
+    'Choose dates',
+  );
   await expect(page.locator('ntum-chart')).toContainText('Atlas');
   await expect(page.locator('ntum-chart')).toContainText('42');
   const galleryPages = page.getByRole('navigation', { name: 'Gallery pages' });
@@ -543,10 +545,10 @@ test('documents working button variants', async ({ page }, testInfo) => {
   await expect(startDate).toHaveValue('2026-12-21');
   await expect(datePanel).toBeHidden();
   await expect(calendarTrigger).toBeFocused();
-  const startTime = page.getByLabel('Start time');
+  const startTime = page.locator('ntum-time-picker input[type="time"]');
   await startTime.fill('10:45');
   await expect(startTime).toHaveValue('10:45');
-  const tripDates = page.locator('ntum-date-range-picker');
+  const tripDates = page.locator('ntum-date-range-picker').last();
   const rangeTrigger = tripDates.locator('.ntum-date-range-picker-trigger');
   await rangeTrigger.click();
   const firstMonth = tripDates.locator('ntum-calendar').first();

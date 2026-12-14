@@ -11,7 +11,7 @@ This tracker covers every component in `packages/registry/components.json`. A re
 | sidebar             | Pending          |                                         |
 | toolbar             | Pending          |                                         |
 | calendar            | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
-| date-range          | Pending          |                                         |
+| date-range          | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | chart               | Pending          |                                         |
 | alert               | Pending          |                                         |
 | progress-bar        | Pending          |                                         |

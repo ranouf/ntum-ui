@@ -350,13 +350,15 @@ npx ntum-ui doctor</code></pre>
       </section>
       <section class="component-preview" aria-labelledby="date-range-title">
         <h2 id="date-range-title">Date range</h2>
-        <p>Native start and end dates with common quick ranges.</p>
+        <p>A compact calendar range with common quick ranges and reactive form support.</p>
         <ntum-date-range
           label="Report period"
+          variant="filter"
+          fullWidth
           [value]="(reportRange$ | async) ?? { start: '', end: '' }"
           (valueChange)="reportRange$.next($event)"
         />
-        <pre><code>&lt;ntum-date-range label="Report period" [(value)]="range" /&gt;</code></pre>
+        <pre><code>&lt;ntum-date-range label="Report period" variant="filter" fullWidth [(value)]="range" /&gt;</code></pre>
       </section>
       <section class="component-preview" aria-labelledby="chart-title">
         <h2 id="chart-title">Chart</h2>

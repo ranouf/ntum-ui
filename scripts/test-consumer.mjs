@@ -250,8 +250,12 @@ try {
   await consumerCalendar.locator('[data-date="2026-12-16"][aria-pressed="true"]').waitFor();
   const consumerRange = page.locator('ntum-date-range');
   await consumerRange.getByRole('button', { name: 'Last 7 days' }).click();
-  if (!(await consumerRange.locator('input[type="date"]').first().inputValue()))
-    throw new Error('Packaged date range preset did not set a start date');
+  if (
+    (await consumerRange.locator('.ntum-date-range-picker-trigger').textContent()).includes(
+      'Choose dates',
+    )
+  )
+    throw new Error('Packaged date range preset did not set a range');
   if (!(await page.locator('ntum-chart').textContent()).includes('Boreal'))
     throw new Error('Packaged chart did not expose its values');
   if (!(await page.getByRole('status').filter({ hasText: 'External consumer ready' }).isVisible()))
@@ -540,7 +544,7 @@ try {
     .click();
   if ((await startTime.inputValue()) !== '11:30')
     throw new Error('Packaged time choices did not update the typed form value');
-  const tripDates = page.locator('ntum-date-range-picker');
+  const tripDates = page.locator('ntum-date-range-picker').last();
   const rangeTrigger = tripDates.locator('.ntum-date-range-picker-trigger');
   if (!(await rangeTrigger.textContent()).includes('Dec 14, 2026 – Dec 20, 2026'))
     throw new Error('Packaged date range picker did not receive the typed form value');
