@@ -1,0 +1,8 @@
+{
+  "$schema": "../../node_modules/ng-packagr/ng-package.schema.json",
+  "dest": "../../dist/ntum-ui",
+  "lib": {
+    "entryFile": "src/public-api.ts"
+  },
+  "assets": [{ "glob": "**/*.css", "input": "src/theme", "output": "theme" }, "LICENSE"]
+}
