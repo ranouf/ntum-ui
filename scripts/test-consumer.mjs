@@ -503,6 +503,45 @@ try {
     localButton,
     originalButton.replace('background: var(--ntum-primary);', 'background: #dc2626;'),
   );
+  const customizedButton = await readFile(localButton, 'utf8');
+  for (const [invalid, expectedError] of [
+    [
+      customizedButton.replace("selector: 'ntum-button'", "selector: 'broken-button'"),
+      'selector changed',
+    ],
+    [
+      customizedButton.replace('public loading = false', 'public busy = false'),
+      'public Input loading contract changed',
+    ],
+    [
+      customizedButton.replace('public size: NtumButtonSize', 'public size: string'),
+      'public Input size contract changed',
+    ],
+    [
+      customizedButton.replace('export class NtumButtonComponent', 'class NtumButtonComponent'),
+      'must be exported',
+    ],
+  ]) {
+    await writeFile(localButton, invalid);
+    let rejected = false;
+    try {
+      await run(['exec', '--', 'ntum-ui', 'doctor', '--project', 'consumer'], temporaryRoot);
+    } catch (error) {
+      rejected = error.message.includes(expectedError);
+    }
+    if (!rejected)
+      throw new Error(`Doctor accepted an incompatible local button: ${expectedError}`);
+    if (expectedError === 'selector changed') {
+      let syncRejected = false;
+      try {
+        await run(['exec', '--', 'ntum-ui', 'sync', '--project', 'consumer'], temporaryRoot);
+      } catch (error) {
+        syncRejected = error.message.includes(expectedError);
+      }
+      if (!syncRejected) throw new Error('Sync accepted an incompatible local button');
+    }
+  }
+  await writeFile(localButton, customizedButton);
   if (
     !(await readFile(join(facade, 'index.ts'), 'utf8')).includes(
       './components/button/button.component',
