@@ -14,6 +14,19 @@ import {
   NtumDialogComponent,
   NtumConfirmationDialogComponent,
   NtumDrawerComponent,
+  NtumMetricCardComponent,
+  NtumThemeToggleComponent,
+  NtumLanguageSwitcherComponent,
+  type NtumLanguageOption,
+  NtumSectionComponent,
+  NtumSidebarComponent,
+  type NtumSidebarItem,
+  NtumToolbarComponent,
+  NtumCalendarComponent,
+  NtumDateRangeComponent,
+  type NtumDateRangeValue,
+  NtumChartComponent,
+  type NtumChartPoint,
   NtumAutocompleteComponent,
   NtumDatePickerComponent,
   NtumDateRangePickerComponent,
@@ -91,6 +104,15 @@ import {
     NtumDialogComponent,
     NtumConfirmationDialogComponent,
     NtumDrawerComponent,
+    NtumMetricCardComponent,
+    NtumThemeToggleComponent,
+    NtumLanguageSwitcherComponent,
+    NtumSectionComponent,
+    NtumSidebarComponent,
+    NtumToolbarComponent,
+    NtumCalendarComponent,
+    NtumDateRangeComponent,
+    NtumChartComponent,
     NtumAutocompleteComponent,
     NtumDatePickerComponent,
     NtumDateRangePickerComponent,
@@ -145,6 +167,24 @@ import {
 export class App {
   protected readonly variants = NtumButtonVariant;
   protected readonly theme$ = new BehaviorSubject<'light' | 'dark'>('light');
+  protected readonly language$ = new BehaviorSubject('en');
+  protected readonly languages: readonly NtumLanguageOption[] = [
+    { code: 'en', label: 'English' },
+    { code: 'fr', label: 'Français' },
+  ];
+  protected readonly sidebarItems: readonly NtumSidebarItem[] = [
+    { id: 'overview', label: 'Overview', href: '#button-title' },
+    { id: 'activity', label: 'Activity', href: '#data-grid-title' },
+  ];
+  protected readonly calendarDate$ = new BehaviorSubject('2026-12-14');
+  protected readonly reportRange$ = new BehaviorSubject<NtumDateRangeValue>({
+    start: '2026-12-01',
+    end: '2026-12-14',
+  });
+  protected readonly chartPoints: readonly NtumChartPoint[] = [
+    { label: 'Atlas', value: 42 },
+    { label: 'Boreal', value: 28 },
+  ];
   protected readonly dialogOpen$ = new BehaviorSubject(false);
   protected readonly confirmationOpen$ = new BehaviorSubject(false);
   protected readonly drawerOpen$ = new BehaviorSubject(false);
@@ -247,6 +287,10 @@ export class App {
 
   protected toggleTheme(): void {
     const nextTheme = this.theme$.value === 'light' ? 'dark' : 'light';
+    this.setTheme(nextTheme);
+  }
+
+  protected setTheme(nextTheme: 'light' | 'dark'): void {
     this.document.documentElement.dataset['theme'] = nextTheme;
     this.theme$.next(nextTheme);
   }

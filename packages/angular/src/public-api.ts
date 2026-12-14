@@ -89,3 +89,21 @@ export { NtumPopoverComponent } from './lib/components/popover/popover.component
 export { NtumDialogComponent } from './lib/components/dialog/dialog.component';
 export { NtumConfirmationDialogComponent } from './lib/components/confirmation-dialog/confirmation-dialog.component';
 export { NtumDrawerComponent } from './lib/components/drawer/drawer.component';
+export { NtumMetricCardComponent } from './lib/components/metric-card/metric-card.component';
+export { NtumThemeToggleComponent } from './lib/components/theme-toggle/theme-toggle.component';
+export {
+  NtumLanguageSwitcherComponent,
+  type NtumLanguageOption,
+} from './lib/components/language-switcher/language-switcher.component';
+export { NtumSectionComponent } from './lib/components/section/section.component';
+export {
+  NtumSidebarComponent,
+  type NtumSidebarItem,
+} from './lib/components/sidebar/sidebar.component';
+export { NtumToolbarComponent } from './lib/components/toolbar/toolbar.component';
+export { NtumCalendarComponent } from './lib/components/calendar/calendar.component';
+export {
+  NtumDateRangeComponent,
+  type NtumDateRangeValue,
+} from './lib/components/date-range/date-range.component';
+export { NtumChartComponent, type NtumChartPoint } from './lib/components/chart/chart.component';

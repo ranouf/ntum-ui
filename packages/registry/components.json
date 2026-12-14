@@ -1,5 +1,72 @@
 {
   "components": {
+    "metric-card": {
+      "sourceDirectory": "packages/angular/src/lib/components/metric-card",
+      "entry": "metric-card.component.ts",
+      "files": ["metric-card.component.ts", "metric-card.component.spec.ts"],
+      "componentExport": "NtumMetricCardComponent",
+      "stableExports": []
+    },
+    "theme-toggle": {
+      "sourceDirectory": "packages/angular/src/lib/components/theme-toggle",
+      "entry": "theme-toggle.component.ts",
+      "files": ["theme-toggle.component.ts", "theme-toggle.component.spec.ts"],
+      "componentExport": "NtumThemeToggleComponent",
+      "stableExports": []
+    },
+    "language-switcher": {
+      "sourceDirectory": "packages/angular/src/lib/components/language-switcher",
+      "entry": "language-switcher.component.ts",
+      "files": ["language-switcher.component.ts", "language-switcher.component.spec.ts"],
+      "componentExport": "NtumLanguageSwitcherComponent",
+      "stableExports": [],
+      "stableTypeExports": ["NtumLanguageOption"]
+    },
+    "section": {
+      "sourceDirectory": "packages/angular/src/lib/components/section",
+      "entry": "section.component.ts",
+      "files": ["section.component.ts", "section.component.spec.ts"],
+      "componentExport": "NtumSectionComponent",
+      "stableExports": []
+    },
+    "sidebar": {
+      "sourceDirectory": "packages/angular/src/lib/components/sidebar",
+      "entry": "sidebar.component.ts",
+      "files": ["sidebar.component.ts", "sidebar.component.spec.ts"],
+      "componentExport": "NtumSidebarComponent",
+      "stableExports": [],
+      "stableTypeExports": ["NtumSidebarItem"]
+    },
+    "toolbar": {
+      "sourceDirectory": "packages/angular/src/lib/components/toolbar",
+      "entry": "toolbar.component.ts",
+      "files": ["toolbar.component.ts", "toolbar.component.spec.ts"],
+      "componentExport": "NtumToolbarComponent",
+      "stableExports": []
+    },
+    "calendar": {
+      "sourceDirectory": "packages/angular/src/lib/components/calendar",
+      "entry": "calendar.component.ts",
+      "files": ["calendar.component.ts", "calendar.component.spec.ts"],
+      "componentExport": "NtumCalendarComponent",
+      "stableExports": []
+    },
+    "date-range": {
+      "sourceDirectory": "packages/angular/src/lib/components/date-range",
+      "entry": "date-range.component.ts",
+      "files": ["date-range.component.ts", "date-range.component.spec.ts"],
+      "componentExport": "NtumDateRangeComponent",
+      "stableExports": [],
+      "stableTypeExports": ["NtumDateRangeValue"]
+    },
+    "chart": {
+      "sourceDirectory": "packages/angular/src/lib/components/chart",
+      "entry": "chart.component.ts",
+      "files": ["chart.component.ts", "chart.component.spec.ts"],
+      "componentExport": "NtumChartComponent",
+      "stableExports": [],
+      "stableTypeExports": ["NtumChartPoint"]
+    },
     "alert": {
       "sourceDirectory": "packages/angular/src/lib/components/alert",
       "entry": "alert.component.ts",
