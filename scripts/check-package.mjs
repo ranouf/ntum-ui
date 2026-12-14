@@ -9,11 +9,26 @@ const requiredFiles = [
   'types/ntum-ui.d.ts',
   'theme/tokens.css',
   'theme/tailwind.css',
+  'bin/ntum-ui.mjs',
+  'bin/commands.mjs',
+  'bin/workspace.mjs',
+  'bin/files.mjs',
+  'bin/facade.mjs',
+  'bin/update.mjs',
+  'bin/tailwind.mjs',
+  'schematics/collection.json',
+  'schematics/ng-add/index.cjs',
+  'schematics/ng-add/schema.json',
+  'registry/manifest.json',
+  'registry/components/button/button.component.ts',
   'README.md',
   'LICENSE',
 ];
 
 if (manifest.name !== 'ntum-ui') throw new Error('Unexpected package name');
+if (manifest.bin?.['ntum-ui'] !== './bin/ntum-ui.mjs') {
+  throw new Error('The ntum-ui command is missing from package metadata');
+}
 if (manifest.exports?.['./theme/tokens.css'] !== './theme/tokens.css') {
   throw new Error('Theme CSS is missing from package exports');
 }

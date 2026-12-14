@@ -1,6 +1,16 @@
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
-import { cp, mkdtemp, readFile, readdir, realpath, rm } from 'node:fs/promises';
+import {
+  cp,
+  mkdir,
+  mkdtemp,
+  readFile,
+  readdir,
+  realpath,
+  rm,
+  unlink,
+  writeFile,
+} from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { basename, join, resolve, sep } from 'node:path';
 import process from 'node:process';
@@ -33,19 +43,116 @@ function run(args, cwd) {
   });
 }
 
+async function makeBareConsumer(root) {
+  await cp(fixtureRoot, root, { recursive: true });
+  const fixturePackagePath = join(root, 'package.json');
+  const barePackage = JSON.parse(await readFile(fixturePackagePath, 'utf8'));
+  for (const name of ['tailwindcss', '@tailwindcss/postcss', 'postcss']) {
+    delete barePackage.devDependencies[name];
+  }
+  await writeFile(fixturePackagePath, JSON.stringify(barePackage));
+  await unlink(join(root, '.postcssrc.json'));
+  await writeFile(join(root, 'src', 'styles.css'), '/* Consumer styles */\n');
+  const tsconfigPath = join(root, 'tsconfig.app.json');
+  await writeFile(
+    tsconfigPath,
+    `// Keep this application comment.\n${await readFile(tsconfigPath, 'utf8')}`,
+  );
+}
+
 try {
-  await cp(fixtureRoot, temporaryRoot, { recursive: true });
+  await makeBareConsumer(temporaryRoot);
   const packResult = JSON.parse(
     await run(['pack', packageRoot, '--pack-destination', temporaryRoot, '--json'], workspaceRoot),
   );
   const archive = join(temporaryRoot, packResult[0].filename);
   await run(['install', '--no-audit', '--no-fund'], temporaryRoot);
-  await run(['install', '--no-save', '--no-audit', '--no-fund', archive], temporaryRoot);
+  await run(
+    ['exec', '--', 'ng', 'add', archive, '--skip-confirmation', '--project', 'consumer'],
+    temporaryRoot,
+  );
+  const componentList = await run(['exec', '--', 'ntum-ui', 'list'], temporaryRoot);
+  if (componentList.trim() !== 'button') {
+    throw new Error(`The installed CLI did not read its packaged registry: ${componentList}`);
+  }
 
   const installedPackage = await realpath(join(temporaryRoot, 'node_modules', 'ntum-ui'));
   if (!installedPackage.startsWith(`${temporaryRoot}${sep}`)) {
     throw new Error('The consumer resolved ntum-ui outside its independent installation');
   }
+  const consumerPackage = JSON.parse(await readFile(join(temporaryRoot, 'package.json'), 'utf8'));
+  if (!consumerPackage.dependencies?.['ntum-ui'])
+    throw new Error('ng add did not save the package dependency');
+  if (!consumerPackage.devDependencies?.['@tailwindcss/postcss']) {
+    throw new Error('ng add did not install Tailwind 4');
+  }
+  const postcss = JSON.parse(await readFile(join(temporaryRoot, '.postcssrc.json'), 'utf8'));
+  if (!postcss.plugins?.['@tailwindcss/postcss'])
+    throw new Error('ng add did not configure PostCSS');
+  if (
+    !(await readFile(join(temporaryRoot, 'tsconfig.app.json'), 'utf8')).startsWith(
+      '// Keep this application comment.',
+    )
+  ) {
+    throw new Error('ng add removed a TypeScript configuration comment');
+  }
+
+  const angularPath = join(temporaryRoot, 'angular.json');
+  const angular = JSON.parse(await readFile(angularPath, 'utf8'));
+  angular.projects.another = {
+    ...angular.projects.consumer,
+    root: 'another',
+    sourceRoot: 'another/src',
+    architect: {
+      build: {
+        ...angular.projects.consumer.architect.build,
+        options: { tsConfig: 'another/tsconfig.app.json', styles: ['another/src/styles.css'] },
+      },
+    },
+  };
+  await writeFile(angularPath, JSON.stringify(angular));
+  let ambiguous = false;
+  try {
+    await run(['exec', '--', 'ntum-ui', 'init'], temporaryRoot);
+  } catch (error) {
+    ambiguous = error.message.includes('Use --project');
+  }
+  if (!ambiguous) throw new Error('Multi-application initialization did not require --project');
+  let missingConfig = false;
+  try {
+    await run(['exec', '--', 'ntum-ui', 'init', '--project', 'another'], temporaryRoot);
+  } catch (error) {
+    missingConfig = error.message.includes('ENOENT');
+  }
+  if (!missingConfig) throw new Error('Missing application files did not stop initialization');
+  try {
+    await readFile(join(temporaryRoot, 'another', 'src', 'app', 'ntum-ui', 'ntum-ui.json'));
+    throw new Error('Failed init left a partial NtumUI configuration');
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+  }
+  await run(
+    ['exec', '--', 'ng', 'generate', 'ntum-ui:ng-add', '--project', 'consumer'],
+    temporaryRoot,
+  );
+  const facade = join(temporaryRoot, 'src', 'app', 'ntum-ui');
+  const initialFacade = await readFile(join(facade, 'index.ts'), 'utf8');
+  await run(['exec', '--', 'ntum-ui', 'init', '--project', 'consumer'], temporaryRoot);
+  if ((await readFile(join(facade, 'index.ts'), 'utf8')) !== initialFacade) {
+    throw new Error('Repeated initialization changed the facade');
+  }
+  await run(['exec', '--', 'ntum-ui', 'sync', '--project', 'consumer'], temporaryRoot);
+  await run(['exec', '--', 'ntum-ui', 'doctor', '--project', 'consumer'], temporaryRoot);
+  const initialStatus = await run(
+    ['exec', '--', 'ntum-ui', 'status', '--project', 'consumer'],
+    temporaryRoot,
+  );
+  if (!initialStatus.includes('official package')) throw new Error('Initial status is incorrect');
+  const colorsPath = join(facade, 'theme', 'colors.css');
+  await writeFile(
+    colorsPath,
+    ':root { --ntum-primary: #7c3aed; --ntum-primary-foreground: #fff; }\n',
+  );
 
   await run(['run', 'build'], temporaryRoot);
   const outputRoot = join(temporaryRoot, 'dist', 'consumer', 'browser');
@@ -87,8 +194,115 @@ try {
       `The packed component did not use the local theme and Tailwind: ${JSON.stringify(appearance)}`,
     );
   }
+  const occupied = join(facade, 'components', 'button', 'button.component.ts');
+  await mkdir(join(facade, 'components', 'button'), { recursive: true });
+  await writeFile(occupied, '// Existing consumer content.\n');
+  let protectedExisting = false;
+  try {
+    await run(['exec', '--', 'ntum-ui', 'add', 'button', '--project', 'consumer'], temporaryRoot);
+  } catch (error) {
+    protectedExisting = error.message.includes('Refusing to overwrite');
+  }
+  if (
+    !protectedExisting ||
+    !(await readFile(occupied, 'utf8')).includes('Existing consumer content')
+  ) {
+    throw new Error('Add did not protect existing consumer source');
+  }
+  await unlink(occupied);
+  await run(['exec', '--', 'ntum-ui', 'add', 'button', '--project', 'consumer'], temporaryRoot);
+  const localButton = join(facade, 'components', 'button', 'button.component.ts');
+  const originalButton = await readFile(localButton, 'utf8');
+  await writeFile(
+    localButton,
+    originalButton.replace('background: var(--ntum-primary);', 'background: #dc2626;'),
+  );
+  if (
+    !(await readFile(join(facade, 'index.ts'), 'utf8')).includes(
+      './components/button/button.component',
+    )
+  ) {
+    throw new Error('The facade did not switch to the local component');
+  }
+  const changes = await run(
+    ['exec', '--', 'ntum-ui', 'diff', 'button', '--project', 'consumer'],
+    temporaryRoot,
+  );
+  if (!changes.includes('+      background: #dc2626;'))
+    throw new Error('Diff did not report the local modification');
+  const nextPackageRoot = join(temporaryRoot, 'next-package');
+  await cp(packageRoot, nextPackageRoot, { recursive: true });
+  const nextPackagePath = join(nextPackageRoot, 'package.json');
+  const nextPackage = JSON.parse(await readFile(nextPackagePath, 'utf8'));
+  nextPackage.version = '0.0.2';
+  await writeFile(nextPackagePath, JSON.stringify(nextPackage));
+  const nextManifestPath = join(nextPackageRoot, 'registry', 'manifest.json');
+  const nextManifest = JSON.parse(await readFile(nextManifestPath, 'utf8'));
+  nextManifest.version = '0.0.2';
+  await writeFile(nextManifestPath, JSON.stringify(nextManifest));
+  const nextPack = JSON.parse(
+    await run(
+      ['pack', nextPackageRoot, '--pack-destination', temporaryRoot, '--json'],
+      workspaceRoot,
+    ),
+  );
+  const nextArchive = join(temporaryRoot, nextPack[0].filename);
+  await run(
+    ['exec', '--', 'ntum-ui', 'update', nextArchive, '--project', 'consumer'],
+    temporaryRoot,
+  );
+  const updatedConfig = JSON.parse(await readFile(join(facade, 'ntum-ui.json'), 'utf8'));
+  if (updatedConfig.version !== '0.0.2') throw new Error('Update did not synchronize the version');
+  if (!(await readFile(localButton, 'utf8')).includes('#dc2626')) {
+    throw new Error('Update changed a local override');
+  }
+  await run(['exec', '--', 'ntum-ui', 'doctor', '--project', 'consumer'], temporaryRoot);
+  await run(['run', 'build'], temporaryRoot);
+  await page.reload();
+  const localColor = await button.evaluate(
+    (element) => element.ownerDocument.defaultView.getComputedStyle(element).backgroundColor,
+  );
+  if (localColor !== 'rgb(220, 38, 38)')
+    throw new Error(`Local override did not render: ${localColor}`);
+
+  await run(['exec', '--', 'ntum-ui', 'remove', 'button', '--project', 'consumer'], temporaryRoot);
+  const backups = await readdir(join(facade, 'backups'));
+  if (
+    backups.length !== 1 ||
+    !(await readFile(join(facade, 'backups', backups[0], 'button.component.ts'), 'utf8')).includes(
+      '#dc2626',
+    )
+  ) {
+    throw new Error('Remove did not preserve the modified local component');
+  }
+  await run(['run', 'build'], temporaryRoot);
+  await page.reload();
+  const restoredColor = await button.evaluate(
+    (element) => element.ownerDocument.defaultView.getComputedStyle(element).backgroundColor,
+  );
+  if (restoredColor !== 'rgb(124, 58, 237)')
+    throw new Error(`Official component was not restored: ${restoredColor}`);
+
+  const directRoot = join(temporaryRoot, 'direct-init');
+  await makeBareConsumer(directRoot);
+  await run(['install', '--no-audit', '--no-fund'], directRoot);
+  await run(['install', '--save', '--no-audit', '--no-fund', archive], directRoot);
+  await run(['exec', '--', 'ntum-ui', 'init'], directRoot);
+  const directPackage = JSON.parse(await readFile(join(directRoot, 'package.json'), 'utf8'));
+  if (!directPackage.devDependencies?.['@tailwindcss/postcss']) {
+    throw new Error('Direct init did not install Tailwind 4');
+  }
+  await run(['run', 'build'], directRoot);
+  const directOutput = join(directRoot, 'dist', 'consumer', 'browser');
+  const directStyles = (await readdir(directOutput)).find((name) => /^styles.*\.css$/.test(name));
+  if (
+    !directStyles ||
+    !(await readFile(join(directOutput, directStyles), 'utf8')).includes('.select-none')
+  ) {
+    throw new Error('Direct init did not configure Tailwind source detection');
+  }
   process.stdout.write(
-    'External Angular consumer built and rendered the packed, locally themed component.\n',
+    'External Angular consumer verified ng add, direct init, update, local override, backup, restoration, and Tailwind.\n',
   );
 } finally {
   if (browser) await browser.close();
