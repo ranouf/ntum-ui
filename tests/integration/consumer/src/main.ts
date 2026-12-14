@@ -7,6 +7,8 @@ import {
   NtumButtonComponent,
   NtumCheckboxComponent,
   NtumInputComponent,
+  NtumFieldComponent,
+  NtumFormErrorMessageComponent,
   NtumSwitchComponent,
   NtumTextareaComponent,
 } from '@ntum-ui';
@@ -20,6 +22,8 @@ import {
     NtumButtonComponent,
     NtumCheckboxComponent,
     NtumInputComponent,
+    NtumFieldComponent,
+    NtumFormErrorMessageComponent,
     NtumSwitchComponent,
     NtumTextareaComponent,
   ],
@@ -31,6 +35,17 @@ import {
     <ntum-textarea label="Notes" [formControl]="notes" />
     <ntum-checkbox label="Accept terms" [formControl]="accepted" [required]="true" />
     <ntum-switch label="Notifications" [formControl]="notifications" />
+    <ntum-field label="Project code" forId="consumer-project-code" hint="Use 3 to 8 letters">
+      <input
+        id="consumer-project-code"
+        aria-describedby="consumer-project-code-hint consumer-project-code-error"
+        aria-invalid="true"
+      />
+    </ntum-field>
+    <ntum-form-error-message
+      messageId="consumer-project-code-error"
+      message="Enter a project code"
+    />
   `,
 })
 class App {

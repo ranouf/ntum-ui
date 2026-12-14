@@ -31,7 +31,9 @@ test('documents working button variants', async ({ page }, testInfo) => {
   await expect(page.getByText('Value: Grace')).toBeVisible();
   await name.fill('');
   await name.press('Tab');
-  await expect(page.getByRole('alert')).toHaveText('Enter your name');
+  await expect(page.getByRole('alert').filter({ hasText: 'Enter your name' })).toHaveText(
+    'Enter your name',
+  );
   const notes = page.getByRole('textbox', { name: 'Project notes' });
   await notes.fill('Updated notes');
   await expect(notes).toHaveValue('Updated notes');
@@ -41,6 +43,8 @@ test('documents working button variants', async ({ page }, testInfo) => {
   const controlSwitch = page.getByRole('switch', { name: 'Notifications' });
   await controlSwitch.check();
   await expect(controlSwitch).toBeChecked();
+  await expect(page.getByRole('textbox', { name: 'Project code' })).toBeVisible();
+  await expect(page.getByRole('alert').filter({ hasText: 'Enter a project code' })).toBeVisible();
   await expect(page.locator('.theme-swatch')).toHaveCSS('background-color', 'rgb(15, 118, 110)');
   await expect(page.locator('.theme-swatch')).toHaveCSS('color', 'rgb(255, 255, 255)');
   await expect(page.locator('.theme-swatch')).toHaveCSS(
