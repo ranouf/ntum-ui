@@ -53,4 +53,34 @@ describe('NtumEmailInputComponent', () => {
     expect(input.getAttribute('aria-invalid')).toBe('true');
     expect(input.getAttribute('aria-describedby')).toBe(error.id);
   });
+
+  it('renders the mail icon, trims on blur and supports an icon-free readonly field', async () => {
+    await TestBed.configureTestingModule({
+      imports: [TestHost, NtumEmailInputComponent],
+    }).compileComponents();
+    const fixture = TestBed.createComponent(TestHost);
+    fixture.detectChanges();
+    const input = fixture.nativeElement.querySelector('input') as HTMLInputElement;
+    expect(fixture.nativeElement.querySelector('.ntum-email-input-icon')).not.toBeNull();
+    input.value = '  ada@example.com  ';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    input.dispatchEvent(new Event('blur'));
+    fixture.detectChanges();
+    expect(input.value).toBe('ada@example.com');
+    expect(fixture.componentInstance.email.value).toBe('ada@example.com');
+    expect(fixture.componentInstance.email.valid).toBe(true);
+
+    const readonlyFixture = TestBed.createComponent(NtumEmailInputComponent);
+    readonlyFixture.componentRef.setInput('label', 'Reference email');
+    readonlyFixture.componentRef.setInput('showIcon', false);
+    readonlyFixture.componentRef.setInput('readOnly', true);
+    readonlyFixture.componentRef.setInput('autocomplete', 'off');
+    readonlyFixture.componentRef.setInput('name', 'reference-email');
+    readonlyFixture.detectChanges();
+    const readonlyInput = readonlyFixture.nativeElement.querySelector('input') as HTMLInputElement;
+    expect(readonlyFixture.nativeElement.querySelector('.ntum-email-input-icon')).toBeNull();
+    expect(readonlyInput.readOnly).toBe(true);
+    expect(readonlyInput.name).toBe('reference-email');
+    expect(readonlyInput.autocomplete).toBe('off');
+  });
 });

@@ -505,8 +505,17 @@ test('documents working button variants', async ({ page }, testInfo) => {
   await expect(referenceValue).toHaveAttribute('data-variant', 'value');
   await expect(referenceValue).toHaveAttribute('readonly', '');
   const contactEmail = page.getByRole('textbox', { name: 'Contact email' });
-  await contactEmail.fill('grace@example.com');
+  await expect(
+    page.locator('ntum-email-input').first().locator('.ntum-email-input-icon'),
+  ).toBeVisible();
+  await contactEmail.fill('  grace@example.com  ');
+  await contactEmail.press('Tab');
   await expect(contactEmail).toHaveValue('grace@example.com');
+  const readonlyEmail = page.getByRole('textbox', { name: 'Readonly email' });
+  await expect(readonlyEmail).toHaveAttribute('readonly', '');
+  await expect(
+    page.locator('ntum-email-input').last().locator('.ntum-email-input-icon'),
+  ).toHaveCount(0);
   const password = page.locator('ntum-password-input input');
   await expect(password).toHaveAttribute('type', 'password');
   await page.getByRole('button', { name: 'Show password' }).click();

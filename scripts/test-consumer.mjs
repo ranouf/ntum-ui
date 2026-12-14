@@ -483,9 +483,12 @@ try {
   const contactEmail = page.getByRole('textbox', { name: 'Contact email' });
   if ((await contactEmail.inputValue()) !== 'ada@example.com')
     throw new Error('Packaged email input did not receive the typed form value');
-  await contactEmail.fill('grace@example.com');
+  if (!(await page.locator('ntum-email-input .ntum-email-input-icon').count()))
+    throw new Error('Packaged email input did not render its mail icon');
+  await contactEmail.fill('  grace@example.com  ');
+  await contactEmail.press('Tab');
   if ((await contactEmail.inputValue()) !== 'grace@example.com')
-    throw new Error('Packaged email input did not respond to native input');
+    throw new Error('Packaged email input did not trim its native input');
   const password = page.getByLabel('Password', { exact: true });
   if ((await password.inputValue()) !== 'secret123')
     throw new Error('Packaged password input did not receive the typed form value');

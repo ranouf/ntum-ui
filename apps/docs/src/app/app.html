@@ -760,8 +760,17 @@ npx ntum-ui doctor</code></pre>
       </section>
       <section class="component-preview" aria-labelledby="email-input-title">
         <h2 id="email-input-title">Email input</h2>
-        <p>An email field with format validation.</p>
+        <p>
+          A dedicated email field with a mail icon, format validation and an icon-free readonly
+          state.
+        </p>
         <ntum-email-input label="Contact email" [formControl]="emailControl" [required]="true" />
+        <ntum-email-input
+          label="Readonly email"
+          [formControl]="emailControl"
+          [showIcon]="false"
+          [readOnly]="true"
+        />
         <pre><code>&lt;ntum-email-input label="Contact email" [formControl]="emailControl" /&gt;</code></pre>
       </section>
       <section class="component-preview" aria-labelledby="password-input-title">

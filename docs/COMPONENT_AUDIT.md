@@ -49,7 +49,7 @@ This tracker covers every component in `packages/registry/components.json`. A re
 | checkbox            | Pending          |                                         |
 | chip                | Pending          |                                         |
 | field-value         | Pending          |                                         |
-| email-input         | Pending          |                                         |
+| email-input         | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | field               | Pending          |                                         |
 | form-error-message  | Pending          |                                         |
 | icon                | Pending          |                                         |
