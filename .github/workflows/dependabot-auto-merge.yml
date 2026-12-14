@@ -6,7 +6,7 @@ on:
     types: [completed]
   workflow_dispatch:
   schedule:
-    - cron: '17 */6 * * *'
+    - cron: '17 10 * * *'
 
 permissions:
   actions: write
@@ -18,10 +18,11 @@ jobs:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     steps:
-      - name: Ask Dependabot to rebase outdated branches
+      - name: Refresh outdated branches with an authorized identity
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
+          REBASE_TOKEN: ${{ secrets.DEPENDABOT_REBASE_TOKEN }}
         shell: bash
         run: |
           set -euo pipefail
@@ -33,7 +34,13 @@ jobs:
             if [[ "$state" != 'BEHIND' ]] || [[ "$check" == 'FAILURE' ]]; then
               continue
             fi
-            gh pr comment "$pr" --body '@dependabot rebase'
+            if [[ -z "$REBASE_TOKEN" ]]; then
+              echo 'Configure DEPENDABOT_REBASE_TOKEN to refresh outdated PRs and trigger required checks.' >&2
+              exit 1
+            fi
+            head=$(gh pr view "$pr" --json headRefOid --jq '.headRefOid')
+            GH_TOKEN="$REBASE_TOKEN" gh api -X PUT "repos/$GH_REPO/pulls/$pr/update-branch" \
+              -f expected_head_sha="$head"
           done
 
   merge-and-deploy:
@@ -50,6 +57,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          REBASE_TOKEN: ${{ secrets.DEPENDABOT_REBASE_TOKEN }}
         shell: bash
         run: |
           set -euo pipefail
@@ -73,7 +81,12 @@ jobs:
             sleep 5
           done
           if [[ "$state" == 'BEHIND' ]]; then
-            gh pr comment "$pr" --body '@dependabot rebase'
+            if [[ -z "$REBASE_TOKEN" ]]; then
+              echo 'Configure DEPENDABOT_REBASE_TOKEN to refresh outdated PRs and trigger required checks.' >&2
+              exit 1
+            fi
+            GH_TOKEN="$REBASE_TOKEN" gh api -X PUT "repos/$GH_REPO/pulls/$pr/update-branch" \
+              -f expected_head_sha="$HEAD_SHA"
             exit 0
           fi
           if [[ "$state" != 'CLEAN' ]]; then
@@ -83,7 +96,12 @@ jobs:
           if ! gh pr merge "$pr" --squash; then
             state=$(gh pr view "$pr" --json mergeStateStatus --jq '.mergeStateStatus')
             if [[ "$state" == 'BEHIND' ]]; then
-              gh pr comment "$pr" --body '@dependabot rebase'
+              if [[ -z "$REBASE_TOKEN" ]]; then
+                echo 'Configure DEPENDABOT_REBASE_TOKEN to refresh outdated PRs and trigger required checks.' >&2
+                exit 1
+              fi
+              GH_TOKEN="$REBASE_TOKEN" gh api -X PUT "repos/$GH_REPO/pulls/$pr/update-branch" \
+                -f expected_head_sha="$HEAD_SHA"
               exit 0
             fi
             echo "PR #$pr failed to merge: $state." >&2
