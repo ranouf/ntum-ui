@@ -73,3 +73,9 @@ export {
   NtumBreadcrumbComponent,
   type NtumBreadcrumbItem,
 } from './lib/components/breadcrumb/breadcrumb.component';
+export { NtumStepperComponent, type NtumStep } from './lib/components/stepper/stepper.component';
+export { NtumMenuComponent, type NtumMenuItem } from './lib/components/menu/menu.component';
+export {
+  NtumDropdownComponent,
+  type NtumDropdownOption,
+} from './lib/components/dropdown/dropdown.component';

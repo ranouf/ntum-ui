@@ -62,6 +62,30 @@
       "stableExports": [],
       "stableTypeExports": ["NtumBreadcrumbItem"]
     },
+    "stepper": {
+      "sourceDirectory": "packages/angular/src/lib/components/stepper",
+      "entry": "stepper.component.ts",
+      "files": ["stepper.component.ts", "stepper.component.spec.ts"],
+      "componentExport": "NtumStepperComponent",
+      "stableExports": [],
+      "stableTypeExports": ["NtumStep"]
+    },
+    "menu": {
+      "sourceDirectory": "packages/angular/src/lib/components/menu",
+      "entry": "menu.component.ts",
+      "files": ["menu.component.ts", "menu.component.spec.ts"],
+      "componentExport": "NtumMenuComponent",
+      "stableExports": [],
+      "stableTypeExports": ["NtumMenuItem"]
+    },
+    "dropdown": {
+      "sourceDirectory": "packages/angular/src/lib/components/dropdown",
+      "entry": "dropdown.component.ts",
+      "files": ["dropdown.component.ts", "dropdown.component.spec.ts"],
+      "componentExport": "NtumDropdownComponent",
+      "stableExports": [],
+      "stableTypeExports": ["NtumDropdownOption"]
+    },
     "empty-state": {
       "sourceDirectory": "packages/angular/src/lib/components/empty-state",
       "entry": "empty-state.component.ts",

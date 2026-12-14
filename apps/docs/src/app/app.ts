@@ -29,6 +29,12 @@ import {
   type NtumAccordionItem,
   NtumBreadcrumbComponent,
   type NtumBreadcrumbItem,
+  NtumStepperComponent,
+  type NtumStep,
+  NtumMenuComponent,
+  type NtumMenuItem,
+  NtumDropdownComponent,
+  type NtumDropdownOption,
   type NtumDataGridColumn,
   type NtumDataGridRow,
   type NtumTableColumn,
@@ -84,6 +90,9 @@ import {
     NtumTabsComponent,
     NtumAccordionComponent,
     NtumBreadcrumbComponent,
+    NtumStepperComponent,
+    NtumMenuComponent,
+    NtumDropdownComponent,
     NtumCheckboxComponent,
     NtumChipComponent,
     NtumFieldValueComponent,
@@ -175,6 +184,22 @@ export class App {
     { label: 'Projects', href: '#table-title' },
     { label: 'Atlas' },
   ];
+  protected readonly projectSteps: readonly NtumStep[] = [
+    { id: 'details', label: 'Details' },
+    { id: 'review', label: 'Review' },
+    { id: 'publish', label: 'Publish' },
+  ];
+  protected readonly currentStep$ = new BehaviorSubject('review');
+  protected readonly projectMenuItems: readonly NtumMenuItem[] = [
+    { id: 'edit', label: 'Edit project' },
+    { id: 'share', label: 'Share project' },
+  ];
+  protected readonly lastMenuAction$ = new BehaviorSubject<string | null>(null);
+  protected readonly regionChoices: readonly NtumDropdownOption[] = [
+    { value: 'north', label: 'North' },
+    { value: 'south', label: 'South' },
+  ];
+  protected readonly regionChoice$ = new BehaviorSubject('north');
   protected readonly percentControl = new FormControl<number | null>(42.5);
   protected readonly moneyControl = new FormControl<number | null>(125.75);
   protected readonly projectCodeControl = new FormControl('NTUM', { nonNullable: true });
@@ -240,5 +265,17 @@ export class App {
 
   protected changeExpandedAccordionIds(ids: readonly string[]): void {
     this.expandedAccordionIds$.next(ids);
+  }
+
+  protected changeCurrentStep(id: string): void {
+    this.currentStep$.next(id);
+  }
+
+  protected chooseMenuAction(id: string): void {
+    this.lastMenuAction$.next(id);
+  }
+
+  protected chooseRegion(value: string): void {
+    this.regionChoice$.next(value);
   }
 }
