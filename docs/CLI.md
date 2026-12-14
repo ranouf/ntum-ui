@@ -1,6 +1,6 @@
 # Local facade and CLI
 
-Install the `ntum-ui` package in an Angular application, then run `npx ntum-ui init`. In a workspace with multiple applications, add `--project <application>` to every project-specific command.
+Run `ng add ntum-ui` in an Angular application to install the package and initialize the facade. Alternatively, install the package with npm and run `npx ntum-ui init`. In a workspace with multiple applications, add `--project <application>` to every project-specific command.
 
 `init` creates `src/app/ntum-ui/` (or an equivalent location under the selected application's `sourceRoot`), an empty `components/` directory, `index.ts`, `ntum-ui.json`, and editable `theme/colors.css` and `theme/tokens.css`. It adds the `@ntum-ui` TypeScript path to the application's build tsconfig and imports the package theme from its global CSS. Running it again preserves existing files and local edits.
 
@@ -26,4 +26,4 @@ The CLI refuses to overwrite an existing local component file. `add` requires th
 
 The facade replaces public exports used by application source. It does not replace a component already compiled inside the npm package or alter that component's internal dependencies.
 
-The current CLI expects the package and an Angular build configuration to be installed already. The `ng add` schematic, automatic Tailwind setup, and package update command remain in progress.
+The CLI commands expect the package and an Angular build configuration to be installed already. The `ng add` schematic installs the package first. Automatic Tailwind setup and the package update command remain in progress.
