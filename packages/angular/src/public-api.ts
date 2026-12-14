@@ -84,3 +84,5 @@ export { NtumProgressBarComponent } from './lib/components/progress-bar/progress
 export { NtumSpinnerComponent } from './lib/components/spinner/spinner.component';
 export { NtumTooltipComponent } from './lib/components/tooltip/tooltip.component';
 export { NtumLoadingOverlayComponent } from './lib/components/loading-overlay/loading-overlay.component';
+export { NtumToastComponent } from './lib/components/toast/toast.component';
+export { NtumPopoverComponent } from './lib/components/popover/popover.component';

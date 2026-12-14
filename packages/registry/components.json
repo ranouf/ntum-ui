@@ -35,6 +35,20 @@
       "componentExport": "NtumLoadingOverlayComponent",
       "stableExports": []
     },
+    "toast": {
+      "sourceDirectory": "packages/angular/src/lib/components/toast",
+      "entry": "toast.component.ts",
+      "files": ["toast.component.ts", "toast.component.spec.ts"],
+      "componentExport": "NtumToastComponent",
+      "stableExports": []
+    },
+    "popover": {
+      "sourceDirectory": "packages/angular/src/lib/components/popover",
+      "entry": "popover.component.ts",
+      "files": ["popover.component.ts", "popover.component.spec.ts"],
+      "componentExport": "NtumPopoverComponent",
+      "stableExports": []
+    },
     "pagination": {
       "sourceDirectory": "packages/angular/src/lib/components/pagination",
       "entry": "pagination.component.ts",

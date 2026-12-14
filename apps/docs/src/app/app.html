@@ -175,6 +175,18 @@
       </ntum-loading-overlay>
       <pre><code>&lt;ntum-loading-overlay [loading]="busy" label="Refreshing report"&gt;...&lt;/ntum-loading-overlay&gt;</code></pre>
     </section>
+    <section class="component-preview" aria-labelledby="toast-title">
+      <h2 id="toast-title">Toast</h2>
+      <p>A transient message with a named dismiss action.</p>
+      <ntum-toast title="Profile updated" message="Your changes were saved" variant="success" />
+      <pre><code>&lt;ntum-toast title="Saved" message="Profile updated" (dismissed)="onDismiss()" /&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="popover-title">
+      <h2 id="popover-title">Popover</h2>
+      <p>A nonmodal panel opened by a native button and dismissed with Escape.</p>
+      <ntum-popover label="Project details"><p>Created today</p></ntum-popover>
+      <pre><code>&lt;ntum-popover label="Project details"&gt;...&lt;/ntum-popover&gt;</code></pre>
+    </section>
     <section class="component-preview" aria-labelledby="table-title">
       <h2 id="table-title">Table</h2>
       <p>A semantic read-only table with explicit columns and row headings.</p>

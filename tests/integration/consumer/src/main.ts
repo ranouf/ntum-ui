@@ -8,6 +8,8 @@ import {
   NtumSpinnerComponent,
   NtumTooltipComponent,
   NtumLoadingOverlayComponent,
+  NtumToastComponent,
+  NtumPopoverComponent,
   NtumPaginationComponent,
   NtumEmptyStateComponent,
   NtumSkeletonComponent,
@@ -65,6 +67,8 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
     NtumSpinnerComponent,
     NtumTooltipComponent,
     NtumLoadingOverlayComponent,
+    NtumToastComponent,
+    NtumPopoverComponent,
     NtumPaginationComponent,
     NtumEmptyStateComponent,
     NtumSkeletonComponent,
@@ -113,6 +117,8 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
     <ntum-loading-overlay [loading]="true" label="Loading consumer content"
       ><button>Pending action</button></ntum-loading-overlay
     >
+    <ntum-toast title="Consumer notice" message="Package loaded" variant="success" />
+    <ntum-popover label="Consumer details"><p>Package panel</p></ntum-popover>
     <ntum-pagination
       label="Project pages"
       [totalItems]="23"

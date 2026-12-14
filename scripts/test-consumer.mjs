@@ -226,6 +226,16 @@ try {
     (await loadingRegion.locator('.ntum-loading-content').getAttribute('inert')) !== ''
   )
     throw new Error('Packaged loading overlay did not block pending content');
+  if (!(await page.locator('ntum-toast').getByRole('status').isVisible()))
+    throw new Error('Packaged toast did not announce its message');
+  await page.locator('ntum-toast').getByRole('button', { name: 'Dismiss Consumer notice' }).click();
+  await page.locator('ntum-toast').getByRole('status').waitFor({ state: 'hidden' });
+  const consumerPopoverTrigger = page.getByRole('button', { name: 'Consumer details' });
+  await consumerPopoverTrigger.click();
+  const consumerPopover = page.getByRole('dialog', { name: 'Consumer details' });
+  await consumerPopover.waitFor({ state: 'visible' });
+  await consumerPopover.press('Escape');
+  await consumerPopover.waitFor({ state: 'hidden' });
   const projectPages = page.getByRole('navigation', { name: 'Project pages' });
   if (!(await projectPages.textContent()).includes('Page 1 of 3'))
     throw new Error('Packaged pagination did not render the initial page');
