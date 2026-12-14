@@ -24,4 +24,22 @@
 <ntum-spinner label="Loading results" size="small" />
 ```
 
-All three components are exported from `ntum-ui` and the consumer's `@ntum-ui` facade. Run `npx ntum-ui add <name>` to customize a component locally and `npx ntum-ui remove <name>` to restore the packaged implementation. Keep a visible or nearby explanation for a progress indicator so users understand what is loading.
+## Tooltip
+
+`NtumTooltipComponent` (`ntum-tooltip`, CLI name `tooltip`) adds a short, noninteractive hint to its projected text trigger. `text` is required. The trigger can be focused with Tab and exposes `aria-describedby`; the hint appears on hover or focus, closes on pointer exit or blur, and can be dismissed with Escape. Keep the projected content short and avoid placing another interactive control inside it.
+
+```html
+<ntum-tooltip text="Available in settings">More information</ntum-tooltip>
+```
+
+## Loading overlay
+
+`NtumLoadingOverlayComponent` (`ntum-loading-overlay`, CLI name `loading-overlay`) wraps a content region. Set `loading` while an operation is pending and give the operation a clear `label`. During loading, the region exposes `aria-busy="true"`, projected content becomes `inert`, and a status is announced. After loading, the content becomes interactive again. The overlay does not manage asynchronous work itself.
+
+```html
+<ntum-loading-overlay [loading]="busy" label="Refreshing report">
+  <button type="button">Open report</button>
+</ntum-loading-overlay>
+```
+
+All five components are exported from `ntum-ui` and the consumer's `@ntum-ui` facade. Run `npx ntum-ui add <name>` to customize a component locally and `npx ntum-ui remove <name>` to restore the packaged implementation. Keep a visible or nearby explanation for a progress indicator so users understand what is loading.
