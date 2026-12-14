@@ -1,0 +1,29 @@
+# Local facade and CLI
+
+Install the `ntum-ui` package in an Angular application, then run `npx ntum-ui init`. In a workspace with multiple applications, add `--project <application>` to every project-specific command.
+
+`init` creates `src/app/ntum-ui/` (or an equivalent location under the selected application's `sourceRoot`), an empty `components/` directory, `index.ts`, `ntum-ui.json`, and editable `theme/colors.css` and `theme/tokens.css`. It adds the `@ntum-ui` TypeScript path to the application's build tsconfig and imports the package theme from its global CSS. Running it again preserves existing files and local edits.
+
+Application code imports from the facade:
+
+```ts
+import { NtumButtonComponent } from '@ntum-ui';
+```
+
+The initial facade re-exports `ntum-ui`. `npx ntum-ui add button` copies the installed package's button sources and switches the facade to that local component. Edit `components/button/button.component.ts` to customize it. `npx ntum-ui remove button` restores the package component through the same import and saves every local source file under `backups/` before removing it. These commands leave application imports unchanged.
+
+Other commands:
+
+| Command       | Effect                                                                                      |
+| ------------- | ------------------------------------------------------------------------------------------- |
+| `list`        | Lists available packaged components.                                                        |
+| `status`      | Lists active local overrides.                                                               |
+| `diff button` | Shows line changes between the packaged template and local source.                          |
+| `sync`        | Regenerates the facade for the installed package version without changing local components. |
+| `doctor`      | Checks the alias, facade, package version, and local component entries.                     |
+
+The CLI refuses to overwrite an existing local component file. `add` requires the facade version to match the installed package; use `sync` after updating `ntum-ui`. `sync` will stop if a local override is absent from the new package registry.
+
+The facade replaces public exports used by application source. It does not replace a component already compiled inside the npm package or alter that component's internal dependencies.
+
+The current CLI expects the package and an Angular build configuration to be installed already. The `ng add` schematic, automatic Tailwind setup, and package update command remain in progress.

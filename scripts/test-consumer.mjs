@@ -1,6 +1,16 @@
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
-import { cp, mkdtemp, readFile, readdir, realpath, rm } from 'node:fs/promises';
+import {
+  cp,
+  mkdir,
+  mkdtemp,
+  readFile,
+  readdir,
+  realpath,
+  rm,
+  unlink,
+  writeFile,
+} from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { basename, join, resolve, sep } from 'node:path';
 import process from 'node:process';
@@ -51,6 +61,54 @@ try {
     throw new Error('The consumer resolved ntum-ui outside its independent installation');
   }
 
+  const angularPath = join(temporaryRoot, 'angular.json');
+  const angular = JSON.parse(await readFile(angularPath, 'utf8'));
+  angular.projects.another = {
+    ...angular.projects.consumer,
+    root: 'another',
+    sourceRoot: 'another/src',
+    architect: {
+      build: {
+        ...angular.projects.consumer.architect.build,
+        options: { tsConfig: 'another/tsconfig.app.json', styles: ['another/src/styles.css'] },
+      },
+    },
+  };
+  await writeFile(angularPath, JSON.stringify(angular));
+  let ambiguous = false;
+  try {
+    await run(['exec', '--', 'ntum-ui', 'init'], temporaryRoot);
+  } catch (error) {
+    ambiguous = error.message.includes('Use --project');
+  }
+  if (!ambiguous) throw new Error('Multi-application initialization did not require --project');
+  let missingConfig = false;
+  try {
+    await run(['exec', '--', 'ntum-ui', 'init', '--project', 'another'], temporaryRoot);
+  } catch (error) {
+    missingConfig = error.message.includes('ENOENT');
+  }
+  if (!missingConfig) throw new Error('Missing application files did not stop initialization');
+  await run(['exec', '--', 'ntum-ui', 'init', '--project', 'consumer'], temporaryRoot);
+  const facade = join(temporaryRoot, 'src', 'app', 'ntum-ui');
+  const initialFacade = await readFile(join(facade, 'index.ts'), 'utf8');
+  await run(['exec', '--', 'ntum-ui', 'init', '--project', 'consumer'], temporaryRoot);
+  if ((await readFile(join(facade, 'index.ts'), 'utf8')) !== initialFacade) {
+    throw new Error('Repeated initialization changed the facade');
+  }
+  await run(['exec', '--', 'ntum-ui', 'sync', '--project', 'consumer'], temporaryRoot);
+  await run(['exec', '--', 'ntum-ui', 'doctor', '--project', 'consumer'], temporaryRoot);
+  const initialStatus = await run(
+    ['exec', '--', 'ntum-ui', 'status', '--project', 'consumer'],
+    temporaryRoot,
+  );
+  if (!initialStatus.includes('official package')) throw new Error('Initial status is incorrect');
+  const colorsPath = join(facade, 'theme', 'colors.css');
+  await writeFile(
+    colorsPath,
+    ':root { --ntum-primary: #7c3aed; --ntum-primary-foreground: #fff; }\n',
+  );
+
   await run(['run', 'build'], temporaryRoot);
   const outputRoot = join(temporaryRoot, 'dist', 'consumer', 'browser');
   const stylesName = (await readdir(outputRoot)).find((name) => /^styles.*\.css$/.test(name));
@@ -91,8 +149,70 @@ try {
       `The packed component did not use the local theme and Tailwind: ${JSON.stringify(appearance)}`,
     );
   }
+  const occupied = join(facade, 'components', 'button', 'button.component.ts');
+  await mkdir(join(facade, 'components', 'button'), { recursive: true });
+  await writeFile(occupied, '// Existing consumer content.\n');
+  let protectedExisting = false;
+  try {
+    await run(['exec', '--', 'ntum-ui', 'add', 'button', '--project', 'consumer'], temporaryRoot);
+  } catch (error) {
+    protectedExisting = error.message.includes('Refusing to overwrite');
+  }
+  if (
+    !protectedExisting ||
+    !(await readFile(occupied, 'utf8')).includes('Existing consumer content')
+  ) {
+    throw new Error('Add did not protect existing consumer source');
+  }
+  await unlink(occupied);
+  await run(['exec', '--', 'ntum-ui', 'add', 'button', '--project', 'consumer'], temporaryRoot);
+  const localButton = join(facade, 'components', 'button', 'button.component.ts');
+  const originalButton = await readFile(localButton, 'utf8');
+  await writeFile(
+    localButton,
+    originalButton.replace('background: var(--ntum-primary);', 'background: #dc2626;'),
+  );
+  if (
+    !(await readFile(join(facade, 'index.ts'), 'utf8')).includes(
+      './components/button/button.component',
+    )
+  ) {
+    throw new Error('The facade did not switch to the local component');
+  }
+  const changes = await run(
+    ['exec', '--', 'ntum-ui', 'diff', 'button', '--project', 'consumer'],
+    temporaryRoot,
+  );
+  if (!changes.includes('+      background: #dc2626;'))
+    throw new Error('Diff did not report the local modification');
+  await run(['exec', '--', 'ntum-ui', 'doctor', '--project', 'consumer'], temporaryRoot);
+  await run(['run', 'build'], temporaryRoot);
+  await page.reload();
+  const localColor = await button.evaluate(
+    (element) => element.ownerDocument.defaultView.getComputedStyle(element).backgroundColor,
+  );
+  if (localColor !== 'rgb(220, 38, 38)')
+    throw new Error(`Local override did not render: ${localColor}`);
+
+  await run(['exec', '--', 'ntum-ui', 'remove', 'button', '--project', 'consumer'], temporaryRoot);
+  const backups = await readdir(join(facade, 'backups'));
+  if (
+    backups.length !== 1 ||
+    !(await readFile(join(facade, 'backups', backups[0], 'button.component.ts'), 'utf8')).includes(
+      '#dc2626',
+    )
+  ) {
+    throw new Error('Remove did not preserve the modified local component');
+  }
+  await run(['run', 'build'], temporaryRoot);
+  await page.reload();
+  const restoredColor = await button.evaluate(
+    (element) => element.ownerDocument.defaultView.getComputedStyle(element).backgroundColor,
+  );
+  if (restoredColor !== 'rgb(124, 58, 237)')
+    throw new Error(`Official component was not restored: ${restoredColor}`);
   process.stdout.write(
-    'External Angular consumer built and rendered the packed, locally themed component.\n',
+    'External Angular consumer verified init, local override, backup, restoration, and theme.\n',
   );
 } finally {
   if (browser) await browser.close();
