@@ -462,12 +462,17 @@ try {
   await startTime.fill('10:45');
   if ((await startTime.inputValue()) !== '10:45')
     throw new Error('Packaged time picker did not respond to native input');
-  const tripDates = page.getByRole('group', { name: 'Trip dates' });
-  if ((await tripDates.getByLabel('Start date').inputValue()) !== '2026-12-14')
+  const tripDates = page.locator('ntum-date-range-picker');
+  const rangeTrigger = tripDates.locator('.ntum-date-range-picker-trigger');
+  if (!(await rangeTrigger.textContent()).includes('Dec 14, 2026 – Dec 20, 2026'))
     throw new Error('Packaged date range picker did not receive the typed form value');
-  await tripDates.getByLabel('End date').fill('2026-12-22');
-  if ((await tripDates.getByLabel('End date').inputValue()) !== '2026-12-22')
-    throw new Error('Packaged date range picker did not respond to native input');
+  await rangeTrigger.click();
+  const firstMonth = tripDates.locator('ntum-calendar').first();
+  await firstMonth.locator('[data-date="2026-12-15"]').click();
+  await firstMonth.locator('[data-date="2026-12-22"]').click();
+  await tripDates.getByRole('button', { name: 'Apply' }).click();
+  if (!(await rangeTrigger.textContent()).includes('Dec 15, 2026 – Dec 22, 2026'))
+    throw new Error('Packaged date range picker did not apply the selected range');
   const attachments = page.getByLabel('Attachments');
   await attachments.setInputFiles({
     name: 'example.txt',
