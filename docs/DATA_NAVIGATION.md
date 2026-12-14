@@ -1,5 +1,25 @@
 # Data and navigation
 
+## Table
+
+`NtumTableComponent` (`ntum-table`, CLI name `table`) renders a native read-only table with a required `caption`. Pass `columns: readonly NtumTableColumn[]` and `rows: readonly NtumTableRow[]`. Each column has a `key`, visible `header`, and optional right alignment. The first column becomes a row header. An empty table shows `emptyMessage` (default `No results`) across all columns. The table scrolls horizontally when necessary.
+
+```ts
+import type { NtumTableColumn, NtumTableRow } from '@ntum-ui';
+
+readonly columns: readonly NtumTableColumn[] = [
+  { key: 'name', header: 'Project' },
+  { key: 'tasks', header: 'Tasks', align: 'right' },
+];
+readonly rows: readonly NtumTableRow[] = [{ name: 'Atlas', tasks: 3 }];
+```
+
+```html
+<ntum-table caption="Projects" [columns]="columns" [rows]="rows" />
+```
+
+The types remain importable through `@ntum-ui` after a local override. Use `npx ntum-ui add table` to customize its source and `npx ntum-ui remove table` to restore the package version.
+
 ## Pagination
 
 `NtumPaginationComponent` (`ntum-pagination`, CLI name `pagination`) provides native Previous and Next buttons inside a named navigation region. Pages are one-based. Set `totalItems`, `pageSize`, and the current `page`; update `page` when `pageChange` emits. The component clamps the displayed page to the available range. An empty collection displays page 1 of 1 with both buttons disabled. Use `disabled` to prevent navigation.

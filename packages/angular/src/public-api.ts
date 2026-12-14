@@ -48,3 +48,8 @@ export { NtumFileUploadComponent } from './lib/components/file-upload/file-uploa
 export { NtumPaginationComponent } from './lib/components/pagination/pagination.component';
 export { NtumEmptyStateComponent } from './lib/components/empty-state/empty-state.component';
 export { NtumSkeletonComponent } from './lib/components/skeleton/skeleton.component';
+export {
+  NtumTableComponent,
+  type NtumTableColumn,
+  type NtumTableRow,
+} from './lib/components/table/table.component';

@@ -7,6 +7,14 @@
       "componentExport": "NtumPaginationComponent",
       "stableExports": []
     },
+    "table": {
+      "sourceDirectory": "packages/angular/src/lib/components/table",
+      "entry": "table.component.ts",
+      "files": ["table.component.ts", "table.component.spec.ts"],
+      "componentExport": "NtumTableComponent",
+      "stableExports": [],
+      "stableTypeExports": ["NtumTableColumn", "NtumTableRow"]
+    },
     "empty-state": {
       "sourceDirectory": "packages/angular/src/lib/components/empty-state",
       "entry": "empty-state.component.ts",

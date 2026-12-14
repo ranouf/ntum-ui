@@ -34,6 +34,9 @@ test('documents working button variants', async ({ page }, testInfo) => {
     'Create one to get started',
   );
   await expect(page.getByRole('status', { name: 'Loading project' })).toBeVisible();
+  const projectTable = page.getByRole('table', { name: 'Project summary' });
+  await expect(projectTable.getByRole('rowheader', { name: 'Atlas' })).toBeVisible();
+  await expect(projectTable.getByRole('columnheader', { name: 'Tasks' })).toBeVisible();
   const name = page.getByRole('textbox', { name: /Your name/ });
   await name.fill('Grace');
   await expect(page.getByText('Value: Grace')).toBeVisible();

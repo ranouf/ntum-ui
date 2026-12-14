@@ -18,6 +18,9 @@ import {
   NtumPaginationComponent,
   NtumEmptyStateComponent,
   NtumSkeletonComponent,
+  NtumTableComponent,
+  type NtumTableColumn,
+  type NtumTableRow,
   NtumCheckboxComponent,
   NtumChipComponent,
   NtumFieldValueComponent,
@@ -62,6 +65,7 @@ import {
     NtumPaginationComponent,
     NtumEmptyStateComponent,
     NtumSkeletonComponent,
+    NtumTableComponent,
     NtumCheckboxComponent,
     NtumChipComponent,
     NtumFieldValueComponent,
@@ -117,6 +121,14 @@ export class App {
   ];
   protected readonly quantityControl = new FormControl<number | null>(2.5);
   protected readonly galleryPage$ = new BehaviorSubject(1);
+  protected readonly projectColumns: readonly NtumTableColumn[] = [
+    { key: 'name', header: 'Project' },
+    { key: 'tasks', header: 'Tasks', align: 'right' },
+  ];
+  protected readonly projectRows: readonly NtumTableRow[] = [
+    { name: 'Atlas', tasks: 3 },
+    { name: 'Orbit', tasks: 7 },
+  ];
   protected readonly percentControl = new FormControl<number | null>(42.5);
   protected readonly moneyControl = new FormControl<number | null>(125.75);
   protected readonly projectCodeControl = new FormControl('NTUM', { nonNullable: true });
