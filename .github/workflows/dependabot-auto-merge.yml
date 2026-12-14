@@ -31,10 +31,10 @@ jobs:
             echo 'No pull request was associated with this run.'
             exit 0
           fi
-          author=$(gh pr view "$pr" --json author --jq '.author.login')
+          author=$(gh api "repos/$GH_REPO/pulls/$pr" --jq '.user.login')
           base=$(gh pr view "$pr" --json baseRefName --jq '.baseRefName')
           state=$(gh pr view "$pr" --json state --jq '.state')
-          if [[ "$author" != 'dependabot' && "$author" != 'dependabot[bot]' ]] || [[ "$base" != 'main' ]] || [[ "$state" != 'OPEN' ]]; then
+          if [[ "$author" != 'dependabot[bot]' ]] || [[ "$base" != 'main' ]] || [[ "$state" != 'OPEN' ]]; then
             echo 'Not an open Dependabot PR to main.'
             exit 0
           fi
