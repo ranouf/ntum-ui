@@ -172,11 +172,6 @@ export const componentCatalog = [
         inputs: [
           { name: 'label', type: 'string', required: true },
           { name: 'id', type: 'string', required: false },
-          {
-            name: 'type',
-            type: '"text" | "email" | "password" | "search" | "tel" | "url"',
-            required: false,
-          },
           { name: 'placeholder', type: 'string', required: false },
           { name: 'autocomplete', type: 'string | null', required: false },
           { name: 'error', type: 'string | null', required: false },
@@ -457,6 +452,8 @@ export const componentCatalog = [
         inputs: [
           { name: 'label', type: 'string', required: true },
           { name: 'id', type: 'string', required: false },
+          { name: 'locale', type: 'string', required: false },
+          { name: 'placeholder', type: 'string', required: false },
           { name: 'min', type: 'string | null', required: false },
           { name: 'max', type: 'string | null', required: false },
           { name: 'error', type: 'string | null', required: false },
@@ -879,6 +876,8 @@ export const componentCatalog = [
           { name: 'locale', type: 'string', required: false },
           { name: 'min', type: 'string', required: false },
           { name: 'max', type: 'string', required: false },
+          { name: 'rangeStart', type: 'string', required: false },
+          { name: 'rangeEnd', type: 'string', required: false },
         ],
         outputs: [{ name: 'valueChange', type: 'EventEmitter<string>', required: false }],
       },

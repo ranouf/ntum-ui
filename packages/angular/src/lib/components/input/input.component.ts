@@ -40,7 +40,7 @@ let nextInputId = 0;
       <input
         #nativeInput
         [id]="id"
-        [type]="type"
+        type="text"
         [value]="value"
         [placeholder]="placeholder"
         [attr.autocomplete]="autocomplete"
@@ -99,7 +99,6 @@ export class NtumInputComponent implements ControlValueAccessor, Validator {
   @ViewChild('nativeInput') private nativeInput?: ElementRef<HTMLInputElement>;
   @Input({ required: true }) public label!: string;
   @Input() public id = `ntum-input-${++nextInputId}`;
-  @Input() public type: 'text' | 'email' | 'password' | 'search' | 'tel' | 'url' = 'text';
   @Input() public placeholder = '';
   @Input() public autocomplete: string | null = null;
   @Input() public error: string | null = null;
