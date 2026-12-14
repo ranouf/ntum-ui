@@ -85,11 +85,12 @@ jobs:
         env:
           RELEASE_VERSION: ${{ steps.release.outputs.version }}
         run: |
-          for attempt in {1..12}; do
-            if npm view "ntum-ui@$RELEASE_VERSION" version >/dev/null 2>&1; then
+          for attempt in {1..180}; do
+            if npm view "ntum-ui@$RELEASE_VERSION" version --prefer-online >/dev/null 2>&1; then
               exit 0
             fi
-            sleep 5
+            echo "Waiting for npm processing ($attempt/180)"
+            sleep 10
           done
           echo "ntum-ui@$RELEASE_VERSION is not visible on npm" >&2
           exit 1
