@@ -18,3 +18,4 @@ export { NtumFieldValueComponent } from './lib/components/field-value/field-valu
 export { NtumInputComponent } from './lib/components/input/input.component';
 export { NtumTextareaComponent } from './lib/components/textarea/textarea.component';
 export { NtumCheckboxComponent } from './lib/components/checkbox/checkbox.component';
+export { NtumSwitchComponent } from './lib/components/switch/switch.component';

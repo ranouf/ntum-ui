@@ -91,6 +91,13 @@
       "componentExport": "NtumSeparatorComponent",
       "stableExports": []
     },
+    "switch": {
+      "sourceDirectory": "packages/angular/src/lib/components/switch",
+      "entry": "switch.component.ts",
+      "files": ["switch.component.ts", "switch.component.spec.ts"],
+      "componentExport": "NtumSwitchComponent",
+      "stableExports": []
+    },
     "title": {
       "sourceDirectory": "packages/angular/src/lib/components/title",
       "entry": "title.component.ts",

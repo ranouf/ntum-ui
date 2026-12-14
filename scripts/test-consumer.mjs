@@ -224,6 +224,10 @@ try {
   await checkbox.check();
   if (!(await checkbox.isChecked()))
     throw new Error('Packaged checkbox did not respond to native interaction');
+  const controlSwitch = page.getByRole('switch', { name: 'Notifications' });
+  await controlSwitch.check();
+  if (!(await controlSwitch.isChecked()))
+    throw new Error('Packaged switch did not respond to native interaction');
   const occupied = join(facade, 'components', 'button', 'button.component.ts');
   await mkdir(join(facade, 'components', 'button'), { recursive: true });
   await writeFile(occupied, '// Existing consumer content.\n');

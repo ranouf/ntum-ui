@@ -17,6 +17,7 @@ import {
   NtumInputComponent,
   NtumLinkComponent,
   NtumSeparatorComponent,
+  NtumSwitchComponent,
   NtumTextareaComponent,
   NtumTitleComponent,
 } from 'ntum-ui';
@@ -38,6 +39,7 @@ import {
     NtumInputComponent,
     NtumLinkComponent,
     NtumSeparatorComponent,
+    NtumSwitchComponent,
     NtumTextareaComponent,
     NtumTitleComponent,
   ],
@@ -59,6 +61,7 @@ export class App {
     nonNullable: true,
   });
   protected readonly acceptedControl = new FormControl(false, { nonNullable: true });
+  protected readonly notificationsControl = new FormControl(false, { nonNullable: true });
   private readonly document = inject(DOCUMENT);
 
   protected toggleTheme(): void {
