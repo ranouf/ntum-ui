@@ -14,7 +14,7 @@ import {
 import { tmpdir } from 'node:os';
 import { basename, join, resolve, sep } from 'node:path';
 import process from 'node:process';
-import { chromium } from '@playwright/test';
+import { chromium, expect } from '@playwright/test';
 
 const workspaceRoot = resolve(import.meta.dirname, '..');
 const fixtureRoot = join(workspaceRoot, 'tests', 'integration', 'consumer');
@@ -303,10 +303,20 @@ try {
   await consumerDrawer.getByRole('button', { name: 'Close Consumer drawer' }).click();
   await consumerDrawer.waitFor({ state: 'hidden' });
   const projectPages = page.getByRole('navigation', { name: 'Project pages' });
-  if (!(await projectPages.textContent()).includes('Page 1 of 3'))
-    throw new Error('Packaged pagination did not render the initial page');
-  await projectPages.getByRole('button', { name: 'Next page' }).click();
-  await projectPages.getByText('Page 2 of 3').waitFor();
+  await expect(projectPages.getByRole('button', { name: 'Page 1', exact: true })).toHaveAttribute(
+    'aria-current',
+    'page',
+  );
+  await projectPages.getByRole('button', { name: 'Next' }).click();
+  await expect(projectPages.getByRole('button', { name: 'Page 2', exact: true })).toHaveAttribute(
+    'aria-current',
+    'page',
+  );
+  await projectPages.getByLabel('Per page').selectOption('25');
+  await expect(projectPages.getByRole('button', { name: 'Page 1', exact: true })).toHaveAttribute(
+    'aria-current',
+    'page',
+  );
   if (!(await page.getByRole('region', { name: 'No archived projects' }).isVisible()))
     throw new Error('Packaged empty state is not accessible');
   if (!(await page.getByRole('status', { name: 'Loading report' }).isVisible()))

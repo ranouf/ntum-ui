@@ -366,15 +366,17 @@ npx ntum-ui doctor</code></pre>
       </section>
       <section class="component-preview" aria-labelledby="pagination-title">
         <h2 id="pagination-title">Pagination</h2>
-        <p>One-based navigation for a controlled collection of results.</p>
+        <p>Numbered pages, a page-size choice, and a fixed-bar variant for controlled results.</p>
         <ntum-pagination
           label="Gallery pages"
-          [totalItems]="23"
-          [pageSize]="10"
+          [totalItems]="230"
+          [pageSize]="(galleryPageSize$ | async) ?? 10"
+          [pageSizeOptions]="[10, 25, 50]"
           [page]="(galleryPage$ | async) ?? 1"
           (pageChange)="changeGalleryPage($event)"
+          (pageSizeChange)="galleryPageSize$.next($event); changeGalleryPage(1)"
         />
-        <pre><code>&lt;ntum-pagination [totalItems]="23" [pageSize]="10" [page]="page" (pageChange)="page = $event" /&gt;</code></pre>
+        <pre><code>&lt;ntum-pagination [totalItems]="230" [pageSize]="pageSize" [pageSizeOptions]="[10, 25, 50]" [page]="page" (pageChange)="page = $event" (pageSizeChange)="pageSize = $event" /&gt;</code></pre>
       </section>
       <section class="component-preview" aria-labelledby="empty-state-title">
         <h2 id="empty-state-title">Empty state</h2>
