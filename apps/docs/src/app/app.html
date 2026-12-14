@@ -115,7 +115,9 @@ npx ntum-ui init</code></pre>
         [value]="primaryColor"
         (input)="setPrimaryColor($event)"
       />
-      <button type="button" (click)="resetPrimaryColor()">Reset color</button>
+      <ntum-button [variant]="variants.Outline" (click)="resetPrimaryColor()"
+        >Reset color</ntum-button
+      >
       <p>
         <a href="https://github.com/ranouf/ntum-ui/blob/main/docs/THEMING.md">Full theming guide</a>
       </p>
@@ -325,10 +327,10 @@ npx ntum-ui doctor</code></pre>
       <section class="component-preview" aria-labelledby="toolbar-title">
         <h2 id="toolbar-title">Toolbar</h2>
         <p>A named group of actions with arrow-key movement.</p>
-        <ntum-toolbar label="Gallery actions"
-          ><button type="button">Save view</button
-          ><button type="button">Share view</button></ntum-toolbar
-        >
+        <ntum-toolbar label="Gallery actions">
+          <ntum-button>Save view</ntum-button>
+          <ntum-button [variant]="variants.Outline">Share view</ntum-button>
+        </ntum-toolbar>
         <pre><code>&lt;ntum-toolbar label="Actions"&gt;...&lt;/ntum-toolbar&gt;</code></pre>
       </section>
       <section class="component-preview" aria-labelledby="calendar-title">
@@ -431,7 +433,7 @@ npx ntum-ui doctor</code></pre>
       <section class="component-preview" aria-labelledby="dialog-title">
         <h2 id="dialog-title">Dialog</h2>
         <p>A native modal with focus management and a named close action.</p>
-        <button type="button" (click)="dialogOpen$.next(true)">Open gallery dialog</button>
+        <ntum-button (click)="dialogOpen$.next(true)">Open gallery dialog</ntum-button>
         <ntum-dialog
           title="Gallery dialog"
           [open]="(dialogOpen$ | async) ?? false"
@@ -444,7 +446,7 @@ npx ntum-ui doctor</code></pre>
       <section class="component-preview" aria-labelledby="confirmation-dialog-title">
         <h2 id="confirmation-dialog-title">Confirmation dialog</h2>
         <p>A named question with a safe cancel action and explicit confirmation.</p>
-        <button type="button" (click)="confirmationOpen$.next(true)">Open confirmation</button>
+        <ntum-button (click)="confirmationOpen$.next(true)">Open confirmation</ntum-button>
         <ntum-confirmation-dialog
           title="Delete project?"
           message="This action cannot be undone."
@@ -461,7 +463,7 @@ npx ntum-ui doctor</code></pre>
       <section class="component-preview" aria-labelledby="drawer-title">
         <h2 id="drawer-title">Drawer</h2>
         <p>A native modal side panel with a named close action.</p>
-        <button type="button" (click)="drawerOpen$.next(true)">Open gallery drawer</button>
+        <ntum-button (click)="drawerOpen$.next(true)">Open gallery drawer</ntum-button>
         <ntum-drawer
           title="Gallery drawer"
           [open]="(drawerOpen$ | async) ?? false"
@@ -827,8 +829,12 @@ npx ntum-ui doctor</code></pre>
         </p>
       }
       <div class="api-actions">
-        <button type="button" (click)="copySelectedExample()">Copy example</button>
-        <button type="button" (click)="copyCliCommand()">Copy CLI command</button>
+        <ntum-button [variant]="variants.Outline" (click)="copySelectedExample()"
+          >Copy example</ntum-button
+        >
+        <ntum-button [variant]="variants.Outline" (click)="copyCliCommand()"
+          >Copy CLI command</ntum-button
+        >
       </div>
       <p class="copy-status" role="status">{{ copyStatus$ | async }}</p>
       <p><a [href]="'#' + component.slug + '-title'">View live example</a></p>
