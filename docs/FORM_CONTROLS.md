@@ -226,3 +226,17 @@ Use `npx ntum-ui add percent-input` to customize the source locally and `npx ntu
 ```
 
 Use `npx ntum-ui add money-input` to customize the source locally and `npx ntum-ui remove money-input` to restore the packaged implementation.
+
+## Autocomplete
+
+`NtumAutocompleteComponent` (`ntum-autocomplete`, CLI name `autocomplete`) is a free-text combobox for `FormControl<string>`. Pass a list of **unique** strings with `options`. As the user types, the list filters without changing the typed value to a hidden identifier. Arrow keys move through suggestions, Enter chooses the active suggestion, and Escape closes the list. A pointer can choose an option without moving focus away from the input. The component also supports `required`, `disabled`, `placeholder` and linked `error` text.
+
+```html
+<ntum-autocomplete
+  label="Framework"
+  [options]="frameworkOptions"
+  [formControl]="frameworkControl"
+/>
+```
+
+Use `npx ntum-ui add autocomplete` to customize the source locally and `npx ntum-ui remove autocomplete` to restore the packaged implementation.

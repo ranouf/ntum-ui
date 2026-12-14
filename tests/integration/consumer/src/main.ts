@@ -3,6 +3,7 @@ import { bootstrapApplication } from '@angular/platform-browser';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import {
   NtumAvatarComponent,
+  NtumAutocompleteComponent,
   NtumBadgeComponent,
   NtumButtonComponent,
   NtumCheckboxComponent,
@@ -29,6 +30,7 @@ import type { NtumRadioOption, NtumSelectOption } from '@ntum-ui';
   imports: [
     ReactiveFormsModule,
     NtumAvatarComponent,
+    NtumAutocompleteComponent,
     NtumBadgeComponent,
     NtumButtonComponent,
     NtumCheckboxComponent,
@@ -93,6 +95,7 @@ import type { NtumRadioOption, NtumSelectOption } from '@ntum-ui';
     <ntum-password-input label="Password" [formControl]="password" [minLength]="8" />
     <ntum-phone-input label="Contact phone" [formControl]="contactPhone" />
     <ntum-search-input label="Search projects" [formControl]="searchQuery" />
+    <ntum-autocomplete label="Framework" [formControl]="framework" [options]="frameworkOptions" />
   `,
 })
 class App {
@@ -118,6 +121,8 @@ class App {
   protected readonly password = new FormControl('secret123', { nonNullable: true });
   protected readonly contactPhone = new FormControl('+14165550123', { nonNullable: true });
   protected readonly searchQuery = new FormControl('Angular', { nonNullable: true });
+  protected readonly framework = new FormControl('Angular', { nonNullable: true });
+  protected readonly frameworkOptions = ['Angular', 'React', 'Vue'];
 }
 
 bootstrapApplication(App);
