@@ -245,6 +245,15 @@ try {
   const consumerTabs = page.getByRole('tablist', { name: 'Consumer sections' });
   await consumerTabs.getByRole('tab', { name: 'Activity' }).click();
   await page.getByRole('tabpanel', { name: 'Activity' }).getByText('Consumer activity').waitFor();
+  const consumerAccordion = page.locator('ntum-accordion');
+  await consumerAccordion.locator('summary').filter({ hasText: 'Summary' }).click();
+  await consumerAccordion.getByText('Consumer summary').waitFor();
+  const consumerBreadcrumb = page.getByRole('navigation', { name: 'Breadcrumb' });
+  if (
+    (await consumerBreadcrumb.getByRole('link', { name: 'Projects' }).getAttribute('href')) !==
+    '/projects'
+  )
+    throw new Error('Packaged breadcrumb did not preserve native ancestor links');
   const input = page.getByRole('textbox', { name: 'Name', exact: true });
   if ((await input.inputValue()) !== 'Ada')
     throw new Error('Packaged input did not receive the typed form value');

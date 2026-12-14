@@ -189,6 +189,23 @@
       />
       <pre><code>&lt;ntum-tabs label="Project sections" [tabs]="tabs" [(activeId)]="activeId" /&gt;</code></pre>
     </section>
+    <section class="component-preview" aria-labelledby="accordion-title">
+      <h2 id="accordion-title">Accordion</h2>
+      <p>Native expandable sections with optional rich content.</p>
+      <ntum-accordion
+        label="Project details"
+        [items]="accordionItems"
+        [expandedIds]="(expandedAccordionIds$ | async) ?? []"
+        (expandedIdsChange)="changeExpandedAccordionIds($event)"
+      />
+      <pre><code>&lt;ntum-accordion [items]="items" [(expandedIds)]="expandedIds" /&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="breadcrumb-title">
+      <h2 id="breadcrumb-title">Breadcrumb</h2>
+      <p>Native ancestor links and a current-page marker.</p>
+      <ntum-breadcrumb [items]="breadcrumbItems" />
+      <pre><code>&lt;ntum-breadcrumb [items]="breadcrumbItems" /&gt;</code></pre>
+    </section>
     <section class="component-preview" aria-labelledby="input-title">
       <h2 id="input-title">Input</h2>
       <p>A required text field connected to a typed reactive form.</p>

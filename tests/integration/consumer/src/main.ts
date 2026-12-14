@@ -11,6 +11,8 @@ import {
   NtumFilterBarComponent,
   NtumActiveFiltersComponent,
   NtumTabsComponent,
+  NtumAccordionComponent,
+  NtumBreadcrumbComponent,
   NtumAutocompleteComponent,
   NtumDatePickerComponent,
   NtumDateRangePickerComponent,
@@ -41,6 +43,7 @@ import type { NtumTableColumn, NtumTableRow } from '@ntum-ui';
 import type { NtumDataGridColumn, NtumDataGridRow } from '@ntum-ui';
 import type { NtumActiveFilter } from '@ntum-ui';
 import type { NtumTab } from '@ntum-ui';
+import type { NtumAccordionItem, NtumBreadcrumbItem } from '@ntum-ui';
 
 @Component({
   selector: 'app-root',
@@ -55,6 +58,8 @@ import type { NtumTab } from '@ntum-ui';
     NtumFilterBarComponent,
     NtumActiveFiltersComponent,
     NtumTabsComponent,
+    NtumAccordionComponent,
+    NtumBreadcrumbComponent,
     NtumAutocompleteComponent,
     NtumDatePickerComponent,
     NtumDateRangePickerComponent,
@@ -115,6 +120,13 @@ import type { NtumTab } from '@ntum-ui';
       [activeId]="activeTabId"
       (activeIdChange)="activeTabId = $event"
     />
+    <ntum-accordion
+      label="Consumer details"
+      [items]="accordionItems"
+      [expandedIds]="expandedAccordionIds"
+      (expandedIdsChange)="expandedAccordionIds = $event"
+    />
+    <ntum-breadcrumb [items]="breadcrumbItems" />
     <ntum-input label="Name" [formControl]="name" [required]="true" />
     <ntum-textarea label="Notes" [formControl]="notes" />
     <ntum-checkbox label="Accept terms" [formControl]="accepted" [required]="true" />
@@ -187,6 +199,16 @@ class App {
     { id: 'activity', label: 'Activity', content: 'Consumer activity' },
   ];
   protected activeTabId = 'overview';
+  protected readonly accordionItems: readonly NtumAccordionItem[] = [
+    { id: 'summary', title: 'Summary', content: 'Consumer summary' },
+    { id: 'details', title: 'Details', content: 'Consumer details content' },
+  ];
+  protected expandedAccordionIds: readonly string[] = [];
+  protected readonly breadcrumbItems: readonly NtumBreadcrumbItem[] = [
+    { label: 'Home', href: '/' },
+    { label: 'Projects', href: '/projects' },
+    { label: 'Atlas' },
+  ];
   protected removeFilter(key: string): void {
     this.activeFilters = this.activeFilters.filter((filter) => filter.key !== key);
   }

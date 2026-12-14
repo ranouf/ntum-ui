@@ -61,6 +61,15 @@ test('documents working button variants', async ({ page }, testInfo) => {
     'true',
   );
   await expect(page.getByRole('tabpanel', { name: 'Activity' })).toContainText('Recent activity');
+  const accordion = page.locator('ntum-accordion');
+  await accordion.locator('summary').filter({ hasText: 'Summary' }).click();
+  await expect(accordion.locator('details').first()).toHaveAttribute('open', '');
+  const breadcrumb = page.getByRole('navigation', { name: 'Breadcrumb' });
+  await expect(breadcrumb.getByRole('link', { name: 'Projects' })).toHaveAttribute(
+    'href',
+    '#table-title',
+  );
+  await expect(breadcrumb.getByText('Atlas')).toHaveAttribute('aria-current', 'page');
   const name = page.getByRole('textbox', { name: /Your name/ });
   await name.fill('Grace');
   await expect(page.getByText('Value: Grace')).toBeVisible();
