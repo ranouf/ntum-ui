@@ -206,6 +206,41 @@
       <ntum-breadcrumb [items]="breadcrumbItems" />
       <pre><code>&lt;ntum-breadcrumb [items]="breadcrumbItems" /&gt;</code></pre>
     </section>
+    <section class="component-preview" aria-labelledby="stepper-title">
+      <h2 id="stepper-title">Stepper</h2>
+      <p>Ordered progress with a current step and links back to completed steps.</p>
+      <ntum-stepper
+        label="Project progress"
+        [steps]="projectSteps"
+        [currentId]="(currentStep$ | async) ?? 'review'"
+        (currentIdChange)="changeCurrentStep($event)"
+      />
+      <pre><code>&lt;ntum-stepper [steps]="steps" [(currentId)]="currentId" /&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="menu-title">
+      <h2 id="menu-title">Menu</h2>
+      <p>A keyboard-accessible action menu that closes on Escape.</p>
+      <ntum-menu
+        label="Project actions"
+        [items]="projectMenuItems"
+        (selected)="chooseMenuAction($event)"
+      />
+      @if (lastMenuAction$ | async; as action) {
+        <p>Last action: {{ action }}</p>
+      }
+      <pre><code>&lt;ntum-menu label="Project actions" [items]="actions" (selected)="handleAction($event)" /&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="dropdown-title">
+      <h2 id="dropdown-title">Dropdown</h2>
+      <p>A button-triggered single-choice listbox.</p>
+      <ntum-dropdown
+        label="Choose region"
+        [options]="regionChoices"
+        [value]="(regionChoice$ | async) ?? 'north'"
+        (valueChange)="chooseRegion($event)"
+      />
+      <pre><code>&lt;ntum-dropdown label="Choose region" [options]="regions" [(value)]="region" /&gt;</code></pre>
+    </section>
     <section class="component-preview" aria-labelledby="input-title">
       <h2 id="input-title">Input</h2>
       <p>A required text field connected to a typed reactive form.</p>

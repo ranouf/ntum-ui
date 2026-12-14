@@ -254,6 +254,21 @@ try {
     '/projects'
   )
     throw new Error('Packaged breadcrumb did not preserve native ancestor links');
+  const consumerStepper = page.getByRole('navigation', { name: 'Consumer progress' });
+  await consumerStepper.getByRole('button', { name: 'Go to Details' }).click();
+  await consumerStepper.locator('[aria-current="step"]').getByText('Details').waitFor();
+  await page.getByRole('button', { name: 'Consumer actions' }).click();
+  await page
+    .getByRole('menu', { name: 'Consumer actions' })
+    .getByRole('menuitem', { name: 'Edit project' })
+    .click();
+  await page.getByText('Last menu action: edit').waitFor();
+  await page.getByRole('button', { name: 'Consumer region choice' }).click();
+  await page
+    .getByRole('listbox', { name: 'Consumer region choice' })
+    .getByRole('option', { name: 'South' })
+    .click();
+  await page.getByRole('button', { name: 'Consumer region choice' }).getByText('South').waitFor();
   const input = page.getByRole('textbox', { name: 'Name', exact: true });
   if ((await input.inputValue()) !== 'Ada')
     throw new Error('Packaged input did not receive the typed form value');

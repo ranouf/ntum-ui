@@ -13,6 +13,9 @@ import {
   NtumTabsComponent,
   NtumAccordionComponent,
   NtumBreadcrumbComponent,
+  NtumStepperComponent,
+  NtumMenuComponent,
+  NtumDropdownComponent,
   NtumAutocompleteComponent,
   NtumDatePickerComponent,
   NtumDateRangePickerComponent,
@@ -44,6 +47,8 @@ import type { NtumDataGridColumn, NtumDataGridRow } from '@ntum-ui';
 import type { NtumActiveFilter } from '@ntum-ui';
 import type { NtumTab } from '@ntum-ui';
 import type { NtumAccordionItem, NtumBreadcrumbItem } from '@ntum-ui';
+import type { NtumStep } from '@ntum-ui';
+import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
 
 @Component({
   selector: 'app-root',
@@ -60,6 +65,9 @@ import type { NtumAccordionItem, NtumBreadcrumbItem } from '@ntum-ui';
     NtumTabsComponent,
     NtumAccordionComponent,
     NtumBreadcrumbComponent,
+    NtumStepperComponent,
+    NtumMenuComponent,
+    NtumDropdownComponent,
     NtumAutocompleteComponent,
     NtumDatePickerComponent,
     NtumDateRangePickerComponent,
@@ -127,6 +135,19 @@ import type { NtumAccordionItem, NtumBreadcrumbItem } from '@ntum-ui';
       (expandedIdsChange)="expandedAccordionIds = $event"
     />
     <ntum-breadcrumb [items]="breadcrumbItems" />
+    <ntum-stepper
+      label="Consumer progress"
+      [steps]="steps"
+      [currentId]="currentStepId"
+      (currentIdChange)="currentStepId = $event"
+    />
+    <ntum-menu label="Consumer actions" [items]="menuItems" (selected)="lastMenuAction = $event" />
+    <p>Last menu action: {{ lastMenuAction }}</p>
+    <ntum-dropdown
+      label="Consumer region choice"
+      [options]="dropdownOptions"
+      [(value)]="dropdownValue"
+    />
     <ntum-input label="Name" [formControl]="name" [required]="true" />
     <ntum-textarea label="Notes" [formControl]="notes" />
     <ntum-checkbox label="Accept terms" [formControl]="accepted" [required]="true" />
@@ -209,6 +230,22 @@ class App {
     { label: 'Projects', href: '/projects' },
     { label: 'Atlas' },
   ];
+  protected readonly steps: readonly NtumStep[] = [
+    { id: 'details', label: 'Details' },
+    { id: 'review', label: 'Review' },
+    { id: 'publish', label: 'Publish' },
+  ];
+  protected currentStepId = 'review';
+  protected readonly menuItems: readonly NtumMenuItem[] = [
+    { id: 'edit', label: 'Edit project' },
+    { id: 'share', label: 'Share project' },
+  ];
+  protected lastMenuAction = '';
+  protected readonly dropdownOptions: readonly NtumDropdownOption[] = [
+    { value: 'north', label: 'North' },
+    { value: 'south', label: 'South' },
+  ];
+  protected dropdownValue = 'north';
   protected removeFilter(key: string): void {
     this.activeFilters = this.activeFilters.filter((filter) => filter.key !== key);
   }

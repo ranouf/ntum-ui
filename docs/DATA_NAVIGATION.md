@@ -119,6 +119,36 @@ The `NtumAccordionItem` type remains available through `@ntum-ui` after a local 
 
 The `NtumBreadcrumbItem` type remains available through `@ntum-ui` after a local override. Use `npx ntum-ui add breadcrumb` to customize the source and `npx ntum-ui remove breadcrumb` to restore the package version.
 
+## Stepper
+
+`NtumStepperComponent` (`ntum-stepper`, CLI name `stepper`) displays an ordered list of `NtumStep` items, each with a unique `id` and visible `label`. Set `currentId` to the current step. It is marked with `aria-current="step"`; completed steps offer native buttons that emit `currentIdChange` when selected. Upcoming steps are noninteractive. Set `allowPrevious` to `false` to disable backward navigation. The component supports two-way binding with `[(currentId)]`.
+
+```html
+<ntum-stepper label="Checkout progress" [steps]="steps" [(currentId)]="currentId" />
+```
+
+The `NtumStep` type remains available through `@ntum-ui` after a local override. Use `npx ntum-ui add stepper` to customize the source and `npx ntum-ui remove stepper` to restore the package version.
+
+## Menu
+
+`NtumMenuComponent` (`ntum-menu`, CLI name `menu`) opens a named action menu from a native button. Supply `label` and `items: readonly NtumMenuItem[]`, with unique `id` values. A selected action emits its ID through `selected`. Disabled actions cannot be chosen. Arrow keys, Home and End move focus among enabled items; Escape closes the menu and returns focus to the trigger. Selection and outside pointer interaction also close it.
+
+```html
+<ntum-menu label="Project actions" [items]="actions" (selected)="handleAction($event)" />
+```
+
+The `NtumMenuItem` type remains available through `@ntum-ui` after a local override. Use `npx ntum-ui add menu` to customize the source and `npx ntum-ui remove menu` to restore the package version.
+
+## Dropdown
+
+`NtumDropdownComponent` (`ntum-dropdown`, CLI name `dropdown`) opens a single-choice listbox from a named button. Supply `label` and `options: readonly NtumDropdownOption[]`, with unique `value` strings. Set `value` and update it from `valueChange`, or use `[(value)]`. The trigger displays the selected option label, or `placeholder` when nothing is selected. Arrow keys, Home and End move focus among enabled options; Escape closes the listbox and returns focus to the trigger. Selection and outside pointer interaction also close it. For a form field with validation, use `NtumSelectComponent`.
+
+```html
+<ntum-dropdown label="Choose region" [options]="regions" [(value)]="region" />
+```
+
+The `NtumDropdownOption` type remains available through `@ntum-ui` after a local override. Use `npx ntum-ui add dropdown` to customize the source and `npx ntum-ui remove dropdown` to restore the package version.
+
 ## Pagination
 
 `NtumPaginationComponent` (`ntum-pagination`, CLI name `pagination`) provides native Previous and Next buttons inside a named navigation region. Pages are one-based. Set `totalItems`, `pageSize`, and the current `page`; update `page` when `pageChange` emits. The component clamps the displayed page to the available range. An empty collection displays page 1 of 1 with both buttons disabled. Use `disabled` to prevent navigation.
