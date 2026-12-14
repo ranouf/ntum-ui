@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import process from 'node:process';
 import { add, diff, doctor, init, remove, status, sync } from './commands.mjs';
 import { selectProject } from './workspace.mjs';
+import { update } from './update.mjs';
 
 const packageRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
 const manifest = JSON.parse(await readFile(join(packageRoot, 'registry', 'manifest.json'), 'utf8'));
@@ -15,7 +16,7 @@ try {
     process.stdout.write(Object.keys(manifest.components).sort().join('\n') + '\n');
   } else if (command === 'help' || command === '--help' || command === '-h') {
     process.stdout.write(
-      'NtumUI CLI\n\nCommands: init, list, add <name>, remove <name>, status, diff <name>, sync, doctor\nOptions: --project <application>\n',
+      'NtumUI CLI\n\nCommands: init, list, add <name>, remove <name>, status, diff <name>, sync, doctor, update\nOptions: --project <application>\n',
     );
   } else {
     const projectIndex = arguments_.indexOf('--project');
@@ -38,6 +39,8 @@ try {
       result = await doctor(project, manifest);
     else if (command === 'diff' && operands.length === 1)
       result = await diff(project, manifest, packageRoot, operands[0]);
+    else if (command === 'update' && operands.length <= 1)
+      result = await update(project, packageRoot, operands[0]);
     else throw new Error(`Unknown or incomplete NtumUI command: ${command}`);
     process.stdout.write(result + '\n');
   }

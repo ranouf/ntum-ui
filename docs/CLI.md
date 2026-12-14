@@ -21,9 +21,10 @@ Other commands:
 | `diff button` | Shows line changes between the packaged template and local source.                          |
 | `sync`        | Regenerates the facade for the installed package version without changing local components. |
 | `doctor`      | Checks the alias, facade, package version, and local component entries.                     |
+| `update`      | Installs `ntum-ui@latest`, then synchronizes the facade without editing local components.   |
 
 The CLI refuses to overwrite an existing local component file. `add` requires the facade version to match the installed package; use `sync` after updating `ntum-ui`. `sync` will stop if a local override is absent from the new package registry.
 
 The facade replaces public exports used by application source. It does not replace a component already compiled inside the npm package or alter that component's internal dependencies.
 
-The CLI commands expect the package and an Angular build configuration to be installed already. The `ng add` schematic installs the package first. Automatic Tailwind setup and the package update command remain in progress.
+The CLI commands expect the package and an Angular build configuration to be installed already. The `ng add` schematic installs the package first. To test an archive, pass its `.tgz` path to `npx ntum-ui update <archive>`. Automatic Tailwind setup remains in progress.
