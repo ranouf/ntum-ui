@@ -20,7 +20,6 @@ const requiredFiles = [
   'schematics/ng-add/index.cjs',
   'schematics/ng-add/schema.json',
   'registry/manifest.json',
-  'registry/components/button/button.component.ts',
   'README.md',
   'LICENSE',
 ];
@@ -46,6 +45,15 @@ for (const dependency of ['@angular/core', '@angular/common', '@angular/forms', 
 for (const file of requiredFiles) {
   if (!(await stat(join(packageRoot, file))).isFile()) {
     throw new Error(`${file} is missing from the package`);
+  }
+}
+const registry = JSON.parse(await readFile(join(packageRoot, 'registry', 'manifest.json'), 'utf8'));
+if (registry.version !== manifest.version) throw new Error('Registry version differs from package');
+for (const [name, component] of Object.entries(registry.components)) {
+  for (const file of component.files) {
+    if (!(await stat(join(packageRoot, 'registry', 'components', name, file))).isFile()) {
+      throw new Error(`Missing ${name} template: ${file}`);
+    }
   }
 }
 process.stdout.write('NtumUI package contents verified.\n');

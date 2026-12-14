@@ -2,10 +2,30 @@ import { expect, test } from '@playwright/test';
 
 test('documents working button variants', async ({ page }, testInfo) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { name: 'Button' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Button', exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Primary' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Secondary' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Outline' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Icon button' })).toBeVisible();
+  await page.getByRole('button', { name: 'Add one' }).click();
+  await expect(page.getByText('Count: 1')).toBeVisible();
+  await expect(page.locator('ntum-badge').filter({ hasText: 'Success' })).toBeVisible();
+  await expect(
+    page.locator('ntum-card').getByRole('heading', { name: 'Project summary' }),
+  ).toBeVisible();
+  await expect(page.getByRole('group', { name: 'Document actions' })).toBeVisible();
+  await page.getByRole('button', { name: 'Remove Priority' }).click();
+  await expect(page.getByRole('button', { name: 'Restore chip' })).toBeVisible();
+  await page.getByRole('button', { name: 'Restore chip' }).click();
+  await expect(page.getByRole('button', { name: 'Remove Priority' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Jump to Button' })).toHaveAttribute(
+    'href',
+    '#button-title',
+  );
+  await expect(page.getByRole('img', { name: 'Ada Lovelace' })).toBeVisible();
+  await expect(page.getByRole('img', { name: 'Featured' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Section title', level: 3 })).toBeVisible();
+  await expect(page.locator('ntum-field-value dd')).toHaveText('42');
   await expect(page.locator('.theme-swatch')).toHaveCSS('background-color', 'rgb(15, 118, 110)');
   await expect(page.locator('.theme-swatch')).toHaveCSS('color', 'rgb(255, 255, 255)');
   await expect(page.locator('.theme-swatch')).toHaveCSS(
@@ -21,16 +41,13 @@ test('documents working button variants', async ({ page }, testInfo) => {
   await page.getByRole('button', { name: 'Dark mode' }).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await expect(page.locator('html')).toHaveCSS('background-color', 'rgb(15, 23, 42)');
-  await expect(page.locator('.theme-swatch')).toHaveCSS('background-color', 'rgb(15, 118, 110)');
-  await expect(page.locator('.theme-swatch')).toHaveCSS('color', 'rgb(255, 255, 255)');
+  await expect(page.locator('.theme-swatch')).toHaveCSS('background-color', 'rgb(94, 234, 212)');
+  await expect(page.locator('.theme-swatch')).toHaveCSS('color', 'rgb(15, 23, 42)');
   await expect(page.locator('.theme-swatch')).toHaveCSS(
     '-webkit-text-fill-color',
-    'rgb(255, 255, 255)',
+    'rgb(15, 23, 42)',
   );
-  await expect(page.getByRole('button', { name: 'Primary' })).toHaveCSS(
-    'color',
-    'rgb(255, 255, 255)',
-  );
+  await expect(page.getByRole('button', { name: 'Primary' })).toHaveCSS('color', 'rgb(15, 23, 42)');
   await page.evaluate(
     () =>
       new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),

@@ -18,7 +18,7 @@
   </section>
   <section class="component-preview" aria-labelledby="button-title">
     <h2 id="button-title">Button</h2>
-    <p>The first working component in the NtumUI catalog.</p>
+    <p>Native actions with semantic colors, sizes, disabled and loading states.</p>
     <div class="actions">
       <ntum-button>Primary</ntum-button>
       <ntum-button [variant]="variants.Secondary">Secondary</ntum-button>
@@ -26,4 +26,96 @@
     </div>
     <pre><code>&lt;ntum-button&gt;Save&lt;/ntum-button&gt;</code></pre>
   </section>
+  <div class="component-grid">
+    <section class="component-preview" aria-labelledby="icon-button-title">
+      <h2 id="icon-button-title">Icon button</h2>
+      <p>A compact action with a required accessible name.</p>
+      <div class="actions">
+        <ntum-icon-button label="Add one" (click)="increment()">+</ntum-icon-button>
+        <span aria-live="polite">Count: {{ count$ | async }}</span>
+      </div>
+      <pre><code>&lt;ntum-icon-button label="Add one"&gt;+&lt;/ntum-icon-button&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="badge-title">
+      <h2 id="badge-title">Badge</h2>
+      <p>Concise labels that use semantic theme tokens.</p>
+      <div class="actions">
+        <ntum-badge>Neutral</ntum-badge>
+        <ntum-badge variant="success">Success</ntum-badge>
+        <ntum-badge variant="warning">Warning</ntum-badge>
+        <ntum-badge variant="danger">Danger</ntum-badge>
+      </div>
+      <pre><code>&lt;ntum-badge variant="success"&gt;Ready&lt;/ntum-badge&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="card-title">
+      <h2 id="card-title">Card</h2>
+      <p>A themed surface that accepts semantic content.</p>
+      <ntum-card variant="raised">
+        <h3>Project summary</h3>
+        <p>Place a heading and related content inside a card.</p>
+      </ntum-card>
+      <pre><code>&lt;ntum-card variant="raised"&gt;...&lt;/ntum-card&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="button-group-title">
+      <h2 id="button-group-title">Button group</h2>
+      <p>Related native actions with a shared accessible name.</p>
+      <ntum-button-group label="Document actions">
+        <ntum-button>Save</ntum-button>
+        <ntum-button [variant]="variants.Outline">Share</ntum-button>
+      </ntum-button-group>
+      <pre><code>&lt;ntum-button-group label="Document actions"&gt;...&lt;/ntum-button-group&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="link-title">
+      <h2 id="link-title">Link</h2>
+      <p>Native navigation with a visible keyboard focus ring.</p>
+      <ntum-link href="#button-title">Jump to Button</ntum-link>
+      <pre><code>&lt;ntum-link href="/guide"&gt;Read the guide&lt;/ntum-link&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="chip-title">
+      <h2 id="chip-title">Chip</h2>
+      <p>A removable label with a named button.</p>
+      <div class="actions">
+        @if (chipVisible$ | async) {
+          <ntum-chip label="Priority" [removable]="true" (removed)="removeChip()" />
+        } @else {
+          <ntum-button [variant]="variants.Outline" (click)="restoreChip()"
+            >Restore chip</ntum-button
+          >
+        }
+      </div>
+      <pre><code>&lt;ntum-chip label="Priority" [removable]="true" (removed)="onRemove()" /&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="avatar-title">
+      <h2 id="avatar-title">Avatar</h2>
+      <p>A named image or initials fallback.</p>
+      <ntum-avatar name="Ada Lovelace" />
+      <pre><code>&lt;ntum-avatar name="Ada Lovelace" /&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="icon-title">
+      <h2 id="icon-title">Icon</h2>
+      <p>Decorative by default; meaningful glyphs need a label.</p>
+      <ntum-icon [decorative]="false" label="Featured">★</ntum-icon>
+      <pre><code>&lt;ntum-icon [decorative]="false" label="Featured"&gt;★&lt;/ntum-icon&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="separator-title">
+      <h2 id="separator-title">Separator</h2>
+      <p>A semantic boundary that follows the theme border color.</p>
+      <p>Before</p>
+      <ntum-separator />
+      <p>After</p>
+      <pre><code>&lt;ntum-separator /&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="title-title">
+      <h2 id="title-title">Title</h2>
+      <p>Choose a real heading level for the document outline.</p>
+      <ntum-title text="Section title" [level]="3" />
+      <pre><code>&lt;ntum-title text="Section title" [level]="3" /&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="field-value-title">
+      <h2 id="field-value-title">Field value</h2>
+      <p>A read-only label and value pair.</p>
+      <ntum-field-value label="Open tasks" [value]="42" />
+      <pre><code>&lt;ntum-field-value label="Open tasks" [value]="42" /&gt;</code></pre>
+    </section>
+  </div>
 </main>

@@ -72,7 +72,11 @@ try {
     temporaryRoot,
   );
   const componentList = await run(['exec', '--', 'ntum-ui', 'list'], temporaryRoot);
-  if (componentList.trim() !== 'button') {
+  const packedRegistry = JSON.parse(
+    await readFile(join(packageRoot, 'registry', 'manifest.json'), 'utf8'),
+  );
+  const expectedComponents = Object.keys(packedRegistry.components).sort().join('\n');
+  if (componentList.trim() !== expectedComponents) {
     throw new Error(`The installed CLI did not read its packaged registry: ${componentList}`);
   }
 
@@ -194,6 +198,15 @@ try {
       `The packed component did not use the local theme and Tailwind: ${JSON.stringify(appearance)}`,
     );
   }
+  const badge = page.locator('ntum-badge span.ntum-badge');
+  await badge.waitFor();
+  const officialBadgeColor = await badge.evaluate(
+    (element) => element.ownerDocument.defaultView.getComputedStyle(element).backgroundColor,
+  );
+  if (officialBadgeColor !== 'rgb(21, 128, 61)')
+    throw new Error(`Packaged badge theme failed: ${officialBadgeColor}`);
+  if (!(await page.getByRole('img', { name: 'Ada Lovelace' }).isVisible()))
+    throw new Error('Packaged avatar is not accessible');
   const occupied = join(facade, 'components', 'button', 'button.component.ts');
   await mkdir(join(facade, 'components', 'button'), { recursive: true });
   await writeFile(occupied, '// Existing consumer content.\n');
@@ -230,6 +243,22 @@ try {
   );
   if (!changes.includes('+      background: #dc2626;'))
     throw new Error('Diff did not report the local modification');
+  await run(['exec', '--', 'ntum-ui', 'add', 'badge', '--project', 'consumer'], temporaryRoot);
+  const localBadge = join(facade, 'components', 'badge', 'badge.component.ts');
+  await writeFile(
+    localBadge,
+    (await readFile(localBadge, 'utf8')).replace(
+      'background: var(--ntum-success);',
+      'background: #f97316;',
+    ),
+  );
+  if (
+    !(await readFile(join(facade, 'index.ts'), 'utf8')).includes(
+      './components/badge/badge.component',
+    )
+  ) {
+    throw new Error('The facade did not switch the badge independently');
+  }
   const nextPackageRoot = join(temporaryRoot, 'next-package');
   await cp(packageRoot, nextPackageRoot, { recursive: true });
   const nextPackagePath = join(nextPackageRoot, 'package.json');
@@ -256,6 +285,8 @@ try {
   if (!(await readFile(localButton, 'utf8')).includes('#dc2626')) {
     throw new Error('Update changed a local override');
   }
+  if (!(await readFile(localBadge, 'utf8')).includes('#f97316'))
+    throw new Error('Update changed the badge override');
   await run(['exec', '--', 'ntum-ui', 'doctor', '--project', 'consumer'], temporaryRoot);
   await run(['run', 'build'], temporaryRoot);
   await page.reload();
@@ -264,17 +295,45 @@ try {
   );
   if (localColor !== 'rgb(220, 38, 38)')
     throw new Error(`Local override did not render: ${localColor}`);
+  const localBadgeColor = await badge.evaluate(
+    (element) => element.ownerDocument.defaultView.getComputedStyle(element).backgroundColor,
+  );
+  if (localBadgeColor !== 'rgb(249, 115, 22)')
+    throw new Error(`Local badge override did not render: ${localBadgeColor}`);
 
+  await run(['exec', '--', 'ntum-ui', 'remove', 'badge', '--project', 'consumer'], temporaryRoot);
   await run(['exec', '--', 'ntum-ui', 'remove', 'button', '--project', 'consumer'], temporaryRoot);
   const backups = await readdir(join(facade, 'backups'));
   if (
-    backups.length !== 1 ||
-    !(await readFile(join(facade, 'backups', backups[0], 'button.component.ts'), 'utf8')).includes(
-      '#dc2626',
-    )
+    backups.length !== 2 ||
+    !(
+      await readFile(
+        join(
+          facade,
+          'backups',
+          backups.find((name) => name.startsWith('button-')),
+          'button.component.ts',
+        ),
+        'utf8',
+      )
+    ).includes('#dc2626')
   ) {
     throw new Error('Remove did not preserve the modified local component');
   }
+  if (
+    !(
+      await readFile(
+        join(
+          facade,
+          'backups',
+          backups.find((name) => name.startsWith('badge-')),
+          'badge.component.ts',
+        ),
+        'utf8',
+      )
+    ).includes('#f97316')
+  )
+    throw new Error('Remove did not preserve the badge override');
   await run(['run', 'build'], temporaryRoot);
   await page.reload();
   const restoredColor = await button.evaluate(
@@ -282,6 +341,11 @@ try {
   );
   if (restoredColor !== 'rgb(124, 58, 237)')
     throw new Error(`Official component was not restored: ${restoredColor}`);
+  const restoredBadgeColor = await badge.evaluate(
+    (element) => element.ownerDocument.defaultView.getComputedStyle(element).backgroundColor,
+  );
+  if (restoredBadgeColor !== 'rgb(21, 128, 61)')
+    throw new Error(`Official badge was not restored: ${restoredBadgeColor}`);
 
   const directRoot = join(temporaryRoot, 'direct-init');
   await makeBareConsumer(directRoot);
@@ -291,6 +355,13 @@ try {
   const directPackage = JSON.parse(await readFile(join(directRoot, 'package.json'), 'utf8'));
   if (!directPackage.devDependencies?.['@tailwindcss/postcss']) {
     throw new Error('Direct init did not install Tailwind 4');
+  }
+  for (const name of Object.keys(packedRegistry.components)) {
+    await run(['exec', '--', 'ntum-ui', 'add', name], directRoot);
+  }
+  const localStatus = await run(['exec', '--', 'ntum-ui', 'status'], directRoot);
+  if (localStatus.trim().split('\n').length !== Object.keys(packedRegistry.components).length) {
+    throw new Error('The direct consumer did not activate every packaged source template');
   }
   await run(['run', 'build'], directRoot);
   const directOutput = join(directRoot, 'dist', 'consumer', 'browser');
