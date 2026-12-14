@@ -83,10 +83,14 @@ try {
   const page = await browser.newPage();
   await page.goto(`http://127.0.0.1:${address.port}/`);
   const button = page.locator('ntum-button button');
-  await button.waitFor();
-  const background = await button.evaluate(
-    (element) => element.ownerDocument.defaultView.getComputedStyle(element).backgroundColor,
-  );
+  await button.first().waitFor();
+  await page.locator('ntum-button').first().locator('svg path').waitFor();
+  await page.getByRole('button', { name: 'Add package item' }).locator('svg path').waitFor();
+  const background = await button
+    .first()
+    .evaluate(
+      (element) => element.ownerDocument.defaultView.getComputedStyle(element).backgroundColor,
+    );
   if (background !== 'rgb(37, 99, 235)')
     throw new Error(`Published button theme failed: ${background}`);
   if (!(await page.getByRole('img', { name: 'Ada Lovelace' }).isVisible()))

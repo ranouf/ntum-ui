@@ -16,7 +16,6 @@ const categories = [
     title: 'Visual',
     slugs: [
       'button',
-      'icon-button',
       'button-group',
       'link',
       'badge',

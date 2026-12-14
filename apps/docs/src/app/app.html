@@ -188,24 +188,22 @@ npx ntum-ui doctor</code></pre>
     }
     <section class="component-preview" aria-labelledby="button-title">
       <h2 id="button-title">Button</h2>
-      <p>Native actions with semantic colors, sizes, disabled and loading states.</p>
+      <p>
+        Native actions with semantic variants, optional Lucide icons, sizes, disabled and loading
+        states.
+      </p>
       <div class="actions">
         <ntum-button>Primary</ntum-button>
         <ntum-button [variant]="variants.Secondary">Secondary</ntum-button>
         <ntum-button [variant]="variants.Outline">Outline</ntum-button>
+        <ntum-button [icon]="saveIcon">Save with icon</ntum-button>
+        <ntum-button [icon]="plusIcon" label="Add one" (click)="increment()" />
+        <span aria-live="polite">Count: {{ count$ | async }}</span>
       </div>
-      <pre><code>&lt;ntum-button&gt;Save&lt;/ntum-button&gt;</code></pre>
+      <pre><code>&lt;ntum-button [icon]="LucideSave"&gt;Save&lt;/ntum-button&gt;
+&lt;ntum-button [icon]="LucidePlus" label="Add one" /&gt;</code></pre>
     </section>
     <div class="component-grid">
-      <section class="component-preview" aria-labelledby="icon-button-title">
-        <h2 id="icon-button-title">Icon button</h2>
-        <p>A compact action with a required accessible name.</p>
-        <div class="actions">
-          <ntum-icon-button label="Add one" (click)="increment()">+</ntum-icon-button>
-          <span aria-live="polite">Count: {{ count$ | async }}</span>
-        </div>
-        <pre><code>&lt;ntum-icon-button label="Add one"&gt;+&lt;/ntum-icon-button&gt;</code></pre>
-      </section>
       <section class="component-preview" aria-labelledby="badge-title">
         <h2 id="badge-title">Badge</h2>
         <p>Concise labels that use semantic theme tokens.</p>
