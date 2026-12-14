@@ -1,5 +1,75 @@
 {
   "components": {
+    "alert": {
+      "sourceDirectory": "packages/angular/src/lib/components/alert",
+      "entry": "alert.component.ts",
+      "files": ["alert.component.ts", "alert.component.spec.ts"],
+      "componentExport": "NtumAlertComponent",
+      "stableExports": []
+    },
+    "progress-bar": {
+      "sourceDirectory": "packages/angular/src/lib/components/progress-bar",
+      "entry": "progress-bar.component.ts",
+      "files": ["progress-bar.component.ts", "progress-bar.component.spec.ts"],
+      "componentExport": "NtumProgressBarComponent",
+      "stableExports": []
+    },
+    "spinner": {
+      "sourceDirectory": "packages/angular/src/lib/components/spinner",
+      "entry": "spinner.component.ts",
+      "files": ["spinner.component.ts", "spinner.component.spec.ts"],
+      "componentExport": "NtumSpinnerComponent",
+      "stableExports": []
+    },
+    "tooltip": {
+      "sourceDirectory": "packages/angular/src/lib/components/tooltip",
+      "entry": "tooltip.component.ts",
+      "files": ["tooltip.component.ts", "tooltip.component.spec.ts"],
+      "componentExport": "NtumTooltipComponent",
+      "stableExports": []
+    },
+    "loading-overlay": {
+      "sourceDirectory": "packages/angular/src/lib/components/loading-overlay",
+      "entry": "loading-overlay.component.ts",
+      "files": ["loading-overlay.component.ts", "loading-overlay.component.spec.ts"],
+      "componentExport": "NtumLoadingOverlayComponent",
+      "stableExports": []
+    },
+    "toast": {
+      "sourceDirectory": "packages/angular/src/lib/components/toast",
+      "entry": "toast.component.ts",
+      "files": ["toast.component.ts", "toast.component.spec.ts"],
+      "componentExport": "NtumToastComponent",
+      "stableExports": []
+    },
+    "popover": {
+      "sourceDirectory": "packages/angular/src/lib/components/popover",
+      "entry": "popover.component.ts",
+      "files": ["popover.component.ts", "popover.component.spec.ts"],
+      "componentExport": "NtumPopoverComponent",
+      "stableExports": []
+    },
+    "dialog": {
+      "sourceDirectory": "packages/angular/src/lib/components/dialog",
+      "entry": "dialog.component.ts",
+      "files": ["dialog.component.ts", "dialog.component.spec.ts"],
+      "componentExport": "NtumDialogComponent",
+      "stableExports": []
+    },
+    "confirmation-dialog": {
+      "sourceDirectory": "packages/angular/src/lib/components/confirmation-dialog",
+      "entry": "confirmation-dialog.component.ts",
+      "files": ["confirmation-dialog.component.ts", "confirmation-dialog.component.spec.ts"],
+      "componentExport": "NtumConfirmationDialogComponent",
+      "stableExports": []
+    },
+    "drawer": {
+      "sourceDirectory": "packages/angular/src/lib/components/drawer",
+      "entry": "drawer.component.ts",
+      "files": ["drawer.component.ts", "drawer.component.spec.ts"],
+      "componentExport": "NtumDrawerComponent",
+      "stableExports": []
+    },
     "pagination": {
       "sourceDirectory": "packages/angular/src/lib/components/pagination",
       "entry": "pagination.component.ts",

@@ -207,6 +207,55 @@ try {
     throw new Error(`Packaged badge theme failed: ${officialBadgeColor}`);
   if (!(await page.getByRole('img', { name: 'Ada Lovelace' }).isVisible()))
     throw new Error('Packaged avatar is not accessible');
+  if (!(await page.getByRole('status').filter({ hasText: 'External consumer ready' }).isVisible()))
+    throw new Error('Packaged alert did not render its message');
+  const upload = page.getByRole('progressbar', { name: 'Consumer upload' });
+  if ((await upload.getAttribute('aria-valuenow')) !== '65')
+    throw new Error('Packaged progress bar did not announce its value');
+  if (!(await page.getByRole('status', { name: 'Loading external data' }).isVisible()))
+    throw new Error('Packaged spinner did not announce loading');
+  const consumerTooltip = page.locator('ntum-tooltip .ntum-tooltip-trigger');
+  await consumerTooltip.focus();
+  if (!(await page.getByRole('tooltip').isVisible()))
+    throw new Error('Packaged tooltip did not appear on focus');
+  await consumerTooltip.press('Escape');
+  await page.locator('ntum-tooltip [role="tooltip"]').waitFor({ state: 'hidden' });
+  const loadingRegion = page.locator('ntum-loading-overlay .ntum-loading-region');
+  if (
+    (await loadingRegion.getAttribute('aria-busy')) !== 'true' ||
+    (await loadingRegion.locator('.ntum-loading-content').getAttribute('inert')) !== ''
+  )
+    throw new Error('Packaged loading overlay did not block pending content');
+  if (!(await page.locator('ntum-toast').getByRole('status').isVisible()))
+    throw new Error('Packaged toast did not announce its message');
+  await page.locator('ntum-toast').getByRole('button', { name: 'Dismiss Consumer notice' }).click();
+  await page.locator('ntum-toast').getByRole('status').waitFor({ state: 'hidden' });
+  const consumerPopoverTrigger = page.getByRole('button', { name: 'Consumer details' });
+  await consumerPopoverTrigger.click();
+  const consumerPopover = page.getByRole('dialog', { name: 'Consumer details' });
+  await consumerPopover.waitFor({ state: 'visible' });
+  await consumerPopover.press('Escape');
+  await consumerPopover.waitFor({ state: 'hidden' });
+  const consumerDialogTrigger = page.getByRole('button', { name: 'Open consumer dialog' });
+  await consumerDialogTrigger.click();
+  const consumerDialog = page.getByRole('dialog', { name: 'Consumer dialog' });
+  await consumerDialog.waitFor({ state: 'visible' });
+  await consumerDialog.getByRole('button', { name: 'Close Consumer dialog' }).click();
+  await consumerDialog.waitFor({ state: 'hidden' });
+  const consumerConfirmationTrigger = page.getByRole('button', {
+    name: 'Open consumer confirmation',
+  });
+  await consumerConfirmationTrigger.click();
+  const consumerConfirmation = page.getByRole('dialog', { name: 'Delete consumer item?' });
+  await consumerConfirmation.waitFor({ state: 'visible' });
+  await consumerConfirmation.getByRole('button', { name: 'Delete' }).click();
+  await consumerConfirmation.waitFor({ state: 'hidden' });
+  await page.getByText('confirmed', { exact: true }).waitFor({ state: 'visible' });
+  await page.getByRole('button', { name: 'Open consumer drawer' }).click();
+  const consumerDrawer = page.getByRole('dialog', { name: 'Consumer drawer' });
+  await consumerDrawer.waitFor({ state: 'visible' });
+  await consumerDrawer.getByRole('button', { name: 'Close Consumer drawer' }).click();
+  await consumerDrawer.waitFor({ state: 'hidden' });
   const projectPages = page.getByRole('navigation', { name: 'Project pages' });
   if (!(await projectPages.textContent()).includes('Page 1 of 3'))
     throw new Error('Packaged pagination did not render the initial page');

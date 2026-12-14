@@ -3,6 +3,16 @@ import { bootstrapApplication } from '@angular/platform-browser';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import {
   NtumAvatarComponent,
+  NtumAlertComponent,
+  NtumProgressBarComponent,
+  NtumSpinnerComponent,
+  NtumTooltipComponent,
+  NtumLoadingOverlayComponent,
+  NtumToastComponent,
+  NtumPopoverComponent,
+  NtumDialogComponent,
+  NtumConfirmationDialogComponent,
+  NtumDrawerComponent,
   NtumPaginationComponent,
   NtumEmptyStateComponent,
   NtumSkeletonComponent,
@@ -55,6 +65,16 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
   imports: [
     ReactiveFormsModule,
     NtumAvatarComponent,
+    NtumAlertComponent,
+    NtumProgressBarComponent,
+    NtumSpinnerComponent,
+    NtumTooltipComponent,
+    NtumLoadingOverlayComponent,
+    NtumToastComponent,
+    NtumPopoverComponent,
+    NtumDialogComponent,
+    NtumConfirmationDialogComponent,
+    NtumDrawerComponent,
     NtumPaginationComponent,
     NtumEmptyStateComponent,
     NtumSkeletonComponent,
@@ -96,6 +116,34 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
     <ntum-button>Packaged button</ntum-button>
     <ntum-badge variant="success">Ready</ntum-badge>
     <ntum-avatar name="Ada Lovelace" />
+    <ntum-alert title="External consumer ready" variant="success">Package works.</ntum-alert>
+    <ntum-progress-bar label="Consumer upload" [value]="65" />
+    <ntum-spinner label="Loading external data" />
+    <ntum-tooltip text="Consumer hint">More info</ntum-tooltip>
+    <ntum-loading-overlay [loading]="true" label="Loading consumer content"
+      ><button>Pending action</button></ntum-loading-overlay
+    >
+    <ntum-toast title="Consumer notice" message="Package loaded" variant="success" />
+    <ntum-popover label="Consumer details"><p>Package panel</p></ntum-popover>
+    <button type="button" (click)="dialogOpen = true">Open consumer dialog</button>
+    <ntum-dialog title="Consumer dialog" [open]="dialogOpen" (openChange)="dialogOpen = $event"
+      ><p>Package modal</p></ntum-dialog
+    >
+    <button type="button" (click)="confirmationOpen = true">Open consumer confirmation</button>
+    <ntum-confirmation-dialog
+      title="Delete consumer item?"
+      message="This cannot be undone."
+      confirmLabel="Delete"
+      [danger]="true"
+      [open]="confirmationOpen"
+      (openChange)="confirmationOpen = $event"
+      (confirmed)="confirmationResult = 'confirmed'"
+    />
+    <p id="consumer-confirmation-result">{{ confirmationResult }}</p>
+    <button type="button" (click)="drawerOpen = true">Open consumer drawer</button>
+    <ntum-drawer title="Consumer drawer" [open]="drawerOpen" (openChange)="drawerOpen = $event"
+      ><p>Package drawer</p></ntum-drawer
+    >
     <ntum-pagination
       label="Project pages"
       [totalItems]="23"
@@ -197,6 +245,10 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
   `,
 })
 class App {
+  protected dialogOpen = false;
+  protected confirmationOpen = false;
+  protected drawerOpen = false;
+  protected confirmationResult = '';
   protected page = 1;
   protected readonly projectColumns: readonly NtumTableColumn[] = [
     { key: 'name', header: 'Project' },
