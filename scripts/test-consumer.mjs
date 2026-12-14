@@ -207,6 +207,14 @@ try {
     throw new Error(`Packaged badge theme failed: ${officialBadgeColor}`);
   if (!(await page.getByRole('img', { name: 'Ada Lovelace' }).isVisible()))
     throw new Error('Packaged avatar is not accessible');
+  const input = page.getByRole('textbox', { name: 'Name' });
+  if ((await input.inputValue()) !== 'Ada')
+    throw new Error('Packaged input did not receive the typed form value');
+  const officialInputBorder = await input.evaluate(
+    (element) => element.ownerDocument.defaultView.getComputedStyle(element).borderColor,
+  );
+  if (officialInputBorder !== 'rgb(203, 213, 225)')
+    throw new Error(`Packaged input theme failed: ${officialInputBorder}`);
   const occupied = join(facade, 'components', 'button', 'button.component.ts');
   await mkdir(join(facade, 'components', 'button'), { recursive: true });
   await writeFile(occupied, '// Existing consumer content.\n');
@@ -259,6 +267,21 @@ try {
   ) {
     throw new Error('The facade did not switch the badge independently');
   }
+  await run(['exec', '--', 'ntum-ui', 'add', 'input', '--project', 'consumer'], temporaryRoot);
+  const localInput = join(facade, 'components', 'input', 'input.component.ts');
+  await writeFile(
+    localInput,
+    (await readFile(localInput, 'utf8')).replace(
+      'border: 1px solid var(--ntum-border);',
+      'border: 1px solid #e11d48;',
+    ),
+  );
+  if (
+    !(await readFile(join(facade, 'index.ts'), 'utf8')).includes(
+      './components/input/input.component',
+    )
+  )
+    throw new Error('The facade did not switch the input independently');
   const nextPackageRoot = join(temporaryRoot, 'next-package');
   await cp(packageRoot, nextPackageRoot, { recursive: true });
   const nextPackagePath = join(nextPackageRoot, 'package.json');
@@ -287,6 +310,8 @@ try {
   }
   if (!(await readFile(localBadge, 'utf8')).includes('#f97316'))
     throw new Error('Update changed the badge override');
+  if (!(await readFile(localInput, 'utf8')).includes('#e11d48'))
+    throw new Error('Update changed the input override');
   await run(['exec', '--', 'ntum-ui', 'doctor', '--project', 'consumer'], temporaryRoot);
   await run(['run', 'build'], temporaryRoot);
   await page.reload();
@@ -300,12 +325,18 @@ try {
   );
   if (localBadgeColor !== 'rgb(249, 115, 22)')
     throw new Error(`Local badge override did not render: ${localBadgeColor}`);
+  const localInputBorder = await input.evaluate(
+    (element) => element.ownerDocument.defaultView.getComputedStyle(element).borderColor,
+  );
+  if (localInputBorder !== 'rgb(225, 29, 72)')
+    throw new Error(`Local input override did not render: ${localInputBorder}`);
 
+  await run(['exec', '--', 'ntum-ui', 'remove', 'input', '--project', 'consumer'], temporaryRoot);
   await run(['exec', '--', 'ntum-ui', 'remove', 'badge', '--project', 'consumer'], temporaryRoot);
   await run(['exec', '--', 'ntum-ui', 'remove', 'button', '--project', 'consumer'], temporaryRoot);
   const backups = await readdir(join(facade, 'backups'));
   if (
-    backups.length !== 2 ||
+    backups.length !== 3 ||
     !(
       await readFile(
         join(
@@ -334,6 +365,20 @@ try {
     ).includes('#f97316')
   )
     throw new Error('Remove did not preserve the badge override');
+  if (
+    !(
+      await readFile(
+        join(
+          facade,
+          'backups',
+          backups.find((name) => name.startsWith('input-')),
+          'input.component.ts',
+        ),
+        'utf8',
+      )
+    ).includes('#e11d48')
+  )
+    throw new Error('Remove did not preserve the input override');
   await run(['run', 'build'], temporaryRoot);
   await page.reload();
   const restoredColor = await button.evaluate(
@@ -346,6 +391,11 @@ try {
   );
   if (restoredBadgeColor !== 'rgb(21, 128, 61)')
     throw new Error(`Official badge was not restored: ${restoredBadgeColor}`);
+  const restoredInputBorder = await input.evaluate(
+    (element) => element.ownerDocument.defaultView.getComputedStyle(element).borderColor,
+  );
+  if (restoredInputBorder !== officialInputBorder)
+    throw new Error(`Official input was not restored: ${restoredInputBorder}`);
 
   const directRoot = join(temporaryRoot, 'direct-init');
   await makeBareConsumer(directRoot);

@@ -1,6 +1,6 @@
 # NtumUI Angular package
 
-NtumUI is an in-progress Angular component library with twelve visual components. The package exports the official components and the stable button variant and size enums. See the [visual component API](https://github.com/ranouf/ntum-ui/blob/main/docs/COMPONENTS.md) for selectors and inputs.
+NtumUI is an in-progress Angular component library with twelve visual components and a typed reactive form input. The package exports the official components and the stable button variant and size enums. See the [visual component API](https://github.com/ranouf/ntum-ui/blob/main/docs/COMPONENTS.md) and [form control API](https://github.com/ranouf/ntum-ui/blob/main/docs/FORM_CONTROLS.md) for selectors and inputs.
 
 Import theme tokens once in the application's global stylesheet:
 

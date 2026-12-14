@@ -15,3 +15,4 @@ export { NtumIconComponent } from './lib/components/icon/icon.component';
 export { NtumSeparatorComponent } from './lib/components/separator/separator.component';
 export { NtumTitleComponent } from './lib/components/title/title.component';
 export { NtumFieldValueComponent } from './lib/components/field-value/field-value.component';
+export { NtumInputComponent } from './lib/components/input/input.component';

@@ -2,7 +2,7 @@
 
 **Use it. Customize it. Own it.**
 
-NtumUI is an in-progress Angular component library. The package contains twelve visual components and a CLI that initializes an application-local `@ntum-ui` facade. The CLI can copy, customize, and restore individual components while keeping application imports unchanged.
+NtumUI is an in-progress Angular component library. The package contains twelve visual components, a typed reactive form input, and a CLI that initializes an application-local `@ntum-ui` facade. The CLI can copy, customize, and restore individual components while keeping application imports unchanged.
 
 The project has a working Angular Package Format library, live visual examples, and a playground application. The form, data, overlay and advanced catalogs and the public npm release are still in progress.
 
@@ -15,6 +15,7 @@ The project has a working Angular Package Format library, live visual examples, 
 - `docs/THEMING.md`: semantic theme tokens and Tailwind 4 integration.
 - `docs/CLI.md`: local facade and override commands.
 - `docs/COMPONENTS.md`: visual component API and CLI names.
+- `docs/FORM_CONTROLS.md`: reactive form control API and example.
 
 ## Local development
 
