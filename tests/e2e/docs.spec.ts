@@ -26,6 +26,78 @@ test('documents working button variants', async ({ page }, testInfo) => {
   await expect(page.getByRole('img', { name: 'Featured' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Section title', level: 3 })).toBeVisible();
   await expect(page.locator('ntum-field-value dd')).toHaveText('42');
+  const galleryPages = page.getByRole('navigation', { name: 'Gallery pages' });
+  await expect(galleryPages).toContainText('Page 1 of 3');
+  await galleryPages.getByRole('button', { name: 'Next page' }).click();
+  await expect(galleryPages).toContainText('Page 2 of 3');
+  await expect(page.getByRole('region', { name: 'No projects' })).toContainText(
+    'Create one to get started',
+  );
+  await expect(page.getByRole('status', { name: 'Loading project' })).toBeVisible();
+  const projectTable = page.getByRole('table', { name: 'Project summary' });
+  await expect(projectTable.getByRole('rowheader', { name: 'Atlas' })).toBeVisible();
+  await expect(projectTable.getByRole('columnheader', { name: 'Tasks' })).toBeVisible();
+  const grid = page.getByRole('table', { name: 'Project grid' });
+  await grid.getByRole('button', { name: 'Sort by Tasks' }).click();
+  await expect(grid.getByRole('columnheader', { name: /Tasks/ })).toHaveAttribute(
+    'aria-sort',
+    'ascending',
+  );
+  await grid.getByRole('checkbox', { name: 'Select Atlas' }).check();
+  await expect(grid.getByRole('checkbox', { name: 'Select Atlas' })).toBeChecked();
+  const filterBar = page.getByRole('search', { name: 'Project filters' });
+  await expect(filterBar.getByRole('searchbox', { name: 'Filter projects' })).toHaveValue('Atlas');
+  await filterBar.getByRole('button', { name: 'Clear filters' }).click();
+  await expect(filterBar.getByRole('searchbox', { name: 'Filter projects' })).toHaveValue('');
+  const activeFilters = page.getByRole('region', { name: 'Active filters' });
+  await activeFilters.getByRole('button', { name: 'Remove Region filter' }).click();
+  await expect(activeFilters.getByText('Region: North')).toHaveCount(0);
+  const tablist = page.getByRole('tablist', { name: 'Project sections' });
+  const overviewTab = tablist.getByRole('tab', { name: 'Overview' });
+  await overviewTab.focus();
+  await overviewTab.press('ArrowRight');
+  await expect(tablist.getByRole('tab', { name: 'Activity' })).toHaveAttribute(
+    'aria-selected',
+    'true',
+  );
+  await expect(page.getByRole('tabpanel', { name: 'Activity' })).toContainText('Recent activity');
+  const accordion = page.locator('ntum-accordion');
+  await accordion.locator('summary').filter({ hasText: 'Summary' }).click();
+  await expect(accordion.locator('details').first()).toHaveAttribute('open', '');
+  const breadcrumb = page.getByRole('navigation', { name: 'Breadcrumb' });
+  await expect(breadcrumb.getByRole('link', { name: 'Projects' })).toHaveAttribute(
+    'href',
+    '#table-title',
+  );
+  await expect(breadcrumb.getByText('Atlas')).toHaveAttribute('aria-current', 'page');
+  const stepper = page.getByRole('navigation', { name: 'Project progress' });
+  await expect(stepper.getByText('Review')).toHaveAttribute('aria-current', 'step');
+  await stepper.getByRole('button', { name: 'Go to Details' }).click();
+  await expect(stepper.getByText('Details')).toHaveAttribute('aria-current', 'step');
+  await page.getByRole('button', { name: 'Project actions' }).click();
+  const menu = page.getByRole('menu', { name: 'Project actions' });
+  await menu.getByRole('menuitem', { name: 'Edit project' }).click();
+  await expect(page.getByText('Last action: edit')).toBeVisible();
+  const menuTrigger = page.getByRole('button', { name: 'Project actions' });
+  await menuTrigger.focus();
+  await menuTrigger.press('ArrowDown');
+  await expect(menu.getByRole('menuitem', { name: 'Edit project' })).toBeFocused();
+  await menu.getByRole('menuitem', { name: 'Edit project' }).press('ArrowDown');
+  await expect(menu.getByRole('menuitem', { name: 'Share project' })).toBeFocused();
+  await menu.getByRole('menuitem', { name: 'Share project' }).press('Escape');
+  await expect(menuTrigger).toBeFocused();
+  await page.getByRole('button', { name: 'Choose region' }).click();
+  const dropdown = page.getByRole('listbox', { name: 'Choose region' });
+  await dropdown.getByRole('option', { name: 'South' }).click();
+  await expect(page.getByRole('button', { name: 'Choose region' })).toHaveText('South');
+  const dropdownTrigger = page.getByRole('button', { name: 'Choose region' });
+  await dropdownTrigger.focus();
+  await dropdownTrigger.press('ArrowDown');
+  await expect(dropdown.getByRole('option', { name: 'North' })).toBeFocused();
+  await dropdown.getByRole('option', { name: 'North' }).press('ArrowDown');
+  await expect(dropdown.getByRole('option', { name: 'South' })).toBeFocused();
+  await dropdown.getByRole('option', { name: 'South' }).press('Escape');
+  await expect(dropdownTrigger).toBeFocused();
   const name = page.getByRole('textbox', { name: /Your name/ });
   await name.fill('Grace');
   await expect(page.getByText('Value: Grace')).toBeVisible();
@@ -78,7 +150,10 @@ test('documents working button variants', async ({ page }, testInfo) => {
   await searchQuery.fill('button');
   await searchQuery.press('Enter');
   await expect(page.getByText('Last search: button')).toBeVisible();
-  await page.getByRole('button', { name: 'Clear search' }).click();
+  await page
+    .getByRole('region', { name: 'Search input' })
+    .getByRole('button', { name: 'Clear search' })
+    .click();
   await expect(searchQuery).toHaveValue('');
   const framework = page.getByRole('combobox', { name: 'Framework' });
   await framework.fill('Re');

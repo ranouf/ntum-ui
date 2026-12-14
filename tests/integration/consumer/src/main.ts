@@ -3,6 +3,19 @@ import { bootstrapApplication } from '@angular/platform-browser';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import {
   NtumAvatarComponent,
+  NtumPaginationComponent,
+  NtumEmptyStateComponent,
+  NtumSkeletonComponent,
+  NtumTableComponent,
+  NtumDataGridComponent,
+  NtumFilterBarComponent,
+  NtumActiveFiltersComponent,
+  NtumTabsComponent,
+  NtumAccordionComponent,
+  NtumBreadcrumbComponent,
+  NtumStepperComponent,
+  NtumMenuComponent,
+  NtumDropdownComponent,
   NtumAutocompleteComponent,
   NtumDatePickerComponent,
   NtumDateRangePickerComponent,
@@ -29,12 +42,32 @@ import {
 } from '@ntum-ui';
 import type { NtumRadioOption, NtumSelectOption } from '@ntum-ui';
 import type { NtumDateRange } from '@ntum-ui';
+import type { NtumTableColumn, NtumTableRow } from '@ntum-ui';
+import type { NtumDataGridColumn, NtumDataGridRow } from '@ntum-ui';
+import type { NtumActiveFilter } from '@ntum-ui';
+import type { NtumTab } from '@ntum-ui';
+import type { NtumAccordionItem, NtumBreadcrumbItem } from '@ntum-ui';
+import type { NtumStep } from '@ntum-ui';
+import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
 
 @Component({
   selector: 'app-root',
   imports: [
     ReactiveFormsModule,
     NtumAvatarComponent,
+    NtumPaginationComponent,
+    NtumEmptyStateComponent,
+    NtumSkeletonComponent,
+    NtumTableComponent,
+    NtumDataGridComponent,
+    NtumFilterBarComponent,
+    NtumActiveFiltersComponent,
+    NtumTabsComponent,
+    NtumAccordionComponent,
+    NtumBreadcrumbComponent,
+    NtumStepperComponent,
+    NtumMenuComponent,
+    NtumDropdownComponent,
     NtumAutocompleteComponent,
     NtumDatePickerComponent,
     NtumDateRangePickerComponent,
@@ -63,6 +96,58 @@ import type { NtumDateRange } from '@ntum-ui';
     <ntum-button>Packaged button</ntum-button>
     <ntum-badge variant="success">Ready</ntum-badge>
     <ntum-avatar name="Ada Lovelace" />
+    <ntum-pagination
+      label="Project pages"
+      [totalItems]="23"
+      [pageSize]="10"
+      [page]="page"
+      (pageChange)="page = $event"
+    />
+    <ntum-empty-state title="No archived projects" description="Nothing to restore">
+      <button type="button">Create archive</button>
+    </ntum-empty-state>
+    <ntum-skeleton label="Loading report" width="8rem" height="1rem" />
+    <ntum-table caption="Consumer projects" [columns]="projectColumns" [rows]="projectRows" />
+    <ntum-data-grid caption="Consumer grid" rowKey="id" [columns]="gridColumns" [rows]="gridRows" />
+    <ntum-filter-bar label="Consumer filters" (cleared)="filterQuery = ''">
+      <label for="consumer-filter-query">Filter query</label>
+      <input
+        id="consumer-filter-query"
+        [value]="filterQuery"
+        (input)="filterQuery = $any($event.target).value"
+      />
+    </ntum-filter-bar>
+    <ntum-active-filters
+      [filters]="activeFilters"
+      (removed)="removeFilter($event)"
+      (cleared)="activeFilters = []"
+    />
+    <ntum-tabs
+      label="Consumer sections"
+      [tabs]="tabs"
+      [activeId]="activeTabId"
+      (activeIdChange)="activeTabId = $event"
+    />
+    <ntum-accordion
+      label="Consumer details"
+      [items]="accordionItems"
+      [expandedIds]="expandedAccordionIds"
+      (expandedIdsChange)="expandedAccordionIds = $event"
+    />
+    <ntum-breadcrumb [items]="breadcrumbItems" />
+    <ntum-stepper
+      label="Consumer progress"
+      [steps]="steps"
+      [currentId]="currentStepId"
+      (currentIdChange)="currentStepId = $event"
+    />
+    <ntum-menu label="Consumer actions" [items]="menuItems" (selected)="lastMenuAction = $event" />
+    <p>Last menu action: {{ lastMenuAction }}</p>
+    <ntum-dropdown
+      label="Consumer region choice"
+      [options]="dropdownOptions"
+      [(value)]="dropdownValue"
+    />
     <ntum-input label="Name" [formControl]="name" [required]="true" />
     <ntum-textarea label="Notes" [formControl]="notes" />
     <ntum-checkbox label="Accept terms" [formControl]="accepted" [required]="true" />
@@ -112,6 +197,58 @@ import type { NtumDateRange } from '@ntum-ui';
   `,
 })
 class App {
+  protected page = 1;
+  protected readonly projectColumns: readonly NtumTableColumn[] = [
+    { key: 'name', header: 'Project' },
+    { key: 'tasks', header: 'Tasks', align: 'right' },
+  ];
+  protected readonly projectRows: readonly NtumTableRow[] = [{ name: 'Atlas', tasks: 3 }];
+  protected readonly gridColumns: readonly NtumDataGridColumn[] = [
+    { key: 'name', header: 'Project', sortable: true },
+    { key: 'tasks', header: 'Tasks', sortable: true, align: 'right' },
+  ];
+  protected readonly gridRows: readonly NtumDataGridRow[] = [
+    { id: 'orbit', name: 'Orbit', tasks: 7 },
+    { id: 'atlas', name: 'Atlas', tasks: 3 },
+  ];
+  protected filterQuery = 'Atlas';
+  protected activeFilters: readonly NtumActiveFilter[] = [
+    { key: 'region', label: 'Region', value: 'North' },
+  ];
+  protected readonly tabs: readonly NtumTab[] = [
+    { id: 'overview', label: 'Overview', content: 'Consumer overview' },
+    { id: 'activity', label: 'Activity', content: 'Consumer activity' },
+  ];
+  protected activeTabId = 'overview';
+  protected readonly accordionItems: readonly NtumAccordionItem[] = [
+    { id: 'summary', title: 'Summary', content: 'Consumer summary' },
+    { id: 'details', title: 'Details', content: 'Consumer details content' },
+  ];
+  protected expandedAccordionIds: readonly string[] = [];
+  protected readonly breadcrumbItems: readonly NtumBreadcrumbItem[] = [
+    { label: 'Home', href: '/' },
+    { label: 'Projects', href: '/projects' },
+    { label: 'Atlas' },
+  ];
+  protected readonly steps: readonly NtumStep[] = [
+    { id: 'details', label: 'Details' },
+    { id: 'review', label: 'Review' },
+    { id: 'publish', label: 'Publish' },
+  ];
+  protected currentStepId = 'review';
+  protected readonly menuItems: readonly NtumMenuItem[] = [
+    { id: 'edit', label: 'Edit project' },
+    { id: 'share', label: 'Share project' },
+  ];
+  protected lastMenuAction = '';
+  protected readonly dropdownOptions: readonly NtumDropdownOption[] = [
+    { value: 'north', label: 'North' },
+    { value: 'south', label: 'South' },
+  ];
+  protected dropdownValue = 'north';
+  protected removeFilter(key: string): void {
+    this.activeFilters = this.activeFilters.filter((filter) => filter.key !== key);
+  }
   protected readonly name = new FormControl('Ada', { nonNullable: true });
   protected readonly notes = new FormControl('Consumer notes', { nonNullable: true });
   protected readonly accepted = new FormControl(false, { nonNullable: true });

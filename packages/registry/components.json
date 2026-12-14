@@ -1,5 +1,105 @@
 {
   "components": {
+    "pagination": {
+      "sourceDirectory": "packages/angular/src/lib/components/pagination",
+      "entry": "pagination.component.ts",
+      "files": ["pagination.component.ts", "pagination.component.spec.ts"],
+      "componentExport": "NtumPaginationComponent",
+      "stableExports": []
+    },
+    "table": {
+      "sourceDirectory": "packages/angular/src/lib/components/table",
+      "entry": "table.component.ts",
+      "files": ["table.component.ts", "table.component.spec.ts"],
+      "componentExport": "NtumTableComponent",
+      "stableExports": [],
+      "stableTypeExports": ["NtumTableColumn", "NtumTableRow"]
+    },
+    "data-grid": {
+      "sourceDirectory": "packages/angular/src/lib/components/data-grid",
+      "entry": "data-grid.component.ts",
+      "files": ["data-grid.component.ts", "data-grid.component.spec.ts"],
+      "componentExport": "NtumDataGridComponent",
+      "stableExports": [],
+      "stableTypeExports": ["NtumDataGridColumn", "NtumDataGridRow", "NtumDataGridSort"]
+    },
+    "filter-bar": {
+      "sourceDirectory": "packages/angular/src/lib/components/filter-bar",
+      "entry": "filter-bar.component.ts",
+      "files": ["filter-bar.component.ts", "filter-bar.component.spec.ts"],
+      "componentExport": "NtumFilterBarComponent",
+      "stableExports": []
+    },
+    "active-filters": {
+      "sourceDirectory": "packages/angular/src/lib/components/active-filters",
+      "entry": "active-filters.component.ts",
+      "files": ["active-filters.component.ts", "active-filters.component.spec.ts"],
+      "componentExport": "NtumActiveFiltersComponent",
+      "stableExports": [],
+      "stableTypeExports": ["NtumActiveFilter"]
+    },
+    "tabs": {
+      "sourceDirectory": "packages/angular/src/lib/components/tabs",
+      "entry": "tabs.component.ts",
+      "files": ["tabs.component.ts", "tabs.component.spec.ts"],
+      "componentExport": "NtumTabsComponent",
+      "stableExports": [],
+      "stableTypeExports": ["NtumTab"]
+    },
+    "accordion": {
+      "sourceDirectory": "packages/angular/src/lib/components/accordion",
+      "entry": "accordion.component.ts",
+      "files": ["accordion.component.ts", "accordion.component.spec.ts"],
+      "componentExport": "NtumAccordionComponent",
+      "stableExports": [],
+      "stableTypeExports": ["NtumAccordionItem"]
+    },
+    "breadcrumb": {
+      "sourceDirectory": "packages/angular/src/lib/components/breadcrumb",
+      "entry": "breadcrumb.component.ts",
+      "files": ["breadcrumb.component.ts", "breadcrumb.component.spec.ts"],
+      "componentExport": "NtumBreadcrumbComponent",
+      "stableExports": [],
+      "stableTypeExports": ["NtumBreadcrumbItem"]
+    },
+    "stepper": {
+      "sourceDirectory": "packages/angular/src/lib/components/stepper",
+      "entry": "stepper.component.ts",
+      "files": ["stepper.component.ts", "stepper.component.spec.ts"],
+      "componentExport": "NtumStepperComponent",
+      "stableExports": [],
+      "stableTypeExports": ["NtumStep"]
+    },
+    "menu": {
+      "sourceDirectory": "packages/angular/src/lib/components/menu",
+      "entry": "menu.component.ts",
+      "files": ["menu.component.ts", "menu.component.spec.ts"],
+      "componentExport": "NtumMenuComponent",
+      "stableExports": [],
+      "stableTypeExports": ["NtumMenuItem"]
+    },
+    "dropdown": {
+      "sourceDirectory": "packages/angular/src/lib/components/dropdown",
+      "entry": "dropdown.component.ts",
+      "files": ["dropdown.component.ts", "dropdown.component.spec.ts"],
+      "componentExport": "NtumDropdownComponent",
+      "stableExports": [],
+      "stableTypeExports": ["NtumDropdownOption"]
+    },
+    "empty-state": {
+      "sourceDirectory": "packages/angular/src/lib/components/empty-state",
+      "entry": "empty-state.component.ts",
+      "files": ["empty-state.component.ts", "empty-state.component.spec.ts"],
+      "componentExport": "NtumEmptyStateComponent",
+      "stableExports": []
+    },
+    "skeleton": {
+      "sourceDirectory": "packages/angular/src/lib/components/skeleton",
+      "entry": "skeleton.component.ts",
+      "files": ["skeleton.component.ts", "skeleton.component.spec.ts"],
+      "componentExport": "NtumSkeletonComponent",
+      "stableExports": []
+    },
     "autocomplete": {
       "sourceDirectory": "packages/angular/src/lib/components/autocomplete",
       "entry": "autocomplete.component.ts",
