@@ -357,13 +357,6 @@
       "componentExport": "NtumIconComponent",
       "stableExports": []
     },
-    "icon-button": {
-      "sourceDirectory": "packages/angular/src/lib/components/icon-button",
-      "entry": "icon-button.component.ts",
-      "files": ["icon-button.component.ts", "icon-button.component.spec.ts"],
-      "componentExport": "NtumIconButtonComponent",
-      "stableExports": []
-    },
     "input": {
       "sourceDirectory": "packages/angular/src/lib/components/input",
       "entry": "input.component.ts",

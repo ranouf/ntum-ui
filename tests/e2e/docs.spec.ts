@@ -105,9 +105,9 @@ test('searches the complete catalog and exposes generated API details', async ({
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.goto('/');
   const search = page.locator('#catalog-search');
-  await expect(page.getByText('65 of 65 components')).toBeVisible();
+  await expect(page.getByText('64 of 64 components')).toBeVisible();
   await search.fill('ntum-chart');
-  await expect(page.getByText('1 of 65 components')).toBeVisible();
+  await expect(page.getByText('1 of 64 components')).toBeVisible();
   await expect(
     page
       .getByRole('navigation', { name: 'Component catalog' })
@@ -133,7 +133,7 @@ test('searches the complete catalog and exposes generated API details', async ({
   await expect(api.getByRole('heading', { name: 'Input', exact: true })).toBeVisible();
   await expect(api.getByRole('rowheader', { name: 'type' })).toHaveCount(0);
   await search.fill('no-such-component');
-  await expect(page.getByText('0 of 65 components')).toBeVisible();
+  await expect(page.getByText('0 of 64 components')).toBeVisible();
   await expect(page.getByText('No components match “no-such-component”.')).toBeVisible();
   await search.clear();
   await page.locator('#primary-color').fill('#ff0000');
@@ -161,8 +161,11 @@ test('documents working button variants', async ({ page }, testInfo) => {
   await expect(page.getByRole('button', { name: 'Primary' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Secondary' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Outline' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Icon button' })).toBeVisible();
-  await page.getByRole('button', { name: 'Add one' }).click();
+  await expect(page.getByRole('button', { name: 'Save with icon' }).locator('svg')).toBeVisible();
+  const iconOnlyButton = page.getByRole('button', { name: 'Add one' });
+  await expect(iconOnlyButton).toHaveClass(/ntum-button--icon-only/);
+  await expect(iconOnlyButton).toHaveCSS('background-color', 'rgb(37, 99, 235)');
+  await iconOnlyButton.click();
   await expect(page.getByText('Count: 1')).toBeVisible();
   await expect(page.locator('ntum-badge').filter({ hasText: 'Success' })).toBeVisible();
   await expect(

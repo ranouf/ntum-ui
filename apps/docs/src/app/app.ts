@@ -9,6 +9,7 @@ import {
 } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { BehaviorSubject, startWith } from 'rxjs';
+import { LucidePlus, LucideSave } from '@lucide/angular';
 import { catalog, type CatalogComponent } from './catalog';
 import { LocalButtonDemoComponent } from './local-button-demo.component';
 import {
@@ -78,7 +79,6 @@ import {
   NtumEmailInputComponent,
   NtumFormErrorMessageComponent,
   NtumIconComponent,
-  NtumIconButtonComponent,
   NtumInputComponent,
   NtumLinkComponent,
   NtumNumberInputComponent,
@@ -152,7 +152,6 @@ import {
     NtumEmailInputComponent,
     NtumFormErrorMessageComponent,
     NtumIconComponent,
-    NtumIconButtonComponent,
     NtumInputComponent,
     NtumLinkComponent,
     NtumNumberInputComponent,
@@ -220,6 +219,8 @@ export class App implements AfterViewInit {
   protected readonly drawerOpen$ = new BehaviorSubject(false);
   protected readonly lastConfirmation$ = new BehaviorSubject('No decision yet');
   protected readonly count$ = new BehaviorSubject(0);
+  protected readonly plusIcon = LucidePlus;
+  protected readonly saveIcon = LucideSave;
   protected readonly chipVisible$ = new BehaviorSubject(true);
   protected readonly nameControl = new FormControl('Ada', { nonNullable: true });
   protected readonly nameValue$ = this.nameControl.valueChanges.pipe(
