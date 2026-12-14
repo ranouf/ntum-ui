@@ -253,6 +253,7 @@ export class App implements AfterViewInit {
   ];
   protected readonly quantityControl = new FormControl<number | null>(2.5);
   protected readonly galleryPage$ = new BehaviorSubject(1);
+  protected readonly galleryPageSize$ = new BehaviorSubject(10);
   protected readonly projectColumns: readonly NtumTableColumn[] = [
     { key: 'name', header: 'Project' },
     { key: 'tasks', header: 'Tasks', align: 'right' },

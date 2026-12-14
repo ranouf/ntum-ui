@@ -29,6 +29,7 @@ import { NtumButtonSize, NtumButtonVariant } from './button.types';
       [disabled]="disabled || loading"
       [attr.aria-busy]="loading"
       [attr.aria-label]="label || null"
+      [attr.aria-current]="ariaCurrent"
     >
       @if (loading) {
         <svg
@@ -129,6 +130,8 @@ export class NtumButtonComponent implements AfterContentChecked {
   @Input() public type: 'button' | 'submit' | 'reset' = 'button';
   @Input() public icon: LucideIconInput | null = null;
   @Input() public label = '';
+  @Input() public ariaCurrent: 'page' | 'step' | 'location' | 'date' | 'time' | 'true' | null =
+    null;
   @Input({ transform: booleanAttribute }) public fullWidth = false;
   @Input() public disabled = false;
   @Input() public loading = false;

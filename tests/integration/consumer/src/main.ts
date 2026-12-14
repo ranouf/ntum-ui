@@ -208,10 +208,12 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
     >
     <ntum-pagination
       label="Project pages"
-      [totalItems]="23"
-      [pageSize]="10"
+      [totalItems]="230"
+      [pageSize]="pageSize"
+      [pageSizeOptions]="[10, 25, 50]"
       [page]="page"
       (pageChange)="page = $event"
+      (pageSizeChange)="pageSize = $event; page = 1"
     />
     <ntum-empty-state title="No archived projects" description="Nothing to restore">
       <button type="button">Create archive</button>
@@ -341,6 +343,7 @@ class App {
   protected drawerOpen = false;
   protected confirmationResult = '';
   protected page = 1;
+  protected pageSize = 10;
   protected readonly projectColumns: readonly NtumTableColumn[] = [
     { key: 'name', header: 'Project' },
     { key: 'tasks', header: 'Tasks', align: 'right' },
