@@ -18,6 +18,7 @@ import {
   NtumIconButtonComponent,
   NtumInputComponent,
   NtumLinkComponent,
+  NtumNumberInputComponent,
   NtumRadioGroupComponent,
   type NtumRadioOption,
   NtumSeparatorComponent,
@@ -46,6 +47,7 @@ import {
     NtumIconButtonComponent,
     NtumInputComponent,
     NtumLinkComponent,
+    NtumNumberInputComponent,
     NtumRadioGroupComponent,
     NtumSeparatorComponent,
     NtumSelectComponent,
@@ -82,6 +84,7 @@ export class App {
     { value: 'pickup', label: 'Pickup' },
     { value: 'mail', label: 'Mail' },
   ];
+  protected readonly quantityControl = new FormControl<number | null>(2.5);
   private readonly document = inject(DOCUMENT);
 
   protected toggleTheme(): void {

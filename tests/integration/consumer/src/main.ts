@@ -7,6 +7,7 @@ import {
   NtumButtonComponent,
   NtumCheckboxComponent,
   NtumInputComponent,
+  NtumNumberInputComponent,
   NtumFieldComponent,
   NtumFormErrorMessageComponent,
   NtumRadioGroupComponent,
@@ -25,6 +26,7 @@ import type { NtumRadioOption, NtumSelectOption } from '@ntum-ui';
     NtumButtonComponent,
     NtumCheckboxComponent,
     NtumInputComponent,
+    NtumNumberInputComponent,
     NtumFieldComponent,
     NtumFormErrorMessageComponent,
     NtumRadioGroupComponent,
@@ -63,6 +65,13 @@ import type { NtumRadioOption, NtumSelectOption } from '@ntum-ui';
       [formControl]="delivery"
       [required]="true"
     />
+    <ntum-number-input
+      label="Quantity"
+      [formControl]="quantity"
+      [min]="0"
+      [max]="10"
+      [step]="0.5"
+    />
   `,
 })
 class App {
@@ -80,6 +89,7 @@ class App {
     { value: 'pickup', label: 'Pickup' },
     { value: 'mail', label: 'Mail' },
   ];
+  protected readonly quantity = new FormControl<number | null>(2.5);
 }
 
 bootstrapApplication(App);

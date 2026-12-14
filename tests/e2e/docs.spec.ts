@@ -51,6 +51,9 @@ test('documents working button variants', async ({ page }, testInfo) => {
   const deliveryGroup = page.getByRole('group', { name: /Delivery method/ });
   await deliveryGroup.getByRole('radio', { name: 'Mail' }).check();
   await expect(deliveryGroup.getByRole('radio', { name: 'Mail' })).toBeChecked();
+  const quantity = page.getByRole('spinbutton', { name: /Quantity/ });
+  await quantity.fill('3.5');
+  await expect(quantity).toHaveValue('3.5');
   await expect(page.locator('.theme-swatch')).toHaveCSS('background-color', 'rgb(15, 118, 110)');
   await expect(page.locator('.theme-swatch')).toHaveCSS('color', 'rgb(255, 255, 255)');
   await expect(page.locator('.theme-swatch')).toHaveCSS(
