@@ -16,6 +16,7 @@ import {
   NtumInputComponent,
   NtumLinkComponent,
   NtumSeparatorComponent,
+  NtumTextareaComponent,
   NtumTitleComponent,
 } from 'ntum-ui';
 
@@ -35,6 +36,7 @@ import {
     NtumInputComponent,
     NtumLinkComponent,
     NtumSeparatorComponent,
+    NtumTextareaComponent,
     NtumTitleComponent,
   ],
   selector: 'app-root',
@@ -51,6 +53,9 @@ export class App {
   protected readonly nameValue$ = this.nameControl.valueChanges.pipe(
     startWith(this.nameControl.value),
   );
+  protected readonly notesControl = new FormControl('A note about the project', {
+    nonNullable: true,
+  });
   private readonly document = inject(DOCUMENT);
 
   protected toggleTheme(): void {

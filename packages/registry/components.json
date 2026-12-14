@@ -90,6 +90,13 @@
       "files": ["title.component.ts", "title.component.spec.ts"],
       "componentExport": "NtumTitleComponent",
       "stableExports": []
+    },
+    "textarea": {
+      "sourceDirectory": "packages/angular/src/lib/components/textarea",
+      "entry": "textarea.component.ts",
+      "files": ["textarea.component.ts", "textarea.component.spec.ts"],
+      "componentExport": "NtumTextareaComponent",
+      "stableExports": []
     }
   }
 }

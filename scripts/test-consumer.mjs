@@ -215,6 +215,9 @@ try {
   );
   if (officialInputBorder !== 'rgb(203, 213, 225)')
     throw new Error(`Packaged input theme failed: ${officialInputBorder}`);
+  const textarea = page.getByRole('textbox', { name: 'Notes' });
+  if ((await textarea.inputValue()) !== 'Consumer notes')
+    throw new Error('Packaged textarea did not receive the typed form value');
   const occupied = join(facade, 'components', 'button', 'button.component.ts');
   await mkdir(join(facade, 'components', 'button'), { recursive: true });
   await writeFile(occupied, '// Existing consumer content.\n');

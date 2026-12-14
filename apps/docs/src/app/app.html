@@ -129,5 +129,11 @@
       <p>Value: {{ nameValue$ | async }}</p>
       <pre><code>&lt;ntum-input label="Your name" [formControl]="nameControl" [required]="true" /&gt;</code></pre>
     </section>
+    <section class="component-preview" aria-labelledby="textarea-title">
+      <h2 id="textarea-title">Textarea</h2>
+      <p>A multiline field connected to a typed reactive form.</p>
+      <ntum-textarea label="Project notes" [formControl]="notesControl" [rows]="4" />
+      <pre><code>&lt;ntum-textarea label="Project notes" [formControl]="notesControl" /&gt;</code></pre>
+    </section>
   </div>
 </main>
