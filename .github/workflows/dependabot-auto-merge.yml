@@ -4,6 +4,9 @@ on:
   workflow_run:
     workflows: [PR validation]
     types: [completed]
+  workflow_dispatch:
+  schedule:
+    - cron: '17 10 * * *'
 
 permissions:
   actions: write
@@ -11,13 +14,53 @@ permissions:
   pull-requests: write
 
 jobs:
-  merge-and-deploy:
-    if: >-
-      github.event.workflow_run.conclusion == 'success' &&
-      github.event.workflow_run.event == 'pull_request'
+  refresh-outdated:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     steps:
-      - name: Merge only a validated Dependabot PR
+      - name: Refresh passing Dependabot branches behind main
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          for pr in $(gh api "repos/$GH_REPO/pulls?state=open&per_page=100" \
+            --jq '.[] | select(.user.login == "dependabot[bot]" and .base.ref == "main") | .number'); do
+            state=$(gh pr view "$pr" --json mergeStateStatus --jq '.mergeStateStatus')
+            check=$(gh pr view "$pr" --json statusCheckRollup \
+              --jq '[.statusCheckRollup[]? | select(.name == "validate") | .conclusion] | last // empty')
+            if [[ "$state" != 'BEHIND' ]] || [[ "$check" != 'SUCCESS' ]]; then
+              continue
+            fi
+            head=$(gh pr view "$pr" --json headRefOid --jq '.headRefOid')
+            branch=$(gh pr view "$pr" --json headRefName --jq '.headRefName')
+            gh api -X PUT "repos/$GH_REPO/pulls/$pr/update-branch" \
+              -f expected_head_sha="$head"
+            updated="$head"
+            for attempt in {1..12}; do
+              updated=$(gh pr view "$pr" --json headRefOid --jq '.headRefOid')
+              if [[ "$updated" != "$head" ]]; then
+                gh workflow run ci.yml --ref "$branch"
+                break
+              fi
+              sleep 5
+            done
+            if [[ "$updated" == "$head" ]]; then
+              echo "PR #$pr branch update did not complete." >&2
+              exit 1
+            fi
+          done
+
+  merge-and-deploy:
+    if: >-
+      github.event_name == 'workflow_run' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      (github.event.workflow_run.event == 'pull_request' ||
+       github.event.workflow_run.event == 'workflow_dispatch')
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Merge only the current validated Dependabot head
         id: merge
         env:
           GH_TOKEN: ${{ github.token }}
@@ -26,37 +69,67 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          pr=$(gh api "repos/$GH_REPO/commits/$HEAD_SHA/pulls" --jq '[.[] | select(.state == "open") | .number][0] // empty')
+          refresh_branch() {
+            local pr="$1" head="$2" branch updated
+            branch=$(gh pr view "$pr" --json headRefName --jq '.headRefName')
+            gh api -X PUT "repos/$GH_REPO/pulls/$pr/update-branch" \
+              -f expected_head_sha="$head"
+            for attempt in {1..12}; do
+              updated=$(gh pr view "$pr" --json headRefOid --jq '.headRefOid')
+              if [[ "$updated" != "$head" ]]; then
+                gh workflow run ci.yml --ref "$branch"
+                return 0
+              fi
+              sleep 5
+            done
+            echo "PR #$pr branch update did not complete." >&2
+            return 1
+          }
+          pr=$(gh api "repos/$GH_REPO/commits/$HEAD_SHA/pulls" \
+            --jq '[.[] | select(.state == "open") | .number][0] // empty')
           if [[ -z "$pr" ]]; then
-            echo 'No pull request was associated with this run.'
+            echo 'No open pull request was associated with this run.'
             exit 0
           fi
-          author=$(gh pr view "$pr" --json author --jq '.author.login')
+          author=$(gh api "repos/$GH_REPO/pulls/$pr" --jq '.user.login')
           base=$(gh pr view "$pr" --json baseRefName --jq '.baseRefName')
-          state=$(gh pr view "$pr" --json state --jq '.state')
-          if [[ "$author" != 'dependabot' && "$author" != 'dependabot[bot]' ]] || [[ "$base" != 'main' ]] || [[ "$state" != 'OPEN' ]]; then
-            echo 'Not an open Dependabot PR to main.'
+          current=$(gh pr view "$pr" --json headRefOid --jq '.headRefOid')
+          if [[ "$author" != 'dependabot[bot]' ]] || [[ "$base" != 'main' ]] || [[ "$current" != "$HEAD_SHA" ]]; then
+            echo 'The validated commit is not the current head of an open Dependabot PR to main.'
             exit 0
           fi
-          gh pr merge "$pr" --auto --squash
+          state='UNKNOWN'
+          for attempt in {1..12}; do
+            state=$(gh pr view "$pr" --json mergeStateStatus --jq '.mergeStateStatus')
+            if [[ "$state" != 'UNKNOWN' ]]; then break; fi
+            sleep 5
+          done
+          if [[ "$state" == 'BEHIND' ]]; then
+            refresh_branch "$pr" "$HEAD_SHA"
+            exit 0
+          fi
+          if [[ "$state" != 'CLEAN' ]]; then
+            echo "PR #$pr cannot merge: $state." >&2
+            exit 1
+          fi
+          if ! gh pr merge "$pr" --squash; then
+            state=$(gh pr view "$pr" --json mergeStateStatus --jq '.mergeStateStatus')
+            if [[ "$state" == 'BEHIND' ]]; then
+              refresh_branch "$pr" "$HEAD_SHA"
+              exit 0
+            fi
+            echo "PR #$pr failed to merge: $state." >&2
+            exit 1
+          fi
           echo "pr=$pr" >> "$GITHUB_OUTPUT"
-      - name: Wait for merge and dispatch release workflows
+      - name: Dispatch release and documentation deployment
         if: steps.merge.outputs.pr != ''
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          PR: ${{ steps.merge.outputs.pr }}
         shell: bash
         run: |
           set -euo pipefail
-          for attempt in {1..60}; do
-            merged=$(gh pr view "$PR" --json mergedAt --jq '.mergedAt // empty')
-            if [[ -n "$merged" ]]; then
-              gh workflow run release.yml --ref main
-              gh workflow run pages.yml --ref main
-              exit 0
-            fi
-            sleep 10
-          done
-          echo "PR #$PR did not merge within ten minutes. Inspect required checks and branch status." >&2
-          exit 1
+          gh workflow run release.yml --ref main
+          gh workflow run pages.yml --ref main
+          gh workflow run dependabot-auto-merge.yml --ref main
