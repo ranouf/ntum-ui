@@ -161,6 +161,7 @@ test('documents working button variants', async ({ page }, testInfo) => {
       .getByRole('link', { name: 'Overview' }),
   ).toHaveAttribute('aria-current', 'page');
   const toolbar = page.getByRole('toolbar', { name: 'Gallery actions' });
+  await expect(toolbar.getByRole('button', { name: 'Save view' })).toHaveClass(/ntum-button/);
   await toolbar.getByRole('button', { name: 'Save view' }).focus();
   await toolbar.getByRole('button', { name: 'Save view' }).press('ArrowRight');
   await expect(toolbar.getByRole('button', { name: 'Share view' })).toBeFocused();
@@ -208,6 +209,7 @@ test('documents working button variants', async ({ page }, testInfo) => {
   await expect(popover).toBeHidden();
   await expect(popoverTrigger).toBeFocused();
   const dialogTrigger = page.getByRole('button', { name: 'Open gallery dialog' });
+  await expect(dialogTrigger).toHaveCSS('background-color', 'rgb(37, 99, 235)');
   await dialogTrigger.click();
   const dialog = page.getByRole('dialog', { name: 'Gallery dialog' });
   await expect(dialog).toBeVisible();
@@ -219,6 +221,7 @@ test('documents working button variants', async ({ page }, testInfo) => {
   await expect(dialog).toBeHidden();
   await expect(dialogTrigger).toBeFocused();
   const confirmationTrigger = page.getByRole('button', { name: 'Open confirmation' });
+  await expect(confirmationTrigger).toHaveCSS('background-color', 'rgb(37, 99, 235)');
   await confirmationTrigger.click();
   const confirmation = page.getByRole('dialog', { name: 'Delete project?' });
   await expect(confirmation).toBeVisible();
@@ -233,6 +236,7 @@ test('documents working button variants', async ({ page }, testInfo) => {
   await expect(page.getByText('Cancelled', { exact: true })).toBeVisible();
   await expect(confirmationTrigger).toBeFocused();
   const drawerTrigger = page.getByRole('button', { name: 'Open gallery drawer' });
+  await expect(drawerTrigger).toHaveCSS('background-color', 'rgb(37, 99, 235)');
   await drawerTrigger.click();
   const drawer = page.getByRole('dialog', { name: 'Gallery drawer' });
   await expect(drawer).toBeVisible();
