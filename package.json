@@ -1,0 +1,53 @@
+{
+  "name": "ntum-ui-workspace",
+  "version": "0.0.0",
+  "scripts": {
+    "ng": "ng",
+    "build": "npm run build:lib && npm run build:docs && npm run build:playground",
+    "build:lib": "ng-packagr -p packages/angular/ng-package.json -c packages/angular/tsconfig.lib.json",
+    "build:docs": "ng build docs",
+    "build:playground": "ng build playground",
+    "start:docs": "ng serve docs",
+    "start:playground": "ng serve playground",
+    "test": "ng test ntum-ui --watch=false",
+    "test:e2e": "playwright test",
+    "check:package": "node scripts/check-package.mjs",
+    "format:check": "prettier --check .",
+    "lint": "eslint . && npm run lint:no-signals",
+    "lint:no-signals": "node scripts/check-no-signals.mjs"
+  },
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "packageManager": "npm@11.16.0",
+  "dependencies": {
+    "@angular/common": "^22.3.0",
+    "@angular/compiler": "^22.3.0",
+    "@angular/core": "^22.3.0",
+    "@angular/forms": "^22.3.0",
+    "@angular/platform-browser": "^22.3.0",
+    "@angular/router": "^22.3.0",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@angular/build": "^22.3.1",
+    "@angular/cdk": "^22.3.0",
+    "@angular/cli": "^22.3.1",
+    "@angular/compiler-cli": "^22.3.0",
+    "@eslint/js": "^9.39.5",
+    "@playwright/test": "^1.58.2",
+    "@tailwindcss/postcss": "^4.3.5",
+    "angular-eslint": "^22.3.0",
+    "eslint": "^9.39.5",
+    "jsdom": "^31.0.0",
+    "ng-packagr": "^22.3.0",
+    "postcss": "^8.5.35",
+    "prettier": "^3.8.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~6.0.2",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.0.0"
+  }
+}

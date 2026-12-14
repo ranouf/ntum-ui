@@ -1,0 +1,32 @@
+import { readFile, stat } from 'node:fs/promises';
+import { join } from 'node:path';
+import process from 'node:process';
+
+const packageRoot = join('dist', 'ntum-ui');
+const manifest = JSON.parse(await readFile(join(packageRoot, 'package.json'), 'utf8'));
+const requiredFiles = [
+  'fesm2022/ntum-ui.mjs',
+  'types/ntum-ui.d.ts',
+  'theme/tokens.css',
+  'README.md',
+  'LICENSE',
+];
+
+if (manifest.name !== 'ntum-ui') throw new Error('Unexpected package name');
+if (manifest.exports?.['./theme/tokens.css'] !== './theme/tokens.css') {
+  throw new Error('Theme CSS is missing from package exports');
+}
+for (const dependency of ['@angular/core', '@angular/common', '@angular/forms', 'rxjs']) {
+  if (!manifest.peerDependencies?.[dependency]) {
+    throw new Error(`${dependency} must be a peer dependency`);
+  }
+  if (manifest.dependencies?.[dependency]) {
+    throw new Error(`${dependency} must not be bundled as a dependency`);
+  }
+}
+for (const file of requiredFiles) {
+  if (!(await stat(join(packageRoot, file))).isFile()) {
+    throw new Error(`${file} is missing from the package`);
+  }
+}
+process.stdout.write('NtumUI package contents verified.\n');

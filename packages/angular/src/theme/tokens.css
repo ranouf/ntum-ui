@@ -1,0 +1,26 @@
+:root {
+  --ntum-primary: #2563eb;
+  --ntum-primary-foreground: #ffffff;
+  --ntum-secondary: #475569;
+  --ntum-secondary-foreground: #ffffff;
+  --ntum-background: #ffffff;
+  --ntum-surface: #f8fafc;
+  --ntum-foreground: #0f172a;
+  --ntum-border: #cbd5e1;
+  --ntum-focus: #f59e0b;
+  --ntum-space-3: 0.75rem;
+  --ntum-space-4: 1rem;
+  --ntum-space-5: 1.25rem;
+  --ntum-radius: 0.5rem;
+  --ntum-control-height-small: 2rem;
+  --ntum-control-height: 2.5rem;
+  --ntum-control-height-large: 3rem;
+  --ntum-transition: 150ms ease;
+}
+
+[data-theme='dark'] {
+  --ntum-background: #0f172a;
+  --ntum-surface: #1e293b;
+  --ntum-foreground: #f8fafc;
+  --ntum-border: #475569;
+}
