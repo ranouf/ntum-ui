@@ -51,7 +51,18 @@ export {
   NtumTableComponent,
   type NtumTableColumn,
   type NtumTableRow,
+  type NtumTableVariant,
+  type NtumTableSortDirection,
+  type NtumTableSortChange,
+  type NtumTableSelectionChange,
 } from './lib/components/table/table.component';
+export {
+  NtumTableHeaderDirective,
+  NtumTableCellDirective,
+  NtumTableActionHeaderDirective,
+  NtumTableActionCellDirective,
+  NtumTableRowDetailDirective,
+} from './lib/components/table/table.directives';
 export {
   NtumDataGridComponent,
   type NtumDataGridColumn,
