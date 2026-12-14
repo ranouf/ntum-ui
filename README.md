@@ -4,12 +4,13 @@
 
 NtumUI is an in-progress Angular component library. The package contains twelve basic visual components, twenty-one form elements, thirteen data and navigation components, ten overlay and feedback components, nine advanced components, and a CLI that initializes an application-local `@ntum-ui` facade. The CLI can copy, customize, and restore individual components while keeping application imports unchanged.
 
-The project has a working Angular Package Format library, live visual examples, and a playground application. The remaining advanced catalog and public npm release work is still in progress.
+The project has a working Angular Package Format library, an interactive 65-component catalog, and a playground application. Public npm release work is still in progress.
 
 ## Workspace
 
 - `packages/angular`: the `ntum-ui` Angular package.
 - `apps/docs`: the documentation application.
+- `scripts/generate-docs-catalog.mjs`: generates the searchable catalog and API tables from the public component sources; `npm run docs:catalog:check` catches missing gallery panels or stale metadata.
 - `apps/playground`: an application for integration exercises.
 - `docs/IMPLEMENTATION.md`: technical decisions, reference inventory, and milestone tracker.
 - `docs/THEMING.md`: semantic theme tokens and Tailwind 4 integration.
@@ -33,6 +34,8 @@ npm run lint
 npm test
 npm run test:consumer
 ```
+
+The documentation app provides category navigation, live examples, generated input and output tables, code and CLI command copying, and light/dark theme previews. For a local GitHub Pages build, run `npm run build:docs -- --base-href=/ntum-ui/`.
 
 The local library build uses `ng-packagr` with Angular partial compilation. `npm run test:consumer` installs the generated archive into an independent Angular app and checks local override and restoration.
 
