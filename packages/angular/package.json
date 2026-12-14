@@ -16,6 +16,10 @@
   "bin": {
     "ntum-ui": "./bin/ntum-ui.mjs"
   },
+  "schematics": "./schematics/collection.json",
+  "ng-add": {
+    "save": "dependencies"
+  },
   "exports": {
     "./theme/tokens.css": "./theme/tokens.css",
     "./theme/tailwind.css": "./theme/tailwind.css"

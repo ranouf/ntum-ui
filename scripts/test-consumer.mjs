@@ -50,7 +50,10 @@ try {
   );
   const archive = join(temporaryRoot, packResult[0].filename);
   await run(['install', '--no-audit', '--no-fund'], temporaryRoot);
-  await run(['install', '--no-save', '--no-audit', '--no-fund', archive], temporaryRoot);
+  await run(
+    ['exec', '--', 'ng', 'add', archive, '--skip-confirmation', '--project', 'consumer'],
+    temporaryRoot,
+  );
   const componentList = await run(['exec', '--', 'ntum-ui', 'list'], temporaryRoot);
   if (componentList.trim() !== 'button') {
     throw new Error(`The installed CLI did not read its packaged registry: ${componentList}`);
@@ -60,6 +63,9 @@ try {
   if (!installedPackage.startsWith(`${temporaryRoot}${sep}`)) {
     throw new Error('The consumer resolved ntum-ui outside its independent installation');
   }
+  const consumerPackage = JSON.parse(await readFile(join(temporaryRoot, 'package.json'), 'utf8'));
+  if (!consumerPackage.dependencies?.['ntum-ui'])
+    throw new Error('ng add did not save the package dependency');
 
   const angularPath = join(temporaryRoot, 'angular.json');
   const angular = JSON.parse(await readFile(angularPath, 'utf8'));
@@ -89,7 +95,10 @@ try {
     missingConfig = error.message.includes('ENOENT');
   }
   if (!missingConfig) throw new Error('Missing application files did not stop initialization');
-  await run(['exec', '--', 'ntum-ui', 'init', '--project', 'consumer'], temporaryRoot);
+  await run(
+    ['exec', '--', 'ng', 'generate', 'ntum-ui:ng-add', '--project', 'consumer'],
+    temporaryRoot,
+  );
   const facade = join(temporaryRoot, 'src', 'app', 'ntum-ui');
   const initialFacade = await readFile(join(facade, 'index.ts'), 'utf8');
   await run(['exec', '--', 'ntum-ui', 'init', '--project', 'consumer'], temporaryRoot);
@@ -212,7 +221,7 @@ try {
   if (restoredColor !== 'rgb(124, 58, 237)')
     throw new Error(`Official component was not restored: ${restoredColor}`);
   process.stdout.write(
-    'External Angular consumer verified init, local override, backup, restoration, and theme.\n',
+    'External Angular consumer verified ng add, init, local override, backup, restoration, and theme.\n',
   );
 } finally {
   if (browser) await browser.close();

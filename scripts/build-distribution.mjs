@@ -31,3 +31,14 @@ for (const file of await readdir(cliSource)) {
 }
 const executable = join(cliDestination, 'ntum-ui.mjs');
 await chmod(executable, 0o755);
+
+const schematicSource = join(root, 'packages', 'angular', 'schematics');
+const schematicDestination = join(output, 'schematics');
+await mkdir(join(schematicDestination, 'ng-add'), { recursive: true });
+await copyFile(
+  join(schematicSource, 'collection.json'),
+  join(schematicDestination, 'collection.json'),
+);
+for (const file of ['index.cjs', 'schema.json']) {
+  await copyFile(join(schematicSource, 'ng-add', file), join(schematicDestination, 'ng-add', file));
+}

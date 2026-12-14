@@ -8,6 +8,11 @@ export default tseslint.config(
   ...tseslint.configs.recommended,
   ...angular.configs.tsRecommended,
   {
+    files: ['**/*.cjs'],
+    languageOptions: { globals: { require: 'readonly', module: 'readonly' } },
+    rules: { '@typescript-eslint/no-require-imports': 'off' },
+  },
+  {
     files: ['**/*.ts'],
     processor: angular.processInlineTemplates,
   },
