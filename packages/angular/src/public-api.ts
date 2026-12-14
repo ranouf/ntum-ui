@@ -86,3 +86,4 @@ export { NtumTooltipComponent } from './lib/components/tooltip/tooltip.component
 export { NtumLoadingOverlayComponent } from './lib/components/loading-overlay/loading-overlay.component';
 export { NtumToastComponent } from './lib/components/toast/toast.component';
 export { NtumPopoverComponent } from './lib/components/popover/popover.component';
+export { NtumDialogComponent } from './lib/components/dialog/dialog.component';

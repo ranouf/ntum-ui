@@ -10,6 +10,7 @@ import {
   NtumLoadingOverlayComponent,
   NtumToastComponent,
   NtumPopoverComponent,
+  NtumDialogComponent,
   NtumPaginationComponent,
   NtumEmptyStateComponent,
   NtumSkeletonComponent,
@@ -69,6 +70,7 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
     NtumLoadingOverlayComponent,
     NtumToastComponent,
     NtumPopoverComponent,
+    NtumDialogComponent,
     NtumPaginationComponent,
     NtumEmptyStateComponent,
     NtumSkeletonComponent,
@@ -119,6 +121,10 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
     >
     <ntum-toast title="Consumer notice" message="Package loaded" variant="success" />
     <ntum-popover label="Consumer details"><p>Package panel</p></ntum-popover>
+    <button type="button" (click)="dialogOpen = true">Open consumer dialog</button>
+    <ntum-dialog title="Consumer dialog" [open]="dialogOpen" (openChange)="dialogOpen = $event"
+      ><p>Package modal</p></ntum-dialog
+    >
     <ntum-pagination
       label="Project pages"
       [totalItems]="23"
@@ -220,6 +226,7 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
   `,
 })
 class App {
+  protected dialogOpen = false;
   protected page = 1;
   protected readonly projectColumns: readonly NtumTableColumn[] = [
     { key: 'name', header: 'Project' },

@@ -58,4 +58,15 @@
 <ntum-popover label="Project details"><p>Created today</p></ntum-popover>
 ```
 
-All seven components are exported from `ntum-ui` and the consumer's `@ntum-ui` facade. Run `npx ntum-ui add <name>` to customize a component locally and `npx ntum-ui remove <name>` to restore the packaged implementation. Keep a visible or nearby explanation for a progress indicator so users understand what is loading.
+## Dialog
+
+`NtumDialogComponent` (`ntum-dialog`, CLI name `dialog`) uses the browser's native modal dialog. Set a required `title`, bind `open`/`openChange`, and project content into the body. `size` accepts `medium` or `large`. The title names the dialog through `aria-labelledby`. The browser makes the rest of the page inert and traps focus while open. Escape and the named close button emit `dismissed` and `openChange: false`, and focus returns to the element that was active before opening.
+
+```html
+<button type="button" (click)="dialogOpen = true">Open dialog</button>
+<ntum-dialog title="Project details" [(open)]="dialogOpen">
+  <p>Review the project before continuing.</p>
+</ntum-dialog>
+```
+
+All eight components are exported from `ntum-ui` and the consumer's `@ntum-ui` facade. Run `npx ntum-ui add <name>` to customize a component locally and `npx ntum-ui remove <name>` to restore the packaged implementation. Keep a visible or nearby explanation for a progress indicator so users understand what is loading.
