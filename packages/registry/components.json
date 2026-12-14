@@ -1,5 +1,26 @@
 {
   "components": {
+    "pagination": {
+      "sourceDirectory": "packages/angular/src/lib/components/pagination",
+      "entry": "pagination.component.ts",
+      "files": ["pagination.component.ts", "pagination.component.spec.ts"],
+      "componentExport": "NtumPaginationComponent",
+      "stableExports": []
+    },
+    "empty-state": {
+      "sourceDirectory": "packages/angular/src/lib/components/empty-state",
+      "entry": "empty-state.component.ts",
+      "files": ["empty-state.component.ts", "empty-state.component.spec.ts"],
+      "componentExport": "NtumEmptyStateComponent",
+      "stableExports": []
+    },
+    "skeleton": {
+      "sourceDirectory": "packages/angular/src/lib/components/skeleton",
+      "entry": "skeleton.component.ts",
+      "files": ["skeleton.component.ts", "skeleton.component.spec.ts"],
+      "componentExport": "NtumSkeletonComponent",
+      "stableExports": []
+    },
     "autocomplete": {
       "sourceDirectory": "packages/angular/src/lib/components/autocomplete",
       "entry": "autocomplete.component.ts",

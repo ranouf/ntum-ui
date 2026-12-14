@@ -207,6 +207,15 @@ try {
     throw new Error(`Packaged badge theme failed: ${officialBadgeColor}`);
   if (!(await page.getByRole('img', { name: 'Ada Lovelace' }).isVisible()))
     throw new Error('Packaged avatar is not accessible');
+  const projectPages = page.getByRole('navigation', { name: 'Project pages' });
+  if (!(await projectPages.textContent()).includes('Page 1 of 3'))
+    throw new Error('Packaged pagination did not render the initial page');
+  await projectPages.getByRole('button', { name: 'Next page' }).click();
+  await projectPages.getByText('Page 2 of 3').waitFor();
+  if (!(await page.getByRole('region', { name: 'No archived projects' }).isVisible()))
+    throw new Error('Packaged empty state is not accessible');
+  if (!(await page.getByRole('status', { name: 'Loading report' }).isVisible()))
+    throw new Error('Packaged skeleton did not expose loading status');
   const input = page.getByRole('textbox', { name: 'Name', exact: true });
   if ((await input.inputValue()) !== 'Ada')
     throw new Error('Packaged input did not receive the typed form value');

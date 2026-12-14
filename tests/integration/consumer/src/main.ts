@@ -3,6 +3,9 @@ import { bootstrapApplication } from '@angular/platform-browser';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import {
   NtumAvatarComponent,
+  NtumPaginationComponent,
+  NtumEmptyStateComponent,
+  NtumSkeletonComponent,
   NtumAutocompleteComponent,
   NtumDatePickerComponent,
   NtumDateRangePickerComponent,
@@ -35,6 +38,9 @@ import type { NtumDateRange } from '@ntum-ui';
   imports: [
     ReactiveFormsModule,
     NtumAvatarComponent,
+    NtumPaginationComponent,
+    NtumEmptyStateComponent,
+    NtumSkeletonComponent,
     NtumAutocompleteComponent,
     NtumDatePickerComponent,
     NtumDateRangePickerComponent,
@@ -63,6 +69,17 @@ import type { NtumDateRange } from '@ntum-ui';
     <ntum-button>Packaged button</ntum-button>
     <ntum-badge variant="success">Ready</ntum-badge>
     <ntum-avatar name="Ada Lovelace" />
+    <ntum-pagination
+      label="Project pages"
+      [totalItems]="23"
+      [pageSize]="10"
+      [page]="page"
+      (pageChange)="page = $event"
+    />
+    <ntum-empty-state title="No archived projects" description="Nothing to restore">
+      <button type="button">Create archive</button>
+    </ntum-empty-state>
+    <ntum-skeleton label="Loading report" width="8rem" height="1rem" />
     <ntum-input label="Name" [formControl]="name" [required]="true" />
     <ntum-textarea label="Notes" [formControl]="notes" />
     <ntum-checkbox label="Accept terms" [formControl]="accepted" [required]="true" />
@@ -112,6 +129,7 @@ import type { NtumDateRange } from '@ntum-ui';
   `,
 })
 class App {
+  protected page = 1;
   protected readonly name = new FormControl('Ada', { nonNullable: true });
   protected readonly notes = new FormControl('Consumer notes', { nonNullable: true });
   protected readonly accepted = new FormControl(false, { nonNullable: true });
