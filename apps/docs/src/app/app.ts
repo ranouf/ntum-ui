@@ -4,6 +4,9 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { BehaviorSubject, startWith } from 'rxjs';
 import {
   NtumAvatarComponent,
+  NtumAlertComponent,
+  NtumProgressBarComponent,
+  NtumSpinnerComponent,
   NtumAutocompleteComponent,
   NtumDatePickerComponent,
   NtumDateRangePickerComponent,
@@ -71,6 +74,9 @@ import {
     AsyncPipe,
     ReactiveFormsModule,
     NtumAvatarComponent,
+    NtumAlertComponent,
+    NtumProgressBarComponent,
+    NtumSpinnerComponent,
     NtumAutocompleteComponent,
     NtumDatePickerComponent,
     NtumDateRangePickerComponent,

@@ -3,6 +3,9 @@ import { bootstrapApplication } from '@angular/platform-browser';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import {
   NtumAvatarComponent,
+  NtumAlertComponent,
+  NtumProgressBarComponent,
+  NtumSpinnerComponent,
   NtumPaginationComponent,
   NtumEmptyStateComponent,
   NtumSkeletonComponent,
@@ -55,6 +58,9 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
   imports: [
     ReactiveFormsModule,
     NtumAvatarComponent,
+    NtumAlertComponent,
+    NtumProgressBarComponent,
+    NtumSpinnerComponent,
     NtumPaginationComponent,
     NtumEmptyStateComponent,
     NtumSkeletonComponent,
@@ -96,6 +102,9 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
     <ntum-button>Packaged button</ntum-button>
     <ntum-badge variant="success">Ready</ntum-badge>
     <ntum-avatar name="Ada Lovelace" />
+    <ntum-alert title="External consumer ready" variant="success">Package works.</ntum-alert>
+    <ntum-progress-bar label="Consumer upload" [value]="65" />
+    <ntum-spinner label="Loading external data" />
     <ntum-pagination
       label="Project pages"
       [totalItems]="23"
