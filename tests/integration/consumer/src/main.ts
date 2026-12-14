@@ -6,6 +6,7 @@ import {
   NtumPaginationComponent,
   NtumEmptyStateComponent,
   NtumSkeletonComponent,
+  NtumTableComponent,
   NtumAutocompleteComponent,
   NtumDatePickerComponent,
   NtumDateRangePickerComponent,
@@ -32,6 +33,7 @@ import {
 } from '@ntum-ui';
 import type { NtumRadioOption, NtumSelectOption } from '@ntum-ui';
 import type { NtumDateRange } from '@ntum-ui';
+import type { NtumTableColumn, NtumTableRow } from '@ntum-ui';
 
 @Component({
   selector: 'app-root',
@@ -41,6 +43,7 @@ import type { NtumDateRange } from '@ntum-ui';
     NtumPaginationComponent,
     NtumEmptyStateComponent,
     NtumSkeletonComponent,
+    NtumTableComponent,
     NtumAutocompleteComponent,
     NtumDatePickerComponent,
     NtumDateRangePickerComponent,
@@ -80,6 +83,7 @@ import type { NtumDateRange } from '@ntum-ui';
       <button type="button">Create archive</button>
     </ntum-empty-state>
     <ntum-skeleton label="Loading report" width="8rem" height="1rem" />
+    <ntum-table caption="Consumer projects" [columns]="projectColumns" [rows]="projectRows" />
     <ntum-input label="Name" [formControl]="name" [required]="true" />
     <ntum-textarea label="Notes" [formControl]="notes" />
     <ntum-checkbox label="Accept terms" [formControl]="accepted" [required]="true" />
@@ -130,6 +134,11 @@ import type { NtumDateRange } from '@ntum-ui';
 })
 class App {
   protected page = 1;
+  protected readonly projectColumns: readonly NtumTableColumn[] = [
+    { key: 'name', header: 'Project' },
+    { key: 'tasks', header: 'Tasks', align: 'right' },
+  ];
+  protected readonly projectRows: readonly NtumTableRow[] = [{ name: 'Atlas', tasks: 3 }];
   protected readonly name = new FormControl('Ada', { nonNullable: true });
   protected readonly notes = new FormControl('Consumer notes', { nonNullable: true });
   protected readonly accepted = new FormControl(false, { nonNullable: true });

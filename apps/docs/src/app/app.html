@@ -143,6 +143,12 @@
       <ntum-skeleton label="Loading project" width="12rem" height="1.5rem" />
       <pre><code>&lt;ntum-skeleton label="Loading project" width="12rem" /&gt;</code></pre>
     </section>
+    <section class="component-preview" aria-labelledby="table-title">
+      <h2 id="table-title">Table</h2>
+      <p>A semantic read-only table with explicit columns and row headings.</p>
+      <ntum-table caption="Project summary" [columns]="projectColumns" [rows]="projectRows" />
+      <pre><code>&lt;ntum-table caption="Projects" [columns]="columns" [rows]="rows" /&gt;</code></pre>
+    </section>
     <section class="component-preview" aria-labelledby="input-title">
       <h2 id="input-title">Input</h2>
       <p>A required text field connected to a typed reactive form.</p>

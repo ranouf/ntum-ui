@@ -216,6 +216,9 @@ try {
     throw new Error('Packaged empty state is not accessible');
   if (!(await page.getByRole('status', { name: 'Loading report' }).isVisible()))
     throw new Error('Packaged skeleton did not expose loading status');
+  const consumerTable = page.getByRole('table', { name: 'Consumer projects' });
+  if (!(await consumerTable.getByRole('rowheader', { name: 'Atlas' }).isVisible()))
+    throw new Error('Packaged table did not render semantic row headings');
   const input = page.getByRole('textbox', { name: 'Name', exact: true });
   if ((await input.inputValue()) !== 'Ada')
     throw new Error('Packaged input did not receive the typed form value');
