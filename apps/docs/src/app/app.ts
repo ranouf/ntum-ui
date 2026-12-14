@@ -18,6 +18,10 @@ import {
   NtumThemeToggleComponent,
   NtumLanguageSwitcherComponent,
   type NtumLanguageOption,
+  NtumSectionComponent,
+  NtumSidebarComponent,
+  type NtumSidebarItem,
+  NtumToolbarComponent,
   NtumAutocompleteComponent,
   NtumDatePickerComponent,
   NtumDateRangePickerComponent,
@@ -98,6 +102,9 @@ import {
     NtumMetricCardComponent,
     NtumThemeToggleComponent,
     NtumLanguageSwitcherComponent,
+    NtumSectionComponent,
+    NtumSidebarComponent,
+    NtumToolbarComponent,
     NtumAutocompleteComponent,
     NtumDatePickerComponent,
     NtumDateRangePickerComponent,
@@ -156,6 +163,10 @@ export class App {
   protected readonly languages: readonly NtumLanguageOption[] = [
     { code: 'en', label: 'English' },
     { code: 'fr', label: 'Français' },
+  ];
+  protected readonly sidebarItems: readonly NtumSidebarItem[] = [
+    { id: 'overview', label: 'Overview', href: '#button-title' },
+    { id: 'activity', label: 'Activity', href: '#data-grid-title' },
   ];
   protected readonly dialogOpen$ = new BehaviorSubject(false);
   protected readonly confirmationOpen$ = new BehaviorSubject(false);

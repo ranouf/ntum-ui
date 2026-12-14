@@ -33,6 +33,18 @@ test('documents working button variants', async ({ page }, testInfo) => {
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   await page.getByRole('combobox', { name: 'Language' }).selectOption('fr');
   await expect(page.getByText('Selected language: fr')).toBeVisible();
+  await expect(
+    page.locator('ntum-section').getByRole('region', { name: 'Project summary' }),
+  ).toContainText('Latest project activity');
+  await expect(
+    page
+      .getByRole('navigation', { name: 'Gallery navigation' })
+      .getByRole('link', { name: 'Overview' }),
+  ).toHaveAttribute('aria-current', 'page');
+  const toolbar = page.getByRole('toolbar', { name: 'Gallery actions' });
+  await toolbar.getByRole('button', { name: 'Save view' }).focus();
+  await toolbar.getByRole('button', { name: 'Save view' }).press('ArrowRight');
+  await expect(toolbar.getByRole('button', { name: 'Share view' })).toBeFocused();
   const galleryPages = page.getByRole('navigation', { name: 'Gallery pages' });
   await expect(galleryPages).toContainText('Page 1 of 3');
   await galleryPages.getByRole('button', { name: 'Next page' }).click();

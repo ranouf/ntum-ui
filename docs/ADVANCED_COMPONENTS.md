@@ -32,4 +32,28 @@ readonly languages: readonly NtumLanguageOption[] = [
 <ntum-language-switcher [languages]="languages" [(value)]="language" />
 ```
 
-The public type remains importable through `@ntum-ui` after a local override. Run `npx ntum-ui add <name>` to copy a component's matching source version, and `npx ntum-ui remove <name>` to restore the package implementation.
+## Section
+
+`NtumSectionComponent` (`ntum-section`, CLI name `section`) wraps projected content in a named section. Set required `title` and choose a real heading `level` of `2` (default) or `3` to fit the surrounding document outline. The section's `aria-labelledby` points to that heading.
+
+```html
+<ntum-section title="Project summary" [level]="3"><p>Latest activity.</p></ntum-section>
+```
+
+## Sidebar
+
+`NtumSidebarComponent` (`ntum-sidebar`, CLI name `sidebar`) renders native navigation links. Set required `label`, `items: readonly NtumSidebarItem[]` with `{ id, label, href }` entries, and `currentId` to mark exactly the active item with `aria-current="page"`. The component does not intercept navigation.
+
+```html
+<ntum-sidebar label="Project navigation" [items]="sidebarItems" currentId="overview" />
+```
+
+## Toolbar
+
+`NtumToolbarComponent` (`ntum-toolbar`, CLI name `toolbar`) groups projected native actions under a required `label`. Arrow Left and Arrow Right move focus between enabled buttons, links, inputs and selects; Home and End jump to the first and last. The actions remain ordinary controls and retain their own click and keyboard behavior.
+
+```html
+<ntum-toolbar label="Editor actions"><button>Save</button><button>Share</button></ntum-toolbar>
+```
+
+The public `NtumLanguageOption` and `NtumSidebarItem` types remain importable through `@ntum-ui` after local overrides. Run `npx ntum-ui add <name>` to copy a component's matching source version, and `npx ntum-ui remove <name>` to restore the package implementation.

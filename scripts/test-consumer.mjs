@@ -213,6 +213,29 @@ try {
   await page.getByRole('button', { name: 'Switch to light theme' }).waitFor();
   await page.getByRole('combobox', { name: 'Language' }).selectOption('fr');
   await page.getByText('fr', { exact: true }).waitFor();
+  if (
+    !(await page
+      .locator('ntum-section')
+      .getByRole('region', { name: 'Consumer section' })
+      .isVisible())
+  )
+    throw new Error('Packaged section did not expose its named region');
+  if (
+    (await page
+      .getByRole('navigation', { name: 'Consumer navigation' })
+      .getByRole('link', { name: 'Home' })
+      .getAttribute('aria-current')) !== 'page'
+  )
+    throw new Error('Packaged sidebar did not mark the current page');
+  const consumerToolbar = page.getByRole('toolbar', { name: 'Consumer actions' });
+  await consumerToolbar.getByRole('button', { name: 'Save item' }).focus();
+  await consumerToolbar.getByRole('button', { name: 'Save item' }).press('ArrowRight');
+  if (
+    !(await consumerToolbar
+      .getByRole('button', { name: 'Share item' })
+      .evaluate((element) => element.ownerDocument.activeElement === element))
+  )
+    throw new Error('Packaged toolbar did not move focus with ArrowRight');
   if (!(await page.getByRole('status').filter({ hasText: 'External consumer ready' }).isVisible()))
     throw new Error('Packaged alert did not render its message');
   const upload = page.getByRole('progressbar', { name: 'Consumer upload' });
@@ -222,8 +245,7 @@ try {
     throw new Error('Packaged spinner did not announce loading');
   const consumerTooltip = page.locator('ntum-tooltip .ntum-tooltip-trigger');
   await consumerTooltip.focus();
-  if (!(await page.getByRole('tooltip').isVisible()))
-    throw new Error('Packaged tooltip did not appear on focus');
+  await page.locator('ntum-tooltip [role="tooltip"]').waitFor({ state: 'visible' });
   await consumerTooltip.press('Escape');
   await page.locator('ntum-tooltip [role="tooltip"]').waitFor({ state: 'hidden' });
   const loadingRegion = page.locator('ntum-loading-overlay .ntum-loading-region');

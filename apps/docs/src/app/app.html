@@ -140,6 +140,29 @@
       <p>Selected language: {{ language$ | async }}</p>
       <pre><code>&lt;ntum-language-switcher [languages]="languages" [(value)]="language" /&gt;</code></pre>
     </section>
+    <section class="component-preview" aria-labelledby="section-title">
+      <h2 id="section-title">Section</h2>
+      <p>A named content region with a real heading.</p>
+      <ntum-section title="Project summary" [level]="3"
+        ><p>Latest project activity.</p></ntum-section
+      >
+      <pre><code>&lt;ntum-section title="Summary" [level]="3"&gt;...&lt;/ntum-section&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="sidebar-title">
+      <h2 id="sidebar-title">Sidebar</h2>
+      <p>Native navigation links with a current-page marker.</p>
+      <ntum-sidebar label="Gallery navigation" [items]="sidebarItems" currentId="overview" />
+      <pre><code>&lt;ntum-sidebar label="Navigation" [items]="items" currentId="overview" /&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="toolbar-title">
+      <h2 id="toolbar-title">Toolbar</h2>
+      <p>A named group of actions with arrow-key movement.</p>
+      <ntum-toolbar label="Gallery actions"
+        ><button type="button">Save view</button
+        ><button type="button">Share view</button></ntum-toolbar
+      >
+      <pre><code>&lt;ntum-toolbar label="Actions"&gt;...&lt;/ntum-toolbar&gt;</code></pre>
+    </section>
     <section class="component-preview" aria-labelledby="pagination-title">
       <h2 id="pagination-title">Pagination</h2>
       <p>One-based navigation for a controlled collection of results.</p>

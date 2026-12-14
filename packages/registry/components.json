@@ -22,6 +22,28 @@
       "stableExports": [],
       "stableTypeExports": ["NtumLanguageOption"]
     },
+    "section": {
+      "sourceDirectory": "packages/angular/src/lib/components/section",
+      "entry": "section.component.ts",
+      "files": ["section.component.ts", "section.component.spec.ts"],
+      "componentExport": "NtumSectionComponent",
+      "stableExports": []
+    },
+    "sidebar": {
+      "sourceDirectory": "packages/angular/src/lib/components/sidebar",
+      "entry": "sidebar.component.ts",
+      "files": ["sidebar.component.ts", "sidebar.component.spec.ts"],
+      "componentExport": "NtumSidebarComponent",
+      "stableExports": [],
+      "stableTypeExports": ["NtumSidebarItem"]
+    },
+    "toolbar": {
+      "sourceDirectory": "packages/angular/src/lib/components/toolbar",
+      "entry": "toolbar.component.ts",
+      "files": ["toolbar.component.ts", "toolbar.component.spec.ts"],
+      "componentExport": "NtumToolbarComponent",
+      "stableExports": []
+    },
     "alert": {
       "sourceDirectory": "packages/angular/src/lib/components/alert",
       "entry": "alert.component.ts",
