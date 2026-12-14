@@ -375,6 +375,9 @@ try {
   const consumerTabs = page.getByRole('tablist', { name: 'Consumer sections' });
   await consumerTabs.getByRole('tab', { name: 'Activity' }).click();
   await page.getByRole('tabpanel', { name: 'Activity' }).getByText('Consumer activity').waitFor();
+  const projectedTabs = page.getByRole('tablist', { name: 'Consumer status sections' });
+  await projectedTabs.getByRole('tab', { name: /Open/ }).click();
+  await page.getByRole('tabpanel', { name: /Open/ }).getByText('Open consumer items').waitFor();
   const consumerAccordion = page.locator('ntum-accordion');
   await consumerAccordion.locator('summary').filter({ hasText: 'Summary' }).click();
   await consumerAccordion.getByText('Consumer summary').waitFor();

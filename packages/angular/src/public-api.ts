@@ -77,7 +77,11 @@ export {
   NtumActiveFiltersComponent,
   type NtumActiveFilter,
 } from './lib/components/active-filters/active-filters.component';
-export { NtumTabsComponent, type NtumTab } from './lib/components/tabs/tabs.component';
+export {
+  NtumTabComponent,
+  NtumTabsComponent,
+  type NtumTab,
+} from './lib/components/tabs/tabs.component';
 export {
   NtumAccordionComponent,
   type NtumAccordionItem,

@@ -62,6 +62,7 @@ import {
   NtumActiveFiltersComponent,
   type NtumActiveFilter,
   NtumTabsComponent,
+  NtumTabComponent,
   type NtumTab,
   NtumAccordionComponent,
   type NtumAccordionItem,
@@ -150,6 +151,7 @@ import {
     NtumFilterBarComponent,
     NtumActiveFiltersComponent,
     NtumTabsComponent,
+    NtumTabComponent,
     NtumAccordionComponent,
     NtumBreadcrumbComponent,
     NtumStepperComponent,
@@ -287,6 +289,7 @@ export class App implements AfterViewInit {
     { id: 'activity', label: 'Activity', content: 'Recent activity' },
   ];
   protected readonly activeTab$ = new BehaviorSubject('overview');
+  protected statusTabIndex = 0;
   protected readonly accordionItems: readonly NtumAccordionItem[] = [
     { id: 'summary', title: 'Summary', content: 'A concise project summary.' },
     { id: 'details', title: 'Details', content: 'More information about the project.' },

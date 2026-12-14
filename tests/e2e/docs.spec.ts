@@ -386,6 +386,10 @@ test('documents working button variants', async ({ page }, testInfo) => {
     'true',
   );
   await expect(page.getByRole('tabpanel', { name: 'Activity' })).toContainText('Recent activity');
+  const statusTabs = page.getByRole('tablist', { name: 'Status sections' });
+  await expect(statusTabs.getByRole('tab', { name: /All/ })).toContainText('11');
+  await statusTabs.getByRole('tab', { name: /Open/ }).click();
+  await expect(page.getByRole('tabpanel', { name: /Open/ })).toContainText('Open projects');
   const accordion = page.locator('ntum-accordion');
   await accordion.locator('summary').filter({ hasText: 'Summary' }).click();
   await expect(accordion.locator('details').first()).toHaveAttribute('open', '');
