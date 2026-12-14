@@ -26,6 +26,8 @@ describe('NtumInputComponent', () => {
     input.dispatchEvent(new Event('input', { bubbles: true }));
     expect(fixture.componentInstance.name.value).toBe('Ada');
     expect(fixture.componentInstance.name.valid).toBe(true);
+    fixture.componentInstance.name.setValue('');
+    expect(input.value).toBe('');
     input.dispatchEvent(new Event('blur'));
     expect(fixture.componentInstance.name.touched).toBe(true);
 

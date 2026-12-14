@@ -35,6 +35,9 @@ test('documents working button variants', async ({ page }, testInfo) => {
   const notes = page.getByRole('textbox', { name: 'Project notes' });
   await notes.fill('Updated notes');
   await expect(notes).toHaveValue('Updated notes');
+  const checkbox = page.getByRole('checkbox', { name: /Accept the terms/ });
+  await checkbox.check();
+  await expect(checkbox).toBeChecked();
   await expect(page.locator('.theme-swatch')).toHaveCSS('background-color', 'rgb(15, 118, 110)');
   await expect(page.locator('.theme-swatch')).toHaveCSS('color', 'rgb(255, 255, 255)');
   await expect(page.locator('.theme-swatch')).toHaveCSS(

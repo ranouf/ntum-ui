@@ -3,9 +3,11 @@ import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
+  ElementRef,
   forwardRef,
   inject,
   Input,
+  ViewChild,
 } from '@angular/core';
 import {
   AbstractControl,
@@ -40,6 +42,7 @@ let nextTextareaId = 0;
         }
       </label>
       <textarea
+        #nativeTextarea
         [id]="id"
         [value]="value"
         [rows]="rows"
@@ -98,6 +101,7 @@ let nextTextareaId = 0;
   `,
 })
 export class NtumTextareaComponent implements ControlValueAccessor, Validator {
+  @ViewChild('nativeTextarea') private nativeTextarea?: ElementRef<HTMLTextAreaElement>;
   @Input({ required: true }) public label!: string;
   @Input() public id = `ntum-textarea-${++nextTextareaId}`;
   @Input() public placeholder = '';
@@ -126,6 +130,7 @@ export class NtumTextareaComponent implements ControlValueAccessor, Validator {
 
   public writeValue(value: string | null): void {
     this.value = value ?? '';
+    if (this.nativeTextarea) this.nativeTextarea.nativeElement.value = this.value;
     this.changeDetector.markForCheck();
   }
 
@@ -137,6 +142,7 @@ export class NtumTextareaComponent implements ControlValueAccessor, Validator {
   }
   public setDisabledState(disabled: boolean): void {
     this.disabled = disabled;
+    if (this.nativeTextarea) this.nativeTextarea.nativeElement.disabled = disabled;
     this.changeDetector.markForCheck();
   }
 

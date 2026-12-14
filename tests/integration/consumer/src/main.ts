@@ -5,6 +5,7 @@ import {
   NtumAvatarComponent,
   NtumBadgeComponent,
   NtumButtonComponent,
+  NtumCheckboxComponent,
   NtumInputComponent,
   NtumTextareaComponent,
 } from '@ntum-ui';
@@ -16,6 +17,7 @@ import {
     NtumAvatarComponent,
     NtumBadgeComponent,
     NtumButtonComponent,
+    NtumCheckboxComponent,
     NtumInputComponent,
     NtumTextareaComponent,
   ],
@@ -25,11 +27,13 @@ import {
     <ntum-avatar name="Ada Lovelace" />
     <ntum-input label="Name" [formControl]="name" [required]="true" />
     <ntum-textarea label="Notes" [formControl]="notes" />
+    <ntum-checkbox label="Accept terms" [formControl]="accepted" [required]="true" />
   `,
 })
 class App {
   protected readonly name = new FormControl('Ada', { nonNullable: true });
   protected readonly notes = new FormControl('Consumer notes', { nonNullable: true });
+  protected readonly accepted = new FormControl(false, { nonNullable: true });
 }
 
 bootstrapApplication(App);

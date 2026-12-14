@@ -30,6 +30,8 @@ describe('NtumTextareaComponent', () => {
     textarea.dispatchEvent(new Event('input', { bubbles: true }));
     expect(fixture.componentInstance.notes.value).toBe('A longer note');
     expect(fixture.componentInstance.notes.valid).toBe(true);
+    fixture.componentInstance.notes.setValue('');
+    expect(textarea.value).toBe('');
     textarea.dispatchEvent(new Event('blur'));
     expect(fixture.componentInstance.notes.touched).toBe(true);
 
