@@ -1,5 +1,32 @@
 import { expect, test, type Locator } from '@playwright/test';
 
+test('changes numbered pages and page size in the gallery', async ({ page }) => {
+  await page.goto('/');
+  const pagination = page.getByRole('navigation', { name: 'Gallery pages' });
+  await expect(pagination.getByRole('button', { name: 'Page 1', exact: true })).toHaveAttribute(
+    'aria-current',
+    'page',
+  );
+  await expect(pagination.locator('.ntum-pagination-ellipsis')).toHaveCount(1);
+  await pagination.getByRole('button', { name: 'Page 2', exact: true }).click();
+  await pagination.getByRole('button', { name: 'Page 3', exact: true }).click();
+  await expect(pagination.getByRole('button', { name: 'Page 3', exact: true })).toHaveAttribute(
+    'aria-current',
+    'page',
+  );
+  await pagination.getByLabel('Per page').selectOption('25');
+  await expect(pagination.getByRole('button', { name: 'Page 1', exact: true })).toHaveAttribute(
+    'aria-current',
+    'page',
+  );
+  await pagination.focus();
+  await pagination.press('End');
+  await expect(pagination.getByRole('button', { name: 'Page 10' })).toHaveAttribute(
+    'aria-current',
+    'page',
+  );
+});
+
 test('uses projected table cells, sorting, selection, actions and keyboard ordering', async ({
   page,
 }) => {
@@ -252,9 +279,15 @@ test('documents working button variants', async ({ page }, testInfo) => {
   await expect(page.locator('ntum-chart')).toContainText('Atlas');
   await expect(page.locator('ntum-chart')).toContainText('42');
   const galleryPages = page.getByRole('navigation', { name: 'Gallery pages' });
-  await expect(galleryPages).toContainText('Page 1 of 3');
-  await galleryPages.getByRole('button', { name: 'Next page' }).click();
-  await expect(galleryPages).toContainText('Page 2 of 3');
+  await expect(galleryPages.getByRole('button', { name: 'Page 1', exact: true })).toHaveAttribute(
+    'aria-current',
+    'page',
+  );
+  await galleryPages.getByRole('button', { name: 'Next' }).click();
+  await expect(galleryPages.getByRole('button', { name: 'Page 2', exact: true })).toHaveAttribute(
+    'aria-current',
+    'page',
+  );
   await expect(page.getByRole('region', { name: 'No projects' })).toContainText(
     'Create one to get started',
   );
