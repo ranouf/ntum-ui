@@ -1,4 +1,4 @@
-import { AsyncPipe, DOCUMENT } from '@angular/common';
+import { AsyncPipe, DOCUMENT, NgComponentOutlet } from '@angular/common';
 import {
   AfterViewInit,
   ChangeDetectionStrategy,
@@ -10,6 +10,7 @@ import {
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { BehaviorSubject, startWith } from 'rxjs';
 import { catalog, type CatalogComponent } from './catalog';
+import { LocalButtonDemoComponent } from './local-button-demo.component';
 import {
   NtumAvatarComponent,
   NtumAlertComponent,
@@ -100,6 +101,7 @@ import {
 @Component({
   imports: [
     AsyncPipe,
+    NgComponentOutlet,
     ReactiveFormsModule,
     NtumAvatarComponent,
     NtumAlertComponent,
@@ -302,6 +304,8 @@ export class App implements AfterViewInit {
   });
   protected readonly lastSearch$ = new BehaviorSubject<string | null>(null);
   private readonly document = inject(DOCUMENT);
+  protected readonly localButtonComponent = LocalButtonDemoComponent;
+  protected readonly localButtonContent: Node[][] = [[this.document.createTextNode('Local save')]];
 
   public constructor() {
     this.selectFromHash();
