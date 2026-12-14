@@ -53,3 +53,9 @@ export {
   type NtumTableColumn,
   type NtumTableRow,
 } from './lib/components/table/table.component';
+export {
+  NtumDataGridComponent,
+  type NtumDataGridColumn,
+  type NtumDataGridRow,
+  type NtumDataGridSort,
+} from './lib/components/data-grid/data-grid.component';

@@ -19,6 +19,9 @@ import {
   NtumEmptyStateComponent,
   NtumSkeletonComponent,
   NtumTableComponent,
+  NtumDataGridComponent,
+  type NtumDataGridColumn,
+  type NtumDataGridRow,
   type NtumTableColumn,
   type NtumTableRow,
   NtumCheckboxComponent,
@@ -66,6 +69,7 @@ import {
     NtumEmptyStateComponent,
     NtumSkeletonComponent,
     NtumTableComponent,
+    NtumDataGridComponent,
     NtumCheckboxComponent,
     NtumChipComponent,
     NtumFieldValueComponent,
@@ -128,6 +132,14 @@ export class App {
   protected readonly projectRows: readonly NtumTableRow[] = [
     { name: 'Atlas', tasks: 3 },
     { name: 'Orbit', tasks: 7 },
+  ];
+  protected readonly gridColumns: readonly NtumDataGridColumn[] = [
+    { key: 'name', header: 'Project', sortable: true },
+    { key: 'tasks', header: 'Tasks', sortable: true, align: 'right' },
+  ];
+  protected readonly gridRows: readonly NtumDataGridRow[] = [
+    { id: 'atlas', name: 'Atlas', tasks: 3 },
+    { id: 'orbit', name: 'Orbit', tasks: 7 },
   ];
   protected readonly percentControl = new FormControl<number | null>(42.5);
   protected readonly moneyControl = new FormControl<number | null>(125.75);
