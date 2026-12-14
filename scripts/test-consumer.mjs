@@ -242,6 +242,20 @@ try {
   await consumerDialog.waitFor({ state: 'visible' });
   await consumerDialog.getByRole('button', { name: 'Close Consumer dialog' }).click();
   await consumerDialog.waitFor({ state: 'hidden' });
+  const consumerConfirmationTrigger = page.getByRole('button', {
+    name: 'Open consumer confirmation',
+  });
+  await consumerConfirmationTrigger.click();
+  const consumerConfirmation = page.getByRole('dialog', { name: 'Delete consumer item?' });
+  await consumerConfirmation.waitFor({ state: 'visible' });
+  await consumerConfirmation.getByRole('button', { name: 'Delete' }).click();
+  await consumerConfirmation.waitFor({ state: 'hidden' });
+  await page.getByText('confirmed', { exact: true }).waitFor({ state: 'visible' });
+  await page.getByRole('button', { name: 'Open consumer drawer' }).click();
+  const consumerDrawer = page.getByRole('dialog', { name: 'Consumer drawer' });
+  await consumerDrawer.waitFor({ state: 'visible' });
+  await consumerDrawer.getByRole('button', { name: 'Close Consumer drawer' }).click();
+  await consumerDrawer.waitFor({ state: 'hidden' });
   const projectPages = page.getByRole('navigation', { name: 'Project pages' });
   if (!(await projectPages.textContent()).includes('Page 1 of 3'))
     throw new Error('Packaged pagination did not render the initial page');

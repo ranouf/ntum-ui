@@ -11,6 +11,8 @@ import {
   NtumToastComponent,
   NtumPopoverComponent,
   NtumDialogComponent,
+  NtumConfirmationDialogComponent,
+  NtumDrawerComponent,
   NtumPaginationComponent,
   NtumEmptyStateComponent,
   NtumSkeletonComponent,
@@ -71,6 +73,8 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
     NtumToastComponent,
     NtumPopoverComponent,
     NtumDialogComponent,
+    NtumConfirmationDialogComponent,
+    NtumDrawerComponent,
     NtumPaginationComponent,
     NtumEmptyStateComponent,
     NtumSkeletonComponent,
@@ -124,6 +128,21 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
     <button type="button" (click)="dialogOpen = true">Open consumer dialog</button>
     <ntum-dialog title="Consumer dialog" [open]="dialogOpen" (openChange)="dialogOpen = $event"
       ><p>Package modal</p></ntum-dialog
+    >
+    <button type="button" (click)="confirmationOpen = true">Open consumer confirmation</button>
+    <ntum-confirmation-dialog
+      title="Delete consumer item?"
+      message="This cannot be undone."
+      confirmLabel="Delete"
+      [danger]="true"
+      [open]="confirmationOpen"
+      (openChange)="confirmationOpen = $event"
+      (confirmed)="confirmationResult = 'confirmed'"
+    />
+    <p id="consumer-confirmation-result">{{ confirmationResult }}</p>
+    <button type="button" (click)="drawerOpen = true">Open consumer drawer</button>
+    <ntum-drawer title="Consumer drawer" [open]="drawerOpen" (openChange)="drawerOpen = $event"
+      ><p>Package drawer</p></ntum-drawer
     >
     <ntum-pagination
       label="Project pages"
@@ -227,6 +246,9 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
 })
 class App {
   protected dialogOpen = false;
+  protected confirmationOpen = false;
+  protected drawerOpen = false;
+  protected confirmationResult = '';
   protected page = 1;
   protected readonly projectColumns: readonly NtumTableColumn[] = [
     { key: 'name', header: 'Project' },

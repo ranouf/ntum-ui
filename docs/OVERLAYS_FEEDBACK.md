@@ -69,4 +69,31 @@
 </ntum-dialog>
 ```
 
-All eight components are exported from `ntum-ui` and the consumer's `@ntum-ui` facade. Run `npx ntum-ui add <name>` to customize a component locally and `npx ntum-ui remove <name>` to restore the packaged implementation. Keep a visible or nearby explanation for a progress indicator so users understand what is loading.
+## Confirmation dialog
+
+`NtumConfirmationDialogComponent` (`ntum-confirmation-dialog`, CLI name `confirmation-dialog`) presents a native modal question. Both `title` and `message` are required and name or describe the dialog. `confirmLabel` defaults to `Confirm`; `cancelLabel` defaults to `Cancel`. `danger` applies the danger token to the confirmation action. `open`/`openChange` control visibility. The first focusable action is Cancel. Confirmation emits `confirmed`, while Cancel or Escape emits `cancelled`; either closes the dialog and restores focus. The component does not perform the confirmed action itself.
+
+```html
+<ntum-confirmation-dialog
+  title="Delete project?"
+  message="This cannot be undone."
+  confirmLabel="Delete"
+  [danger]="true"
+  [(open)]="showConfirmation"
+  (confirmed)="deleteProject()"
+/>
+```
+
+## Drawer
+
+`NtumDrawerComponent` (`ntum-drawer`, CLI name `drawer`) uses a native modal dialog as a side panel. Set the required `title`, bind `open`/`openChange`, and project panel content. `side` accepts `right` (default) or `left`. Escape or its named close button emits `dismissed`, closes the panel, and returns focus to the previous element.
+
+```html
+<ntum-drawer title="Settings" side="right" [(open)]="showDrawer">
+  <p>Project settings</p>
+</ntum-drawer>
+```
+
+All ten components are exported from `ntum-ui` and the consumer's `@ntum-ui` facade. Run `npx ntum-ui add <name>` to customize a component locally and `npx ntum-ui remove <name>` to restore the packaged implementation. Keep a visible or nearby explanation for a progress indicator so users understand what is loading.
+
+The components use their own native buttons and styles. A local override of `NtumButtonComponent` does not change actions rendered inside the official dialog, confirmation dialog, or drawer.
