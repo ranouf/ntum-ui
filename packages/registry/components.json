@@ -56,6 +56,13 @@
       "componentExport": "NtumFieldValueComponent",
       "stableExports": []
     },
+    "email-input": {
+      "sourceDirectory": "packages/angular/src/lib/components/email-input",
+      "entry": "email-input.component.ts",
+      "files": ["email-input.component.ts", "email-input.component.spec.ts"],
+      "componentExport": "NtumEmailInputComponent",
+      "stableExports": []
+    },
     "field": {
       "sourceDirectory": "packages/angular/src/lib/components/field",
       "entry": "field.component.ts",
@@ -105,6 +112,13 @@
       "componentExport": "NtumNumberInputComponent",
       "stableExports": []
     },
+    "password-input": {
+      "sourceDirectory": "packages/angular/src/lib/components/password-input",
+      "entry": "password-input.component.ts",
+      "files": ["password-input.component.ts", "password-input.component.spec.ts"],
+      "componentExport": "NtumPasswordInputComponent",
+      "stableExports": []
+    },
     "radio-group": {
       "sourceDirectory": "packages/angular/src/lib/components/radio-group",
       "entry": "radio-group.component.ts",
@@ -133,6 +147,13 @@
       "entry": "switch.component.ts",
       "files": ["switch.component.ts", "switch.component.spec.ts"],
       "componentExport": "NtumSwitchComponent",
+      "stableExports": []
+    },
+    "text-input": {
+      "sourceDirectory": "packages/angular/src/lib/components/text-input",
+      "entry": "text-input.component.ts",
+      "files": ["text-input.component.ts", "text-input.component.spec.ts"],
+      "componentExport": "NtumTextInputComponent",
       "stableExports": []
     },
     "title": {

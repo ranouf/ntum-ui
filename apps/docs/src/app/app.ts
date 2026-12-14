@@ -13,18 +13,21 @@ import {
   NtumChipComponent,
   NtumFieldValueComponent,
   NtumFieldComponent,
+  NtumEmailInputComponent,
   NtumFormErrorMessageComponent,
   NtumIconComponent,
   NtumIconButtonComponent,
   NtumInputComponent,
   NtumLinkComponent,
   NtumNumberInputComponent,
+  NtumPasswordInputComponent,
   NtumRadioGroupComponent,
   type NtumRadioOption,
   NtumSeparatorComponent,
   NtumSelectComponent,
   type NtumSelectOption,
   NtumSwitchComponent,
+  NtumTextInputComponent,
   NtumTextareaComponent,
   NtumTitleComponent,
 } from 'ntum-ui';
@@ -42,16 +45,19 @@ import {
     NtumChipComponent,
     NtumFieldValueComponent,
     NtumFieldComponent,
+    NtumEmailInputComponent,
     NtumFormErrorMessageComponent,
     NtumIconComponent,
     NtumIconButtonComponent,
     NtumInputComponent,
     NtumLinkComponent,
     NtumNumberInputComponent,
+    NtumPasswordInputComponent,
     NtumRadioGroupComponent,
     NtumSeparatorComponent,
     NtumSelectComponent,
     NtumSwitchComponent,
+    NtumTextInputComponent,
     NtumTextareaComponent,
     NtumTitleComponent,
   ],
@@ -85,6 +91,9 @@ export class App {
     { value: 'mail', label: 'Mail' },
   ];
   protected readonly quantityControl = new FormControl<number | null>(2.5);
+  protected readonly projectCodeControl = new FormControl('NTUM', { nonNullable: true });
+  protected readonly emailControl = new FormControl('ada@example.com', { nonNullable: true });
+  protected readonly passwordControl = new FormControl('secret123', { nonNullable: true });
   private readonly document = inject(DOCUMENT);
 
   protected toggleTheme(): void {

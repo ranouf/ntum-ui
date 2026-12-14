@@ -182,6 +182,34 @@
       />
       <pre><code>&lt;ntum-number-input label="Quantity" [formControl]="quantityControl" [step]="0.5" /&gt;</code></pre>
     </section>
+    <section class="component-preview" aria-labelledby="text-input-title">
+      <h2 id="text-input-title">Text input</h2>
+      <p>A single-line field with length validation.</p>
+      <ntum-text-input
+        label="Code name"
+        [formControl]="projectCodeControl"
+        [minLength]="3"
+        [maxLength]="8"
+      />
+      <pre><code>&lt;ntum-text-input label="Code name" [formControl]="projectCodeControl" [minLength]="3" /&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="email-input-title">
+      <h2 id="email-input-title">Email input</h2>
+      <p>An email field with format validation.</p>
+      <ntum-email-input label="Contact email" [formControl]="emailControl" [required]="true" />
+      <pre><code>&lt;ntum-email-input label="Contact email" [formControl]="emailControl" /&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="password-input-title">
+      <h2 id="password-input-title">Password input</h2>
+      <p>A password field with a named show or hide control.</p>
+      <ntum-password-input
+        label="Account password"
+        [formControl]="passwordControl"
+        [required]="true"
+        [minLength]="8"
+      />
+      <pre><code>&lt;ntum-password-input label="Account password" [formControl]="passwordControl" /&gt;</code></pre>
+    </section>
     <section class="component-preview" aria-labelledby="field-title">
       <h2 id="field-title">Field</h2>
       <p>A visible label and hint for a projected form control.</p>
