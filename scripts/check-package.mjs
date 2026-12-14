@@ -29,7 +29,7 @@ if (manifest.name !== 'ntum-ui') throw new Error('Unexpected package name');
 if (manifest.repository?.url !== 'git+https://github.com/ranouf/ntum-ui.git') {
   throw new Error('Public source repository metadata is missing');
 }
-if (manifest.bin?.['ntum-ui'] !== './bin/ntum-ui.mjs') {
+if (manifest.bin?.['ntum-ui'] !== 'bin/ntum-ui.mjs') {
   throw new Error('The ntum-ui command is missing from package metadata');
 }
 if (manifest.exports?.['./theme/tokens.css'] !== './theme/tokens.css') {

@@ -36,7 +36,7 @@
   ],
   "license": "MIT",
   "bin": {
-    "ntum-ui": "./bin/ntum-ui.mjs"
+    "ntum-ui": "bin/ntum-ui.mjs"
   },
   "schematics": "./schematics/collection.json",
   "ng-add": {
