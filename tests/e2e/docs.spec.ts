@@ -85,6 +85,12 @@ test('documents working button variants', async ({ page }, testInfo) => {
   await expect(page.getByRole('option', { name: 'React' })).toBeVisible();
   await framework.press('Enter');
   await expect(framework).toHaveValue('React');
+  const startDate = page.getByLabel('Start date');
+  await startDate.fill('2026-12-20');
+  await expect(startDate).toHaveValue('2026-12-20');
+  const startTime = page.getByLabel('Start time');
+  await startTime.fill('10:45');
+  await expect(startTime).toHaveValue('10:45');
   await expect(page.locator('.theme-swatch')).toHaveCSS('background-color', 'rgb(15, 118, 110)');
   await expect(page.locator('.theme-swatch')).toHaveCSS('color', 'rgb(255, 255, 255)');
   await expect(page.locator('.theme-swatch')).toHaveCSS(

@@ -38,3 +38,5 @@ export { NtumSearchInputComponent } from './lib/components/search-input/search-i
 export { NtumPercentInputComponent } from './lib/components/percent-input/percent-input.component';
 export { NtumMoneyInputComponent } from './lib/components/money-input/money-input.component';
 export { NtumAutocompleteComponent } from './lib/components/autocomplete/autocomplete.component';
+export { NtumDatePickerComponent } from './lib/components/date-picker/date-picker.component';
+export { NtumTimePickerComponent } from './lib/components/time-picker/time-picker.component';

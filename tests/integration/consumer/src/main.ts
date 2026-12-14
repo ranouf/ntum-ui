@@ -4,6 +4,8 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import {
   NtumAvatarComponent,
   NtumAutocompleteComponent,
+  NtumDatePickerComponent,
+  NtumTimePickerComponent,
   NtumBadgeComponent,
   NtumButtonComponent,
   NtumCheckboxComponent,
@@ -31,6 +33,8 @@ import type { NtumRadioOption, NtumSelectOption } from '@ntum-ui';
     ReactiveFormsModule,
     NtumAvatarComponent,
     NtumAutocompleteComponent,
+    NtumDatePickerComponent,
+    NtumTimePickerComponent,
     NtumBadgeComponent,
     NtumButtonComponent,
     NtumCheckboxComponent,
@@ -96,6 +100,8 @@ import type { NtumRadioOption, NtumSelectOption } from '@ntum-ui';
     <ntum-phone-input label="Contact phone" [formControl]="contactPhone" />
     <ntum-search-input label="Search projects" [formControl]="searchQuery" />
     <ntum-autocomplete label="Framework" [formControl]="framework" [options]="frameworkOptions" />
+    <ntum-date-picker label="Start date" [formControl]="startDate" />
+    <ntum-time-picker label="Start time" [formControl]="startTime" />
   `,
 })
 class App {
@@ -123,6 +129,8 @@ class App {
   protected readonly searchQuery = new FormControl('Angular', { nonNullable: true });
   protected readonly framework = new FormControl('Angular', { nonNullable: true });
   protected readonly frameworkOptions = ['Angular', 'React', 'Vue'];
+  protected readonly startDate = new FormControl('2026-12-14', { nonNullable: true });
+  protected readonly startTime = new FormControl('09:30', { nonNullable: true });
 }
 
 bootstrapApplication(App);
