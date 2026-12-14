@@ -34,9 +34,10 @@ try {
     else if (command === 'remove' && operands.length === 1)
       result = await remove(project, manifest, operands[0]);
     else if (command === 'status' && operands.length === 0) result = await status(project);
-    else if (command === 'sync' && operands.length === 0) result = await sync(project, manifest);
+    else if (command === 'sync' && operands.length === 0)
+      result = await sync(project, manifest, packageRoot);
     else if (command === 'doctor' && operands.length === 0)
-      result = await doctor(project, manifest);
+      result = await doctor(project, manifest, packageRoot);
     else if (command === 'diff' && operands.length === 1)
       result = await diff(project, manifest, packageRoot, operands[0]);
     else if (command === 'update' && operands.length <= 1)

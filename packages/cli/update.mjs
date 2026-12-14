@@ -29,5 +29,5 @@ export async function update(project, packageRoot, specifier = 'ntum-ui@latest')
   const nextManifest = JSON.parse(
     await readFile(join(packageRoot, 'registry', 'manifest.json'), 'utf8'),
   );
-  return sync(project, nextManifest);
+  return sync(project, nextManifest, packageRoot);
 }
