@@ -26,6 +26,14 @@ test('documents working button variants', async ({ page }, testInfo) => {
   await expect(page.getByRole('img', { name: 'Featured' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Section title', level: 3 })).toBeVisible();
   await expect(page.locator('ntum-field-value dd')).toHaveText('42');
+  const galleryPages = page.getByRole('navigation', { name: 'Gallery pages' });
+  await expect(galleryPages).toContainText('Page 1 of 3');
+  await galleryPages.getByRole('button', { name: 'Next page' }).click();
+  await expect(galleryPages).toContainText('Page 2 of 3');
+  await expect(page.getByRole('region', { name: 'No projects' })).toContainText(
+    'Create one to get started',
+  );
+  await expect(page.getByRole('status', { name: 'Loading project' })).toBeVisible();
   const name = page.getByRole('textbox', { name: /Your name/ });
   await name.fill('Grace');
   await expect(page.getByText('Value: Grace')).toBeVisible();

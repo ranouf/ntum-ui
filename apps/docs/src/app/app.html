@@ -117,6 +117,32 @@
       <ntum-field-value label="Open tasks" [value]="42" />
       <pre><code>&lt;ntum-field-value label="Open tasks" [value]="42" /&gt;</code></pre>
     </section>
+    <section class="component-preview" aria-labelledby="pagination-title">
+      <h2 id="pagination-title">Pagination</h2>
+      <p>One-based navigation for a controlled collection of results.</p>
+      <ntum-pagination
+        label="Gallery pages"
+        [totalItems]="23"
+        [pageSize]="10"
+        [page]="(galleryPage$ | async) ?? 1"
+        (pageChange)="changeGalleryPage($event)"
+      />
+      <pre><code>&lt;ntum-pagination [totalItems]="23" [pageSize]="10" [page]="page" (pageChange)="page = $event" /&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="empty-state-title">
+      <h2 id="empty-state-title">Empty state</h2>
+      <p>A named region with a clear next action.</p>
+      <ntum-empty-state title="No projects" description="Create one to get started">
+        <ntum-button>Create project</ntum-button>
+      </ntum-empty-state>
+      <pre><code>&lt;ntum-empty-state title="No projects" description="Create one to get started"&gt;...&lt;/ntum-empty-state&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="skeleton-title">
+      <h2 id="skeleton-title">Skeleton</h2>
+      <p>A loading placeholder with a readable status and reduced-motion behavior.</p>
+      <ntum-skeleton label="Loading project" width="12rem" height="1.5rem" />
+      <pre><code>&lt;ntum-skeleton label="Loading project" width="12rem" /&gt;</code></pre>
+    </section>
     <section class="component-preview" aria-labelledby="input-title">
       <h2 id="input-title">Input</h2>
       <p>A required text field connected to a typed reactive form.</p>

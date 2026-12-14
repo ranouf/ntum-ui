@@ -15,6 +15,9 @@ import {
   NtumButtonGroupComponent,
   NtumButtonVariant,
   NtumCardComponent,
+  NtumPaginationComponent,
+  NtumEmptyStateComponent,
+  NtumSkeletonComponent,
   NtumCheckboxComponent,
   NtumChipComponent,
   NtumFieldValueComponent,
@@ -56,6 +59,9 @@ import {
     NtumButtonComponent,
     NtumButtonGroupComponent,
     NtumCardComponent,
+    NtumPaginationComponent,
+    NtumEmptyStateComponent,
+    NtumSkeletonComponent,
     NtumCheckboxComponent,
     NtumChipComponent,
     NtumFieldValueComponent,
@@ -110,6 +116,7 @@ export class App {
     { value: 'mail', label: 'Mail' },
   ];
   protected readonly quantityControl = new FormControl<number | null>(2.5);
+  protected readonly galleryPage$ = new BehaviorSubject(1);
   protected readonly percentControl = new FormControl<number | null>(42.5);
   protected readonly moneyControl = new FormControl<number | null>(125.75);
   protected readonly projectCodeControl = new FormControl('NTUM', { nonNullable: true });
@@ -151,5 +158,9 @@ export class App {
 
   protected submitSearch(value: string): void {
     this.lastSearch$.next(value);
+  }
+
+  protected changeGalleryPage(page: number): void {
+    this.galleryPage$.next(page);
   }
 }
