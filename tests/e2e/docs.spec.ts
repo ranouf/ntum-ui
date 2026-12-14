@@ -1,8 +1,47 @@
 import { expect, test } from '@playwright/test';
 
+test('searches the complete catalog and exposes generated API details', async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('/');
+  const search = page.locator('#catalog-search');
+  await expect(page.getByText('65 of 65 components')).toBeVisible();
+  await search.fill('ntum-chart');
+  await expect(page.getByText('1 of 65 components')).toBeVisible();
+  await expect(
+    page
+      .getByRole('navigation', { name: 'Component catalog' })
+      .getByRole('link', { name: 'Chart' }),
+  ).toBeVisible();
+  await expect(page.locator('[aria-labelledby="chart-title"]')).toBeVisible();
+  await expect(page.locator('[aria-labelledby="button-title"]')).toBeHidden();
+  await page
+    .getByRole('navigation', { name: 'Component catalog' })
+    .getByRole('link', { name: 'Chart' })
+    .click();
+  const api = page.getByRole('complementary', { name: 'Component API' });
+  await expect(api.getByRole('heading', { name: 'Chart' })).toBeVisible();
+  await expect(api.getByRole('rowheader', { name: 'points' })).toBeVisible();
+  await api.getByRole('button', { name: 'Copy CLI command' }).click();
+  await expect(api.getByRole('status')).toHaveText('Copied to clipboard');
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('npx ntum-ui add chart');
+  await search.fill('no-such-component');
+  await expect(page.getByText('0 of 65 components')).toBeVisible();
+  await expect(page.getByText('No components match “no-such-component”.')).toBeVisible();
+  await search.clear();
+  await page.locator('#primary-color').fill('#ff0000');
+  await expect(page.locator('html')).toHaveCSS('--ntum-primary', '#ff0000');
+  await page.getByRole('button', { name: 'Reset color' }).click();
+  await expect(page.locator('html')).not.toHaveAttribute('style', /--ntum-primary/);
+  await page.goto('/#calendar-title');
+  await expect(api.getByRole('heading', { name: 'Calendar' })).toBeVisible();
+});
+
 test('documents working button variants', async ({ page }, testInfo) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { name: 'Button', exact: true })).toBeVisible();
+  await expect(page.locator('#button-title')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Primary' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Secondary' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Outline' })).toBeVisible();
@@ -236,7 +275,9 @@ test('documents working button variants', async ({ page }, testInfo) => {
   const contactPhone = page.getByRole('textbox', { name: 'Contact phone' });
   await contactPhone.fill('+15145550123');
   await expect(contactPhone).toHaveValue('+15145550123');
-  const searchQuery = page.getByRole('searchbox', { name: 'Search components' });
+  const searchQuery = page
+    .locator('ntum-search-input')
+    .getByRole('searchbox', { name: 'Search components' });
   await searchQuery.fill('button');
   await searchQuery.press('Enter');
   await expect(page.getByText('Last search: button')).toBeVisible();
