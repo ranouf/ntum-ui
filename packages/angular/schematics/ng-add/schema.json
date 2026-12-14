@@ -1,0 +1,11 @@
+{
+  "$id": "NtumUiNgAdd",
+  "title": "Add NtumUI to an Angular application",
+  "type": "object",
+  "properties": {
+    "project": {
+      "type": "string",
+      "description": "Angular application to initialize. Required for multi-application workspaces."
+    }
+  }
+}
