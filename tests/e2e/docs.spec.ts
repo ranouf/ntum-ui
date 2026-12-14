@@ -279,9 +279,15 @@ test('documents working button variants', async ({ page }, testInfo) => {
   await expect(page.locator('ntum-chart')).toContainText('Atlas');
   await expect(page.locator('ntum-chart')).toContainText('42');
   const galleryPages = page.getByRole('navigation', { name: 'Gallery pages' });
-  await expect(galleryPages).toContainText('Page 1 of 3');
-  await galleryPages.getByRole('button', { name: 'Next page' }).click();
-  await expect(galleryPages).toContainText('Page 2 of 3');
+  await expect(galleryPages.getByRole('button', { name: 'Page 1', exact: true })).toHaveAttribute(
+    'aria-current',
+    'page',
+  );
+  await galleryPages.getByRole('button', { name: 'Next' }).click();
+  await expect(galleryPages.getByRole('button', { name: 'Page 2', exact: true })).toHaveAttribute(
+    'aria-current',
+    'page',
+  );
   await expect(page.getByRole('region', { name: 'No projects' })).toContainText(
     'Create one to get started',
   );
