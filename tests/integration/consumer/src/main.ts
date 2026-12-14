@@ -7,6 +7,7 @@ import {
   NtumButtonComponent,
   NtumCheckboxComponent,
   NtumInputComponent,
+  NtumSwitchComponent,
   NtumTextareaComponent,
 } from '@ntum-ui';
 
@@ -19,6 +20,7 @@ import {
     NtumButtonComponent,
     NtumCheckboxComponent,
     NtumInputComponent,
+    NtumSwitchComponent,
     NtumTextareaComponent,
   ],
   template: `
@@ -28,12 +30,14 @@ import {
     <ntum-input label="Name" [formControl]="name" [required]="true" />
     <ntum-textarea label="Notes" [formControl]="notes" />
     <ntum-checkbox label="Accept terms" [formControl]="accepted" [required]="true" />
+    <ntum-switch label="Notifications" [formControl]="notifications" />
   `,
 })
 class App {
   protected readonly name = new FormControl('Ada', { nonNullable: true });
   protected readonly notes = new FormControl('Consumer notes', { nonNullable: true });
   protected readonly accepted = new FormControl(false, { nonNullable: true });
+  protected readonly notifications = new FormControl(false, { nonNullable: true });
 }
 
 bootstrapApplication(App);

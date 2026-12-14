@@ -56,3 +56,13 @@ Use `npx ntum-ui add textarea` to customize its source locally and `npx ntum-ui 
 ```
 
 Use `npx ntum-ui add checkbox` to customize its source locally and `npx ntum-ui remove checkbox` to restore the package version.
+
+## Switch
+
+`NtumSwitchComponent` (`ntum-switch`, CLI name `switch`) uses a native checkbox with `role="switch"` for a boolean on/off setting. It accepts a required `label` and optional `id`, `required`, `disabled` and `error` inputs. It supports keyboard activation, typed `FormControl<boolean>` values and native form disablement. When required, only `true` is valid.
+
+```html
+<ntum-switch label="Notifications" [formControl]="notificationsControl" />
+```
+
+Use `npx ntum-ui add switch` to customize its source locally and `npx ntum-ui remove switch` to restore the package version.
