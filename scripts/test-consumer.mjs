@@ -670,7 +670,8 @@ try {
   await run(['exec', '--', 'ntum-ui', 'remove', 'button', '--project', 'consumer'], temporaryRoot);
   const backups = await readdir(join(facade, 'backups'));
   if (
-    backups.length !== 3 ||
+    backups.length !== 4 ||
+    !backups.some((name) => name.startsWith('date-range-picker-')) ||
     !(
       await readFile(
         join(
