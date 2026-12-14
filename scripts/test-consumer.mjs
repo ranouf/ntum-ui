@@ -218,6 +218,12 @@ try {
   const textarea = page.getByRole('textbox', { name: 'Notes' });
   if ((await textarea.inputValue()) !== 'Consumer notes')
     throw new Error('Packaged textarea did not receive the typed form value');
+  const checkbox = page.getByRole('checkbox', { name: 'Accept terms' });
+  if (await checkbox.isChecked())
+    throw new Error('Packaged checkbox did not receive the typed form value');
+  await checkbox.check();
+  if (!(await checkbox.isChecked()))
+    throw new Error('Packaged checkbox did not respond to native interaction');
   const occupied = join(facade, 'components', 'button', 'button.component.ts');
   await mkdir(join(facade, 'components', 'button'), { recursive: true });
   await writeFile(occupied, '// Existing consumer content.\n');

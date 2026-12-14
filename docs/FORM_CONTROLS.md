@@ -46,3 +46,13 @@ The native field retains keyboard input, focus, and autocomplete behavior. The c
 ```
 
 Use `npx ntum-ui add textarea` to customize its source locally and `npx ntum-ui remove textarea` to restore the package version.
+
+## Checkbox
+
+`NtumCheckboxComponent` (`ntum-checkbox`, CLI name `checkbox`) wraps a native checkbox for `FormControl<boolean>`. It has a required `label` and optional `id`, `required`, `disabled` and `error` inputs. When required, only `true` is valid. The component exposes the native checkbox to keyboard and assistive technology users, marks the form touched on blur, and connects a visible error alert to the input.
+
+```html
+<ntum-checkbox label="Accept the terms" [formControl]="acceptedControl" [required]="true" />
+```
+
+Use `npx ntum-ui add checkbox` to customize its source locally and `npx ntum-ui remove checkbox` to restore the package version.

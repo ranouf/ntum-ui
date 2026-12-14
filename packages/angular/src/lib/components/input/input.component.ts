@@ -3,9 +3,11 @@ import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
+  ElementRef,
   forwardRef,
   inject,
   Input,
+  ViewChild,
 } from '@angular/core';
 import {
   AbstractControl,
@@ -36,6 +38,7 @@ let nextInputId = 0;
         }
       </label>
       <input
+        #nativeInput
         [id]="id"
         [type]="type"
         [value]="value"
@@ -93,6 +96,7 @@ let nextInputId = 0;
   `,
 })
 export class NtumInputComponent implements ControlValueAccessor, Validator {
+  @ViewChild('nativeInput') private nativeInput?: ElementRef<HTMLInputElement>;
   @Input({ required: true }) public label!: string;
   @Input() public id = `ntum-input-${++nextInputId}`;
   @Input() public type: 'text' | 'email' | 'password' | 'search' | 'tel' | 'url' = 'text';
@@ -122,6 +126,7 @@ export class NtumInputComponent implements ControlValueAccessor, Validator {
 
   public writeValue(value: string | null): void {
     this.value = value ?? '';
+    if (this.nativeInput) this.nativeInput.nativeElement.value = this.value;
     this.changeDetector.markForCheck();
   }
 
@@ -133,6 +138,7 @@ export class NtumInputComponent implements ControlValueAccessor, Validator {
   }
   public setDisabledState(disabled: boolean): void {
     this.disabled = disabled;
+    if (this.nativeInput) this.nativeInput.nativeElement.disabled = disabled;
     this.changeDetector.markForCheck();
   }
 

@@ -9,6 +9,7 @@ import {
   NtumButtonGroupComponent,
   NtumButtonVariant,
   NtumCardComponent,
+  NtumCheckboxComponent,
   NtumChipComponent,
   NtumFieldValueComponent,
   NtumIconComponent,
@@ -29,6 +30,7 @@ import {
     NtumButtonComponent,
     NtumButtonGroupComponent,
     NtumCardComponent,
+    NtumCheckboxComponent,
     NtumChipComponent,
     NtumFieldValueComponent,
     NtumIconComponent,
@@ -56,6 +58,7 @@ export class App {
   protected readonly notesControl = new FormControl('A note about the project', {
     nonNullable: true,
   });
+  protected readonly acceptedControl = new FormControl(false, { nonNullable: true });
   private readonly document = inject(DOCUMENT);
 
   protected toggleTheme(): void {
