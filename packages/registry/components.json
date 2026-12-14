@@ -98,12 +98,28 @@
       "componentExport": "NtumLinkComponent",
       "stableExports": []
     },
+    "radio-group": {
+      "sourceDirectory": "packages/angular/src/lib/components/radio-group",
+      "entry": "radio-group.component.ts",
+      "files": ["radio-group.component.ts", "radio-group.component.spec.ts"],
+      "componentExport": "NtumRadioGroupComponent",
+      "stableExports": [],
+      "stableTypeExports": ["NtumRadioOption"]
+    },
     "separator": {
       "sourceDirectory": "packages/angular/src/lib/components/separator",
       "entry": "separator.component.ts",
       "files": ["separator.component.ts", "separator.component.spec.ts"],
       "componentExport": "NtumSeparatorComponent",
       "stableExports": []
+    },
+    "select": {
+      "sourceDirectory": "packages/angular/src/lib/components/select",
+      "entry": "select.component.ts",
+      "files": ["select.component.ts", "select.component.spec.ts"],
+      "componentExport": "NtumSelectComponent",
+      "stableExports": [],
+      "stableTypeExports": ["NtumSelectOption"]
     },
     "switch": {
       "sourceDirectory": "packages/angular/src/lib/components/switch",

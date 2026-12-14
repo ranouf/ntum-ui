@@ -45,6 +45,12 @@ test('documents working button variants', async ({ page }, testInfo) => {
   await expect(controlSwitch).toBeChecked();
   await expect(page.getByRole('textbox', { name: 'Project code' })).toBeVisible();
   await expect(page.getByRole('alert').filter({ hasText: 'Enter a project code' })).toBeVisible();
+  const region = page.getByRole('combobox', { name: /Region/ });
+  await region.selectOption('south');
+  await expect(region).toHaveValue('south');
+  const deliveryGroup = page.getByRole('group', { name: /Delivery method/ });
+  await deliveryGroup.getByRole('radio', { name: 'Mail' }).check();
+  await expect(deliveryGroup.getByRole('radio', { name: 'Mail' })).toBeChecked();
   await expect(page.locator('.theme-swatch')).toHaveCSS('background-color', 'rgb(15, 118, 110)');
   await expect(page.locator('.theme-swatch')).toHaveCSS('color', 'rgb(255, 255, 255)');
   await expect(page.locator('.theme-swatch')).toHaveCSS(
