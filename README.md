@@ -4,7 +4,7 @@
 
 NtumUI is an Angular component library. The package contains 65 components and a CLI that initializes an application-local `@ntum-ui` facade. The CLI can copy, customize, and restore individual components while keeping application imports unchanged.
 
-The project has an Angular Package Format library, an [interactive 65-component catalog](https://ranouf.github.io/ntum-ui/), and a playground application. The npm release is prepared through the [release workflow](.github/workflows/release.yml).
+The project has an Angular Package Format library, an [interactive 65-component catalog](https://ranouf.github.io/ntum-ui/), and a playground application. The [npm package](https://www.npmjs.com/package/ntum-ui) is published automatically after validated merges to `main` through the [release workflow](.github/workflows/release.yml).
 
 ## Workspace
 
@@ -23,7 +23,7 @@ The project has an Angular Package Format library, an [interactive 65-component 
 - `docs/ADVANCED_COMPONENTS.md`: advanced component APIs and examples.
 - `docs/RELEASING.md`: npm and GitHub Pages release procedure.
 - `docs/MIGRATING.md`: package update and local override migration guide.
-- `docs/ACCEPTANCE.md`: verified 1.0 criteria and remaining release gate.
+- `docs/ACCEPTANCE.md`: verified 1.0 acceptance criteria.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for development and pull requests, [SECURITY.md](SECURITY.md) for private vulnerability reports, and [CHANGELOG.md](CHANGELOG.md) for release changes.
 

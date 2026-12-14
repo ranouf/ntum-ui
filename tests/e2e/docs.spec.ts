@@ -1,4 +1,73 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Locator } from '@playwright/test';
+
+function contrast(first: string, second: string): number {
+  const luminance = (hex: string): number => {
+    const channels = [1, 3, 5].map((index) => parseInt(hex.slice(index, index + 2), 16) / 255);
+    const linear = channels.map((channel) =>
+      channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4,
+    );
+    return linear[0] * 0.2126 + linear[1] * 0.7152 + linear[2] * 0.0722;
+  };
+  const values = [luminance(first), luminance(second)].sort((a, b) => b - a);
+  return (values[0] + 0.05) / (values[1] + 0.05);
+}
+
+async function expectPaletteContrast(root: Locator): Promise<void> {
+  const colors = await root.evaluate((element) => {
+    const styles = getComputedStyle(element);
+    return [
+      '--ntum-primary',
+      '--ntum-primary-foreground',
+      '--ntum-foreground',
+      '--ntum-background',
+    ].map((token) => styles.getPropertyValue(token).trim());
+  });
+  expect(contrast(colors[0], colors[1])).toBeGreaterThanOrEqual(4.5);
+  expect(contrast(colors[2], colors[3])).toBeGreaterThanOrEqual(4.5);
+}
+
+test('previews built-in palettes in light and dark mode', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', 'favicon.svg');
+  const icon = await page.request.get('/favicon.svg');
+  expect(icon.ok()).toBe(true);
+  expect(await icon.text()).toContain('aria-label="NtumUI"');
+  const root = page.locator('html');
+  for (const [name, palette] of [
+    ['Navy Corporate', 'navy'],
+    ['Forest Corporate', 'forest'],
+    ['Plum Artistic', 'plum'],
+    ['Terracotta Artistic', 'terracotta'],
+    ['Candy Playful', 'candy'],
+    ['Citrus Playful', 'citrus'],
+  ] as const) {
+    await page.getByRole('button', { name }).click();
+    await expect(root).toHaveAttribute('data-palette', palette);
+    await expect(page.getByRole('button', { name })).toHaveAttribute('aria-pressed', 'true');
+    await expectPaletteContrast(root);
+  }
+  await expect(root).toHaveCSS('--ntum-primary', '#365314');
+  await page.getByRole('button', { name: 'Dark mode' }).click();
+  await expect(root).toHaveCSS('--ntum-primary', '#bef264');
+  for (const name of [
+    'Navy Corporate',
+    'Forest Corporate',
+    'Plum Artistic',
+    'Terracotta Artistic',
+    'Candy Playful',
+    'Citrus Playful',
+  ]) {
+    await page.getByRole('button', { name }).click();
+    await expectPaletteContrast(root);
+  }
+  await page.locator('#primary-color').fill('#ff0000');
+  await expect(root).toHaveCSS('--ntum-primary', '#ff0000');
+  await page.getByRole('button', { name: 'Reset color' }).click();
+  await expect(root).toHaveCSS('--ntum-primary', '#bef264');
+  await page.getByRole('button', { name: 'Classic Core' }).click();
+  await expect(root).not.toHaveAttribute('data-palette');
+  await expect(root).toHaveCSS('--ntum-primary', '#60a5fa');
+});
 
 test('searches the complete catalog and exposes generated API details', async ({
   page,
@@ -323,7 +392,7 @@ test('documents working button variants', async ({ page }, testInfo) => {
   ).toBeVisible();
   await page.getByRole('button', { name: 'Clear files' }).click();
   await expect(page.getByRole('list', { name: 'Selected files' })).toHaveCount(0);
-  await expect(page.locator('.theme-swatch')).toHaveCSS('background-color', 'rgb(15, 118, 110)');
+  await expect(page.locator('.theme-swatch')).toHaveCSS('background-color', 'rgb(37, 99, 235)');
   await expect(page.locator('.theme-swatch')).toHaveCSS('color', 'rgb(255, 255, 255)');
   await expect(page.locator('.theme-swatch')).toHaveCSS(
     '-webkit-text-fill-color',
@@ -338,7 +407,7 @@ test('documents working button variants', async ({ page }, testInfo) => {
   await page.getByRole('button', { name: 'Dark mode' }).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await expect(page.locator('html')).toHaveCSS('background-color', 'rgb(15, 23, 42)');
-  await expect(page.locator('.theme-swatch')).toHaveCSS('background-color', 'rgb(94, 234, 212)');
+  await expect(page.locator('.theme-swatch')).toHaveCSS('background-color', 'rgb(96, 165, 250)');
   await expect(page.locator('.theme-swatch')).toHaveCSS('color', 'rgb(15, 23, 42)');
   await expect(page.locator('.theme-swatch')).toHaveCSS(
     '-webkit-text-fill-color',

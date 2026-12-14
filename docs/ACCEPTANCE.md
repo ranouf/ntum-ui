@@ -15,4 +15,4 @@ This checklist records the verified evidence for the 1.0.0 release.
 
 The tests aim at WCAG 2.2 AA behavior for applicable components. They cover representative keyboard, focus, labeling and state behavior; they are not a formal conformance certification for every component and assistive technology.
 
-The initial 1.0.0 package was published manually after 2FA approval, so it has no npm provenance attestation. The `ranouf/ntum-ui` GitHub Actions trusted publisher is configured for future tagged releases, which publish through OIDC with provenance. See [the release procedure](RELEASING.md).
+The initial 1.0.0 package was published manually after 2FA approval, so it has no npm provenance attestation. The `ranouf/ntum-ui` GitHub Actions trusted publisher is configured for future releases from `main`, which publish through OIDC with provenance. See [the release procedure](RELEASING.md).
