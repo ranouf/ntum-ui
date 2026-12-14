@@ -1,11 +1,88 @@
 {
   "components": {
+    "avatar": {
+      "sourceDirectory": "packages/angular/src/lib/components/avatar",
+      "entry": "avatar.component.ts",
+      "files": ["avatar.component.ts", "avatar.component.spec.ts"],
+      "componentExport": "NtumAvatarComponent",
+      "stableExports": []
+    },
+    "badge": {
+      "sourceDirectory": "packages/angular/src/lib/components/badge",
+      "entry": "badge.component.ts",
+      "files": ["badge.component.ts", "badge.component.spec.ts"],
+      "componentExport": "NtumBadgeComponent",
+      "stableExports": []
+    },
     "button": {
       "sourceDirectory": "packages/angular/src/lib/components/button",
       "entry": "button.component.ts",
       "files": ["button.component.ts", "button.types.ts", "button.component.spec.ts"],
       "componentExport": "NtumButtonComponent",
       "stableExports": ["NtumButtonSize", "NtumButtonVariant"]
+    },
+    "button-group": {
+      "sourceDirectory": "packages/angular/src/lib/components/button-group",
+      "entry": "button-group.component.ts",
+      "files": ["button-group.component.ts", "button-group.component.spec.ts"],
+      "componentExport": "NtumButtonGroupComponent",
+      "stableExports": []
+    },
+    "card": {
+      "sourceDirectory": "packages/angular/src/lib/components/card",
+      "entry": "card.component.ts",
+      "files": ["card.component.ts", "card.component.spec.ts"],
+      "componentExport": "NtumCardComponent",
+      "stableExports": []
+    },
+    "chip": {
+      "sourceDirectory": "packages/angular/src/lib/components/chip",
+      "entry": "chip.component.ts",
+      "files": ["chip.component.ts", "chip.component.spec.ts"],
+      "componentExport": "NtumChipComponent",
+      "stableExports": []
+    },
+    "field-value": {
+      "sourceDirectory": "packages/angular/src/lib/components/field-value",
+      "entry": "field-value.component.ts",
+      "files": ["field-value.component.ts", "field-value.component.spec.ts"],
+      "componentExport": "NtumFieldValueComponent",
+      "stableExports": []
+    },
+    "icon": {
+      "sourceDirectory": "packages/angular/src/lib/components/icon",
+      "entry": "icon.component.ts",
+      "files": ["icon.component.ts", "icon.component.spec.ts"],
+      "componentExport": "NtumIconComponent",
+      "stableExports": []
+    },
+    "icon-button": {
+      "sourceDirectory": "packages/angular/src/lib/components/icon-button",
+      "entry": "icon-button.component.ts",
+      "files": ["icon-button.component.ts", "icon-button.component.spec.ts"],
+      "componentExport": "NtumIconButtonComponent",
+      "stableExports": []
+    },
+    "link": {
+      "sourceDirectory": "packages/angular/src/lib/components/link",
+      "entry": "link.component.ts",
+      "files": ["link.component.ts", "link.component.spec.ts"],
+      "componentExport": "NtumLinkComponent",
+      "stableExports": []
+    },
+    "separator": {
+      "sourceDirectory": "packages/angular/src/lib/components/separator",
+      "entry": "separator.component.ts",
+      "files": ["separator.component.ts", "separator.component.spec.ts"],
+      "componentExport": "NtumSeparatorComponent",
+      "stableExports": []
+    },
+    "title": {
+      "sourceDirectory": "packages/angular/src/lib/components/title",
+      "entry": "title.component.ts",
+      "files": ["title.component.ts", "title.component.spec.ts"],
+      "componentExport": "NtumTitleComponent",
+      "stableExports": []
     }
   }
 }
