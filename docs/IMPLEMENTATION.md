@@ -1,0 +1,37 @@
+# Implementation decisions and milestone tracker
+
+## Architecture
+
+- Angular 22.3 is the verified stable version used here. Node 24.18, TypeScript 6.0, and RxJS 7.8 fit its supported ranges.
+- `packages/angular` is the only public `ntum-ui` package. It builds with `ng-packagr` in partial compilation mode and declares Angular and RxJS as peers.
+- `@ntum-ui` will be a consumer-local TypeScript facade. A versioned manifest will generate explicit exports, replacing an official component export with one local export while preserving stable public types. The local components folder starts empty.
+- The CLI must copy source matching the installed package version. `remove` must protect local changes and restore the npm component without changing application imports.
+- Semantic CSS properties form the theme contract. Production consumer tests must verify official and local component styles, especially Tailwind utility detection from packaged components.
+- The initial button uses component CSS and theme variables, so its styles do not depend on a consumer Tailwind scan. Tailwind 4 integration for the rest of the system remains to be built.
+- No code or assets from the private reference repositories will enter the public package without verified redistribution rights.
+
+## Reference inventory
+
+| Reference   | Generic patterns to study                                                                                                                                 | Use in NtumUI                                                                      |
+| ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| Emprez      | Button, input, accordion, autocomplete, calendar, date range, dropdown, field, modal, pagination, table, tabs, tooltip; component gallery and conventions | Public API, variants, gallery and screenshot workflow, reimplemented independently |
+| Air Inuit   | Button, alert, date range, modal, filter bar, table, progress bar, theme toggle; Tailwind 4 and CDK usage                                                 | Design tokens, interaction patterns and tests, reimplemented independently         |
+| Bastia      | Shared form, input, modal, notification, pagination and pipes                                                                                             | Additional inventory for modern Angular adaptation                                 |
+| HealthPulse | README, samples, tests, changelog, releases and MIT licensing                                                                                             | Quality of documentation and release process; no business logic                    |
+
+## Milestones
+
+1. **Monorepo and standards — in progress.** Build the APF package and both applications; add formatting, linting, tests and project guidance. Validate the packed artifact.
+2. **Theme and Tailwind.** Establish tokens and light/dark themes; verify a consumer can edit tokens without rebuilding the package.
+3. **CLI and local override.** Implement `ng add`, `init`, `add`, `remove`, `list`, `status`, `diff`, `sync`, `doctor`, `update`, explicit facade generation and safe rollback. Prove npm → local override → npm restoration in an external application.
+4. **Basic visual components.** Button, icon button, button group, link, badge, chip, avatar, icon, card, separator, title and field value.
+5. **Form controls.** Input, text input, textarea, numeric, money, percent, email, password and phone inputs; checkbox, radio group, switch, select, autocomplete, search, date/time/range pickers, file upload, field and form errors.
+6. **Data and navigation.** Table, data grid, pagination, filter bar, active filters, tabs, accordion, breadcrumb, menu, dropdown, stepper, empty state and skeleton.
+7. **Overlays and feedback.** Dialog, confirmation dialog, drawer, popover, tooltip, toast, alert, progress bar, spinner and loading overlay.
+8. **Advanced components.** Calendar, date range, chart, metric card, language switcher, theme toggle, section, sidebar and toolbar.
+9. **Interactive documentation.** Complete live catalog, search, examples, API tables, themes and customization guide.
+10. **Consumer and regression tests.** Install the actual npm archive in a separate Angular project; exercise CLI, packaging, accessibility, keyboard and visual behavior.
+11. **CI/CD and public publication.** PR checks, GitHub Pages, release tags and npm Trusted Publishing; verify the public package and site.
+12. **Community documentation and hardening.** Contribution, security, changelog and release guides; final 1.0 acceptance audit.
+
+The catalog is a planning inventory, not a claim that these components exist. Each component needs an accessible public contract, tests, CLI template and live documentation before it can be marked complete.
