@@ -13,6 +13,15 @@ import {
   NtumDialogComponent,
   NtumConfirmationDialogComponent,
   NtumDrawerComponent,
+  NtumMetricCardComponent,
+  NtumThemeToggleComponent,
+  NtumLanguageSwitcherComponent,
+  NtumSectionComponent,
+  NtumSidebarComponent,
+  NtumToolbarComponent,
+  NtumCalendarComponent,
+  NtumDateRangeComponent,
+  NtumChartComponent,
   NtumPaginationComponent,
   NtumEmptyStateComponent,
   NtumSkeletonComponent,
@@ -75,6 +84,15 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
     NtumDialogComponent,
     NtumConfirmationDialogComponent,
     NtumDrawerComponent,
+    NtumMetricCardComponent,
+    NtumThemeToggleComponent,
+    NtumLanguageSwitcherComponent,
+    NtumSectionComponent,
+    NtumSidebarComponent,
+    NtumToolbarComponent,
+    NtumCalendarComponent,
+    NtumDateRangeComponent,
+    NtumChartComponent,
     NtumPaginationComponent,
     NtumEmptyStateComponent,
     NtumSkeletonComponent,
@@ -116,6 +134,38 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
     <ntum-button>Packaged button</ntum-button>
     <ntum-badge variant="success">Ready</ntum-badge>
     <ntum-avatar name="Ada Lovelace" />
+    <ntum-metric-card label="Consumer tasks" [value]="42" change="+12%" trend="up" />
+    <ntum-section title="Consumer section" [level]="3"><p>Section body</p></ntum-section>
+    <ntum-sidebar
+      label="Consumer navigation"
+      [items]="[
+        { id: 'home', label: 'Home', href: '#home' },
+        { id: 'reports', label: 'Reports', href: '#reports' },
+      ]"
+      currentId="home"
+    />
+    <ntum-toolbar label="Consumer actions"
+      ><button type="button">Save item</button
+      ><button type="button">Share item</button></ntum-toolbar
+    >
+    <ntum-calendar label="Consumer schedule" [(value)]="calendarDate" />
+    <ntum-date-range label="Consumer period" [(value)]="range" />
+    <ntum-chart
+      label="Consumer chart"
+      [points]="[
+        { label: 'Atlas', value: 10 },
+        { label: 'Boreal', value: 5 },
+      ]"
+    />
+    <ntum-theme-toggle [(theme)]="theme" />
+    <ntum-language-switcher
+      [languages]="[
+        { code: 'en', label: 'English' },
+        { code: 'fr', label: 'Français' },
+      ]"
+      [(value)]="language"
+    />
+    <p id="consumer-language">{{ language }}</p>
     <ntum-alert title="External consumer ready" variant="success">Package works.</ntum-alert>
     <ntum-progress-bar label="Consumer upload" [value]="65" />
     <ntum-spinner label="Loading external data" />
@@ -245,6 +295,10 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
   `,
 })
 class App {
+  protected calendarDate = '2026-12-14';
+  protected range = { start: '2026-12-01', end: '2026-12-14' };
+  protected theme: 'light' | 'dark' = 'light';
+  protected language = 'en';
   protected dialogOpen = false;
   protected confirmationOpen = false;
   protected drawerOpen = false;

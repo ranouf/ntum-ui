@@ -117,6 +117,79 @@
       <ntum-field-value label="Open tasks" [value]="42" />
       <pre><code>&lt;ntum-field-value label="Open tasks" [value]="42" /&gt;</code></pre>
     </section>
+    <section class="component-preview" aria-labelledby="metric-card-title">
+      <h2 id="metric-card-title">Metric card</h2>
+      <p>A key value with a readable comparison note.</p>
+      <ntum-metric-card label="Open tasks" [value]="42" change="+12% this week" trend="up" />
+      <pre><code>&lt;ntum-metric-card label="Open tasks" [value]="42" change="+12%" trend="up" /&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="theme-toggle-title">
+      <h2 id="theme-toggle-title">Theme toggle</h2>
+      <p>Switch the gallery between light and dark semantic tokens.</p>
+      <ntum-theme-toggle [theme]="(theme$ | async) ?? 'light'" (themeChange)="setTheme($event)" />
+      <pre><code>&lt;ntum-theme-toggle [(theme)]="theme" /&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="language-switcher-title">
+      <h2 id="language-switcher-title">Language switcher</h2>
+      <p>A native language selector controlled by the application.</p>
+      <ntum-language-switcher
+        [languages]="languages"
+        [value]="(language$ | async) ?? 'en'"
+        (valueChange)="language$.next($event)"
+      />
+      <p>Selected language: {{ language$ | async }}</p>
+      <pre><code>&lt;ntum-language-switcher [languages]="languages" [(value)]="language" /&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="section-title">
+      <h2 id="section-title">Section</h2>
+      <p>A named content region with a real heading.</p>
+      <ntum-section title="Project summary" [level]="3"
+        ><p>Latest project activity.</p></ntum-section
+      >
+      <pre><code>&lt;ntum-section title="Summary" [level]="3"&gt;...&lt;/ntum-section&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="sidebar-title">
+      <h2 id="sidebar-title">Sidebar</h2>
+      <p>Native navigation links with a current-page marker.</p>
+      <ntum-sidebar label="Gallery navigation" [items]="sidebarItems" currentId="overview" />
+      <pre><code>&lt;ntum-sidebar label="Navigation" [items]="items" currentId="overview" /&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="toolbar-title">
+      <h2 id="toolbar-title">Toolbar</h2>
+      <p>A named group of actions with arrow-key movement.</p>
+      <ntum-toolbar label="Gallery actions"
+        ><button type="button">Save view</button
+        ><button type="button">Share view</button></ntum-toolbar
+      >
+      <pre><code>&lt;ntum-toolbar label="Actions"&gt;...&lt;/ntum-toolbar&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="calendar-title">
+      <h2 id="calendar-title">Calendar</h2>
+      <p>A monthly date grid with selection and arrow-key movement.</p>
+      <ntum-calendar
+        label="Gallery schedule"
+        [value]="(calendarDate$ | async) ?? ''"
+        (valueChange)="calendarDate$.next($event)"
+      />
+      <p>Selected date: {{ calendarDate$ | async }}</p>
+      <pre><code>&lt;ntum-calendar label="Schedule" [(value)]="date" /&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="date-range-title">
+      <h2 id="date-range-title">Date range</h2>
+      <p>Native start and end dates with common quick ranges.</p>
+      <ntum-date-range
+        label="Report period"
+        [value]="(reportRange$ | async) ?? { start: '', end: '' }"
+        (valueChange)="reportRange$.next($event)"
+      />
+      <pre><code>&lt;ntum-date-range label="Report period" [(value)]="range" /&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="chart-title">
+      <h2 id="chart-title">Chart</h2>
+      <p>Horizontal bars with values readable as text.</p>
+      <ntum-chart label="Tasks by project" [points]="chartPoints" />
+      <pre><code>&lt;ntum-chart label="Tasks by project" [points]="points" /&gt;</code></pre>
+    </section>
     <section class="component-preview" aria-labelledby="pagination-title">
       <h2 id="pagination-title">Pagination</h2>
       <p>One-based navigation for a controlled collection of results.</p>

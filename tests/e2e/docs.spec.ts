@@ -26,6 +26,36 @@ test('documents working button variants', async ({ page }, testInfo) => {
   await expect(page.getByRole('img', { name: 'Featured' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Section title', level: 3 })).toBeVisible();
   await expect(page.locator('ntum-field-value dd')).toHaveText('42');
+  await expect(page.locator('ntum-metric-card')).toContainText('+12% this week');
+  await page.getByRole('button', { name: 'Switch to dark theme' }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await page.getByRole('button', { name: 'Switch to light theme' }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await page.getByRole('combobox', { name: 'Language' }).selectOption('fr');
+  await expect(page.getByText('Selected language: fr')).toBeVisible();
+  await expect(
+    page.locator('ntum-section').getByRole('region', { name: 'Project summary' }),
+  ).toContainText('Latest project activity');
+  await expect(
+    page
+      .getByRole('navigation', { name: 'Gallery navigation' })
+      .getByRole('link', { name: 'Overview' }),
+  ).toHaveAttribute('aria-current', 'page');
+  const toolbar = page.getByRole('toolbar', { name: 'Gallery actions' });
+  await toolbar.getByRole('button', { name: 'Save view' }).focus();
+  await toolbar.getByRole('button', { name: 'Save view' }).press('ArrowRight');
+  await expect(toolbar.getByRole('button', { name: 'Share view' })).toBeFocused();
+  const calendar = page.locator('ntum-calendar');
+  await calendar.locator('[data-date="2026-12-14"]').focus();
+  await calendar.locator('[data-date="2026-12-14"]').press('ArrowRight');
+  await expect(calendar.locator('[data-date="2026-12-15"]')).toBeFocused();
+  await calendar.locator('[data-date="2026-12-16"]').click();
+  await expect(page.getByText('Selected date: 2026-12-16')).toBeVisible();
+  const dateRange = page.locator('ntum-date-range');
+  await dateRange.getByRole('button', { name: 'Last 7 days' }).click();
+  await expect(dateRange.locator('input[type="date"]').first()).not.toHaveValue('');
+  await expect(page.locator('ntum-chart')).toContainText('Atlas');
+  await expect(page.locator('ntum-chart')).toContainText('42');
   const galleryPages = page.getByRole('navigation', { name: 'Gallery pages' });
   await expect(galleryPages).toContainText('Page 1 of 3');
   await galleryPages.getByRole('button', { name: 'Next page' }).click();
