@@ -8,6 +8,8 @@ Import theme tokens once in the application's global stylesheet:
 @import 'ntum-ui/theme/tokens.css';
 ```
 
+Place application-owned token overrides after this import. If the application uses Tailwind 4, import `ntum-ui/theme/tailwind.css` after Tailwind's theme and utilities to expose semantic utilities and scan classes in the packaged components. See [the theming guide](https://github.com/ranouf/ntum-ui/blob/main/docs/THEMING.md).
+
 ```ts
 import { NtumButtonComponent } from 'ntum-ui';
 ```

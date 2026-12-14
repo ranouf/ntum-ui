@@ -8,7 +8,7 @@ import { NtumButtonSize, NtumButtonVariant } from './button.types';
   template: `
     <button
       type="button"
-      class="ntum-button"
+      class="ntum-button select-none"
       [class.ntum-button--secondary]="variant === variants.Secondary"
       [class.ntum-button--outline]="variant === variants.Outline"
       [class.ntum-button--small]="size === sizes.Small"
@@ -41,7 +41,7 @@ import { NtumButtonSize, NtumButtonVariant } from './button.types';
       opacity: 0.88;
     }
     .ntum-button:focus-visible {
-      outline: 3px solid var(--ntum-focus);
+      outline: var(--ntum-focus-ring-width) solid var(--ntum-focus);
       outline-offset: 2px;
     }
     .ntum-button:disabled {

@@ -13,6 +13,7 @@
   "sideEffects": false,
   "license": "MIT",
   "exports": {
-    "./theme/tokens.css": "./theme/tokens.css"
+    "./theme/tokens.css": "./theme/tokens.css",
+    "./theme/tailwind.css": "./theme/tailwind.css"
   }
 }

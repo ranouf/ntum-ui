@@ -12,6 +12,7 @@ The project currently has a working Angular Package Format library, a button pri
 - `apps/docs`: the documentation application.
 - `apps/playground`: an application for integration exercises.
 - `docs/IMPLEMENTATION.md`: technical decisions, reference inventory, and milestone tracker.
+- `docs/THEMING.md`: semantic theme tokens and Tailwind 4 integration.
 
 ## Local development
 
@@ -24,6 +25,7 @@ npm run build:docs
 npm run build:playground
 npm run lint
 npm test
+npm run test:consumer
 ```
 
 The local library build uses `ng-packagr` with Angular partial compilation. The production archive will need consumer tests before any npm release.

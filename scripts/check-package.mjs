@@ -8,6 +8,7 @@ const requiredFiles = [
   'fesm2022/ntum-ui.mjs',
   'types/ntum-ui.d.ts',
   'theme/tokens.css',
+  'theme/tailwind.css',
   'README.md',
   'LICENSE',
 ];
@@ -15,6 +16,9 @@ const requiredFiles = [
 if (manifest.name !== 'ntum-ui') throw new Error('Unexpected package name');
 if (manifest.exports?.['./theme/tokens.css'] !== './theme/tokens.css') {
   throw new Error('Theme CSS is missing from package exports');
+}
+if (manifest.exports?.['./theme/tailwind.css'] !== './theme/tailwind.css') {
+  throw new Error('Tailwind CSS integration is missing from package exports');
 }
 for (const dependency of ['@angular/core', '@angular/common', '@angular/forms', 'rxjs']) {
   if (!manifest.peerDependencies?.[dependency]) {

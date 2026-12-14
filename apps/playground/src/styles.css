@@ -1,8 +1,11 @@
-/* You can add global styles to this file, and also import other style files */
-@import '../../../packages/angular/src/theme/tokens.css';
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+@import '../../../dist/ntum-ui/theme/tokens.css';
+@import '../../../dist/ntum-ui/theme/tailwind.css';
 
 body {
-  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--ntum-font-family);
   color: var(--ntum-foreground);
   background: var(--ntum-background);
 }
