@@ -1,0 +1,5 @@
+:root,
+[data-theme='dark'] {
+  --ntum-primary: #0f766e;
+  --ntum-primary-foreground: #ffffff;
+}
