@@ -10,6 +10,7 @@ The project has an Angular Package Format library, an [interactive 65-component 
 
 - `packages/angular`: the `ntum-ui` Angular package.
 - `apps/docs`: the documentation application.
+- `packages/testing`: reusable standalone-component test helper for workspace tests.
 - `scripts/generate-docs-catalog.mjs`: generates the searchable catalog and API tables from the public component sources; `npm run docs:catalog:check` catches missing gallery panels or stale metadata.
 - `apps/playground`: an application for integration exercises.
 - `docs/IMPLEMENTATION.md`: technical decisions, reference inventory, and milestone tracker.

@@ -19,6 +19,8 @@
         <li><a href="#installation">Installation</a></li>
         <li><a href="#theming-guide">Theming</a></li>
         <li><a href="#customization-guide">Customization</a></li>
+        <li><a href="#updates-guide">Update and migrate</a></li>
+        <li><a href="#contributing-guide">Contribute</a></li>
       </ul>
     </nav>
     <nav aria-label="Component catalog">
@@ -107,10 +109,52 @@ npx ntum-ui init</code></pre>
       <pre><code>npx ntum-ui add button
 npx ntum-ui diff button
 npx ntum-ui remove button</code></pre>
+      <div
+        id="override-comparison"
+        class="override-comparison"
+        role="group"
+        aria-label="Official and local Button comparison"
+      >
+        <div>
+          <h3>Official package</h3>
+          <ntum-button>Official save</ntum-button>
+        </div>
+        <div>
+          <h3>Local source override</h3>
+          <ng-container *ngComponentOutlet="localButtonComponent; content: localButtonContent" />
+        </div>
+      </div>
+      <p>
+        Both buttons use the same selector and public inputs. The local copy changes its border and
+        semantic background token. In a consuming application, <code>@ntum-ui</code> selects one
+        implementation at a time; this comparison mounts both independently for inspection.
+      </p>
       <p>
         <a href="https://github.com/ranouf/ntum-ui/blob/main/docs/CLI.md"
           >CLI and local override guide</a
         >
+      </p>
+    </section>
+    <section id="updates-guide" class="guide-panel" aria-labelledby="updates-guide-title">
+      <h2 id="updates-guide-title">Update and migrate</h2>
+      <p>
+        Update the installed package, check your local overrides, then build the application. The
+        CLI stops when a local component no longer preserves the official public contract.
+      </p>
+      <pre><code>npx ntum-ui update ntum-ui@1.0.0
+npx ntum-ui doctor</code></pre>
+      <p>
+        <a href="https://github.com/ranouf/ntum-ui/blob/main/docs/MIGRATING.md">Migration guide</a>
+      </p>
+    </section>
+    <section id="contributing-guide" class="guide-panel" aria-labelledby="contributing-guide-title">
+      <h2 id="contributing-guide-title">Contribute</h2>
+      <p>
+        Component contributions include the public API, accessible behavior, unit tests, a CLI
+        template, and a live example. Open an issue before a large API change.
+      </p>
+      <p>
+        <a href="https://github.com/ranouf/ntum-ui/blob/main/CONTRIBUTING.md">Contribution guide</a>
       </p>
     </section>
     @if (visibleCount === 0) {
