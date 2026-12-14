@@ -1,585 +1,769 @@
-<main class="site-shell">
-  <header class="site-header">
-    <strong>NtumUI</strong>
-    <span>Use it. Customize it. Own it.</span>
-    <ntum-button [variant]="variants.Outline" (click)="toggleTheme()">
-      {{ (theme$ | async) === 'dark' ? 'Light mode' : 'Dark mode' }}
-    </ntum-button>
-  </header>
-  <section class="hero">
-    <p class="eyebrow">Angular component library</p>
-    <h1>Build your interface. Own the details.</h1>
-    <p>Accessible components with local themes and source customization.</p>
-    <span class="theme-swatch bg-ntum-primary text-ntum-primary-foreground">Local theme</span>
-    <div class="actions">
-      <ntum-button>Get started</ntum-button>
-      <ntum-button [variant]="variants.Outline">Explore components</ntum-button>
-    </div>
-  </section>
-  <section class="component-preview" aria-labelledby="button-title">
-    <h2 id="button-title">Button</h2>
-    <p>Native actions with semantic colors, sizes, disabled and loading states.</p>
-    <div class="actions">
-      <ntum-button>Primary</ntum-button>
-      <ntum-button [variant]="variants.Secondary">Secondary</ntum-button>
-      <ntum-button [variant]="variants.Outline">Outline</ntum-button>
-    </div>
-    <pre><code>&lt;ntum-button&gt;Save&lt;/ntum-button&gt;</code></pre>
-  </section>
-  <div class="component-grid">
-    <section class="component-preview" aria-labelledby="icon-button-title">
-      <h2 id="icon-button-title">Icon button</h2>
-      <p>A compact action with a required accessible name.</p>
-      <div class="actions">
-        <ntum-icon-button label="Add one" (click)="increment()">+</ntum-icon-button>
-        <span aria-live="polite">Count: {{ count$ | async }}</span>
-      </div>
-      <pre><code>&lt;ntum-icon-button label="Add one"&gt;+&lt;/ntum-icon-button&gt;</code></pre>
-    </section>
-    <section class="component-preview" aria-labelledby="badge-title">
-      <h2 id="badge-title">Badge</h2>
-      <p>Concise labels that use semantic theme tokens.</p>
-      <div class="actions">
-        <ntum-badge>Neutral</ntum-badge>
-        <ntum-badge variant="success">Success</ntum-badge>
-        <ntum-badge variant="warning">Warning</ntum-badge>
-        <ntum-badge variant="danger">Danger</ntum-badge>
-      </div>
-      <pre><code>&lt;ntum-badge variant="success"&gt;Ready&lt;/ntum-badge&gt;</code></pre>
-    </section>
-    <section class="component-preview" aria-labelledby="card-title">
-      <h2 id="card-title">Card</h2>
-      <p>A themed surface that accepts semantic content.</p>
-      <ntum-card variant="raised">
-        <h3>Project summary</h3>
-        <p>Place a heading and related content inside a card.</p>
-      </ntum-card>
-      <pre><code>&lt;ntum-card variant="raised"&gt;...&lt;/ntum-card&gt;</code></pre>
-    </section>
-    <section class="component-preview" aria-labelledby="button-group-title">
-      <h2 id="button-group-title">Button group</h2>
-      <p>Related native actions with a shared accessible name.</p>
-      <ntum-button-group label="Document actions">
-        <ntum-button>Save</ntum-button>
-        <ntum-button [variant]="variants.Outline">Share</ntum-button>
-      </ntum-button-group>
-      <pre><code>&lt;ntum-button-group label="Document actions"&gt;...&lt;/ntum-button-group&gt;</code></pre>
-    </section>
-    <section class="component-preview" aria-labelledby="link-title">
-      <h2 id="link-title">Link</h2>
-      <p>Native navigation with a visible keyboard focus ring.</p>
-      <ntum-link href="#button-title">Jump to Button</ntum-link>
-      <pre><code>&lt;ntum-link href="/guide"&gt;Read the guide&lt;/ntum-link&gt;</code></pre>
-    </section>
-    <section class="component-preview" aria-labelledby="chip-title">
-      <h2 id="chip-title">Chip</h2>
-      <p>A removable label with a named button.</p>
-      <div class="actions">
-        @if (chipVisible$ | async) {
-          <ntum-chip label="Priority" [removable]="true" (removed)="removeChip()" />
-        } @else {
-          <ntum-button [variant]="variants.Outline" (click)="restoreChip()"
-            >Restore chip</ntum-button
-          >
-        }
-      </div>
-      <pre><code>&lt;ntum-chip label="Priority" [removable]="true" (removed)="onRemove()" /&gt;</code></pre>
-    </section>
-    <section class="component-preview" aria-labelledby="avatar-title">
-      <h2 id="avatar-title">Avatar</h2>
-      <p>A named image or initials fallback.</p>
-      <ntum-avatar name="Ada Lovelace" />
-      <pre><code>&lt;ntum-avatar name="Ada Lovelace" /&gt;</code></pre>
-    </section>
-    <section class="component-preview" aria-labelledby="icon-title">
-      <h2 id="icon-title">Icon</h2>
-      <p>Decorative by default; meaningful glyphs need a label.</p>
-      <ntum-icon [decorative]="false" label="Featured">★</ntum-icon>
-      <pre><code>&lt;ntum-icon [decorative]="false" label="Featured"&gt;★&lt;/ntum-icon&gt;</code></pre>
-    </section>
-    <section class="component-preview" aria-labelledby="separator-title">
-      <h2 id="separator-title">Separator</h2>
-      <p>A semantic boundary that follows the theme border color.</p>
-      <p>Before</p>
-      <ntum-separator />
-      <p>After</p>
-      <pre><code>&lt;ntum-separator /&gt;</code></pre>
-    </section>
-    <section class="component-preview" aria-labelledby="title-title">
-      <h2 id="title-title">Title</h2>
-      <p>Choose a real heading level for the document outline.</p>
-      <ntum-title text="Section title" [level]="3" />
-      <pre><code>&lt;ntum-title text="Section title" [level]="3" /&gt;</code></pre>
-    </section>
-    <section class="component-preview" aria-labelledby="field-value-title">
-      <h2 id="field-value-title">Field value</h2>
-      <p>A read-only label and value pair.</p>
-      <ntum-field-value label="Open tasks" [value]="42" />
-      <pre><code>&lt;ntum-field-value label="Open tasks" [value]="42" /&gt;</code></pre>
-    </section>
-    <section class="component-preview" aria-labelledby="metric-card-title">
-      <h2 id="metric-card-title">Metric card</h2>
-      <p>A key value with a readable comparison note.</p>
-      <ntum-metric-card label="Open tasks" [value]="42" change="+12% this week" trend="up" />
-      <pre><code>&lt;ntum-metric-card label="Open tasks" [value]="42" change="+12%" trend="up" /&gt;</code></pre>
-    </section>
-    <section class="component-preview" aria-labelledby="theme-toggle-title">
-      <h2 id="theme-toggle-title">Theme toggle</h2>
-      <p>Switch the gallery between light and dark semantic tokens.</p>
-      <ntum-theme-toggle [theme]="(theme$ | async) ?? 'light'" (themeChange)="setTheme($event)" />
-      <pre><code>&lt;ntum-theme-toggle [(theme)]="theme" /&gt;</code></pre>
-    </section>
-    <section class="component-preview" aria-labelledby="language-switcher-title">
-      <h2 id="language-switcher-title">Language switcher</h2>
-      <p>A native language selector controlled by the application.</p>
-      <ntum-language-switcher
-        [languages]="languages"
-        [value]="(language$ | async) ?? 'en'"
-        (valueChange)="language$.next($event)"
-      />
-      <p>Selected language: {{ language$ | async }}</p>
-      <pre><code>&lt;ntum-language-switcher [languages]="languages" [(value)]="language" /&gt;</code></pre>
-    </section>
-    <section class="component-preview" aria-labelledby="section-title">
-      <h2 id="section-title">Section</h2>
-      <p>A named content region with a real heading.</p>
-      <ntum-section title="Project summary" [level]="3"
-        ><p>Latest project activity.</p></ntum-section
-      >
-      <pre><code>&lt;ntum-section title="Summary" [level]="3"&gt;...&lt;/ntum-section&gt;</code></pre>
-    </section>
-    <section class="component-preview" aria-labelledby="sidebar-title">
-      <h2 id="sidebar-title">Sidebar</h2>
-      <p>Native navigation links with a current-page marker.</p>
-      <ntum-sidebar label="Gallery navigation" [items]="sidebarItems" currentId="overview" />
-      <pre><code>&lt;ntum-sidebar label="Navigation" [items]="items" currentId="overview" /&gt;</code></pre>
-    </section>
-    <section class="component-preview" aria-labelledby="toolbar-title">
-      <h2 id="toolbar-title">Toolbar</h2>
-      <p>A named group of actions with arrow-key movement.</p>
-      <ntum-toolbar label="Gallery actions"
-        ><button type="button">Save view</button
-        ><button type="button">Share view</button></ntum-toolbar
-      >
-      <pre><code>&lt;ntum-toolbar label="Actions"&gt;...&lt;/ntum-toolbar&gt;</code></pre>
-    </section>
-    <section class="component-preview" aria-labelledby="calendar-title">
-      <h2 id="calendar-title">Calendar</h2>
-      <p>A monthly date grid with selection and arrow-key movement.</p>
-      <ntum-calendar
-        label="Gallery schedule"
-        [value]="(calendarDate$ | async) ?? ''"
-        (valueChange)="calendarDate$.next($event)"
-      />
-      <p>Selected date: {{ calendarDate$ | async }}</p>
-      <pre><code>&lt;ntum-calendar label="Schedule" [(value)]="date" /&gt;</code></pre>
-    </section>
-    <section class="component-preview" aria-labelledby="date-range-title">
-      <h2 id="date-range-title">Date range</h2>
-      <p>Native start and end dates with common quick ranges.</p>
-      <ntum-date-range
-        label="Report period"
-        [value]="(reportRange$ | async) ?? { start: '', end: '' }"
-        (valueChange)="reportRange$.next($event)"
-      />
-      <pre><code>&lt;ntum-date-range label="Report period" [(value)]="range" /&gt;</code></pre>
-    </section>
-    <section class="component-preview" aria-labelledby="chart-title">
-      <h2 id="chart-title">Chart</h2>
-      <p>Horizontal bars with values readable as text.</p>
-      <ntum-chart label="Tasks by project" [points]="chartPoints" />
-      <pre><code>&lt;ntum-chart label="Tasks by project" [points]="points" /&gt;</code></pre>
-    </section>
-    <section class="component-preview" aria-labelledby="pagination-title">
-      <h2 id="pagination-title">Pagination</h2>
-      <p>One-based navigation for a controlled collection of results.</p>
-      <ntum-pagination
-        label="Gallery pages"
-        [totalItems]="23"
-        [pageSize]="10"
-        [page]="(galleryPage$ | async) ?? 1"
-        (pageChange)="changeGalleryPage($event)"
-      />
-      <pre><code>&lt;ntum-pagination [totalItems]="23" [pageSize]="10" [page]="page" (pageChange)="page = $event" /&gt;</code></pre>
-    </section>
-    <section class="component-preview" aria-labelledby="empty-state-title">
-      <h2 id="empty-state-title">Empty state</h2>
-      <p>A named region with a clear next action.</p>
-      <ntum-empty-state title="No projects" description="Create one to get started">
-        <ntum-button>Create project</ntum-button>
-      </ntum-empty-state>
-      <pre><code>&lt;ntum-empty-state title="No projects" description="Create one to get started"&gt;...&lt;/ntum-empty-state&gt;</code></pre>
-    </section>
-    <section class="component-preview" aria-labelledby="skeleton-title">
-      <h2 id="skeleton-title">Skeleton</h2>
-      <p>A loading placeholder with a readable status and reduced-motion behavior.</p>
-      <ntum-skeleton label="Loading project" width="12rem" height="1.5rem" />
-      <pre><code>&lt;ntum-skeleton label="Loading project" width="12rem" /&gt;</code></pre>
-    </section>
-    <section class="component-preview" aria-labelledby="alert-title">
-      <h2 id="alert-title">Alert</h2>
-      <p>A contextual message with an assertive error variant.</p>
-      <ntum-alert title="Changes saved" variant="success">Your profile is up to date.</ntum-alert>
-      <pre><code>&lt;ntum-alert title="Saved" variant="success"&gt;Done.&lt;/ntum-alert&gt;</code></pre>
-    </section>
-    <section class="component-preview" aria-labelledby="progress-bar-title">
-      <h2 id="progress-bar-title">Progress bar</h2>
-      <p>A labelled percentage with matching visual and announced values.</p>
-      <ntum-progress-bar label="Upload progress" [value]="65" />
-      <pre><code>&lt;ntum-progress-bar label="Upload" [value]="65" /&gt;</code></pre>
-    </section>
-    <section class="component-preview" aria-labelledby="spinner-title">
-      <h2 id="spinner-title">Spinner</h2>
-      <p>A labelled loading status that respects reduced motion.</p>
-      <ntum-spinner label="Loading gallery" />
-      <pre><code>&lt;ntum-spinner label="Loading gallery" /&gt;</code></pre>
-    </section>
-    <section class="component-preview" aria-labelledby="tooltip-title">
-      <h2 id="tooltip-title">Tooltip</h2>
-      <p>Hover or focus the trigger to read a short hint; Escape dismisses it.</p>
-      <ntum-tooltip text="Available in the settings page">More information</ntum-tooltip>
-      <pre><code>&lt;ntum-tooltip text="Helpful detail"&gt;More information&lt;/ntum-tooltip&gt;</code></pre>
-    </section>
-    <section class="component-preview" aria-labelledby="loading-overlay-title">
-      <h2 id="loading-overlay-title">Loading overlay</h2>
-      <p>The content stays visible but cannot be used during a pending operation.</p>
-      <ntum-loading-overlay [loading]="true" label="Refreshing gallery">
-        <ntum-card>Report content</ntum-card>
-      </ntum-loading-overlay>
-      <pre><code>&lt;ntum-loading-overlay [loading]="busy" label="Refreshing report"&gt;...&lt;/ntum-loading-overlay&gt;</code></pre>
-    </section>
-    <section class="component-preview" aria-labelledby="toast-title">
-      <h2 id="toast-title">Toast</h2>
-      <p>A transient message with a named dismiss action.</p>
-      <ntum-toast title="Profile updated" message="Your changes were saved" variant="success" />
-      <pre><code>&lt;ntum-toast title="Saved" message="Profile updated" (dismissed)="onDismiss()" /&gt;</code></pre>
-    </section>
-    <section class="component-preview" aria-labelledby="popover-title">
-      <h2 id="popover-title">Popover</h2>
-      <p>A nonmodal panel opened by a native button and dismissed with Escape.</p>
-      <ntum-popover label="Project details"><p>Created today</p></ntum-popover>
-      <pre><code>&lt;ntum-popover label="Project details"&gt;...&lt;/ntum-popover&gt;</code></pre>
-    </section>
-    <section class="component-preview" aria-labelledby="dialog-title">
-      <h2 id="dialog-title">Dialog</h2>
-      <p>A native modal with focus management and a named close action.</p>
-      <button type="button" (click)="dialogOpen$.next(true)">Open gallery dialog</button>
-      <ntum-dialog
-        title="Gallery dialog"
-        [open]="(dialogOpen$ | async) ?? false"
-        (openChange)="dialogOpen$.next($event)"
-      >
-        <p>Review the current theme and components.</p>
-      </ntum-dialog>
-      <pre><code>&lt;ntum-dialog title="Details" [open]="open" (openChange)="open = $event"&gt;...&lt;/ntum-dialog&gt;</code></pre>
-    </section>
-    <section class="component-preview" aria-labelledby="confirmation-dialog-title">
-      <h2 id="confirmation-dialog-title">Confirmation dialog</h2>
-      <p>A named question with a safe cancel action and explicit confirmation.</p>
-      <button type="button" (click)="confirmationOpen$.next(true)">Open confirmation</button>
-      <ntum-confirmation-dialog
-        title="Delete project?"
-        message="This action cannot be undone."
-        confirmLabel="Delete"
-        [danger]="true"
-        [open]="(confirmationOpen$ | async) ?? false"
-        (openChange)="confirmationOpen$.next($event)"
-        (confirmed)="lastConfirmation$.next('Deleted')"
-        (cancelled)="lastConfirmation$.next('Cancelled')"
-      />
-      <p aria-live="polite">{{ lastConfirmation$ | async }}</p>
-      <pre><code>&lt;ntum-confirmation-dialog title="Delete?" message="Cannot be undone" [(open)]="open" (confirmed)="delete()" /&gt;</code></pre>
-    </section>
-    <section class="component-preview" aria-labelledby="drawer-title">
-      <h2 id="drawer-title">Drawer</h2>
-      <p>A native modal side panel with a named close action.</p>
-      <button type="button" (click)="drawerOpen$.next(true)">Open gallery drawer</button>
-      <ntum-drawer
-        title="Gallery drawer"
-        [open]="(drawerOpen$ | async) ?? false"
-        (openChange)="drawerOpen$.next($event)"
-      >
-        <p>Theme and component settings.</p>
-      </ntum-drawer>
-      <pre><code>&lt;ntum-drawer title="Settings" [(open)]="open"&gt;...&lt;/ntum-drawer&gt;</code></pre>
-    </section>
-    <section class="component-preview" aria-labelledby="table-title">
-      <h2 id="table-title">Table</h2>
-      <p>A semantic read-only table with explicit columns and row headings.</p>
-      <ntum-table caption="Project summary" [columns]="projectColumns" [rows]="projectRows" />
-      <pre><code>&lt;ntum-table caption="Projects" [columns]="columns" [rows]="rows" /&gt;</code></pre>
-    </section>
-    <section class="component-preview" aria-labelledby="data-grid-title">
-      <h2 id="data-grid-title">Data grid</h2>
-      <p>A sortable native table with named row selection checkboxes.</p>
-      <ntum-data-grid
-        caption="Project grid"
-        rowKey="id"
-        [columns]="gridColumns"
-        [rows]="gridRows"
-      />
-      <pre><code>&lt;ntum-data-grid caption="Projects" rowKey="id" [columns]="columns" [rows]="rows" /&gt;</code></pre>
-    </section>
-    <section class="component-preview" aria-labelledby="filter-bar-title">
-      <h2 id="filter-bar-title">Filter bar</h2>
-      <p>A named search region for projected filters and a clear action.</p>
-      <ntum-filter-bar label="Project filters" (cleared)="clearFilterQuery()">
-        <ntum-search-input label="Filter projects" [formControl]="filterQueryControl" />
-      </ntum-filter-bar>
-      <pre><code>&lt;ntum-filter-bar label="Project filters" (cleared)="clearFilters()"&gt;...&lt;/ntum-filter-bar&gt;</code></pre>
-    </section>
-    <section class="component-preview" aria-labelledby="active-filters-title">
-      <h2 id="active-filters-title">Active filters</h2>
-      <p>Named filters with individual removal and clear-all actions.</p>
-      <ntum-active-filters
-        [filters]="(activeFilters$ | async) ?? []"
-        (removed)="removeActiveFilter($event)"
-        (cleared)="clearActiveFilters()"
-      />
-      <pre><code>&lt;ntum-active-filters [filters]="activeFilters" (removed)="removeFilter($event)" /&gt;</code></pre>
-    </section>
-    <section class="component-preview" aria-labelledby="tabs-title">
-      <h2 id="tabs-title">Tabs</h2>
-      <p>Keyboard-accessible sections with linked panels.</p>
-      <ntum-tabs
-        label="Project sections"
-        [tabs]="projectTabs"
-        [activeId]="(activeTab$ | async) ?? 'overview'"
-        (activeIdChange)="changeActiveTab($event)"
-      />
-      <pre><code>&lt;ntum-tabs label="Project sections" [tabs]="tabs" [(activeId)]="activeId" /&gt;</code></pre>
-    </section>
-    <section class="component-preview" aria-labelledby="accordion-title">
-      <h2 id="accordion-title">Accordion</h2>
-      <p>Native expandable sections with optional rich content.</p>
-      <ntum-accordion
-        label="Project details"
-        [items]="accordionItems"
-        [expandedIds]="(expandedAccordionIds$ | async) ?? []"
-        (expandedIdsChange)="changeExpandedAccordionIds($event)"
-      />
-      <pre><code>&lt;ntum-accordion [items]="items" [(expandedIds)]="expandedIds" /&gt;</code></pre>
-    </section>
-    <section class="component-preview" aria-labelledby="breadcrumb-title">
-      <h2 id="breadcrumb-title">Breadcrumb</h2>
-      <p>Native ancestor links and a current-page marker.</p>
-      <ntum-breadcrumb [items]="breadcrumbItems" />
-      <pre><code>&lt;ntum-breadcrumb [items]="breadcrumbItems" /&gt;</code></pre>
-    </section>
-    <section class="component-preview" aria-labelledby="stepper-title">
-      <h2 id="stepper-title">Stepper</h2>
-      <p>Ordered progress with a current step and links back to completed steps.</p>
-      <ntum-stepper
-        label="Project progress"
-        [steps]="projectSteps"
-        [currentId]="(currentStep$ | async) ?? 'review'"
-        (currentIdChange)="changeCurrentStep($event)"
-      />
-      <pre><code>&lt;ntum-stepper [steps]="steps" [(currentId)]="currentId" /&gt;</code></pre>
-    </section>
-    <section class="component-preview" aria-labelledby="menu-title">
-      <h2 id="menu-title">Menu</h2>
-      <p>A keyboard-accessible action menu that closes on Escape.</p>
-      <ntum-menu
-        label="Project actions"
-        [items]="projectMenuItems"
-        (selected)="chooseMenuAction($event)"
-      />
-      @if (lastMenuAction$ | async; as action) {
-        <p>Last action: {{ action }}</p>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<div class="docs-layout">
+  <aside class="docs-sidebar" aria-label="Documentation">
+    <a class="docs-brand" href="#main-content">NtumUI</a>
+    <label for="catalog-search">Search components</label>
+    <input
+      id="catalog-search"
+      type="search"
+      [value]="searchTerm"
+      (input)="onCatalogSearch($event)"
+      [placeholder]="'Search ' + catalogCount + ' components'"
+    />
+    <p class="catalog-count" aria-live="polite">
+      {{ visibleCount }} of {{ catalogCount }} components
+    </p>
+    <nav aria-label="Guides">
+      <h2>Guides</h2>
+      <ul>
+        <li><a href="#installation">Installation</a></li>
+        <li><a href="#theming-guide">Theming</a></li>
+        <li><a href="#customization-guide">Customization</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Component catalog">
+      @for (category of catalog; track category.id) {
+        <section>
+          <h2>{{ category.title }}</h2>
+          <ul>
+            @for (entry of category.components; track entry.slug) {
+              @if (matches(entry)) {
+                <li>
+                  <a
+                    [href]="'#' + entry.slug + '-title'"
+                    [attr.aria-current]="selectedSlug === entry.slug ? 'location' : null"
+                    (click)="selectComponent(entry.slug)"
+                    >{{ entry.title }}</a
+                  >
+                </li>
+              }
+            }
+          </ul>
+        </section>
       }
-      <pre><code>&lt;ntum-menu label="Project actions" [items]="actions" (selected)="handleAction($event)" /&gt;</code></pre>
+    </nav>
+  </aside>
+  <main id="main-content" class="site-shell" (click)="onGalleryClick($event)">
+    <header class="site-header">
+      <strong>NtumUI</strong>
+      <span>Use it. Customize it. Own it.</span>
+      <ntum-button [variant]="variants.Outline" (click)="toggleTheme()">
+        {{ (theme$ | async) === 'dark' ? 'Light mode' : 'Dark mode' }}
+      </ntum-button>
+    </header>
+    <section class="hero">
+      <p class="eyebrow">Angular component library</p>
+      <h1>Build your interface. Own the details.</h1>
+      <p>Accessible components with local themes and source customization.</p>
+      <span class="theme-swatch bg-ntum-primary text-ntum-primary-foreground">Local theme</span>
+      <div class="actions">
+        <ntum-button>Get started</ntum-button>
+        <ntum-button [variant]="variants.Outline">Explore components</ntum-button>
+      </div>
     </section>
-    <section class="component-preview" aria-labelledby="dropdown-title">
-      <h2 id="dropdown-title">Dropdown</h2>
-      <p>A button-triggered single-choice listbox.</p>
-      <ntum-dropdown
-        label="Choose region"
-        [options]="regionChoices"
-        [value]="(regionChoice$ | async) ?? 'north'"
-        (valueChange)="chooseRegion($event)"
-      />
-      <pre><code>&lt;ntum-dropdown label="Choose region" [options]="regions" [(value)]="region" /&gt;</code></pre>
+    <section id="installation" class="guide-panel" aria-labelledby="installation-title">
+      <h2 id="installation-title">Installation</h2>
+      <p>
+        NtumUI is developed as an Angular Package Format library. Install the public npm package
+        after its 1.0 release, then initialize the local façade in your Angular application.
+      </p>
+      <pre><code>npm install ntum-ui
+npx ntum-ui init</code></pre>
+      <p>
+        Import components from <code>@ntum-ui</code> in your application. The façade keeps imports
+        stable if you customize a component later.
+      </p>
     </section>
-    <section class="component-preview" aria-labelledby="input-title">
-      <h2 id="input-title">Input</h2>
-      <p>A required text field connected to a typed reactive form.</p>
-      <ntum-input
-        label="Your name"
-        [formControl]="nameControl"
-        [required]="true"
-        [error]="nameControl.invalid && nameControl.touched ? 'Enter your name' : null"
-      />
-      <p>Value: {{ nameValue$ | async }}</p>
-      <pre><code>&lt;ntum-input label="Your name" [formControl]="nameControl" [required]="true" /&gt;</code></pre>
-    </section>
-    <section class="component-preview" aria-labelledby="textarea-title">
-      <h2 id="textarea-title">Textarea</h2>
-      <p>A multiline field connected to a typed reactive form.</p>
-      <ntum-textarea label="Project notes" [formControl]="notesControl" [rows]="4" />
-      <pre><code>&lt;ntum-textarea label="Project notes" [formControl]="notesControl" /&gt;</code></pre>
-    </section>
-    <section class="component-preview" aria-labelledby="checkbox-title">
-      <h2 id="checkbox-title">Checkbox</h2>
-      <p>A native boolean control with a required validator.</p>
-      <ntum-checkbox label="Accept the terms" [formControl]="acceptedControl" [required]="true" />
-      <pre><code>&lt;ntum-checkbox label="Accept the terms" [formControl]="acceptedControl" /&gt;</code></pre>
-    </section>
-    <section class="component-preview" aria-labelledby="switch-title">
-      <h2 id="switch-title">Switch</h2>
-      <p>A native checkbox presented as an on/off setting.</p>
-      <ntum-switch label="Notifications" [formControl]="notificationsControl" />
-      <pre><code>&lt;ntum-switch label="Notifications" [formControl]="notificationsControl" /&gt;</code></pre>
-    </section>
-    <section class="component-preview" aria-labelledby="select-title">
-      <h2 id="select-title">Select</h2>
-      <p>A native list of choices connected to a typed reactive form.</p>
-      <ntum-select
-        label="Region"
-        [options]="regionOptions"
-        [formControl]="regionControl"
-        [required]="true"
-      />
-      <pre><code>&lt;ntum-select label="Region" [options]="regionOptions" [formControl]="regionControl" /&gt;</code></pre>
-    </section>
-    <section class="component-preview" aria-labelledby="radio-group-title">
-      <h2 id="radio-group-title">Radio group</h2>
-      <p>A native fieldset of one-of-many choices.</p>
-      <ntum-radio-group
-        label="Delivery method"
-        [options]="deliveryOptions"
-        [formControl]="deliveryControl"
-        [required]="true"
-      />
-      <pre><code>&lt;ntum-radio-group label="Delivery method" [options]="deliveryOptions" [formControl]="deliveryControl" /&gt;</code></pre>
-    </section>
-    <section class="component-preview" aria-labelledby="number-input-title">
-      <h2 id="number-input-title">Number input</h2>
-      <p>A numeric field with minimum, maximum and step validation.</p>
-      <ntum-number-input
-        label="Quantity"
-        [formControl]="quantityControl"
-        [required]="true"
-        [min]="0"
-        [max]="10"
-        [step]="0.5"
-      />
-      <pre><code>&lt;ntum-number-input label="Quantity" [formControl]="quantityControl" [step]="0.5" /&gt;</code></pre>
-    </section>
-    <section class="component-preview" aria-labelledby="percent-input-title">
-      <h2 id="percent-input-title">Percent input</h2>
-      <p>A percentage in the 0 to 100 scale with boundary validation.</p>
-      <ntum-percent-input label="Completion" [formControl]="percentControl" [step]="0.5" />
-      <pre><code>&lt;ntum-percent-input label="Completion" [formControl]="percentControl" /&gt;</code></pre>
-    </section>
-    <section class="component-preview" aria-labelledby="money-input-title">
-      <h2 id="money-input-title">Money input</h2>
-      <p>A currency amount in major units with cent precision.</p>
-      <ntum-money-input label="Budget" currency="CAD" [formControl]="moneyControl" [min]="0" />
-      <pre><code>&lt;ntum-money-input label="Budget" currency="CAD" [formControl]="moneyControl" /&gt;</code></pre>
-    </section>
-    <section class="component-preview" aria-labelledby="text-input-title">
-      <h2 id="text-input-title">Text input</h2>
-      <p>A single-line field with length validation.</p>
-      <ntum-text-input
-        label="Code name"
-        [formControl]="projectCodeControl"
-        [minLength]="3"
-        [maxLength]="8"
-      />
-      <pre><code>&lt;ntum-text-input label="Code name" [formControl]="projectCodeControl" [minLength]="3" /&gt;</code></pre>
-    </section>
-    <section class="component-preview" aria-labelledby="email-input-title">
-      <h2 id="email-input-title">Email input</h2>
-      <p>An email field with format validation.</p>
-      <ntum-email-input label="Contact email" [formControl]="emailControl" [required]="true" />
-      <pre><code>&lt;ntum-email-input label="Contact email" [formControl]="emailControl" /&gt;</code></pre>
-    </section>
-    <section class="component-preview" aria-labelledby="password-input-title">
-      <h2 id="password-input-title">Password input</h2>
-      <p>A password field with a named show or hide control.</p>
-      <ntum-password-input
-        label="Account password"
-        [formControl]="passwordControl"
-        [required]="true"
-        [minLength]="8"
-      />
-      <pre><code>&lt;ntum-password-input label="Account password" [formControl]="passwordControl" /&gt;</code></pre>
-    </section>
-    <section class="component-preview" aria-labelledby="phone-input-title">
-      <h2 id="phone-input-title">Phone input</h2>
-      <p>A telephone field with an optional application pattern.</p>
-      <ntum-phone-input label="Contact phone" [formControl]="phoneControl" [required]="true" />
-      <pre><code>&lt;ntum-phone-input label="Contact phone" [formControl]="phoneControl" /&gt;</code></pre>
-    </section>
-    <section class="component-preview" aria-labelledby="search-input-title">
-      <h2 id="search-input-title">Search input</h2>
-      <p>A search field with a clear action and Enter submission.</p>
-      <ntum-search-input
-        label="Search components"
-        [formControl]="searchControl"
-        (submitted)="submitSearch($event)"
-      />
-      @if (lastSearch$ | async; as lastSearch) {
-        <p>Last search: {{ lastSearch }}</p>
-      }
-      <pre><code>&lt;ntum-search-input label="Search components" [formControl]="searchControl" (submitted)="onSearch($event)" /&gt;</code></pre>
-    </section>
-    <section class="component-preview" aria-labelledby="autocomplete-title">
-      <h2 id="autocomplete-title">Autocomplete</h2>
-      <p>A free-text field with filtered suggestions and keyboard selection.</p>
-      <ntum-autocomplete
-        label="Framework"
-        [formControl]="frameworkControl"
-        [options]="frameworkOptions"
-      />
-      <pre><code>&lt;ntum-autocomplete label="Framework" [formControl]="frameworkControl" [options]="frameworkOptions" /&gt;</code></pre>
-    </section>
-    <section class="component-preview" aria-labelledby="date-picker-title">
-      <h2 id="date-picker-title">Date picker</h2>
-      <p>A native calendar field with an ISO date value.</p>
-      <ntum-date-picker label="Start date" [formControl]="startDateControl" min="2026-01-01" />
-      <pre><code>&lt;ntum-date-picker label="Start date" [formControl]="startDateControl" /&gt;</code></pre>
-    </section>
-    <section class="component-preview" aria-labelledby="time-picker-title">
-      <h2 id="time-picker-title">Time picker</h2>
-      <p>A native time field with a 24-hour value.</p>
-      <ntum-time-picker label="Start time" [formControl]="startTimeControl" min="09:00" />
-      <pre><code>&lt;ntum-time-picker label="Start time" [formControl]="startTimeControl" /&gt;</code></pre>
-    </section>
-    <section class="component-preview" aria-labelledby="date-range-picker-title">
-      <h2 id="date-range-picker-title">Date range picker</h2>
-      <p>Two native calendars with one typed start and end value.</p>
-      <ntum-date-range-picker label="Trip dates" [formControl]="tripDatesControl" />
-      <pre><code>&lt;ntum-date-range-picker label="Trip dates" [formControl]="tripDatesControl" /&gt;</code></pre>
-    </section>
-    <section class="component-preview" aria-labelledby="file-upload-title">
-      <h2 id="file-upload-title">File upload</h2>
-      <p>A native file picker with file count and size validation.</p>
-      <ntum-file-upload label="Attachments" [formControl]="attachmentsControl" [multiple]="true" />
-      <pre><code>&lt;ntum-file-upload label="Attachments" [formControl]="attachmentsControl" /&gt;</code></pre>
-    </section>
-    <section class="component-preview" aria-labelledby="field-title">
-      <h2 id="field-title">Field</h2>
-      <p>A visible label and hint for a projected form control.</p>
-      <ntum-field label="Project code" forId="gallery-project-code" hint="Use 3 to 8 letters">
-        <input id="gallery-project-code" aria-describedby="gallery-project-code-hint" />
-      </ntum-field>
-      <pre><code>&lt;ntum-field label="Project code" forId="project-code" hint="Use 3 to 8 letters"&gt;...&lt;/ntum-field&gt;</code></pre>
-    </section>
-    <section class="component-preview" aria-labelledby="form-error-message-title">
-      <h2 id="form-error-message-title">Form error message</h2>
-      <p>A validation alert that can be referenced by a control.</p>
+    <section id="theming-guide" class="guide-panel" aria-labelledby="theming-guide-title">
+      <h2 id="theming-guide-title">Theming</h2>
+      <p>
+        Import the packaged semantic tokens, then override any <code>--ntum-*</code> property in
+        your application. Toggle light and dark mode in the header to preview both token sets.
+      </p>
+      <pre><code>{{ '@' }}import 'ntum-ui/theme/tokens.css';
+:root {{ '{' }} --ntum-primary: #2563eb; {{ '}' }}</code></pre>
+      <label for="primary-color">Try a primary color</label>
       <input
-        id="gallery-error-input"
-        aria-describedby="gallery-error-input-message"
-        aria-invalid="true"
+        id="primary-color"
+        type="color"
+        [value]="primaryColor"
+        (input)="setPrimaryColor($event)"
       />
-      <ntum-form-error-message
-        messageId="gallery-error-input-message"
-        message="Enter a project code"
-      />
-      <pre><code>&lt;ntum-form-error-message messageId="project-code-error" message="Enter a project code" /&gt;</code></pre>
+      <button type="button" (click)="resetPrimaryColor()">Reset color</button>
+      <p>
+        <a href="https://github.com/ranouf/ntum-ui/blob/main/docs/THEMING.md">Full theming guide</a>
+      </p>
     </section>
-  </div>
-</main>
+    <section
+      id="customization-guide"
+      class="guide-panel"
+      aria-labelledby="customization-guide-title"
+    >
+      <h2 id="customization-guide-title">Customize a component</h2>
+      <p>
+        The CLI copies the source that matches your installed package version. Edit it locally, then
+        restore the official component without changing application imports.
+      </p>
+      <pre><code>npx ntum-ui add button
+npx ntum-ui diff button
+npx ntum-ui remove button</code></pre>
+      <p>
+        <a href="https://github.com/ranouf/ntum-ui/blob/main/docs/CLI.md"
+          >CLI and local override guide</a
+        >
+      </p>
+    </section>
+    @if (visibleCount === 0) {
+      <p class="empty-search" role="status">No components match “{{ searchTerm }}”.</p>
+    }
+    <section class="component-preview" aria-labelledby="button-title">
+      <h2 id="button-title">Button</h2>
+      <p>Native actions with semantic colors, sizes, disabled and loading states.</p>
+      <div class="actions">
+        <ntum-button>Primary</ntum-button>
+        <ntum-button [variant]="variants.Secondary">Secondary</ntum-button>
+        <ntum-button [variant]="variants.Outline">Outline</ntum-button>
+      </div>
+      <pre><code>&lt;ntum-button&gt;Save&lt;/ntum-button&gt;</code></pre>
+    </section>
+    <div class="component-grid">
+      <section class="component-preview" aria-labelledby="icon-button-title">
+        <h2 id="icon-button-title">Icon button</h2>
+        <p>A compact action with a required accessible name.</p>
+        <div class="actions">
+          <ntum-icon-button label="Add one" (click)="increment()">+</ntum-icon-button>
+          <span aria-live="polite">Count: {{ count$ | async }}</span>
+        </div>
+        <pre><code>&lt;ntum-icon-button label="Add one"&gt;+&lt;/ntum-icon-button&gt;</code></pre>
+      </section>
+      <section class="component-preview" aria-labelledby="badge-title">
+        <h2 id="badge-title">Badge</h2>
+        <p>Concise labels that use semantic theme tokens.</p>
+        <div class="actions">
+          <ntum-badge>Neutral</ntum-badge>
+          <ntum-badge variant="success">Success</ntum-badge>
+          <ntum-badge variant="warning">Warning</ntum-badge>
+          <ntum-badge variant="danger">Danger</ntum-badge>
+        </div>
+        <pre><code>&lt;ntum-badge variant="success"&gt;Ready&lt;/ntum-badge&gt;</code></pre>
+      </section>
+      <section class="component-preview" aria-labelledby="card-title">
+        <h2 id="card-title">Card</h2>
+        <p>A themed surface that accepts semantic content.</p>
+        <ntum-card variant="raised">
+          <h3>Project summary</h3>
+          <p>Place a heading and related content inside a card.</p>
+        </ntum-card>
+        <pre><code>&lt;ntum-card variant="raised"&gt;...&lt;/ntum-card&gt;</code></pre>
+      </section>
+      <section class="component-preview" aria-labelledby="button-group-title">
+        <h2 id="button-group-title">Button group</h2>
+        <p>Related native actions with a shared accessible name.</p>
+        <ntum-button-group label="Document actions">
+          <ntum-button>Save</ntum-button>
+          <ntum-button [variant]="variants.Outline">Share</ntum-button>
+        </ntum-button-group>
+        <pre><code>&lt;ntum-button-group label="Document actions"&gt;...&lt;/ntum-button-group&gt;</code></pre>
+      </section>
+      <section class="component-preview" aria-labelledby="link-title">
+        <h2 id="link-title">Link</h2>
+        <p>Native navigation with a visible keyboard focus ring.</p>
+        <ntum-link href="#button-title">Jump to Button</ntum-link>
+        <pre><code>&lt;ntum-link href="/guide"&gt;Read the guide&lt;/ntum-link&gt;</code></pre>
+      </section>
+      <section class="component-preview" aria-labelledby="chip-title">
+        <h2 id="chip-title">Chip</h2>
+        <p>A removable label with a named button.</p>
+        <div class="actions">
+          @if (chipVisible$ | async) {
+            <ntum-chip label="Priority" [removable]="true" (removed)="removeChip()" />
+          } @else {
+            <ntum-button [variant]="variants.Outline" (click)="restoreChip()"
+              >Restore chip</ntum-button
+            >
+          }
+        </div>
+        <pre><code>&lt;ntum-chip label="Priority" [removable]="true" (removed)="onRemove()" /&gt;</code></pre>
+      </section>
+      <section class="component-preview" aria-labelledby="avatar-title">
+        <h2 id="avatar-title">Avatar</h2>
+        <p>A named image or initials fallback.</p>
+        <ntum-avatar name="Ada Lovelace" />
+        <pre><code>&lt;ntum-avatar name="Ada Lovelace" /&gt;</code></pre>
+      </section>
+      <section class="component-preview" aria-labelledby="icon-title">
+        <h2 id="icon-title">Icon</h2>
+        <p>Decorative by default; meaningful glyphs need a label.</p>
+        <ntum-icon [decorative]="false" label="Featured">★</ntum-icon>
+        <pre><code>&lt;ntum-icon [decorative]="false" label="Featured"&gt;★&lt;/ntum-icon&gt;</code></pre>
+      </section>
+      <section class="component-preview" aria-labelledby="separator-title">
+        <h2 id="separator-title">Separator</h2>
+        <p>A semantic boundary that follows the theme border color.</p>
+        <p>Before</p>
+        <ntum-separator />
+        <p>After</p>
+        <pre><code>&lt;ntum-separator /&gt;</code></pre>
+      </section>
+      <section class="component-preview" aria-labelledby="title-title">
+        <h2 id="title-title">Title</h2>
+        <p>Choose a real heading level for the document outline.</p>
+        <ntum-title text="Section title" [level]="3" />
+        <pre><code>&lt;ntum-title text="Section title" [level]="3" /&gt;</code></pre>
+      </section>
+      <section class="component-preview" aria-labelledby="field-value-title">
+        <h2 id="field-value-title">Field value</h2>
+        <p>A read-only label and value pair.</p>
+        <ntum-field-value label="Open tasks" [value]="42" />
+        <pre><code>&lt;ntum-field-value label="Open tasks" [value]="42" /&gt;</code></pre>
+      </section>
+      <section class="component-preview" aria-labelledby="metric-card-title">
+        <h2 id="metric-card-title">Metric card</h2>
+        <p>A key value with a readable comparison note.</p>
+        <ntum-metric-card label="Open tasks" [value]="42" change="+12% this week" trend="up" />
+        <pre><code>&lt;ntum-metric-card label="Open tasks" [value]="42" change="+12%" trend="up" /&gt;</code></pre>
+      </section>
+      <section class="component-preview" aria-labelledby="theme-toggle-title">
+        <h2 id="theme-toggle-title">Theme toggle</h2>
+        <p>Switch the gallery between light and dark semantic tokens.</p>
+        <ntum-theme-toggle [theme]="(theme$ | async) ?? 'light'" (themeChange)="setTheme($event)" />
+        <pre><code>&lt;ntum-theme-toggle [(theme)]="theme" /&gt;</code></pre>
+      </section>
+      <section class="component-preview" aria-labelledby="language-switcher-title">
+        <h2 id="language-switcher-title">Language switcher</h2>
+        <p>A native language selector controlled by the application.</p>
+        <ntum-language-switcher
+          [languages]="languages"
+          [value]="(language$ | async) ?? 'en'"
+          (valueChange)="language$.next($event)"
+        />
+        <p>Selected language: {{ language$ | async }}</p>
+        <pre><code>&lt;ntum-language-switcher [languages]="languages" [(value)]="language" /&gt;</code></pre>
+      </section>
+      <section class="component-preview" aria-labelledby="section-title">
+        <h2 id="section-title">Section</h2>
+        <p>A named content region with a real heading.</p>
+        <ntum-section title="Project summary" [level]="3"
+          ><p>Latest project activity.</p></ntum-section
+        >
+        <pre><code>&lt;ntum-section title="Summary" [level]="3"&gt;...&lt;/ntum-section&gt;</code></pre>
+      </section>
+      <section class="component-preview" aria-labelledby="sidebar-title">
+        <h2 id="sidebar-title">Sidebar</h2>
+        <p>Native navigation links with a current-page marker.</p>
+        <ntum-sidebar label="Gallery navigation" [items]="sidebarItems" currentId="overview" />
+        <pre><code>&lt;ntum-sidebar label="Navigation" [items]="items" currentId="overview" /&gt;</code></pre>
+      </section>
+      <section class="component-preview" aria-labelledby="toolbar-title">
+        <h2 id="toolbar-title">Toolbar</h2>
+        <p>A named group of actions with arrow-key movement.</p>
+        <ntum-toolbar label="Gallery actions"
+          ><button type="button">Save view</button
+          ><button type="button">Share view</button></ntum-toolbar
+        >
+        <pre><code>&lt;ntum-toolbar label="Actions"&gt;...&lt;/ntum-toolbar&gt;</code></pre>
+      </section>
+      <section class="component-preview" aria-labelledby="calendar-title">
+        <h2 id="calendar-title">Calendar</h2>
+        <p>A monthly date grid with selection and arrow-key movement.</p>
+        <ntum-calendar
+          label="Gallery schedule"
+          [value]="(calendarDate$ | async) ?? ''"
+          (valueChange)="calendarDate$.next($event)"
+        />
+        <p>Selected date: {{ calendarDate$ | async }}</p>
+        <pre><code>&lt;ntum-calendar label="Schedule" [(value)]="date" /&gt;</code></pre>
+      </section>
+      <section class="component-preview" aria-labelledby="date-range-title">
+        <h2 id="date-range-title">Date range</h2>
+        <p>Native start and end dates with common quick ranges.</p>
+        <ntum-date-range
+          label="Report period"
+          [value]="(reportRange$ | async) ?? { start: '', end: '' }"
+          (valueChange)="reportRange$.next($event)"
+        />
+        <pre><code>&lt;ntum-date-range label="Report period" [(value)]="range" /&gt;</code></pre>
+      </section>
+      <section class="component-preview" aria-labelledby="chart-title">
+        <h2 id="chart-title">Chart</h2>
+        <p>Horizontal bars with values readable as text.</p>
+        <ntum-chart label="Tasks by project" [points]="chartPoints" />
+        <pre><code>&lt;ntum-chart label="Tasks by project" [points]="points" /&gt;</code></pre>
+      </section>
+      <section class="component-preview" aria-labelledby="pagination-title">
+        <h2 id="pagination-title">Pagination</h2>
+        <p>One-based navigation for a controlled collection of results.</p>
+        <ntum-pagination
+          label="Gallery pages"
+          [totalItems]="23"
+          [pageSize]="10"
+          [page]="(galleryPage$ | async) ?? 1"
+          (pageChange)="changeGalleryPage($event)"
+        />
+        <pre><code>&lt;ntum-pagination [totalItems]="23" [pageSize]="10" [page]="page" (pageChange)="page = $event" /&gt;</code></pre>
+      </section>
+      <section class="component-preview" aria-labelledby="empty-state-title">
+        <h2 id="empty-state-title">Empty state</h2>
+        <p>A named region with a clear next action.</p>
+        <ntum-empty-state title="No projects" description="Create one to get started">
+          <ntum-button>Create project</ntum-button>
+        </ntum-empty-state>
+        <pre><code>&lt;ntum-empty-state title="No projects" description="Create one to get started"&gt;...&lt;/ntum-empty-state&gt;</code></pre>
+      </section>
+      <section class="component-preview" aria-labelledby="skeleton-title">
+        <h2 id="skeleton-title">Skeleton</h2>
+        <p>A loading placeholder with a readable status and reduced-motion behavior.</p>
+        <ntum-skeleton label="Loading project" width="12rem" height="1.5rem" />
+        <pre><code>&lt;ntum-skeleton label="Loading project" width="12rem" /&gt;</code></pre>
+      </section>
+      <section class="component-preview" aria-labelledby="alert-title">
+        <h2 id="alert-title">Alert</h2>
+        <p>A contextual message with an assertive error variant.</p>
+        <ntum-alert title="Changes saved" variant="success">Your profile is up to date.</ntum-alert>
+        <pre><code>&lt;ntum-alert title="Saved" variant="success"&gt;Done.&lt;/ntum-alert&gt;</code></pre>
+      </section>
+      <section class="component-preview" aria-labelledby="progress-bar-title">
+        <h2 id="progress-bar-title">Progress bar</h2>
+        <p>A labelled percentage with matching visual and announced values.</p>
+        <ntum-progress-bar label="Upload progress" [value]="65" />
+        <pre><code>&lt;ntum-progress-bar label="Upload" [value]="65" /&gt;</code></pre>
+      </section>
+      <section class="component-preview" aria-labelledby="spinner-title">
+        <h2 id="spinner-title">Spinner</h2>
+        <p>A labelled loading status that respects reduced motion.</p>
+        <ntum-spinner label="Loading gallery" />
+        <pre><code>&lt;ntum-spinner label="Loading gallery" /&gt;</code></pre>
+      </section>
+      <section class="component-preview" aria-labelledby="tooltip-title">
+        <h2 id="tooltip-title">Tooltip</h2>
+        <p>Hover or focus the trigger to read a short hint; Escape dismisses it.</p>
+        <ntum-tooltip text="Available in the settings page">More information</ntum-tooltip>
+        <pre><code>&lt;ntum-tooltip text="Helpful detail"&gt;More information&lt;/ntum-tooltip&gt;</code></pre>
+      </section>
+      <section class="component-preview" aria-labelledby="loading-overlay-title">
+        <h2 id="loading-overlay-title">Loading overlay</h2>
+        <p>The content stays visible but cannot be used during a pending operation.</p>
+        <ntum-loading-overlay [loading]="true" label="Refreshing gallery">
+          <ntum-card>Report content</ntum-card>
+        </ntum-loading-overlay>
+        <pre><code>&lt;ntum-loading-overlay [loading]="busy" label="Refreshing report"&gt;...&lt;/ntum-loading-overlay&gt;</code></pre>
+      </section>
+      <section class="component-preview" aria-labelledby="toast-title">
+        <h2 id="toast-title">Toast</h2>
+        <p>A transient message with a named dismiss action.</p>
+        <ntum-toast title="Profile updated" message="Your changes were saved" variant="success" />
+        <pre><code>&lt;ntum-toast title="Saved" message="Profile updated" (dismissed)="onDismiss()" /&gt;</code></pre>
+      </section>
+      <section class="component-preview" aria-labelledby="popover-title">
+        <h2 id="popover-title">Popover</h2>
+        <p>A nonmodal panel opened by a native button and dismissed with Escape.</p>
+        <ntum-popover label="Project details"><p>Created today</p></ntum-popover>
+        <pre><code>&lt;ntum-popover label="Project details"&gt;...&lt;/ntum-popover&gt;</code></pre>
+      </section>
+      <section class="component-preview" aria-labelledby="dialog-title">
+        <h2 id="dialog-title">Dialog</h2>
+        <p>A native modal with focus management and a named close action.</p>
+        <button type="button" (click)="dialogOpen$.next(true)">Open gallery dialog</button>
+        <ntum-dialog
+          title="Gallery dialog"
+          [open]="(dialogOpen$ | async) ?? false"
+          (openChange)="dialogOpen$.next($event)"
+        >
+          <p>Review the current theme and components.</p>
+        </ntum-dialog>
+        <pre><code>&lt;ntum-dialog title="Details" [open]="open" (openChange)="open = $event"&gt;...&lt;/ntum-dialog&gt;</code></pre>
+      </section>
+      <section class="component-preview" aria-labelledby="confirmation-dialog-title">
+        <h2 id="confirmation-dialog-title">Confirmation dialog</h2>
+        <p>A named question with a safe cancel action and explicit confirmation.</p>
+        <button type="button" (click)="confirmationOpen$.next(true)">Open confirmation</button>
+        <ntum-confirmation-dialog
+          title="Delete project?"
+          message="This action cannot be undone."
+          confirmLabel="Delete"
+          [danger]="true"
+          [open]="(confirmationOpen$ | async) ?? false"
+          (openChange)="confirmationOpen$.next($event)"
+          (confirmed)="lastConfirmation$.next('Deleted')"
+          (cancelled)="lastConfirmation$.next('Cancelled')"
+        />
+        <p aria-live="polite">{{ lastConfirmation$ | async }}</p>
+        <pre><code>&lt;ntum-confirmation-dialog title="Delete?" message="Cannot be undone" [(open)]="open" (confirmed)="delete()" /&gt;</code></pre>
+      </section>
+      <section class="component-preview" aria-labelledby="drawer-title">
+        <h2 id="drawer-title">Drawer</h2>
+        <p>A native modal side panel with a named close action.</p>
+        <button type="button" (click)="drawerOpen$.next(true)">Open gallery drawer</button>
+        <ntum-drawer
+          title="Gallery drawer"
+          [open]="(drawerOpen$ | async) ?? false"
+          (openChange)="drawerOpen$.next($event)"
+        >
+          <p>Theme and component settings.</p>
+        </ntum-drawer>
+        <pre><code>&lt;ntum-drawer title="Settings" [(open)]="open"&gt;...&lt;/ntum-drawer&gt;</code></pre>
+      </section>
+      <section class="component-preview" aria-labelledby="table-title">
+        <h2 id="table-title">Table</h2>
+        <p>A semantic read-only table with explicit columns and row headings.</p>
+        <ntum-table caption="Project summary" [columns]="projectColumns" [rows]="projectRows" />
+        <pre><code>&lt;ntum-table caption="Projects" [columns]="columns" [rows]="rows" /&gt;</code></pre>
+      </section>
+      <section class="component-preview" aria-labelledby="data-grid-title">
+        <h2 id="data-grid-title">Data grid</h2>
+        <p>A sortable native table with named row selection checkboxes.</p>
+        <ntum-data-grid
+          caption="Project grid"
+          rowKey="id"
+          [columns]="gridColumns"
+          [rows]="gridRows"
+        />
+        <pre><code>&lt;ntum-data-grid caption="Projects" rowKey="id" [columns]="columns" [rows]="rows" /&gt;</code></pre>
+      </section>
+      <section class="component-preview" aria-labelledby="filter-bar-title">
+        <h2 id="filter-bar-title">Filter bar</h2>
+        <p>A named search region for projected filters and a clear action.</p>
+        <ntum-filter-bar label="Project filters" (cleared)="clearFilterQuery()">
+          <ntum-search-input label="Filter projects" [formControl]="filterQueryControl" />
+        </ntum-filter-bar>
+        <pre><code>&lt;ntum-filter-bar label="Project filters" (cleared)="clearFilters()"&gt;...&lt;/ntum-filter-bar&gt;</code></pre>
+      </section>
+      <section class="component-preview" aria-labelledby="active-filters-title">
+        <h2 id="active-filters-title">Active filters</h2>
+        <p>Named filters with individual removal and clear-all actions.</p>
+        <ntum-active-filters
+          [filters]="(activeFilters$ | async) ?? []"
+          (removed)="removeActiveFilter($event)"
+          (cleared)="clearActiveFilters()"
+        />
+        <pre><code>&lt;ntum-active-filters [filters]="activeFilters" (removed)="removeFilter($event)" /&gt;</code></pre>
+      </section>
+      <section class="component-preview" aria-labelledby="tabs-title">
+        <h2 id="tabs-title">Tabs</h2>
+        <p>Keyboard-accessible sections with linked panels.</p>
+        <ntum-tabs
+          label="Project sections"
+          [tabs]="projectTabs"
+          [activeId]="(activeTab$ | async) ?? 'overview'"
+          (activeIdChange)="changeActiveTab($event)"
+        />
+        <pre><code>&lt;ntum-tabs label="Project sections" [tabs]="tabs" [(activeId)]="activeId" /&gt;</code></pre>
+      </section>
+      <section class="component-preview" aria-labelledby="accordion-title">
+        <h2 id="accordion-title">Accordion</h2>
+        <p>Native expandable sections with optional rich content.</p>
+        <ntum-accordion
+          label="Project details"
+          [items]="accordionItems"
+          [expandedIds]="(expandedAccordionIds$ | async) ?? []"
+          (expandedIdsChange)="changeExpandedAccordionIds($event)"
+        />
+        <pre><code>&lt;ntum-accordion [items]="items" [(expandedIds)]="expandedIds" /&gt;</code></pre>
+      </section>
+      <section class="component-preview" aria-labelledby="breadcrumb-title">
+        <h2 id="breadcrumb-title">Breadcrumb</h2>
+        <p>Native ancestor links and a current-page marker.</p>
+        <ntum-breadcrumb [items]="breadcrumbItems" />
+        <pre><code>&lt;ntum-breadcrumb [items]="breadcrumbItems" /&gt;</code></pre>
+      </section>
+      <section class="component-preview" aria-labelledby="stepper-title">
+        <h2 id="stepper-title">Stepper</h2>
+        <p>Ordered progress with a current step and links back to completed steps.</p>
+        <ntum-stepper
+          label="Project progress"
+          [steps]="projectSteps"
+          [currentId]="(currentStep$ | async) ?? 'review'"
+          (currentIdChange)="changeCurrentStep($event)"
+        />
+        <pre><code>&lt;ntum-stepper [steps]="steps" [(currentId)]="currentId" /&gt;</code></pre>
+      </section>
+      <section class="component-preview" aria-labelledby="menu-title">
+        <h2 id="menu-title">Menu</h2>
+        <p>A keyboard-accessible action menu that closes on Escape.</p>
+        <ntum-menu
+          label="Project actions"
+          [items]="projectMenuItems"
+          (selected)="chooseMenuAction($event)"
+        />
+        @if (lastMenuAction$ | async; as action) {
+          <p>Last action: {{ action }}</p>
+        }
+        <pre><code>&lt;ntum-menu label="Project actions" [items]="actions" (selected)="handleAction($event)" /&gt;</code></pre>
+      </section>
+      <section class="component-preview" aria-labelledby="dropdown-title">
+        <h2 id="dropdown-title">Dropdown</h2>
+        <p>A button-triggered single-choice listbox.</p>
+        <ntum-dropdown
+          label="Choose region"
+          [options]="regionChoices"
+          [value]="(regionChoice$ | async) ?? 'north'"
+          (valueChange)="chooseRegion($event)"
+        />
+        <pre><code>&lt;ntum-dropdown label="Choose region" [options]="regions" [(value)]="region" /&gt;</code></pre>
+      </section>
+      <section class="component-preview" aria-labelledby="input-title">
+        <h2 id="input-title">Input</h2>
+        <p>A required text field connected to a typed reactive form.</p>
+        <ntum-input
+          label="Your name"
+          [formControl]="nameControl"
+          [required]="true"
+          [error]="nameControl.invalid && nameControl.touched ? 'Enter your name' : null"
+        />
+        <p>Value: {{ nameValue$ | async }}</p>
+        <pre><code>&lt;ntum-input label="Your name" [formControl]="nameControl" [required]="true" /&gt;</code></pre>
+      </section>
+      <section class="component-preview" aria-labelledby="textarea-title">
+        <h2 id="textarea-title">Textarea</h2>
+        <p>A multiline field connected to a typed reactive form.</p>
+        <ntum-textarea label="Project notes" [formControl]="notesControl" [rows]="4" />
+        <pre><code>&lt;ntum-textarea label="Project notes" [formControl]="notesControl" /&gt;</code></pre>
+      </section>
+      <section class="component-preview" aria-labelledby="checkbox-title">
+        <h2 id="checkbox-title">Checkbox</h2>
+        <p>A native boolean control with a required validator.</p>
+        <ntum-checkbox label="Accept the terms" [formControl]="acceptedControl" [required]="true" />
+        <pre><code>&lt;ntum-checkbox label="Accept the terms" [formControl]="acceptedControl" /&gt;</code></pre>
+      </section>
+      <section class="component-preview" aria-labelledby="switch-title">
+        <h2 id="switch-title">Switch</h2>
+        <p>A native checkbox presented as an on/off setting.</p>
+        <ntum-switch label="Notifications" [formControl]="notificationsControl" />
+        <pre><code>&lt;ntum-switch label="Notifications" [formControl]="notificationsControl" /&gt;</code></pre>
+      </section>
+      <section class="component-preview" aria-labelledby="select-title">
+        <h2 id="select-title">Select</h2>
+        <p>A native list of choices connected to a typed reactive form.</p>
+        <ntum-select
+          label="Region"
+          [options]="regionOptions"
+          [formControl]="regionControl"
+          [required]="true"
+        />
+        <pre><code>&lt;ntum-select label="Region" [options]="regionOptions" [formControl]="regionControl" /&gt;</code></pre>
+      </section>
+      <section class="component-preview" aria-labelledby="radio-group-title">
+        <h2 id="radio-group-title">Radio group</h2>
+        <p>A native fieldset of one-of-many choices.</p>
+        <ntum-radio-group
+          label="Delivery method"
+          [options]="deliveryOptions"
+          [formControl]="deliveryControl"
+          [required]="true"
+        />
+        <pre><code>&lt;ntum-radio-group label="Delivery method" [options]="deliveryOptions" [formControl]="deliveryControl" /&gt;</code></pre>
+      </section>
+      <section class="component-preview" aria-labelledby="number-input-title">
+        <h2 id="number-input-title">Number input</h2>
+        <p>A numeric field with minimum, maximum and step validation.</p>
+        <ntum-number-input
+          label="Quantity"
+          [formControl]="quantityControl"
+          [required]="true"
+          [min]="0"
+          [max]="10"
+          [step]="0.5"
+        />
+        <pre><code>&lt;ntum-number-input label="Quantity" [formControl]="quantityControl" [step]="0.5" /&gt;</code></pre>
+      </section>
+      <section class="component-preview" aria-labelledby="percent-input-title">
+        <h2 id="percent-input-title">Percent input</h2>
+        <p>A percentage in the 0 to 100 scale with boundary validation.</p>
+        <ntum-percent-input label="Completion" [formControl]="percentControl" [step]="0.5" />
+        <pre><code>&lt;ntum-percent-input label="Completion" [formControl]="percentControl" /&gt;</code></pre>
+      </section>
+      <section class="component-preview" aria-labelledby="money-input-title">
+        <h2 id="money-input-title">Money input</h2>
+        <p>A currency amount in major units with cent precision.</p>
+        <ntum-money-input label="Budget" currency="CAD" [formControl]="moneyControl" [min]="0" />
+        <pre><code>&lt;ntum-money-input label="Budget" currency="CAD" [formControl]="moneyControl" /&gt;</code></pre>
+      </section>
+      <section class="component-preview" aria-labelledby="text-input-title">
+        <h2 id="text-input-title">Text input</h2>
+        <p>A single-line field with length validation.</p>
+        <ntum-text-input
+          label="Code name"
+          [formControl]="projectCodeControl"
+          [minLength]="3"
+          [maxLength]="8"
+        />
+        <pre><code>&lt;ntum-text-input label="Code name" [formControl]="projectCodeControl" [minLength]="3" /&gt;</code></pre>
+      </section>
+      <section class="component-preview" aria-labelledby="email-input-title">
+        <h2 id="email-input-title">Email input</h2>
+        <p>An email field with format validation.</p>
+        <ntum-email-input label="Contact email" [formControl]="emailControl" [required]="true" />
+        <pre><code>&lt;ntum-email-input label="Contact email" [formControl]="emailControl" /&gt;</code></pre>
+      </section>
+      <section class="component-preview" aria-labelledby="password-input-title">
+        <h2 id="password-input-title">Password input</h2>
+        <p>A password field with a named show or hide control.</p>
+        <ntum-password-input
+          label="Account password"
+          [formControl]="passwordControl"
+          [required]="true"
+          [minLength]="8"
+        />
+        <pre><code>&lt;ntum-password-input label="Account password" [formControl]="passwordControl" /&gt;</code></pre>
+      </section>
+      <section class="component-preview" aria-labelledby="phone-input-title">
+        <h2 id="phone-input-title">Phone input</h2>
+        <p>A telephone field with an optional application pattern.</p>
+        <ntum-phone-input label="Contact phone" [formControl]="phoneControl" [required]="true" />
+        <pre><code>&lt;ntum-phone-input label="Contact phone" [formControl]="phoneControl" /&gt;</code></pre>
+      </section>
+      <section class="component-preview" aria-labelledby="search-input-title">
+        <h2 id="search-input-title">Search input</h2>
+        <p>A search field with a clear action and Enter submission.</p>
+        <ntum-search-input
+          label="Search components"
+          [formControl]="searchControl"
+          (submitted)="submitSearch($event)"
+        />
+        @if (lastSearch$ | async; as lastSearch) {
+          <p>Last search: {{ lastSearch }}</p>
+        }
+        <pre><code>&lt;ntum-search-input label="Search components" [formControl]="searchControl" (submitted)="onSearch($event)" /&gt;</code></pre>
+      </section>
+      <section class="component-preview" aria-labelledby="autocomplete-title">
+        <h2 id="autocomplete-title">Autocomplete</h2>
+        <p>A free-text field with filtered suggestions and keyboard selection.</p>
+        <ntum-autocomplete
+          label="Framework"
+          [formControl]="frameworkControl"
+          [options]="frameworkOptions"
+        />
+        <pre><code>&lt;ntum-autocomplete label="Framework" [formControl]="frameworkControl" [options]="frameworkOptions" /&gt;</code></pre>
+      </section>
+      <section class="component-preview" aria-labelledby="date-picker-title">
+        <h2 id="date-picker-title">Date picker</h2>
+        <p>A native calendar field with an ISO date value.</p>
+        <ntum-date-picker label="Start date" [formControl]="startDateControl" min="2026-01-01" />
+        <pre><code>&lt;ntum-date-picker label="Start date" [formControl]="startDateControl" /&gt;</code></pre>
+      </section>
+      <section class="component-preview" aria-labelledby="time-picker-title">
+        <h2 id="time-picker-title">Time picker</h2>
+        <p>A native time field with a 24-hour value.</p>
+        <ntum-time-picker label="Start time" [formControl]="startTimeControl" min="09:00" />
+        <pre><code>&lt;ntum-time-picker label="Start time" [formControl]="startTimeControl" /&gt;</code></pre>
+      </section>
+      <section class="component-preview" aria-labelledby="date-range-picker-title">
+        <h2 id="date-range-picker-title">Date range picker</h2>
+        <p>Two native calendars with one typed start and end value.</p>
+        <ntum-date-range-picker label="Trip dates" [formControl]="tripDatesControl" />
+        <pre><code>&lt;ntum-date-range-picker label="Trip dates" [formControl]="tripDatesControl" /&gt;</code></pre>
+      </section>
+      <section class="component-preview" aria-labelledby="file-upload-title">
+        <h2 id="file-upload-title">File upload</h2>
+        <p>A native file picker with file count and size validation.</p>
+        <ntum-file-upload
+          label="Attachments"
+          [formControl]="attachmentsControl"
+          [multiple]="true"
+        />
+        <pre><code>&lt;ntum-file-upload label="Attachments" [formControl]="attachmentsControl" /&gt;</code></pre>
+      </section>
+      <section class="component-preview" aria-labelledby="field-title">
+        <h2 id="field-title">Field</h2>
+        <p>A visible label and hint for a projected form control.</p>
+        <ntum-field label="Project code" forId="gallery-project-code" hint="Use 3 to 8 letters">
+          <input id="gallery-project-code" aria-describedby="gallery-project-code-hint" />
+        </ntum-field>
+        <pre><code>&lt;ntum-field label="Project code" forId="project-code" hint="Use 3 to 8 letters"&gt;...&lt;/ntum-field&gt;</code></pre>
+      </section>
+      <section class="component-preview" aria-labelledby="form-error-message-title">
+        <h2 id="form-error-message-title">Form error message</h2>
+        <p>A validation alert that can be referenced by a control.</p>
+        <input
+          id="gallery-error-input"
+          aria-describedby="gallery-error-input-message"
+          aria-invalid="true"
+        />
+        <ntum-form-error-message
+          messageId="gallery-error-input-message"
+          message="Enter a project code"
+        />
+        <pre><code>&lt;ntum-form-error-message messageId="project-code-error" message="Enter a project code" /&gt;</code></pre>
+      </section>
+    </div>
+  </main>
+  <aside class="docs-api" aria-label="Component API">
+    @if (selectedComponent; as component) {
+      <p class="api-eyebrow">Component API</p>
+      <h2>{{ component.title }}</h2>
+      <p>
+        <code>&lt;{{ component.selector }}&gt;</code>
+      </p>
+      <p>
+        <code>{{ component.exportName }}</code> from <code>@ntum-ui</code>
+      </p>
+      <h3>Inputs</h3>
+      @if (component.inputs.length) {
+        <div class="api-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Name</th>
+                <th scope="col">Type</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (input of component.inputs; track input.name) {
+                <tr>
+                  <th scope="row">
+                    {{ input.name }}
+                    @if (input.required) {
+                      <span title="Required">*</span>
+                    }
+                  </th>
+                  <td>
+                    <code>{{ input.type }}</code>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      } @else {
+        <p>No inputs.</p>
+      }
+      <h3>Outputs</h3>
+      @if (component.outputs.length) {
+        <div class="api-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Name</th>
+                <th scope="col">Type</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (output of component.outputs; track output.name) {
+                <tr>
+                  <th scope="row">{{ output.name }}</th>
+                  <td>
+                    <code>{{ output.type }}</code>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      } @else {
+        <p>No outputs.</p>
+      }
+      @if (component.types.length) {
+        <h3>Public types</h3>
+        <p>
+          <code>{{ component.types.join(', ') }}</code>
+        </p>
+      }
+      <div class="api-actions">
+        <button type="button" (click)="copySelectedExample()">Copy example</button>
+        <button type="button" (click)="copyCliCommand()">Copy CLI command</button>
+      </div>
+      <p class="copy-status" role="status">{{ copyStatus$ | async }}</p>
+      <p><a [href]="'#' + component.slug + '-title'">View live example</a></p>
+    }
+  </aside>
+</div>

@@ -23,5 +23,12 @@ describe('NtumTooltipComponent', () => {
     trigger.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
     fixture.detectChanges();
     expect(hint.hidden).toBe(true);
+    trigger.dispatchEvent(new Event('mouseenter'));
+    fixture.detectChanges();
+    expect(hint.hidden).toBe(true);
+    trigger.dispatchEvent(new Event('mouseleave'));
+    trigger.dispatchEvent(new Event('mouseenter'));
+    fixture.detectChanges();
+    expect(hint.hidden).toBe(false);
   });
 });
