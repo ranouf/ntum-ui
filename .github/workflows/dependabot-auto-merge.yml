@@ -1,0 +1,62 @@
+name: Auto-merge validated updates
+
+on:
+  workflow_run:
+    workflows: [PR validation]
+    types: [completed]
+
+permissions:
+  actions: write
+  contents: write
+  pull-requests: write
+
+jobs:
+  merge-and-deploy:
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'pull_request'
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Merge only a validated Dependabot PR
+        id: merge
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          pr=$(gh api "repos/$GH_REPO/commits/$HEAD_SHA/pulls" --jq '[.[] | select(.state == "open") | .number][0] // empty')
+          if [[ -z "$pr" ]]; then
+            echo 'No pull request was associated with this run.'
+            exit 0
+          fi
+          author=$(gh pr view "$pr" --json author --jq '.author.login')
+          base=$(gh pr view "$pr" --json baseRefName --jq '.baseRefName')
+          state=$(gh pr view "$pr" --json state --jq '.state')
+          if [[ "$author" != 'dependabot' && "$author" != 'dependabot[bot]' ]] || [[ "$base" != 'main' ]] || [[ "$state" != 'OPEN' ]]; then
+            echo 'Not an open Dependabot PR to main.'
+            exit 0
+          fi
+          gh pr merge "$pr" --auto --squash
+          echo "pr=$pr" >> "$GITHUB_OUTPUT"
+      - name: Wait for merge and dispatch release workflows
+        if: steps.merge.outputs.pr != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR: ${{ steps.merge.outputs.pr }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          for attempt in {1..60}; do
+            merged=$(gh pr view "$PR" --json mergedAt --jq '.mergedAt // empty')
+            if [[ -n "$merged" ]]; then
+              gh workflow run release.yml --ref main
+              gh workflow run pages.yml --ref main
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "PR #$PR did not merge within ten minutes. Inspect required checks and branch status." >&2
+          exit 1

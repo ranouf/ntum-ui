@@ -47,6 +47,7 @@ import { NtumButtonSize, NtumButtonVariant } from './button.types';
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: var(--ntum-space-2);
       min-height: var(--ntum-control-height);
       padding: 0 var(--ntum-space-4);
       border: 1px solid transparent;

@@ -9,3 +9,5 @@ Emprez and Air Inuit are behavior and design references. NtumUI implements its o
 | Text inputs       | Dedicated controls express each input purpose.                                                                                                      | `ntum-text-input`, `ntum-email-input` and other dedicated controls are recommended. `ntum-input` is a plain-text compatibility component without a `type` input.                               | The generated API catalogue and gallery test confirm the public inputs.                                                                                                       |
 
 For each future change, check the complete public component contract and its installed-package behavior before publication. Keep intentional departures from the references explicit here.
+
+The documentation's local Button override exposes the same inputs as the official Button. The desktop and mobile gallery checks render a Lucide icon in each version and verify spacing between the icon and text.
