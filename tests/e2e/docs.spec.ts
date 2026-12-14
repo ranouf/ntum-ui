@@ -48,6 +48,16 @@ test('documents working button variants', async ({ page }, testInfo) => {
   const loadingRegion = page.locator('ntum-loading-overlay .ntum-loading-region');
   await expect(loadingRegion).toHaveAttribute('aria-busy', 'true');
   await expect(loadingRegion.locator('.ntum-loading-content')).toHaveAttribute('inert', '');
+  await expect(page.locator('ntum-toast').getByRole('status')).toContainText('Profile updated');
+  await page.locator('ntum-toast').getByRole('button', { name: 'Dismiss Profile updated' }).click();
+  await expect(page.locator('ntum-toast').getByRole('status')).toHaveCount(0);
+  const popoverTrigger = page.getByRole('button', { name: 'Project details' });
+  await popoverTrigger.click();
+  const popover = page.getByRole('dialog', { name: 'Project details' });
+  await expect(popover).toBeVisible();
+  await popover.press('Escape');
+  await expect(popover).toBeHidden();
+  await expect(popoverTrigger).toBeFocused();
   const projectTable = page.getByRole('table', { name: 'Project summary' });
   await expect(projectTable.getByRole('rowheader', { name: 'Atlas' })).toBeVisible();
   await expect(projectTable.getByRole('columnheader', { name: 'Tasks' })).toBeVisible();

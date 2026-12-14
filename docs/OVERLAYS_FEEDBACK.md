@@ -42,4 +42,20 @@
 </ntum-loading-overlay>
 ```
 
-All five components are exported from `ntum-ui` and the consumer's `@ntum-ui` facade. Run `npx ntum-ui add <name>` to customize a component locally and `npx ntum-ui remove <name>` to restore the packaged implementation. Keep a visible or nearby explanation for a progress indicator so users understand what is loading.
+## Toast
+
+`NtumToastComponent` (`ntum-toast`, CLI name `toast`) displays a controlled transient message. Set required `title`, optional `message`, and `variant` (`info`, `success`, `warning`, or `danger`). `visible` defaults to `true`; `visibleChange` and `dismissed` fire when its named dismiss button is pressed. `dismissible` can hide that button. The danger variant uses `role="alert"`; others use `role="status"`. The application decides when to remove or time out a toast, so important guidance should also remain in the page.
+
+```html
+<ntum-toast title="Saved" message="Profile updated" [(visible)]="showToast" />
+```
+
+## Popover
+
+`NtumPopoverComponent` (`ntum-popover`, CLI name `popover`) provides a nonmodal panel from a native button. The required `label` names both button and panel; `open`/`openChange` support a controlled state. Project panel content inside the component. The button exposes `aria-expanded` and `aria-controls`; opening moves focus to the panel. Escape closes it and returns focus, while a pointer press outside closes it without stealing focus.
+
+```html
+<ntum-popover label="Project details"><p>Created today</p></ntum-popover>
+```
+
+All seven components are exported from `ntum-ui` and the consumer's `@ntum-ui` facade. Run `npx ntum-ui add <name>` to customize a component locally and `npx ntum-ui remove <name>` to restore the packaged implementation. Keep a visible or nearby explanation for a progress indicator so users understand what is loading.
