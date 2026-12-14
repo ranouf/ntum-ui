@@ -295,6 +295,13 @@ try {
   await page.getByRole('button', { name: 'Clear search' }).click();
   if ((await searchQuery.inputValue()) !== '')
     throw new Error('Packaged search input did not clear the native field');
+  const framework = page.getByRole('combobox', { name: 'Framework' });
+  if ((await framework.inputValue()) !== 'Angular')
+    throw new Error('Packaged autocomplete did not receive the typed form value');
+  await framework.fill('Re');
+  await framework.press('Enter');
+  if ((await framework.inputValue()) !== 'React')
+    throw new Error('Packaged autocomplete did not select a suggestion');
   const occupied = join(facade, 'components', 'button', 'button.component.ts');
   await mkdir(join(facade, 'components', 'button'), { recursive: true });
   await writeFile(occupied, '// Existing consumer content.\n');

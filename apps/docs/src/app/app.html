@@ -241,6 +241,16 @@
       }
       <pre><code>&lt;ntum-search-input label="Search components" [formControl]="searchControl" (submitted)="onSearch($event)" /&gt;</code></pre>
     </section>
+    <section class="component-preview" aria-labelledby="autocomplete-title">
+      <h2 id="autocomplete-title">Autocomplete</h2>
+      <p>A free-text field with filtered suggestions and keyboard selection.</p>
+      <ntum-autocomplete
+        label="Framework"
+        [formControl]="frameworkControl"
+        [options]="frameworkOptions"
+      />
+      <pre><code>&lt;ntum-autocomplete label="Framework" [formControl]="frameworkControl" [options]="frameworkOptions" /&gt;</code></pre>
+    </section>
     <section class="component-preview" aria-labelledby="field-title">
       <h2 id="field-title">Field</h2>
       <p>A visible label and hint for a projected form control.</p>

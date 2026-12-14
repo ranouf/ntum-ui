@@ -80,6 +80,11 @@ test('documents working button variants', async ({ page }, testInfo) => {
   await expect(page.getByText('Last search: button')).toBeVisible();
   await page.getByRole('button', { name: 'Clear search' }).click();
   await expect(searchQuery).toHaveValue('');
+  const framework = page.getByRole('combobox', { name: 'Framework' });
+  await framework.fill('Re');
+  await expect(page.getByRole('option', { name: 'React' })).toBeVisible();
+  await framework.press('Enter');
+  await expect(framework).toHaveValue('React');
   await expect(page.locator('.theme-swatch')).toHaveCSS('background-color', 'rgb(15, 118, 110)');
   await expect(page.locator('.theme-swatch')).toHaveCSS('color', 'rgb(255, 255, 255)');
   await expect(page.locator('.theme-swatch')).toHaveCSS(

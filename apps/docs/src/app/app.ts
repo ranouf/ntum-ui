@@ -4,6 +4,7 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { BehaviorSubject, startWith } from 'rxjs';
 import {
   NtumAvatarComponent,
+  NtumAutocompleteComponent,
   NtumBadgeComponent,
   NtumButtonComponent,
   NtumButtonGroupComponent,
@@ -41,6 +42,7 @@ import {
     AsyncPipe,
     ReactiveFormsModule,
     NtumAvatarComponent,
+    NtumAutocompleteComponent,
     NtumBadgeComponent,
     NtumButtonComponent,
     NtumButtonGroupComponent,
@@ -106,6 +108,8 @@ export class App {
   protected readonly passwordControl = new FormControl('secret123', { nonNullable: true });
   protected readonly phoneControl = new FormControl('+14165550123', { nonNullable: true });
   protected readonly searchControl = new FormControl('components', { nonNullable: true });
+  protected readonly frameworkControl = new FormControl('Angular', { nonNullable: true });
+  protected readonly frameworkOptions = ['Angular', 'React', 'Vue'];
   protected readonly lastSearch$ = new BehaviorSubject<string | null>(null);
   private readonly document = inject(DOCUMENT);
 

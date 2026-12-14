@@ -1,5 +1,12 @@
 {
   "components": {
+    "autocomplete": {
+      "sourceDirectory": "packages/angular/src/lib/components/autocomplete",
+      "entry": "autocomplete.component.ts",
+      "files": ["autocomplete.component.ts", "autocomplete.component.spec.ts"],
+      "componentExport": "NtumAutocompleteComponent",
+      "stableExports": []
+    },
     "avatar": {
       "sourceDirectory": "packages/angular/src/lib/components/avatar",
       "entry": "avatar.component.ts",
