@@ -572,8 +572,11 @@ npx ntum-ui doctor</code></pre>
         <pre><code>&lt;ntum-dropdown label="Choose region" [options]="regions" [(value)]="region" /&gt;</code></pre>
       </section>
       <section class="component-preview" aria-labelledby="input-title">
-        <h2 id="input-title">Input</h2>
-        <p>A required text field connected to a typed reactive form.</p>
+        <h2 id="input-title">Input (compatibility)</h2>
+        <p>
+          A plain text field kept for existing applications. Use Text input, Email input and the
+          other dedicated controls for new forms.
+        </p>
         <ntum-input
           label="Your name"
           [formControl]="nameControl"
@@ -719,7 +722,9 @@ npx ntum-ui doctor</code></pre>
       </section>
       <section class="component-preview" aria-labelledby="date-range-picker-title">
         <h2 id="date-range-picker-title">Date range picker</h2>
-        <p>Two native calendars with one typed start and end value.</p>
+        <p>
+          A compact date field that opens two calendars and returns one typed start and end value.
+        </p>
         <ntum-date-range-picker label="Trip dates" [formControl]="tripDatesControl" />
         <pre><code>&lt;ntum-date-range-picker label="Trip dates" [formControl]="tripDatesControl" /&gt;</code></pre>
       </section>
