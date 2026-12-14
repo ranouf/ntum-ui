@@ -19,3 +19,5 @@ import { NtumBadgeComponent, NtumButtonComponent } from '@ntum-ui';
 Run `npx ntum-ui list` for the versioned source registry. `npx ntum-ui add badge` copies a component into the application while keeping the import above; `npx ntum-ui remove badge` restores the npm implementation and backs up local edits. See the [CLI guide](https://github.com/ranouf/ntum-ui/blob/main/docs/CLI.md).
 
 NtumUI requires Angular 22 and RxJS 7. The CLI uses the Angular application's TypeScript installation to check local component contracts during `doctor`, `sync`, and `update`. The package is licensed under [MIT](https://github.com/ranouf/ntum-ui/blob/main/LICENSE).
+
+See the [migration guide](https://github.com/ranouf/ntum-ui/blob/main/docs/MIGRATING.md) for package updates, [changelog](https://github.com/ranouf/ntum-ui/blob/main/CHANGELOG.md) for changes, and [security policy](https://github.com/ranouf/ntum-ui/blob/main/SECURITY.md) for private reports.
