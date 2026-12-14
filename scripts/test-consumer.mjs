@@ -462,12 +462,20 @@ try {
   await startTime.fill('10:45');
   if ((await startTime.inputValue()) !== '10:45')
     throw new Error('Packaged time picker did not respond to native input');
-  const tripDates = page.getByRole('group', { name: 'Trip dates' });
-  if ((await tripDates.getByLabel('Start date').inputValue()) !== '2026-12-14')
+  const tripDates = page.locator('ntum-date-range-picker');
+  const rangeTrigger = tripDates.locator('.ntum-date-range-picker-trigger');
+  if (!(await rangeTrigger.textContent()).includes('Dec 14, 2026 – Dec 20, 2026'))
     throw new Error('Packaged date range picker did not receive the typed form value');
-  await tripDates.getByLabel('End date').fill('2026-12-22');
-  if ((await tripDates.getByLabel('End date').inputValue()) !== '2026-12-22')
-    throw new Error('Packaged date range picker did not respond to native input');
+  await rangeTrigger.click();
+  const firstMonth = tripDates.locator('ntum-calendar').first();
+  await firstMonth.locator('[data-date="2026-12-15"]').click();
+  await firstMonth.locator('[data-date="2026-12-22"]').click();
+  await tripDates.getByRole('button', { name: 'Apply' }).click();
+  try {
+    await rangeTrigger.getByText('Dec 15, 2026 – Dec 22, 2026').waitFor({ timeout: 5000 });
+  } catch {
+    throw new Error(`Packaged date range picker displayed: ${await rangeTrigger.textContent()}`);
+  }
   const attachments = page.getByLabel('Attachments');
   await attachments.setInputFiles({
     name: 'example.txt',
@@ -572,6 +580,20 @@ try {
     throw new Error('The facade did not switch the badge independently');
   }
   await run(['exec', '--', 'ntum-ui', 'add', 'input', '--project', 'consumer'], temporaryRoot);
+  await run(
+    ['exec', '--', 'ntum-ui', 'add', 'date-range-picker', '--project', 'consumer'],
+    temporaryRoot,
+  );
+  const localRangePicker = await readFile(
+    join(facade, 'components', 'date-range-picker', 'date-range-picker.component.ts'),
+    'utf8',
+  );
+  if (
+    localRangePicker.includes("from '../button/") ||
+    localRangePicker.includes("from '../calendar/")
+  ) {
+    throw new Error('Local date range picker has unresolved sibling component imports');
+  }
   const localInput = join(facade, 'components', 'input', 'input.component.ts');
   await writeFile(
     localInput,
@@ -640,11 +662,16 @@ try {
     throw new Error(`Local input override did not render: ${localInputBorder}`);
 
   await run(['exec', '--', 'ntum-ui', 'remove', 'input', '--project', 'consumer'], temporaryRoot);
+  await run(
+    ['exec', '--', 'ntum-ui', 'remove', 'date-range-picker', '--project', 'consumer'],
+    temporaryRoot,
+  );
   await run(['exec', '--', 'ntum-ui', 'remove', 'badge', '--project', 'consumer'], temporaryRoot);
   await run(['exec', '--', 'ntum-ui', 'remove', 'button', '--project', 'consumer'], temporaryRoot);
   const backups = await readdir(join(facade, 'backups'));
   if (
-    backups.length !== 3 ||
+    backups.length !== 4 ||
+    !backups.some((name) => name.startsWith('date-range-picker-')) ||
     !(
       await readFile(
         join(

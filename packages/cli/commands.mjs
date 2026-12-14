@@ -76,7 +76,10 @@ export async function add(project, manifest, packageRoot, name) {
     );
     changes.push({
       path,
-      content: template.replace(/from ['"]\.\/button\.types['"]/g, "from 'ntum-ui'"),
+      content: template.replace(
+        /from ['"](?:\.\/button\.types|\.\.\/(?:button\/button\.component|button\/button\.types|calendar\/calendar\.component))['"]/g,
+        "from 'ntum-ui'",
+      ),
     });
   }
   config.overrides.push(name);

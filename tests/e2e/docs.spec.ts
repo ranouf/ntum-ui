@@ -1,5 +1,34 @@
 import { expect, test, type Locator } from '@playwright/test';
 
+test('selects dates in the compact range picker', async ({ page }, testInfo) => {
+  await page.goto('/');
+  const picker = page.locator('ntum-date-range-picker');
+  const trigger = picker.locator('.ntum-date-range-picker-trigger');
+  await expect(trigger).toContainText('Dec 14, 2026');
+  await trigger.click();
+  await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+  const panel = picker.locator('.ntum-date-range-picker-panel');
+  await expect(panel).toBeVisible();
+  const bounds = await panel.boundingBox();
+  expect(bounds).not.toBeNull();
+  expect(bounds!.x).toBeGreaterThanOrEqual(0);
+  expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(page.viewportSize()!.width);
+  await panel.screenshot({ path: testInfo.outputPath('date-range-panel.png') });
+  const calendar = picker.locator('ntum-calendar').first();
+  await calendar.locator('[data-date="2026-12-15"]').click();
+  await calendar.locator('[data-date="2026-12-20"]').click();
+  await panel.getByRole('button', { name: 'Apply' }).click();
+  await expect(trigger).toContainText('Dec 15, 2026 – Dec 20, 2026');
+  await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+  await trigger.click();
+  await trigger.press('Escape');
+  await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+  await expect(trigger).toBeFocused();
+  await trigger.click();
+  await panel.getByRole('button', { name: 'Clear' }).click();
+  await expect(trigger).toContainText('Choose dates');
+});
+
 function contrast(first: string, second: string): number {
   const luminance = (hex: string): number => {
     const channels = [1, 3, 5].map((index) => parseInt(hex.slice(index, index + 2), 16) / 255);
@@ -96,6 +125,13 @@ test('searches the complete catalog and exposes generated API details', async ({
   await api.getByRole('button', { name: 'Copy CLI command' }).click();
   await expect(api.getByRole('status')).toHaveText('Copied to clipboard');
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('npx ntum-ui add chart');
+  await search.fill('ntum-input');
+  await page
+    .getByRole('navigation', { name: 'Component catalog' })
+    .getByRole('link', { name: 'Input' })
+    .click();
+  await expect(api.getByRole('heading', { name: 'Input', exact: true })).toBeVisible();
+  await expect(api.getByRole('rowheader', { name: 'type' })).toHaveCount(0);
   await search.fill('no-such-component');
   await expect(page.getByText('0 of 65 components')).toBeVisible();
   await expect(page.getByText('No components match “no-such-component”.')).toBeVisible();
@@ -381,10 +417,14 @@ test('documents working button variants', async ({ page }, testInfo) => {
   const startTime = page.getByLabel('Start time');
   await startTime.fill('10:45');
   await expect(startTime).toHaveValue('10:45');
-  const tripDates = page.getByRole('group', { name: 'Trip dates' });
-  await tripDates.getByLabel('Start date').fill('2026-12-16');
-  await tripDates.getByLabel('End date').fill('2026-12-22');
-  await expect(tripDates.getByLabel('End date')).toHaveValue('2026-12-22');
+  const tripDates = page.locator('ntum-date-range-picker');
+  const rangeTrigger = tripDates.locator('.ntum-date-range-picker-trigger');
+  await rangeTrigger.click();
+  const firstMonth = tripDates.locator('ntum-calendar').first();
+  await firstMonth.locator('[data-date="2026-12-16"]').click();
+  await firstMonth.locator('[data-date="2026-12-22"]').click();
+  await tripDates.getByRole('button', { name: 'Apply' }).click();
+  await expect(rangeTrigger).toContainText('Dec 16, 2026 – Dec 22, 2026');
   const attachments = page.getByLabel('Attachments');
   await attachments.setInputFiles({
     name: 'example.txt',
