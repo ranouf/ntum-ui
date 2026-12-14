@@ -99,6 +99,26 @@ activeId = 'overview';
 
 For rich content, declare `<ng-template #details>...</ng-template>` and pass `template: details` in the tab list. The `NtumTab` type remains available through `@ntum-ui` after a local override. Use `npx ntum-ui add tabs` to customize the source and `npx ntum-ui remove tabs` to restore the package version.
 
+## Accordion
+
+`NtumAccordionComponent` (`ntum-accordion`, CLI name `accordion`) uses native `<details>` and `<summary>` elements. Each `NtumAccordionItem` has a unique `id`, visible `title`, and either `content` text or an Angular `TemplateRef`; `disabled` items cannot be opened. The component opens one item at a time by default. Set `multiple` to allow several open items, and update `expandedIds` from `expandedIdsChange` (or use two-way binding). Native summary elements remain keyboard operable.
+
+```html
+<ntum-accordion label="Project details" [items]="items" [(expandedIds)]="expandedIds" />
+```
+
+The `NtumAccordionItem` type remains available through `@ntum-ui` after a local override. Use `npx ntum-ui add accordion` to customize the source and `npx ntum-ui remove accordion` to restore the package version.
+
+## Breadcrumb
+
+`NtumBreadcrumbComponent` (`ntum-breadcrumb`, CLI name `breadcrumb`) renders a named navigation landmark and ordered list. Each `NtumBreadcrumbItem` has a visible `label` and optional `href`. Ancestor items with an `href` are native links; the final item is always rendered as the current page with `aria-current="page"`. Set `label` when more than one breadcrumb appears on a page.
+
+```html
+<ntum-breadcrumb [items]="breadcrumbItems" />
+```
+
+The `NtumBreadcrumbItem` type remains available through `@ntum-ui` after a local override. Use `npx ntum-ui add breadcrumb` to customize the source and `npx ntum-ui remove breadcrumb` to restore the package version.
+
 ## Pagination
 
 `NtumPaginationComponent` (`ntum-pagination`, CLI name `pagination`) provides native Previous and Next buttons inside a named navigation region. Pages are one-based. Set `totalItems`, `pageSize`, and the current `page`; update `page` when `pageChange` emits. The component clamps the displayed page to the available range. An empty collection displays page 1 of 1 with both buttons disabled. Use `disabled` to prevent navigation.

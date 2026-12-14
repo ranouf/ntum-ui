@@ -46,6 +46,22 @@
       "stableExports": [],
       "stableTypeExports": ["NtumTab"]
     },
+    "accordion": {
+      "sourceDirectory": "packages/angular/src/lib/components/accordion",
+      "entry": "accordion.component.ts",
+      "files": ["accordion.component.ts", "accordion.component.spec.ts"],
+      "componentExport": "NtumAccordionComponent",
+      "stableExports": [],
+      "stableTypeExports": ["NtumAccordionItem"]
+    },
+    "breadcrumb": {
+      "sourceDirectory": "packages/angular/src/lib/components/breadcrumb",
+      "entry": "breadcrumb.component.ts",
+      "files": ["breadcrumb.component.ts", "breadcrumb.component.spec.ts"],
+      "componentExport": "NtumBreadcrumbComponent",
+      "stableExports": [],
+      "stableTypeExports": ["NtumBreadcrumbItem"]
+    },
     "empty-state": {
       "sourceDirectory": "packages/angular/src/lib/components/empty-state",
       "entry": "empty-state.component.ts",

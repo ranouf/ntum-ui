@@ -65,3 +65,11 @@ export {
   type NtumActiveFilter,
 } from './lib/components/active-filters/active-filters.component';
 export { NtumTabsComponent, type NtumTab } from './lib/components/tabs/tabs.component';
+export {
+  NtumAccordionComponent,
+  type NtumAccordionItem,
+} from './lib/components/accordion/accordion.component';
+export {
+  NtumBreadcrumbComponent,
+  type NtumBreadcrumbItem,
+} from './lib/components/breadcrumb/breadcrumb.component';

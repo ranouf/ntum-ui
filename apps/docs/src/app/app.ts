@@ -25,6 +25,10 @@ import {
   type NtumActiveFilter,
   NtumTabsComponent,
   type NtumTab,
+  NtumAccordionComponent,
+  type NtumAccordionItem,
+  NtumBreadcrumbComponent,
+  type NtumBreadcrumbItem,
   type NtumDataGridColumn,
   type NtumDataGridRow,
   type NtumTableColumn,
@@ -78,6 +82,8 @@ import {
     NtumFilterBarComponent,
     NtumActiveFiltersComponent,
     NtumTabsComponent,
+    NtumAccordionComponent,
+    NtumBreadcrumbComponent,
     NtumCheckboxComponent,
     NtumChipComponent,
     NtumFieldValueComponent,
@@ -159,6 +165,16 @@ export class App {
     { id: 'activity', label: 'Activity', content: 'Recent activity' },
   ];
   protected readonly activeTab$ = new BehaviorSubject('overview');
+  protected readonly accordionItems: readonly NtumAccordionItem[] = [
+    { id: 'summary', title: 'Summary', content: 'A concise project summary.' },
+    { id: 'details', title: 'Details', content: 'More information about the project.' },
+  ];
+  protected readonly expandedAccordionIds$ = new BehaviorSubject<readonly string[]>([]);
+  protected readonly breadcrumbItems: readonly NtumBreadcrumbItem[] = [
+    { label: 'Home', href: '#button-title' },
+    { label: 'Projects', href: '#table-title' },
+    { label: 'Atlas' },
+  ];
   protected readonly percentControl = new FormControl<number | null>(42.5);
   protected readonly moneyControl = new FormControl<number | null>(125.75);
   protected readonly projectCodeControl = new FormControl('NTUM', { nonNullable: true });
@@ -220,5 +236,9 @@ export class App {
 
   protected changeActiveTab(id: string): void {
     this.activeTab$.next(id);
+  }
+
+  protected changeExpandedAccordionIds(ids: readonly string[]): void {
+    this.expandedAccordionIds$.next(ids);
   }
 }
