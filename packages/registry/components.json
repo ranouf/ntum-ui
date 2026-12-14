@@ -38,6 +38,14 @@
       "stableExports": [],
       "stableTypeExports": ["NtumActiveFilter"]
     },
+    "tabs": {
+      "sourceDirectory": "packages/angular/src/lib/components/tabs",
+      "entry": "tabs.component.ts",
+      "files": ["tabs.component.ts", "tabs.component.spec.ts"],
+      "componentExport": "NtumTabsComponent",
+      "stableExports": [],
+      "stableTypeExports": ["NtumTab"]
+    },
     "empty-state": {
       "sourceDirectory": "packages/angular/src/lib/components/empty-state",
       "entry": "empty-state.component.ts",

@@ -242,6 +242,9 @@ try {
   const activeFilters = page.getByRole('region', { name: 'Active filters' });
   await activeFilters.getByRole('button', { name: 'Remove Region filter' }).click();
   await activeFilters.getByText('No active filters').waitFor();
+  const consumerTabs = page.getByRole('tablist', { name: 'Consumer sections' });
+  await consumerTabs.getByRole('tab', { name: 'Activity' }).click();
+  await page.getByRole('tabpanel', { name: 'Activity' }).getByText('Consumer activity').waitFor();
   const input = page.getByRole('textbox', { name: 'Name', exact: true });
   if ((await input.inputValue()) !== 'Ada')
     throw new Error('Packaged input did not receive the typed form value');

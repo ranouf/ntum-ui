@@ -52,6 +52,15 @@ test('documents working button variants', async ({ page }, testInfo) => {
   const activeFilters = page.getByRole('region', { name: 'Active filters' });
   await activeFilters.getByRole('button', { name: 'Remove Region filter' }).click();
   await expect(activeFilters.getByText('Region: North')).toHaveCount(0);
+  const tablist = page.getByRole('tablist', { name: 'Project sections' });
+  const overviewTab = tablist.getByRole('tab', { name: 'Overview' });
+  await overviewTab.focus();
+  await overviewTab.press('ArrowRight');
+  await expect(tablist.getByRole('tab', { name: 'Activity' })).toHaveAttribute(
+    'aria-selected',
+    'true',
+  );
+  await expect(page.getByRole('tabpanel', { name: 'Activity' })).toContainText('Recent activity');
   const name = page.getByRole('textbox', { name: /Your name/ });
   await name.fill('Grace');
   await expect(page.getByText('Value: Grace')).toBeVisible();

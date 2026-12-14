@@ -10,6 +10,7 @@ import {
   NtumDataGridComponent,
   NtumFilterBarComponent,
   NtumActiveFiltersComponent,
+  NtumTabsComponent,
   NtumAutocompleteComponent,
   NtumDatePickerComponent,
   NtumDateRangePickerComponent,
@@ -39,6 +40,7 @@ import type { NtumDateRange } from '@ntum-ui';
 import type { NtumTableColumn, NtumTableRow } from '@ntum-ui';
 import type { NtumDataGridColumn, NtumDataGridRow } from '@ntum-ui';
 import type { NtumActiveFilter } from '@ntum-ui';
+import type { NtumTab } from '@ntum-ui';
 
 @Component({
   selector: 'app-root',
@@ -52,6 +54,7 @@ import type { NtumActiveFilter } from '@ntum-ui';
     NtumDataGridComponent,
     NtumFilterBarComponent,
     NtumActiveFiltersComponent,
+    NtumTabsComponent,
     NtumAutocompleteComponent,
     NtumDatePickerComponent,
     NtumDateRangePickerComponent,
@@ -105,6 +108,12 @@ import type { NtumActiveFilter } from '@ntum-ui';
       [filters]="activeFilters"
       (removed)="removeFilter($event)"
       (cleared)="activeFilters = []"
+    />
+    <ntum-tabs
+      label="Consumer sections"
+      [tabs]="tabs"
+      [activeId]="activeTabId"
+      (activeIdChange)="activeTabId = $event"
     />
     <ntum-input label="Name" [formControl]="name" [required]="true" />
     <ntum-textarea label="Notes" [formControl]="notes" />
@@ -173,6 +182,11 @@ class App {
   protected activeFilters: readonly NtumActiveFilter[] = [
     { key: 'region', label: 'Region', value: 'North' },
   ];
+  protected readonly tabs: readonly NtumTab[] = [
+    { id: 'overview', label: 'Overview', content: 'Consumer overview' },
+    { id: 'activity', label: 'Activity', content: 'Consumer activity' },
+  ];
+  protected activeTabId = 'overview';
   protected removeFilter(key: string): void {
     this.activeFilters = this.activeFilters.filter((filter) => filter.key !== key);
   }
