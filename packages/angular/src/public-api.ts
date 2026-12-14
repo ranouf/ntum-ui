@@ -4,3 +4,14 @@
 
 export { NtumButtonComponent } from './lib/components/button/button.component';
 export { NtumButtonSize, NtumButtonVariant } from './lib/components/button/button.types';
+export { NtumIconButtonComponent } from './lib/components/icon-button/icon-button.component';
+export { NtumBadgeComponent } from './lib/components/badge/badge.component';
+export { NtumCardComponent } from './lib/components/card/card.component';
+export { NtumButtonGroupComponent } from './lib/components/button-group/button-group.component';
+export { NtumLinkComponent } from './lib/components/link/link.component';
+export { NtumChipComponent } from './lib/components/chip/chip.component';
+export { NtumAvatarComponent } from './lib/components/avatar/avatar.component';
+export { NtumIconComponent } from './lib/components/icon/icon.component';
+export { NtumSeparatorComponent } from './lib/components/separator/separator.component';
+export { NtumTitleComponent } from './lib/components/title/title.component';
+export { NtumFieldValueComponent } from './lib/components/field-value/field-value.component';
