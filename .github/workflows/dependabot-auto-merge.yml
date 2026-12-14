@@ -6,7 +6,7 @@ on:
     types: [completed]
   workflow_dispatch:
   schedule:
-    - cron: '17 10 * * *'
+    - cron: '17 */6 * * *'
 
 permissions:
   actions: write
@@ -18,7 +18,7 @@ jobs:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     steps:
-      - name: Refresh passing Dependabot branches behind main
+      - name: Ask Dependabot to rebase outdated branches
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
@@ -30,26 +30,10 @@ jobs:
             state=$(gh pr view "$pr" --json mergeStateStatus --jq '.mergeStateStatus')
             check=$(gh pr view "$pr" --json statusCheckRollup \
               --jq '[.statusCheckRollup[]? | select(.name == "validate") | .conclusion] | last // empty')
-            if [[ "$state" != 'BEHIND' ]] || [[ "$check" != 'SUCCESS' ]]; then
+            if [[ "$state" != 'BEHIND' ]] || [[ "$check" == 'FAILURE' ]]; then
               continue
             fi
-            head=$(gh pr view "$pr" --json headRefOid --jq '.headRefOid')
-            branch=$(gh pr view "$pr" --json headRefName --jq '.headRefName')
-            gh api -X PUT "repos/$GH_REPO/pulls/$pr/update-branch" \
-              -f expected_head_sha="$head"
-            updated="$head"
-            for attempt in {1..12}; do
-              updated=$(gh pr view "$pr" --json headRefOid --jq '.headRefOid')
-              if [[ "$updated" != "$head" ]]; then
-                gh workflow run ci.yml --ref "$branch"
-                break
-              fi
-              sleep 5
-            done
-            if [[ "$updated" == "$head" ]]; then
-              echo "PR #$pr branch update did not complete." >&2
-              exit 1
-            fi
+            gh pr comment "$pr" --body '@dependabot rebase'
           done
 
   merge-and-deploy:
@@ -69,22 +53,6 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          refresh_branch() {
-            local pr="$1" head="$2" branch updated
-            branch=$(gh pr view "$pr" --json headRefName --jq '.headRefName')
-            gh api -X PUT "repos/$GH_REPO/pulls/$pr/update-branch" \
-              -f expected_head_sha="$head"
-            for attempt in {1..12}; do
-              updated=$(gh pr view "$pr" --json headRefOid --jq '.headRefOid')
-              if [[ "$updated" != "$head" ]]; then
-                gh workflow run ci.yml --ref "$branch"
-                return 0
-              fi
-              sleep 5
-            done
-            echo "PR #$pr branch update did not complete." >&2
-            return 1
-          }
           pr=$(gh api "repos/$GH_REPO/commits/$HEAD_SHA/pulls" \
             --jq '[.[] | select(.state == "open") | .number][0] // empty')
           if [[ -z "$pr" ]]; then
@@ -105,7 +73,7 @@ jobs:
             sleep 5
           done
           if [[ "$state" == 'BEHIND' ]]; then
-            refresh_branch "$pr" "$HEAD_SHA"
+            gh pr comment "$pr" --body '@dependabot rebase'
             exit 0
           fi
           if [[ "$state" != 'CLEAN' ]]; then
@@ -115,7 +83,7 @@ jobs:
           if ! gh pr merge "$pr" --squash; then
             state=$(gh pr view "$pr" --json mergeStateStatus --jq '.mergeStateStatus')
             if [[ "$state" == 'BEHIND' ]]; then
-              refresh_branch "$pr" "$HEAD_SHA"
+              gh pr comment "$pr" --body '@dependabot rebase'
               exit 0
             fi
             echo "PR #$pr failed to merge: $state." >&2
