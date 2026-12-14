@@ -6,6 +6,9 @@ import {
   NtumAvatarComponent,
   NtumAutocompleteComponent,
   NtumDatePickerComponent,
+  NtumDateRangePickerComponent,
+  type NtumDateRange,
+  NtumFileUploadComponent,
   NtumTimePickerComponent,
   NtumBadgeComponent,
   NtumButtonComponent,
@@ -46,6 +49,8 @@ import {
     NtumAvatarComponent,
     NtumAutocompleteComponent,
     NtumDatePickerComponent,
+    NtumDateRangePickerComponent,
+    NtumFileUploadComponent,
     NtumTimePickerComponent,
     NtumBadgeComponent,
     NtumButtonComponent,
@@ -116,6 +121,13 @@ export class App {
   protected readonly frameworkOptions = ['Angular', 'React', 'Vue'];
   protected readonly startDateControl = new FormControl('2026-12-14', { nonNullable: true });
   protected readonly startTimeControl = new FormControl('09:30', { nonNullable: true });
+  protected readonly tripDatesControl = new FormControl<NtumDateRange | null>({
+    start: '2026-12-14',
+    end: '2026-12-20',
+  });
+  protected readonly attachmentsControl = new FormControl<readonly File[]>([], {
+    nonNullable: true,
+  });
   protected readonly lastSearch$ = new BehaviorSubject<string | null>(null);
   private readonly document = inject(DOCUMENT);
 

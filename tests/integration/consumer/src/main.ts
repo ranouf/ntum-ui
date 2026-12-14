@@ -5,6 +5,8 @@ import {
   NtumAvatarComponent,
   NtumAutocompleteComponent,
   NtumDatePickerComponent,
+  NtumDateRangePickerComponent,
+  NtumFileUploadComponent,
   NtumTimePickerComponent,
   NtumBadgeComponent,
   NtumButtonComponent,
@@ -26,6 +28,7 @@ import {
   NtumTextareaComponent,
 } from '@ntum-ui';
 import type { NtumRadioOption, NtumSelectOption } from '@ntum-ui';
+import type { NtumDateRange } from '@ntum-ui';
 
 @Component({
   selector: 'app-root',
@@ -34,6 +37,8 @@ import type { NtumRadioOption, NtumSelectOption } from '@ntum-ui';
     NtumAvatarComponent,
     NtumAutocompleteComponent,
     NtumDatePickerComponent,
+    NtumDateRangePickerComponent,
+    NtumFileUploadComponent,
     NtumTimePickerComponent,
     NtumBadgeComponent,
     NtumButtonComponent,
@@ -102,6 +107,8 @@ import type { NtumRadioOption, NtumSelectOption } from '@ntum-ui';
     <ntum-autocomplete label="Framework" [formControl]="framework" [options]="frameworkOptions" />
     <ntum-date-picker label="Start date" [formControl]="startDate" />
     <ntum-time-picker label="Start time" [formControl]="startTime" />
+    <ntum-date-range-picker label="Trip dates" [formControl]="tripDates" />
+    <ntum-file-upload label="Attachments" [formControl]="attachments" [multiple]="true" />
   `,
 })
 class App {
@@ -131,6 +138,11 @@ class App {
   protected readonly frameworkOptions = ['Angular', 'React', 'Vue'];
   protected readonly startDate = new FormControl('2026-12-14', { nonNullable: true });
   protected readonly startTime = new FormControl('09:30', { nonNullable: true });
+  protected readonly tripDates = new FormControl<NtumDateRange | null>({
+    start: '2026-12-14',
+    end: '2026-12-20',
+  });
+  protected readonly attachments = new FormControl<readonly File[]>([], { nonNullable: true });
 }
 
 bootstrapApplication(App);

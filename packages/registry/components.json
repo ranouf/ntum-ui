@@ -14,6 +14,21 @@
       "componentExport": "NtumDatePickerComponent",
       "stableExports": []
     },
+    "date-range-picker": {
+      "sourceDirectory": "packages/angular/src/lib/components/date-range-picker",
+      "entry": "date-range-picker.component.ts",
+      "files": ["date-range-picker.component.ts", "date-range-picker.component.spec.ts"],
+      "componentExport": "NtumDateRangePickerComponent",
+      "stableExports": [],
+      "stableTypeExports": ["NtumDateRange"]
+    },
+    "file-upload": {
+      "sourceDirectory": "packages/angular/src/lib/components/file-upload",
+      "entry": "file-upload.component.ts",
+      "files": ["file-upload.component.ts", "file-upload.component.spec.ts"],
+      "componentExport": "NtumFileUploadComponent",
+      "stableExports": []
+    },
     "time-picker": {
       "sourceDirectory": "packages/angular/src/lib/components/time-picker",
       "entry": "time-picker.component.ts",

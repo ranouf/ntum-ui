@@ -260,3 +260,35 @@ Use `npx ntum-ui add date-picker` to customize it locally and `npx ntum-ui remov
 ```
 
 Use `npx ntum-ui add time-picker` to customize it locally and `npx ntum-ui remove time-picker` to restore the package version.
+
+## Date range picker
+
+`NtumDateRangePickerComponent` (`ntum-date-range-picker`, CLI name `date-range-picker`) groups two native calendar inputs. Its typed form value is `NtumDateRange | null`, where `NtumDateRange` is `{ start: string; end: string }` and both strings use `YYYY-MM-DD`. Clearing both fields produces `null`. A partial range reports `dateRangeIncomplete`; malformed dates, a start after the end, and values outside optional `min` and `max` bounds have separate validation errors. The component also supports `required`, `disabled` and linked `error` text.
+
+```ts
+import type { NtumDateRange } from '@ntum-ui';
+
+readonly tripDatesControl = new FormControl<NtumDateRange | null>(null);
+```
+
+```html
+<ntum-date-range-picker label="Trip dates" [formControl]="tripDatesControl" />
+```
+
+The type remains importable from `@ntum-ui` after a local override. Use `npx ntum-ui add date-range-picker` to customize the source and `npx ntum-ui remove date-range-picker` to restore the package version.
+
+## File upload
+
+`NtumFileUploadComponent` (`ntum-file-upload`, CLI name `file-upload`) wraps a native file input for `FormControl<readonly File[]>`. Selecting files returns a `File[]`; clearing produces an empty array. It accepts `multiple`, `accept`, `required`, `maxFiles`, `maxSizeBytes`, `disabled` and linked `error` text. Selected filenames appear in a list and can be cleared with a named button. `accept` is a browser picker hint; applications should validate file type and content before processing or uploading. Browser security prevents assigning `File` objects to the native input programmatically, so a form value set by code appears in the filename list while the native picker remains empty.
+
+```html
+<ntum-file-upload
+  label="Attachments"
+  [formControl]="attachmentsControl"
+  [multiple]="true"
+  [maxFiles]="3"
+  [maxSizeBytes]="10485760"
+/>
+```
+
+Use `npx ntum-ui add file-upload` to customize the source locally and `npx ntum-ui remove file-upload` to restore the package version.
