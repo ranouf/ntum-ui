@@ -1,5 +1,26 @@
 {
   "components": {
+    "alert": {
+      "sourceDirectory": "packages/angular/src/lib/components/alert",
+      "entry": "alert.component.ts",
+      "files": ["alert.component.ts", "alert.component.spec.ts"],
+      "componentExport": "NtumAlertComponent",
+      "stableExports": []
+    },
+    "progress-bar": {
+      "sourceDirectory": "packages/angular/src/lib/components/progress-bar",
+      "entry": "progress-bar.component.ts",
+      "files": ["progress-bar.component.ts", "progress-bar.component.spec.ts"],
+      "componentExport": "NtumProgressBarComponent",
+      "stableExports": []
+    },
+    "spinner": {
+      "sourceDirectory": "packages/angular/src/lib/components/spinner",
+      "entry": "spinner.component.ts",
+      "files": ["spinner.component.ts", "spinner.component.spec.ts"],
+      "componentExport": "NtumSpinnerComponent",
+      "stableExports": []
+    },
     "pagination": {
       "sourceDirectory": "packages/angular/src/lib/components/pagination",
       "entry": "pagination.component.ts",

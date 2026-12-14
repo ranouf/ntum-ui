@@ -207,6 +207,13 @@ try {
     throw new Error(`Packaged badge theme failed: ${officialBadgeColor}`);
   if (!(await page.getByRole('img', { name: 'Ada Lovelace' }).isVisible()))
     throw new Error('Packaged avatar is not accessible');
+  if (!(await page.getByRole('status').filter({ hasText: 'External consumer ready' }).isVisible()))
+    throw new Error('Packaged alert did not render its message');
+  const upload = page.getByRole('progressbar', { name: 'Consumer upload' });
+  if ((await upload.getAttribute('aria-valuenow')) !== '65')
+    throw new Error('Packaged progress bar did not announce its value');
+  if (!(await page.getByRole('status', { name: 'Loading external data' }).isVisible()))
+    throw new Error('Packaged spinner did not announce loading');
   const projectPages = page.getByRole('navigation', { name: 'Project pages' });
   if (!(await projectPages.textContent()).includes('Page 1 of 3'))
     throw new Error('Packaged pagination did not render the initial page');

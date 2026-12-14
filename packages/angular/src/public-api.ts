@@ -79,3 +79,6 @@ export {
   NtumDropdownComponent,
   type NtumDropdownOption,
 } from './lib/components/dropdown/dropdown.component';
+export { NtumAlertComponent } from './lib/components/alert/alert.component';
+export { NtumProgressBarComponent } from './lib/components/progress-bar/progress-bar.component';
+export { NtumSpinnerComponent } from './lib/components/spinner/spinner.component';

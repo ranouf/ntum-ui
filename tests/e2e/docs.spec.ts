@@ -34,6 +34,12 @@ test('documents working button variants', async ({ page }, testInfo) => {
     'Create one to get started',
   );
   await expect(page.getByRole('status', { name: 'Loading project' })).toBeVisible();
+  await expect(page.locator('ntum-alert').getByRole('status')).toContainText('Changes saved');
+  await expect(page.getByRole('progressbar', { name: 'Upload progress' })).toHaveAttribute(
+    'aria-valuenow',
+    '65',
+  );
+  await expect(page.getByRole('status', { name: 'Loading gallery' })).toBeVisible();
   const projectTable = page.getByRole('table', { name: 'Project summary' });
   await expect(projectTable.getByRole('rowheader', { name: 'Atlas' })).toBeVisible();
   await expect(projectTable.getByRole('columnheader', { name: 'Tasks' })).toBeVisible();

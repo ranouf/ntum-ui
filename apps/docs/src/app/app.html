@@ -143,6 +143,24 @@
       <ntum-skeleton label="Loading project" width="12rem" height="1.5rem" />
       <pre><code>&lt;ntum-skeleton label="Loading project" width="12rem" /&gt;</code></pre>
     </section>
+    <section class="component-preview" aria-labelledby="alert-title">
+      <h2 id="alert-title">Alert</h2>
+      <p>A contextual message with an assertive error variant.</p>
+      <ntum-alert title="Changes saved" variant="success">Your profile is up to date.</ntum-alert>
+      <pre><code>&lt;ntum-alert title="Saved" variant="success"&gt;Done.&lt;/ntum-alert&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="progress-bar-title">
+      <h2 id="progress-bar-title">Progress bar</h2>
+      <p>A labelled percentage with matching visual and announced values.</p>
+      <ntum-progress-bar label="Upload progress" [value]="65" />
+      <pre><code>&lt;ntum-progress-bar label="Upload" [value]="65" /&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="spinner-title">
+      <h2 id="spinner-title">Spinner</h2>
+      <p>A labelled loading status that respects reduced motion.</p>
+      <ntum-spinner label="Loading gallery" />
+      <pre><code>&lt;ntum-spinner label="Loading gallery" /&gt;</code></pre>
+    </section>
     <section class="component-preview" aria-labelledby="table-title">
       <h2 id="table-title">Table</h2>
       <p>A semantic read-only table with explicit columns and row headings.</p>
