@@ -117,6 +117,29 @@
       <ntum-field-value label="Open tasks" [value]="42" />
       <pre><code>&lt;ntum-field-value label="Open tasks" [value]="42" /&gt;</code></pre>
     </section>
+    <section class="component-preview" aria-labelledby="metric-card-title">
+      <h2 id="metric-card-title">Metric card</h2>
+      <p>A key value with a readable comparison note.</p>
+      <ntum-metric-card label="Open tasks" [value]="42" change="+12% this week" trend="up" />
+      <pre><code>&lt;ntum-metric-card label="Open tasks" [value]="42" change="+12%" trend="up" /&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="theme-toggle-title">
+      <h2 id="theme-toggle-title">Theme toggle</h2>
+      <p>Switch the gallery between light and dark semantic tokens.</p>
+      <ntum-theme-toggle [theme]="(theme$ | async) ?? 'light'" (themeChange)="setTheme($event)" />
+      <pre><code>&lt;ntum-theme-toggle [(theme)]="theme" /&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="language-switcher-title">
+      <h2 id="language-switcher-title">Language switcher</h2>
+      <p>A native language selector controlled by the application.</p>
+      <ntum-language-switcher
+        [languages]="languages"
+        [value]="(language$ | async) ?? 'en'"
+        (valueChange)="language$.next($event)"
+      />
+      <p>Selected language: {{ language$ | async }}</p>
+      <pre><code>&lt;ntum-language-switcher [languages]="languages" [(value)]="language" /&gt;</code></pre>
+    </section>
     <section class="component-preview" aria-labelledby="pagination-title">
       <h2 id="pagination-title">Pagination</h2>
       <p>One-based navigation for a controlled collection of results.</p>

@@ -1,5 +1,27 @@
 {
   "components": {
+    "metric-card": {
+      "sourceDirectory": "packages/angular/src/lib/components/metric-card",
+      "entry": "metric-card.component.ts",
+      "files": ["metric-card.component.ts", "metric-card.component.spec.ts"],
+      "componentExport": "NtumMetricCardComponent",
+      "stableExports": []
+    },
+    "theme-toggle": {
+      "sourceDirectory": "packages/angular/src/lib/components/theme-toggle",
+      "entry": "theme-toggle.component.ts",
+      "files": ["theme-toggle.component.ts", "theme-toggle.component.spec.ts"],
+      "componentExport": "NtumThemeToggleComponent",
+      "stableExports": []
+    },
+    "language-switcher": {
+      "sourceDirectory": "packages/angular/src/lib/components/language-switcher",
+      "entry": "language-switcher.component.ts",
+      "files": ["language-switcher.component.ts", "language-switcher.component.spec.ts"],
+      "componentExport": "NtumLanguageSwitcherComponent",
+      "stableExports": [],
+      "stableTypeExports": ["NtumLanguageOption"]
+    },
     "alert": {
       "sourceDirectory": "packages/angular/src/lib/components/alert",
       "entry": "alert.component.ts",
