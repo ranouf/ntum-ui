@@ -1,12 +1,9 @@
-import { TestBed } from '@angular/core/testing';
+import { renderStandalone } from '@ntum-ui/testing';
 import { NtumDialogComponent } from './dialog.component';
 
 describe('NtumDialogComponent', () => {
   it('opens a named native dialog and closes from its named control', async () => {
-    await TestBed.configureTestingModule({ imports: [NtumDialogComponent] }).compileComponents();
-    const fixture = TestBed.createComponent(NtumDialogComponent);
-    fixture.componentRef.setInput('title', 'Edit project');
-    fixture.detectChanges();
+    const fixture = await renderStandalone(NtumDialogComponent, { title: 'Edit project' });
     const dialog = fixture.nativeElement.querySelector('dialog') as HTMLDialogElement;
     expect(dialog.open).toBe(false);
     fixture.componentRef.setInput('open', true);
