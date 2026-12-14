@@ -9,9 +9,12 @@ import {
   NtumInputComponent,
   NtumFieldComponent,
   NtumFormErrorMessageComponent,
+  NtumRadioGroupComponent,
+  NtumSelectComponent,
   NtumSwitchComponent,
   NtumTextareaComponent,
 } from '@ntum-ui';
+import type { NtumRadioOption, NtumSelectOption } from '@ntum-ui';
 
 @Component({
   selector: 'app-root',
@@ -24,6 +27,8 @@ import {
     NtumInputComponent,
     NtumFieldComponent,
     NtumFormErrorMessageComponent,
+    NtumRadioGroupComponent,
+    NtumSelectComponent,
     NtumSwitchComponent,
     NtumTextareaComponent,
   ],
@@ -46,6 +51,18 @@ import {
       messageId="consumer-project-code-error"
       message="Enter a project code"
     />
+    <ntum-select
+      label="Region"
+      [options]="regionOptions"
+      [formControl]="region"
+      [required]="true"
+    />
+    <ntum-radio-group
+      label="Delivery method"
+      [options]="deliveryOptions"
+      [formControl]="delivery"
+      [required]="true"
+    />
   `,
 })
 class App {
@@ -53,6 +70,16 @@ class App {
   protected readonly notes = new FormControl('Consumer notes', { nonNullable: true });
   protected readonly accepted = new FormControl(false, { nonNullable: true });
   protected readonly notifications = new FormControl(false, { nonNullable: true });
+  protected readonly region = new FormControl('north', { nonNullable: true });
+  protected readonly regionOptions: readonly NtumSelectOption[] = [
+    { value: 'north', label: 'North' },
+    { value: 'south', label: 'South' },
+  ];
+  protected readonly delivery = new FormControl('pickup', { nonNullable: true });
+  protected readonly deliveryOptions: readonly NtumRadioOption[] = [
+    { value: 'pickup', label: 'Pickup' },
+    { value: 'mail', label: 'Mail' },
+  ];
 }
 
 bootstrapApplication(App);

@@ -18,7 +18,11 @@ import {
   NtumIconButtonComponent,
   NtumInputComponent,
   NtumLinkComponent,
+  NtumRadioGroupComponent,
+  type NtumRadioOption,
   NtumSeparatorComponent,
+  NtumSelectComponent,
+  type NtumSelectOption,
   NtumSwitchComponent,
   NtumTextareaComponent,
   NtumTitleComponent,
@@ -42,7 +46,9 @@ import {
     NtumIconButtonComponent,
     NtumInputComponent,
     NtumLinkComponent,
+    NtumRadioGroupComponent,
     NtumSeparatorComponent,
+    NtumSelectComponent,
     NtumSwitchComponent,
     NtumTextareaComponent,
     NtumTitleComponent,
@@ -66,6 +72,16 @@ export class App {
   });
   protected readonly acceptedControl = new FormControl(false, { nonNullable: true });
   protected readonly notificationsControl = new FormControl(false, { nonNullable: true });
+  protected readonly regionControl = new FormControl('', { nonNullable: true });
+  protected readonly regionOptions: readonly NtumSelectOption[] = [
+    { value: 'north', label: 'North' },
+    { value: 'south', label: 'South' },
+  ];
+  protected readonly deliveryControl = new FormControl('pickup', { nonNullable: true });
+  protected readonly deliveryOptions: readonly NtumRadioOption[] = [
+    { value: 'pickup', label: 'Pickup' },
+    { value: 'mail', label: 'Mail' },
+  ];
   private readonly document = inject(DOCUMENT);
 
   protected toggleTheme(): void {

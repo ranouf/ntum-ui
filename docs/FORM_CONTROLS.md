@@ -85,3 +85,45 @@ Use `npx ntum-ui add switch` to customize its source locally and `npx ntum-ui re
 ```
 
 Both components are available through `@ntum-ui` and the usual `npx ntum-ui add` and `remove` commands.
+
+## Select
+
+`NtumSelectComponent` (`ntum-select`, CLI name `select`) wraps a native single-choice `<select>` for typed `FormControl<string>` values. It accepts a required `label`, `options: readonly NtumSelectOption[]` and optional `id`, `placeholder`, `required`, `disabled` and `error` inputs. Each option has `value`, `label` and optional `disabled`. The empty placeholder value fails validation when `required` is true. Native keyboard selection and focus behavior remain available.
+
+```ts
+import type { NtumSelectOption } from '@ntum-ui';
+
+readonly regions: readonly NtumSelectOption[] = [
+  { value: 'north', label: 'North' },
+  { value: 'south', label: 'South' },
+];
+```
+
+```html
+<ntum-select label="Region" [options]="regions" [formControl]="regionControl" [required]="true" />
+```
+
+The `NtumSelectOption` type stays importable through `@ntum-ui` when Select is copied locally. Use `npx ntum-ui add select` and `npx ntum-ui remove select` to customize and restore its implementation.
+
+## Radio group
+
+`NtumRadioGroupComponent` (`ntum-radio-group`, CLI name `radio-group`) presents a native `<fieldset>` and `<legend>` with one radio per option. It accepts a required `label`, `options: readonly NtumRadioOption[]` and optional `name`, `required`, `disabled` and `error` inputs. Each option has `value`, `label` and optional `disabled`. The group supports typed `FormControl<string>` values, native keyboard navigation and required validation.
+
+```ts
+import type { NtumRadioOption } from '@ntum-ui';
+
+readonly deliveryOptions: readonly NtumRadioOption[] = [
+  { value: 'pickup', label: 'Pickup' },
+  { value: 'mail', label: 'Mail' },
+];
+```
+
+```html
+<ntum-radio-group
+  label="Delivery method"
+  [options]="deliveryOptions"
+  [formControl]="deliveryControl"
+/>
+```
+
+The `NtumRadioOption` type remains available from `@ntum-ui` after `npx ntum-ui add radio-group`; `remove` restores the packaged implementation.

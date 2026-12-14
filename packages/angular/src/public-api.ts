@@ -21,3 +21,11 @@ export { NtumCheckboxComponent } from './lib/components/checkbox/checkbox.compon
 export { NtumSwitchComponent } from './lib/components/switch/switch.component';
 export { NtumFieldComponent } from './lib/components/field/field.component';
 export { NtumFormErrorMessageComponent } from './lib/components/form-error-message/form-error-message.component';
+export {
+  NtumSelectComponent,
+  type NtumSelectOption,
+} from './lib/components/select/select.component';
+export {
+  NtumRadioGroupComponent,
+  type NtumRadioOption,
+} from './lib/components/radio-group/radio-group.component';

@@ -12,6 +12,8 @@ import { NtumButtonComponent } from '@ntum-ui';
 
 The initial facade re-exports `ntum-ui`. `npx ntum-ui add button` copies the installed package's button sources and switches the facade to that local component. Edit `components/button/button.component.ts` to customize it. `npx ntum-ui remove button` restores the package component through the same import and saves every local source file under `backups/` before removing it. These commands leave application imports unchanged.
 
+When a component has stable public types, the generated facade retains them as type-only exports from the installed package. For example, `NtumSelectOption` stays importable from `@ntum-ui` after `npx ntum-ui add select`.
+
 Other commands:
 
 | Command       | Effect                                                                                      |

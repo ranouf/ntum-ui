@@ -232,6 +232,18 @@ try {
     throw new Error('Packaged field did not label its projected control');
   if (!(await page.getByRole('alert').filter({ hasText: 'Enter a project code' }).isVisible()))
     throw new Error('Packaged form error message did not render');
+  const select = page.getByRole('combobox', { name: 'Region' });
+  if ((await select.inputValue()) !== 'north')
+    throw new Error('Packaged select did not receive the typed form value');
+  await select.selectOption('south');
+  if ((await select.inputValue()) !== 'south')
+    throw new Error('Packaged select did not respond to native selection');
+  const deliveryGroup = page.getByRole('group', { name: 'Delivery method' });
+  if (!(await deliveryGroup.getByRole('radio', { name: 'Pickup' }).isChecked()))
+    throw new Error('Packaged radio group did not receive the typed form value');
+  await deliveryGroup.getByRole('radio', { name: 'Mail' }).check();
+  if (!(await deliveryGroup.getByRole('radio', { name: 'Mail' }).isChecked()))
+    throw new Error('Packaged radio group did not respond to native interaction');
   const occupied = join(facade, 'components', 'button', 'button.component.ts');
   await mkdir(join(facade, 'components', 'button'), { recursive: true });
   await writeFile(occupied, '// Existing consumer content.\n');
