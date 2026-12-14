@@ -14,6 +14,7 @@ const requiredFiles = [
   'bin/workspace.mjs',
   'bin/files.mjs',
   'bin/facade.mjs',
+  'bin/update.mjs',
   'schematics/collection.json',
   'schematics/ng-add/index.cjs',
   'schematics/ng-add/schema.json',

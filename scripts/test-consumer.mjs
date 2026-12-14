@@ -194,6 +194,10 @@ try {
   );
   if (!changes.includes('+      background: #dc2626;'))
     throw new Error('Diff did not report the local modification');
+  await run(['exec', '--', 'ntum-ui', 'update', archive, '--project', 'consumer'], temporaryRoot);
+  if (!(await readFile(localButton, 'utf8')).includes('#dc2626')) {
+    throw new Error('Update changed a local override');
+  }
   await run(['exec', '--', 'ntum-ui', 'doctor', '--project', 'consumer'], temporaryRoot);
   await run(['run', 'build'], temporaryRoot);
   await page.reload();
@@ -221,7 +225,7 @@ try {
   if (restoredColor !== 'rgb(124, 58, 237)')
     throw new Error(`Official component was not restored: ${restoredColor}`);
   process.stdout.write(
-    'External Angular consumer verified ng add, init, local override, backup, restoration, and theme.\n',
+    'External Angular consumer verified ng add, init, update, local override, backup, restoration, and theme.\n',
   );
 } finally {
   if (browser) await browser.close();
