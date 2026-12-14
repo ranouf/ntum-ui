@@ -147,5 +147,27 @@
       <ntum-switch label="Notifications" [formControl]="notificationsControl" />
       <pre><code>&lt;ntum-switch label="Notifications" [formControl]="notificationsControl" /&gt;</code></pre>
     </section>
+    <section class="component-preview" aria-labelledby="field-title">
+      <h2 id="field-title">Field</h2>
+      <p>A visible label and hint for a projected form control.</p>
+      <ntum-field label="Project code" forId="gallery-project-code" hint="Use 3 to 8 letters">
+        <input id="gallery-project-code" aria-describedby="gallery-project-code-hint" />
+      </ntum-field>
+      <pre><code>&lt;ntum-field label="Project code" forId="project-code" hint="Use 3 to 8 letters"&gt;...&lt;/ntum-field&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="form-error-message-title">
+      <h2 id="form-error-message-title">Form error message</h2>
+      <p>A validation alert that can be referenced by a control.</p>
+      <input
+        id="gallery-error-input"
+        aria-describedby="gallery-error-input-message"
+        aria-invalid="true"
+      />
+      <ntum-form-error-message
+        messageId="gallery-error-input-message"
+        message="Enter a project code"
+      />
+      <pre><code>&lt;ntum-form-error-message messageId="project-code-error" message="Enter a project code" /&gt;</code></pre>
+    </section>
   </div>
 </main>

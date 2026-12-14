@@ -228,6 +228,10 @@ try {
   await controlSwitch.check();
   if (!(await controlSwitch.isChecked()))
     throw new Error('Packaged switch did not respond to native interaction');
+  if (!(await page.getByRole('textbox', { name: 'Project code' }).isVisible()))
+    throw new Error('Packaged field did not label its projected control');
+  if (!(await page.getByRole('alert').filter({ hasText: 'Enter a project code' }).isVisible()))
+    throw new Error('Packaged form error message did not render');
   const occupied = join(facade, 'components', 'button', 'button.component.ts');
   await mkdir(join(facade, 'components', 'button'), { recursive: true });
   await writeFile(occupied, '// Existing consumer content.\n');

@@ -56,6 +56,20 @@
       "componentExport": "NtumFieldValueComponent",
       "stableExports": []
     },
+    "field": {
+      "sourceDirectory": "packages/angular/src/lib/components/field",
+      "entry": "field.component.ts",
+      "files": ["field.component.ts", "field.component.spec.ts"],
+      "componentExport": "NtumFieldComponent",
+      "stableExports": []
+    },
+    "form-error-message": {
+      "sourceDirectory": "packages/angular/src/lib/components/form-error-message",
+      "entry": "form-error-message.component.ts",
+      "files": ["form-error-message.component.ts", "form-error-message.component.spec.ts"],
+      "componentExport": "NtumFormErrorMessageComponent",
+      "stableExports": []
+    },
     "icon": {
       "sourceDirectory": "packages/angular/src/lib/components/icon",
       "entry": "icon.component.ts",

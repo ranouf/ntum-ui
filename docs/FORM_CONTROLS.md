@@ -66,3 +66,22 @@ Use `npx ntum-ui add checkbox` to customize its source locally and `npx ntum-ui 
 ```
 
 Use `npx ntum-ui add switch` to customize its source locally and `npx ntum-ui remove switch` to restore the package version.
+
+## Field and form error message
+
+`NtumFieldComponent` (`ntum-field`, CLI name `field`) provides a visible label and optional hint around a projected control. Supply `label` and `forId`; the latter must match the projected control's HTML `id`. Optional `hint` is rendered with ID `<forId>-hint`, which the control should reference through `aria-describedby`. Set `required` when the projected control is required.
+
+`NtumFormErrorMessageComponent` (`ntum-form-error-message`, CLI name `form-error-message`) renders a visible alert. Supply `messageId` and `message`, then reference `messageId` from the control's `aria-describedby`; set `aria-invalid="true"` on that control while the error is present. Use a space-separated `aria-describedby` value to reference both hint and error.
+
+```html
+<ntum-field label="Project code" forId="project-code" hint="Use 3 to 8 letters">
+  <input
+    id="project-code"
+    aria-describedby="project-code-hint project-code-error"
+    aria-invalid="true"
+  />
+</ntum-field>
+<ntum-form-error-message messageId="project-code-error" message="Enter a project code" />
+```
+
+Both components are available through `@ntum-ui` and the usual `npx ntum-ui add` and `remove` commands.
