@@ -49,6 +49,10 @@ interface CalendarDay {
                     [attr.aria-current]="day.today ? 'date' : null"
                     [disabled]="day.disabled"
                     [class.ntum-calendar-outside]="!day.inMonth"
+                    [class.ntum-calendar-in-range]="
+                      !!rangeStart && !!rangeEnd && day.iso > rangeStart && day.iso < rangeEnd
+                    "
+                    [class.ntum-calendar-range-end]="day.iso === rangeStart || day.iso === rangeEnd"
                     (click)="select(day.iso)"
                     (keydown)="onDayKeydown($event, day.iso)"
                   >
@@ -111,6 +115,14 @@ interface CalendarDay {
       background: var(--ntum-primary);
       color: var(--ntum-primary-foreground);
     }
+    .ntum-calendar td button.ntum-calendar-in-range {
+      border-radius: 0;
+      background: color-mix(in srgb, var(--ntum-primary) 16%, var(--ntum-background));
+    }
+    .ntum-calendar td button.ntum-calendar-range-end {
+      background: var(--ntum-primary);
+      color: var(--ntum-primary-foreground);
+    }
     .ntum-calendar-outside,
     .ntum-calendar td button:disabled {
       opacity: 0.4;
@@ -128,14 +140,26 @@ export class NtumCalendarComponent {
   @Input() public locale = 'en-CA';
   @Input() public min = '';
   @Input() public max = '';
+  @Input() public rangeStart = '';
+  @Input() public rangeEnd = '';
   @Output() public readonly valueChange = new EventEmitter<string>();
   private selected = '';
   private viewed = new Date();
+  private specifiedMonth = false;
+
+  @Input()
+  public set displayMonth(value: string) {
+    if (/^\d{4}-\d{2}$/.test(value)) {
+      const [year, month] = value.split('-').map(Number);
+      this.viewed = new Date(year, month - 1, 1);
+      this.specifiedMonth = true;
+    }
+  }
 
   @Input()
   public set value(value: string) {
     this.selected = value;
-    if (/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+    if (!this.specifiedMonth && /^\d{4}-\d{2}-\d{2}$/.test(value)) {
       const [year, month] = value.split('-').map(Number);
       this.viewed = new Date(year, month - 1, 1);
     }

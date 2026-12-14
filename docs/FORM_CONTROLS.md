@@ -1,17 +1,17 @@
 # Form controls
 
-The first form control is `NtumInputComponent` (`ntum-input`, CLI name `input`). Import it from the application-local `@ntum-ui` facade with Angular's `ReactiveFormsModule`. It implements `ControlValueAccessor` and `Validator`, so it works with typed `FormControl<string>` values and contributes its `required` rule to the parent form.
+Use `NtumTextInputComponent` (`ntum-text-input`, CLI name `text-input`) for plain text. Use the dedicated email, password, search, and phone input components for their respective values. `ntum-input` remains a plain text compatibility component and has no `type` input. Import the selected component from the application-local `@ntum-ui` facade with Angular's `ReactiveFormsModule`. It implements `ControlValueAccessor` and `Validator`, so it works with typed `FormControl<string>` values and contributes its `required` rule to the parent form.
 
 ```ts
 import { Component } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
-import { NtumInputComponent } from '@ntum-ui';
+import { NtumTextInputComponent } from '@ntum-ui';
 
 @Component({
   selector: 'app-profile',
-  imports: [ReactiveFormsModule, NtumInputComponent],
+  imports: [ReactiveFormsModule, NtumTextInputComponent],
   template: `
-    <ntum-input
+    <ntum-text-input
       label="Name"
       [formControl]="name"
       [required]="true"
@@ -24,18 +24,17 @@ export class ProfileComponent {
 }
 ```
 
-| Input          | Type                                                            | Default   | Purpose                                                           |
-| -------------- | --------------------------------------------------------------- | --------- | ----------------------------------------------------------------- |
-| `label`        | `string`                                                        | Required  | Visible label associated with the native input.                   |
-| `id`           | `string`                                                        | Generated | Stable input and error message IDs.                               |
-| `type`         | `'text' \| 'email' \| 'password' \| 'search' \| 'tel' \| 'url'` | `'text'`  | Native input type.                                                |
-| `placeholder`  | `string`                                                        | `''`      | Optional hint inside the input.                                   |
-| `autocomplete` | `string \| null`                                                | `null`    | Native autocomplete token.                                        |
-| `required`     | `boolean`                                                       | `false`   | Native required state and Angular validator.                      |
-| `disabled`     | `boolean`                                                       | `false`   | Native disabled state; also set by the parent form.               |
-| `error`        | `string \| null`                                                | `null`    | Visible alert connected by `aria-describedby` and `aria-invalid`. |
+| Input          | Type             | Default   | Purpose                                                           |
+| -------------- | ---------------- | --------- | ----------------------------------------------------------------- |
+| `label`        | `string`         | Required  | Visible label associated with the native input.                   |
+| `id`           | `string`         | Generated | Stable input and error message IDs.                               |
+| `placeholder`  | `string`         | `''`      | Optional hint inside the input.                                   |
+| `autocomplete` | `string \| null` | `null`    | Native autocomplete token.                                        |
+| `required`     | `boolean`        | `false`   | Native required state and Angular validator.                      |
+| `disabled`     | `boolean`        | `false`   | Native disabled state; also set by the parent form.               |
+| `error`        | `string \| null` | `null`    | Visible alert connected by `aria-describedby` and `aria-invalid`. |
 
-The native field retains keyboard input, focus, and autocomplete behavior. The component calls the form's touched callback on blur. Its styles use semantic theme tokens; `npx ntum-ui add input` copies the source for local customization, and `npx ntum-ui remove input` restores the package version with a backup.
+The native field retains keyboard input, focus, and autocomplete behavior. The component calls the form's touched callback on blur. Its styles use semantic theme tokens; `npx ntum-ui add text-input` copies the source for local customization, and `npx ntum-ui remove text-input` restores the package version with a backup.
 
 ## Textarea
 
@@ -263,7 +262,7 @@ Use `npx ntum-ui add time-picker` to customize it locally and `npx ntum-ui remov
 
 ## Date range picker
 
-`NtumDateRangePickerComponent` (`ntum-date-range-picker`, CLI name `date-range-picker`) groups two native calendar inputs. Its typed form value is `NtumDateRange | null`, where `NtumDateRange` is `{ start: string; end: string }` and both strings use `YYYY-MM-DD`. Clearing both fields produces `null`. A partial range reports `dateRangeIncomplete`; malformed dates, a start after the end, and values outside optional `min` and `max` bounds have separate validation errors. The component also supports `required`, `disabled` and linked `error` text.
+`NtumDateRangePickerComponent` (`ntum-date-range-picker`, CLI name `date-range-picker`) presents a single date-range field with a calendar icon. Opening it shows two adjacent month calendars, a draft range, and Clear and Apply actions. On narrow screens it shows one month. Dates are formatted with the `locale` input (`en-CA` by default; use `fr-CA` for French). Its typed form value is `NtumDateRange | null`, where `NtumDateRange` is `{ start: string; end: string }` and both strings use `YYYY-MM-DD`. Clear produces `null`; Apply commits a complete range. A partial external value reports `dateRangeIncomplete`; malformed dates, a start after the end, and values outside optional `min` and `max` bounds have separate validation errors. The component also supports `required`, `disabled` and linked `error` text.
 
 ```ts
 import type { NtumDateRange } from '@ntum-ui';
