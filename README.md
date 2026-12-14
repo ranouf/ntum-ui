@@ -21,6 +21,10 @@ The project has an Angular Package Format library, an [interactive 65-component 
 - `docs/OVERLAYS_FEEDBACK.md`: overlay and feedback component APIs and examples.
 - `docs/ADVANCED_COMPONENTS.md`: advanced component APIs and examples.
 - `docs/RELEASING.md`: npm and GitHub Pages release procedure.
+- `docs/MIGRATING.md`: package update and local override migration guide.
+- `docs/ACCEPTANCE.md`: verified 1.0 criteria and remaining release gate.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for development and pull requests, [SECURITY.md](SECURITY.md) for private vulnerability reports, and [CHANGELOG.md](CHANGELOG.md) for release changes.
 
 ## Local development
 

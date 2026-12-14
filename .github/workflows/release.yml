@@ -34,6 +34,8 @@ jobs:
       - if: steps.published.outputs.exists != 'true'
         run: npm publish ./dist/ntum-ui --access public --provenance
       - run: npm view "ntum-ui@${GITHUB_REF_NAME#v}" version
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:public-consumer -- "${GITHUB_REF_NAME#v}"
       - run: gh release create "$GITHUB_REF_NAME" --title "NtumUI $GITHUB_REF_NAME" --generate-notes --verify-tag
         env:
           GH_TOKEN: ${{ github.token }}
