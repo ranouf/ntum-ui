@@ -1,4 +1,4 @@
-import { chmod, copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { chmod, copyFile, mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 
 const root = resolve(import.meta.dirname, '..');
@@ -23,7 +23,11 @@ await writeFile(
     '\n',
 );
 
-await mkdir(join(output, 'bin'), { recursive: true });
-const executable = join(output, 'bin', 'ntum-ui.mjs');
-await copyFile(join(root, 'packages', 'cli', 'ntum-ui.mjs'), executable);
+const cliSource = join(root, 'packages', 'cli');
+const cliDestination = join(output, 'bin');
+await mkdir(cliDestination, { recursive: true });
+for (const file of await readdir(cliSource)) {
+  if (file.endsWith('.mjs')) await copyFile(join(cliSource, file), join(cliDestination, file));
+}
+const executable = join(cliDestination, 'ntum-ui.mjs');
 await chmod(executable, 0o755);

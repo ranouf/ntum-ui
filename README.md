@@ -2,9 +2,9 @@
 
 **Use it. Customize it. Own it.**
 
-NtumUI is an in-progress Angular component library. The public package will offer official components immediately and a CLI will later let an application copy and customize individual components while preserving its `@ntum-ui` imports.
+NtumUI is an in-progress Angular component library. The package contains a button and a CLI that initializes an application-local `@ntum-ui` facade. The CLI can copy, customize, and restore the button while keeping application imports unchanged.
 
-The project currently has a working Angular Package Format library, a button primitive, and minimal documentation and playground applications. It is not yet ready for public consumption or publication.
+The project has a working Angular Package Format library, a button primitive, and minimal documentation and playground applications. The full component catalog and public npm release are still in progress.
 
 ## Workspace
 
@@ -13,6 +13,7 @@ The project currently has a working Angular Package Format library, a button pri
 - `apps/playground`: an application for integration exercises.
 - `docs/IMPLEMENTATION.md`: technical decisions, reference inventory, and milestone tracker.
 - `docs/THEMING.md`: semantic theme tokens and Tailwind 4 integration.
+- `docs/CLI.md`: local facade and override commands.
 
 ## Local development
 
@@ -28,7 +29,7 @@ npm test
 npm run test:consumer
 ```
 
-The local library build uses `ng-packagr` with Angular partial compilation. The production archive will need consumer tests before any npm release.
+The local library build uses `ng-packagr` with Angular partial compilation. `npm run test:consumer` installs the generated archive into an independent Angular app and checks local override and restoration.
 
 ## License
 
