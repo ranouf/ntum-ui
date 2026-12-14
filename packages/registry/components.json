@@ -147,10 +147,36 @@
     "table": {
       "sourceDirectory": "packages/angular/src/lib/components/table",
       "entry": "table.component.ts",
-      "files": ["table.component.ts", "table.component.spec.ts"],
+      "files": ["table.component.ts", "table.directives.ts", "table.component.spec.ts"],
       "componentExport": "NtumTableComponent",
-      "stableExports": [],
-      "stableTypeExports": ["NtumTableColumn", "NtumTableRow"]
+      "stableExports": [
+        "NtumTableHeaderDirective",
+        "NtumTableCellDirective",
+        "NtumTableActionHeaderDirective",
+        "NtumTableActionCellDirective",
+        "NtumTableRowDetailDirective"
+      ],
+      "stableTypeExports": [
+        "NtumTableColumn",
+        "NtumTableRow",
+        "NtumTableVariant",
+        "NtumTableSortDirection",
+        "NtumTableSortChange",
+        "NtumTableSelectionChange"
+      ],
+      "localExportSources": {
+        "NtumTableHeaderDirective": "table.directives",
+        "NtumTableCellDirective": "table.directives",
+        "NtumTableActionHeaderDirective": "table.directives",
+        "NtumTableActionCellDirective": "table.directives",
+        "NtumTableRowDetailDirective": "table.directives",
+        "NtumTableColumn": "table.component",
+        "NtumTableRow": "table.component",
+        "NtumTableVariant": "table.component",
+        "NtumTableSortDirection": "table.component",
+        "NtumTableSortChange": "table.component",
+        "NtumTableSelectionChange": "table.component"
+      }
     },
     "data-grid": {
       "sourceDirectory": "packages/angular/src/lib/components/data-grid",
