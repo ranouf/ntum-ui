@@ -572,6 +572,20 @@ try {
     throw new Error('The facade did not switch the badge independently');
   }
   await run(['exec', '--', 'ntum-ui', 'add', 'input', '--project', 'consumer'], temporaryRoot);
+  await run(
+    ['exec', '--', 'ntum-ui', 'add', 'date-range-picker', '--project', 'consumer'],
+    temporaryRoot,
+  );
+  const localRangePicker = await readFile(
+    join(facade, 'components', 'date-range-picker', 'date-range-picker.component.ts'),
+    'utf8',
+  );
+  if (
+    localRangePicker.includes("from '../button/") ||
+    localRangePicker.includes("from '../calendar/")
+  ) {
+    throw new Error('Local date range picker has unresolved sibling component imports');
+  }
   const localInput = join(facade, 'components', 'input', 'input.component.ts');
   await writeFile(
     localInput,
@@ -640,6 +654,10 @@ try {
     throw new Error(`Local input override did not render: ${localInputBorder}`);
 
   await run(['exec', '--', 'ntum-ui', 'remove', 'input', '--project', 'consumer'], temporaryRoot);
+  await run(
+    ['exec', '--', 'ntum-ui', 'remove', 'date-range-picker', '--project', 'consumer'],
+    temporaryRoot,
+  );
   await run(['exec', '--', 'ntum-ui', 'remove', 'badge', '--project', 'consumer'], temporaryRoot);
   await run(['exec', '--', 'ntum-ui', 'remove', 'button', '--project', 'consumer'], temporaryRoot);
   const backups = await readdir(join(facade, 'backups'));
