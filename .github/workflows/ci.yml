@@ -21,10 +21,11 @@ jobs:
       - run: npm run check:package
       - run: npm test
       - run: npx playwright install --with-deps chromium
+      - run: npm run test:consumer
       - run: npm run test:e2e
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: browser-screenshots
-          path: test-results/**/docs-button.png
+          path: test-results/**/docs-button-*.png
           if-no-files-found: ignore

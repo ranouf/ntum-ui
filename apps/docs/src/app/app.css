@@ -11,6 +11,11 @@
   padding: 1.5rem 0;
   border-bottom: 1px solid var(--ntum-border);
 }
+.theme-swatch {
+  display: inline-flex;
+  padding: var(--ntum-space-2) var(--ntum-space-3);
+  border-radius: var(--ntum-radius-small);
+}
 .site-header strong {
   font-size: 1.25rem;
 }
@@ -58,4 +63,13 @@ pre {
   background: var(--ntum-background);
   border: 1px solid var(--ntum-border);
   border-radius: var(--ntum-radius);
+}
+
+@media (max-width: 40rem) {
+  .site-header span {
+    display: none;
+  }
+  .hero {
+    padding: 3rem 0;
+  }
 }
