@@ -7,7 +7,7 @@ on:
     inputs:
       tag:
         description: Existing version tag to retry (vX.Y.Z)
-        required: true
+        required: false
         type: string
 
 concurrency:
@@ -49,8 +49,11 @@ jobs:
             version=$(node scripts/release-version.mjs)
             tag="v$version"
             if git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then
-              echo "Release tag $tag already exists"
-              exit 1
+              [[ "$(git rev-parse "refs/tags/$tag")" == "$(git rev-parse HEAD)" ]] || {
+                echo "Release tag $tag points to another commit" >&2
+                exit 1
+              }
+              echo "tag_exists=true" >> "$GITHUB_OUTPUT"
             fi
           fi
           echo "version=$version" >> "$GITHUB_OUTPUT"
@@ -64,7 +67,7 @@ jobs:
       - run: npm run check:package
       - run: npm test
       - name: Tag validated release
-        if: github.event_name == 'push'
+        if: steps.release.outputs.tag_exists != 'true'
         env:
           RELEASE_TAG: ${{ steps.release.outputs.tag }}
         run: |

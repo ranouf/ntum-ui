@@ -1,24 +1,47 @@
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import {
+  AfterContentChecked,
+  booleanAttribute,
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  HostBinding,
+  Input,
+  ViewChild,
+} from '@angular/core';
+import { LucideDynamicIcon, LucideIconInput, LucideLoaderCircle } from '@lucide/angular';
 import { NtumButtonSize, NtumButtonVariant } from 'ntum-ui';
 
 /** A consumer-local copy of Button with the same public selector and inputs. */
 @Component({
   selector: 'ntum-button',
   standalone: true,
+  imports: [LucideDynamicIcon],
   host: { 'data-local-demo': 'true' },
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <button
-      type="button"
+      [type]="type"
       class="ntum-button select-none"
       [class.ntum-button--secondary]="variant === variants.Secondary"
       [class.ntum-button--outline]="variant === variants.Outline"
       [class.ntum-button--small]="size === sizes.Small"
       [class.ntum-button--large]="size === sizes.Large"
+      [class.ntum-button--icon-only]="iconOnly"
+      [class.ntum-button--full-width]="fullWidth"
       [disabled]="disabled || loading"
       [attr.aria-busy]="loading"
+      [attr.aria-label]="label || null"
     >
-      <ng-content />
+      @if (loading) {
+        <svg
+          class="ntum-button-icon ntum-button-spinner"
+          [lucideIcon]="loaderIcon"
+          aria-hidden="true"
+        ></svg>
+      } @else if (icon) {
+        <svg class="ntum-button-icon" [lucideIcon]="icon" aria-hidden="true"></svg>
+      }
+      <span #contentRef class="ntum-button-content"><ng-content /></span>
     </button>
   `,
   styles: `
@@ -26,6 +49,7 @@ import { NtumButtonSize, NtumButtonVariant } from 'ntum-ui';
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: var(--ntum-space-2);
       min-height: var(--ntum-control-height);
       padding: 0 var(--ntum-space-4);
       border: 2px dashed var(--ntum-border);
@@ -61,14 +85,66 @@ import { NtumButtonSize, NtumButtonVariant } from 'ntum-ui';
       min-height: var(--ntum-control-height-large);
       padding: 0 var(--ntum-space-5);
     }
+    .ntum-button-icon {
+      width: 1.1em;
+      height: 1.1em;
+      flex: none;
+    }
+    .ntum-button-spinner {
+      animation: ntum-button-spin 1s linear infinite;
+    }
+    .ntum-button-content {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--ntum-space-2);
+    }
+    .ntum-button--icon-only {
+      width: var(--ntum-control-height);
+      padding: 0;
+    }
+    .ntum-button--icon-only.ntum-button--small {
+      width: var(--ntum-control-height-small);
+    }
+    .ntum-button--icon-only.ntum-button--large {
+      width: var(--ntum-control-height-large);
+    }
+    .ntum-button--full-width {
+      width: 100%;
+    }
+    @keyframes ntum-button-spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
   `,
 })
-export class LocalButtonDemoComponent {
+export class LocalButtonDemoComponent implements AfterContentChecked {
+  @ViewChild('contentRef', { static: true }) private contentRef!: ElementRef<HTMLElement>;
   @Input() public variant: NtumButtonVariant = NtumButtonVariant.Primary;
   @Input() public size: NtumButtonSize = NtumButtonSize.Medium;
+  @Input() public type: 'button' | 'submit' | 'reset' = 'button';
+  @Input() public icon: LucideIconInput | null = null;
+  @Input() public label = '';
+  @Input({ transform: booleanAttribute }) public fullWidth = false;
   @Input() public disabled = false;
   @Input() public loading = false;
 
+  protected iconOnly = false;
+  protected readonly loaderIcon = LucideLoaderCircle;
   protected readonly variants = NtumButtonVariant;
   protected readonly sizes = NtumButtonSize;
+
+  @HostBinding('style.display')
+  protected get hostDisplay(): string {
+    return this.fullWidth ? 'block' : 'inline-block';
+  }
+
+  public ngAfterContentChecked(): void {
+    const content = this.contentRef.nativeElement;
+    const hasText = (content.textContent ?? '').trim().length > 0;
+    this.iconOnly = !hasText && (!!this.icon || content.querySelector('svg, ntum-icon') !== null);
+    if (this.iconOnly && !this.label.trim()) {
+      throw new Error('ntum-button requires label when it contains only an icon');
+    }
+  }
 }

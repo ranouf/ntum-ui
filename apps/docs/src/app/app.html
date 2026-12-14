@@ -143,11 +143,17 @@ npx ntum-ui remove button</code></pre>
       >
         <div>
           <h3>Official package</h3>
-          <ntum-button>Official save</ntum-button>
+          <ntum-button [icon]="saveIcon">Official save</ntum-button>
         </div>
         <div>
           <h3>Local source override</h3>
-          <ng-container *ngComponentOutlet="localButtonComponent; content: localButtonContent" />
+          <ng-container
+            *ngComponentOutlet="
+              localButtonComponent;
+              inputs: localButtonInputs;
+              content: localButtonContent
+            "
+          />
         </div>
       </div>
       <p>

@@ -1,6 +1,6 @@
 # NtumUI Angular package
 
-NtumUI provides 65 accessible Angular components, semantic light/dark tokens, Tailwind 4 integration, and a CLI for reversible local source overrides. The package exports official components and stable public types. Browse the [interactive catalog](https://ranouf.github.io/ntum-ui/) for working examples, selectors, inputs, outputs, and CLI commands.
+NtumUI provides 64 accessible Angular components, semantic light/dark tokens, Tailwind 4 integration, and a CLI for reversible local source overrides. The package exports official components and stable public types. Browse the [interactive catalog](https://ranouf.github.io/ntum-ui/) for working examples, selectors, inputs, outputs, and CLI commands.
 
 Import theme tokens once in the application's global stylesheet:
 
