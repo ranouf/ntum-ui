@@ -147,3 +147,38 @@ readonly quantityControl = new FormControl<number | null>(null);
 ```
 
 Use `npx ntum-ui add number-input` to customize the source locally and `npx ntum-ui remove number-input` to restore the packaged implementation.
+
+## Text input
+
+`NtumTextInputComponent` (`ntum-text-input`, CLI name `text-input`) is a dedicated single-line text field for `FormControl<string>`. It accepts a required `label` and optional `id`, `placeholder`, `autocomplete`, `minLength`, `maxLength`, `required`, `disabled` and `error` inputs. It contributes `required`, `minlength` and `maxlength` validation errors to Angular Forms. An empty optional field is valid; a required field must be nonempty. A visible error is linked to the native input.
+
+```html
+<ntum-text-input
+  label="Code name"
+  [formControl]="codeNameControl"
+  [minLength]="3"
+  [maxLength]="8"
+/>
+```
+
+Use `npx ntum-ui add text-input` to customize the source locally and `npx ntum-ui remove text-input` to restore the packaged implementation.
+
+## Email input
+
+`NtumEmailInputComponent` (`ntum-email-input`, CLI name `email-input`) uses a native `type="email"` field with email input mode and autocomplete. It accepts a required `label` and optional `id`, `placeholder`, `required`, `disabled` and `error` inputs. It contributes Angular Forms `email` validation and, when requested, `required` validation to `FormControl<string>`. Empty optional values are valid. Visible error text is connected to the native input with `aria-describedby`.
+
+```html
+<ntum-email-input label="Contact email" [formControl]="emailControl" [required]="true" />
+```
+
+Use `npx ntum-ui add email-input` to customize the source locally and `npx ntum-ui remove email-input` to restore the packaged implementation.
+
+## Password input
+
+`NtumPasswordInputComponent` (`ntum-password-input`, CLI name `password-input`) uses a native password field and a separate, keyboard-accessible show/hide button. The button has a changing accessible name and pressed state; toggling visibility preserves the form value. The component accepts a required `label` and optional `id`, `placeholder`, `autocomplete` (`current-password`, `new-password` or `off`), `minLength`, `required`, `disabled` and `error` inputs. It contributes `required` and `minlength` validation errors to `FormControl<string>`.
+
+```html
+<ntum-password-input label="Account password" [formControl]="passwordControl" [minLength]="8" />
+```
+
+Use `npx ntum-ui add password-input` to customize the source locally and `npx ntum-ui remove password-input` to restore the packaged implementation.

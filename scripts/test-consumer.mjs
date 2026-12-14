@@ -207,7 +207,7 @@ try {
     throw new Error(`Packaged badge theme failed: ${officialBadgeColor}`);
   if (!(await page.getByRole('img', { name: 'Ada Lovelace' }).isVisible()))
     throw new Error('Packaged avatar is not accessible');
-  const input = page.getByRole('textbox', { name: 'Name' });
+  const input = page.getByRole('textbox', { name: 'Name', exact: true });
   if ((await input.inputValue()) !== 'Ada')
     throw new Error('Packaged input did not receive the typed form value');
   const officialInputBorder = await input.evaluate(
@@ -250,6 +250,27 @@ try {
   await quantity.fill('4.5');
   if ((await quantity.inputValue()) !== '4.5')
     throw new Error('Packaged number input did not respond to native input');
+  const codeName = page.getByRole('textbox', { name: 'Code name' });
+  if ((await codeName.inputValue()) !== 'NTUM')
+    throw new Error('Packaged text input did not receive the typed form value');
+  await codeName.fill('CODE');
+  if ((await codeName.inputValue()) !== 'CODE')
+    throw new Error('Packaged text input did not respond to native input');
+  const contactEmail = page.getByRole('textbox', { name: 'Contact email' });
+  if ((await contactEmail.inputValue()) !== 'ada@example.com')
+    throw new Error('Packaged email input did not receive the typed form value');
+  await contactEmail.fill('grace@example.com');
+  if ((await contactEmail.inputValue()) !== 'grace@example.com')
+    throw new Error('Packaged email input did not respond to native input');
+  const password = page.getByLabel('Password', { exact: true });
+  if ((await password.inputValue()) !== 'secret123')
+    throw new Error('Packaged password input did not receive the typed form value');
+  await page.getByRole('button', { name: 'Show password' }).click();
+  await page.waitForFunction(
+    () => document.querySelector('ntum-password-input input')?.type === 'text',
+  );
+  if ((await password.getAttribute('type')) !== 'text')
+    throw new Error('Packaged password visibility control did not reveal the native input');
   const occupied = join(facade, 'components', 'button', 'button.component.ts');
   await mkdir(join(facade, 'components', 'button'), { recursive: true });
   await writeFile(occupied, '// Existing consumer content.\n');

@@ -6,13 +6,16 @@ import {
   NtumBadgeComponent,
   NtumButtonComponent,
   NtumCheckboxComponent,
+  NtumEmailInputComponent,
   NtumInputComponent,
   NtumNumberInputComponent,
+  NtumPasswordInputComponent,
   NtumFieldComponent,
   NtumFormErrorMessageComponent,
   NtumRadioGroupComponent,
   NtumSelectComponent,
   NtumSwitchComponent,
+  NtumTextInputComponent,
   NtumTextareaComponent,
 } from '@ntum-ui';
 import type { NtumRadioOption, NtumSelectOption } from '@ntum-ui';
@@ -25,13 +28,16 @@ import type { NtumRadioOption, NtumSelectOption } from '@ntum-ui';
     NtumBadgeComponent,
     NtumButtonComponent,
     NtumCheckboxComponent,
+    NtumEmailInputComponent,
     NtumInputComponent,
     NtumNumberInputComponent,
+    NtumPasswordInputComponent,
     NtumFieldComponent,
     NtumFormErrorMessageComponent,
     NtumRadioGroupComponent,
     NtumSelectComponent,
     NtumSwitchComponent,
+    NtumTextInputComponent,
     NtumTextareaComponent,
   ],
   template: `
@@ -72,6 +78,9 @@ import type { NtumRadioOption, NtumSelectOption } from '@ntum-ui';
       [max]="10"
       [step]="0.5"
     />
+    <ntum-text-input label="Code name" [formControl]="codeName" [minLength]="3" [maxLength]="8" />
+    <ntum-email-input label="Contact email" [formControl]="contactEmail" [required]="true" />
+    <ntum-password-input label="Password" [formControl]="password" [minLength]="8" />
   `,
 })
 class App {
@@ -90,6 +99,9 @@ class App {
     { value: 'mail', label: 'Mail' },
   ];
   protected readonly quantity = new FormControl<number | null>(2.5);
+  protected readonly codeName = new FormControl('NTUM', { nonNullable: true });
+  protected readonly contactEmail = new FormControl('ada@example.com', { nonNullable: true });
+  protected readonly password = new FormControl('secret123', { nonNullable: true });
 }
 
 bootstrapApplication(App);

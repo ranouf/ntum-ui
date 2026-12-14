@@ -54,6 +54,17 @@ test('documents working button variants', async ({ page }, testInfo) => {
   const quantity = page.getByRole('spinbutton', { name: /Quantity/ });
   await quantity.fill('3.5');
   await expect(quantity).toHaveValue('3.5');
+  const codeName = page.getByRole('textbox', { name: 'Code name' });
+  await codeName.fill('APP');
+  await expect(codeName).toHaveValue('APP');
+  const contactEmail = page.getByRole('textbox', { name: 'Contact email' });
+  await contactEmail.fill('grace@example.com');
+  await expect(contactEmail).toHaveValue('grace@example.com');
+  const password = page.locator('ntum-password-input input');
+  await expect(password).toHaveAttribute('type', 'password');
+  await page.getByRole('button', { name: 'Show password' }).click();
+  await expect(password).toHaveAttribute('type', 'text');
+  await expect(page.getByRole('button', { name: 'Hide password' })).toBeVisible();
   await expect(page.locator('.theme-swatch')).toHaveCSS('background-color', 'rgb(15, 118, 110)');
   await expect(page.locator('.theme-swatch')).toHaveCSS('color', 'rgb(255, 255, 255)');
   await expect(page.locator('.theme-swatch')).toHaveCSS(
