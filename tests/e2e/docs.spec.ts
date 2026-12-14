@@ -145,6 +145,13 @@ test('searches the complete catalog and exposes generated API details', async ({
   const local = comparison.getByRole('button', { name: 'Local save' });
   await expect(official).toBeVisible();
   await expect(local).toBeVisible();
+  await expect(official.locator('svg')).toBeVisible();
+  await expect(local.locator('svg')).toBeVisible();
+  for (const button of [official, local]) {
+    const gap = await button.evaluate((element) => getComputedStyle(element).gap);
+    expect(gap).not.toBe('normal');
+    expect(gap).not.toBe('0px');
+  }
   const backgrounds = await Promise.all(
     [official, local].map((button) =>
       button.evaluate((element) => getComputedStyle(element).backgroundColor),

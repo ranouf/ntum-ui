@@ -316,6 +316,7 @@ export class App implements AfterViewInit {
   protected readonly lastSearch$ = new BehaviorSubject<string | null>(null);
   private readonly document = inject(DOCUMENT);
   protected readonly localButtonComponent = LocalButtonDemoComponent;
+  protected readonly localButtonInputs = { icon: LucideSave };
   protected readonly localButtonContent: Node[][] = [[this.document.createTextNode('Local save')]];
 
   public constructor() {
