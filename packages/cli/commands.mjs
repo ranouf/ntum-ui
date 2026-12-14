@@ -5,6 +5,7 @@ import { applyChanges, readOptional } from './files.mjs';
 import { renderFacade } from './facade.mjs';
 import { configText, readConfig, setAlias } from './workspace.mjs';
 import { installTailwind, prepareTailwind } from './tailwind.mjs';
+import { validateOverride } from './contract.mjs';
 
 export async function init(project, manifest) {
   const config =
@@ -119,10 +120,11 @@ export async function status(project) {
     : 'All components use the official package';
 }
 
-export async function sync(project, manifest) {
+export async function sync(project, manifest, packageRoot) {
   const config = await readConfig(project);
   for (const name of config.overrides) {
     if (!manifest.components[name]) throw new Error(`Installed package no longer contains ${name}`);
+    await validateOverride(project, manifest, packageRoot, name);
   }
   config.version = manifest.version;
   await applyChanges([
@@ -132,7 +134,7 @@ export async function sync(project, manifest) {
   return `Synchronized ${project.name} with ntum-ui ${manifest.version}`;
 }
 
-export async function doctor(project, manifest) {
+export async function doctor(project, manifest, packageRoot) {
   const config = await readConfig(project);
   const errors = [];
   const tsconfig = await readFile(project.tsconfigPath, 'utf8');
@@ -157,8 +159,15 @@ export async function doctor(project, manifest) {
     if (
       (await readOptional(join(project.facadeDirectory, 'components', name, component.entry))) ===
       null
-    )
+    ) {
       errors.push(`Missing local component: ${name}`);
+    } else {
+      try {
+        await validateOverride(project, manifest, packageRoot, name);
+      } catch (error) {
+        errors.push(error.message);
+      }
+    }
   }
   if (errors.length) throw new Error(errors.join('\n'));
   return `${project.name}: NtumUI configuration is healthy`;
