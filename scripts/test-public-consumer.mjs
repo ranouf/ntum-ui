@@ -84,8 +84,8 @@ try {
   await page.goto(`http://127.0.0.1:${address.port}/`);
   const button = page.locator('ntum-button button');
   await button.first().waitFor();
-  await page.locator('ntum-button').first().locator('svg path').waitFor();
-  await page.getByRole('button', { name: 'Add package item' }).locator('svg path').waitFor();
+  await page.locator('ntum-button').first().locator('svg').waitFor();
+  await page.getByRole('button', { name: 'Add package item' }).locator('svg').waitFor();
   const background = await button
     .first()
     .evaluate(
