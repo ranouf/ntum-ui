@@ -267,7 +267,7 @@ try {
     throw new Error('Packaged password input did not receive the typed form value');
   await page.getByRole('button', { name: 'Show password' }).click();
   await page.waitForFunction(
-    () => document.querySelector('ntum-password-input input')?.type === 'text',
+    () => globalThis.document.querySelector('ntum-password-input input')?.type === 'text',
   );
   if ((await password.getAttribute('type')) !== 'text')
     throw new Error('Packaged password visibility control did not reveal the native input');
