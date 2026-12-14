@@ -149,6 +149,17 @@
       <ntum-table caption="Project summary" [columns]="projectColumns" [rows]="projectRows" />
       <pre><code>&lt;ntum-table caption="Projects" [columns]="columns" [rows]="rows" /&gt;</code></pre>
     </section>
+    <section class="component-preview" aria-labelledby="data-grid-title">
+      <h2 id="data-grid-title">Data grid</h2>
+      <p>A sortable native table with named row selection checkboxes.</p>
+      <ntum-data-grid
+        caption="Project grid"
+        rowKey="id"
+        [columns]="gridColumns"
+        [rows]="gridRows"
+      />
+      <pre><code>&lt;ntum-data-grid caption="Projects" rowKey="id" [columns]="columns" [rows]="rows" /&gt;</code></pre>
+    </section>
     <section class="component-preview" aria-labelledby="input-title">
       <h2 id="input-title">Input</h2>
       <p>A required text field connected to a typed reactive form.</p>

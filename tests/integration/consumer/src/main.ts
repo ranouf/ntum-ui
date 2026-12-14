@@ -7,6 +7,7 @@ import {
   NtumEmptyStateComponent,
   NtumSkeletonComponent,
   NtumTableComponent,
+  NtumDataGridComponent,
   NtumAutocompleteComponent,
   NtumDatePickerComponent,
   NtumDateRangePickerComponent,
@@ -34,6 +35,7 @@ import {
 import type { NtumRadioOption, NtumSelectOption } from '@ntum-ui';
 import type { NtumDateRange } from '@ntum-ui';
 import type { NtumTableColumn, NtumTableRow } from '@ntum-ui';
+import type { NtumDataGridColumn, NtumDataGridRow } from '@ntum-ui';
 
 @Component({
   selector: 'app-root',
@@ -44,6 +46,7 @@ import type { NtumTableColumn, NtumTableRow } from '@ntum-ui';
     NtumEmptyStateComponent,
     NtumSkeletonComponent,
     NtumTableComponent,
+    NtumDataGridComponent,
     NtumAutocompleteComponent,
     NtumDatePickerComponent,
     NtumDateRangePickerComponent,
@@ -84,6 +87,7 @@ import type { NtumTableColumn, NtumTableRow } from '@ntum-ui';
     </ntum-empty-state>
     <ntum-skeleton label="Loading report" width="8rem" height="1rem" />
     <ntum-table caption="Consumer projects" [columns]="projectColumns" [rows]="projectRows" />
+    <ntum-data-grid caption="Consumer grid" rowKey="id" [columns]="gridColumns" [rows]="gridRows" />
     <ntum-input label="Name" [formControl]="name" [required]="true" />
     <ntum-textarea label="Notes" [formControl]="notes" />
     <ntum-checkbox label="Accept terms" [formControl]="accepted" [required]="true" />
@@ -139,6 +143,14 @@ class App {
     { key: 'tasks', header: 'Tasks', align: 'right' },
   ];
   protected readonly projectRows: readonly NtumTableRow[] = [{ name: 'Atlas', tasks: 3 }];
+  protected readonly gridColumns: readonly NtumDataGridColumn[] = [
+    { key: 'name', header: 'Project', sortable: true },
+    { key: 'tasks', header: 'Tasks', sortable: true, align: 'right' },
+  ];
+  protected readonly gridRows: readonly NtumDataGridRow[] = [
+    { id: 'orbit', name: 'Orbit', tasks: 7 },
+    { id: 'atlas', name: 'Atlas', tasks: 3 },
+  ];
   protected readonly name = new FormControl('Ada', { nonNullable: true });
   protected readonly notes = new FormControl('Consumer notes', { nonNullable: true });
   protected readonly accepted = new FormControl(false, { nonNullable: true });

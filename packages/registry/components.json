@@ -15,6 +15,14 @@
       "stableExports": [],
       "stableTypeExports": ["NtumTableColumn", "NtumTableRow"]
     },
+    "data-grid": {
+      "sourceDirectory": "packages/angular/src/lib/components/data-grid",
+      "entry": "data-grid.component.ts",
+      "files": ["data-grid.component.ts", "data-grid.component.spec.ts"],
+      "componentExport": "NtumDataGridComponent",
+      "stableExports": [],
+      "stableTypeExports": ["NtumDataGridColumn", "NtumDataGridRow", "NtumDataGridSort"]
+    },
     "empty-state": {
       "sourceDirectory": "packages/angular/src/lib/components/empty-state",
       "entry": "empty-state.component.ts",

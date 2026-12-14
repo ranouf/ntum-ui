@@ -37,6 +37,14 @@ test('documents working button variants', async ({ page }, testInfo) => {
   const projectTable = page.getByRole('table', { name: 'Project summary' });
   await expect(projectTable.getByRole('rowheader', { name: 'Atlas' })).toBeVisible();
   await expect(projectTable.getByRole('columnheader', { name: 'Tasks' })).toBeVisible();
+  const grid = page.getByRole('table', { name: 'Project grid' });
+  await grid.getByRole('button', { name: 'Sort by Tasks' }).click();
+  await expect(grid.getByRole('columnheader', { name: /Tasks/ })).toHaveAttribute(
+    'aria-sort',
+    'ascending',
+  );
+  await grid.getByRole('checkbox', { name: 'Select Atlas' }).check();
+  await expect(grid.getByRole('checkbox', { name: 'Select Atlas' })).toBeChecked();
   const name = page.getByRole('textbox', { name: /Your name/ });
   await name.fill('Grace');
   await expect(page.getByText('Value: Grace')).toBeVisible();

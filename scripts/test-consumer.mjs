@@ -219,6 +219,17 @@ try {
   const consumerTable = page.getByRole('table', { name: 'Consumer projects' });
   if (!(await consumerTable.getByRole('rowheader', { name: 'Atlas' }).isVisible()))
     throw new Error('Packaged table did not render semantic row headings');
+  const consumerGrid = page.getByRole('table', { name: 'Consumer grid' });
+  await consumerGrid.getByRole('button', { name: 'Sort by Tasks' }).click();
+  await consumerGrid.locator('th[aria-sort="ascending"]').waitFor();
+  if (
+    (await consumerGrid.getByRole('columnheader', { name: /Tasks/ }).getAttribute('aria-sort')) !==
+    'ascending'
+  )
+    throw new Error('Packaged data grid did not sort');
+  await consumerGrid.getByRole('checkbox', { name: 'Select Atlas' }).check();
+  if (!(await consumerGrid.getByRole('checkbox', { name: 'Select Atlas' }).isChecked()))
+    throw new Error('Packaged data grid did not select a row');
   const input = page.getByRole('textbox', { name: 'Name', exact: true });
   if ((await input.inputValue()) !== 'Ada')
     throw new Error('Packaged input did not receive the typed form value');
