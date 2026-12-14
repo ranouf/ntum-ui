@@ -1,0 +1,38 @@
+# Form controls
+
+The first form control is `NtumInputComponent` (`ntum-input`, CLI name `input`). Import it from the application-local `@ntum-ui` facade with Angular's `ReactiveFormsModule`. It implements `ControlValueAccessor` and `Validator`, so it works with typed `FormControl<string>` values and contributes its `required` rule to the parent form.
+
+```ts
+import { Component } from '@angular/core';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { NtumInputComponent } from '@ntum-ui';
+
+@Component({
+  selector: 'app-profile',
+  imports: [ReactiveFormsModule, NtumInputComponent],
+  template: `
+    <ntum-input
+      label="Name"
+      [formControl]="name"
+      [required]="true"
+      [error]="name.touched && name.hasError('required') ? 'Enter your name' : null"
+    />
+  `,
+})
+export class ProfileComponent {
+  protected readonly name = new FormControl('', { nonNullable: true });
+}
+```
+
+| Input          | Type                                                            | Default   | Purpose                                                           |
+| -------------- | --------------------------------------------------------------- | --------- | ----------------------------------------------------------------- |
+| `label`        | `string`                                                        | Required  | Visible label associated with the native input.                   |
+| `id`           | `string`                                                        | Generated | Stable input and error message IDs.                               |
+| `type`         | `'text' \| 'email' \| 'password' \| 'search' \| 'tel' \| 'url'` | `'text'`  | Native input type.                                                |
+| `placeholder`  | `string`                                                        | `''`      | Optional hint inside the input.                                   |
+| `autocomplete` | `string \| null`                                                | `null`    | Native autocomplete token.                                        |
+| `required`     | `boolean`                                                       | `false`   | Native required state and Angular validator.                      |
+| `disabled`     | `boolean`                                                       | `false`   | Native disabled state; also set by the parent form.               |
+| `error`        | `string \| null`                                                | `null`    | Visible alert connected by `aria-describedby` and `aria-invalid`. |
+
+The native field retains keyboard input, focus, and autocomplete behavior. The component calls the form's touched callback on blur. Its styles use semantic theme tokens; `npx ntum-ui add input` copies the source for local customization, and `npx ntum-ui remove input` restores the package version with a backup.

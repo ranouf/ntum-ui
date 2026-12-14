@@ -26,6 +26,12 @@ test('documents working button variants', async ({ page }, testInfo) => {
   await expect(page.getByRole('img', { name: 'Featured' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Section title', level: 3 })).toBeVisible();
   await expect(page.locator('ntum-field-value dd')).toHaveText('42');
+  const name = page.getByRole('textbox', { name: /Your name/ });
+  await name.fill('Grace');
+  await expect(page.getByText('Value: Grace')).toBeVisible();
+  await name.fill('');
+  await name.press('Tab');
+  await expect(page.getByRole('alert')).toHaveText('Enter your name');
   await expect(page.locator('.theme-swatch')).toHaveCSS('background-color', 'rgb(15, 118, 110)');
   await expect(page.locator('.theme-swatch')).toHaveCSS('color', 'rgb(255, 255, 255)');
   await expect(page.locator('.theme-swatch')).toHaveCSS(

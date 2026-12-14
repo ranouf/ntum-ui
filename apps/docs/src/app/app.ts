@@ -1,6 +1,7 @@
 import { AsyncPipe, DOCUMENT } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { BehaviorSubject } from 'rxjs';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { BehaviorSubject, startWith } from 'rxjs';
 import {
   NtumAvatarComponent,
   NtumBadgeComponent,
@@ -12,6 +13,7 @@ import {
   NtumFieldValueComponent,
   NtumIconComponent,
   NtumIconButtonComponent,
+  NtumInputComponent,
   NtumLinkComponent,
   NtumSeparatorComponent,
   NtumTitleComponent,
@@ -20,6 +22,7 @@ import {
 @Component({
   imports: [
     AsyncPipe,
+    ReactiveFormsModule,
     NtumAvatarComponent,
     NtumBadgeComponent,
     NtumButtonComponent,
@@ -29,6 +32,7 @@ import {
     NtumFieldValueComponent,
     NtumIconComponent,
     NtumIconButtonComponent,
+    NtumInputComponent,
     NtumLinkComponent,
     NtumSeparatorComponent,
     NtumTitleComponent,
@@ -43,6 +47,10 @@ export class App {
   protected readonly theme$ = new BehaviorSubject<'light' | 'dark'>('light');
   protected readonly count$ = new BehaviorSubject(0);
   protected readonly chipVisible$ = new BehaviorSubject(true);
+  protected readonly nameControl = new FormControl('Ada', { nonNullable: true });
+  protected readonly nameValue$ = this.nameControl.valueChanges.pipe(
+    startWith(this.nameControl.value),
+  );
   private readonly document = inject(DOCUMENT);
 
   protected toggleTheme(): void {

@@ -117,5 +117,17 @@
       <ntum-field-value label="Open tasks" [value]="42" />
       <pre><code>&lt;ntum-field-value label="Open tasks" [value]="42" /&gt;</code></pre>
     </section>
+    <section class="component-preview" aria-labelledby="input-title">
+      <h2 id="input-title">Input</h2>
+      <p>A required text field connected to a typed reactive form.</p>
+      <ntum-input
+        label="Your name"
+        [formControl]="nameControl"
+        [required]="true"
+        [error]="nameControl.invalid && nameControl.touched ? 'Enter your name' : null"
+      />
+      <p>Value: {{ nameValue$ | async }}</p>
+      <pre><code>&lt;ntum-input label="Your name" [formControl]="nameControl" [required]="true" /&gt;</code></pre>
+    </section>
   </div>
 </main>
