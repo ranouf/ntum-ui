@@ -36,3 +36,13 @@ export class ProfileComponent {
 | `error`        | `string \| null`                                                | `null`    | Visible alert connected by `aria-describedby` and `aria-invalid`. |
 
 The native field retains keyboard input, focus, and autocomplete behavior. The component calls the form's touched callback on blur. Its styles use semantic theme tokens; `npx ntum-ui add input` copies the source for local customization, and `npx ntum-ui remove input` restores the package version with a backup.
+
+## Textarea
+
+`NtumTextareaComponent` (`ntum-textarea`, CLI name `textarea`) uses a native multiline field and the same `ControlValueAccessor` and required-validator contract. It accepts a required `label`, optional `id`, `placeholder`, `rows` (default `4`), `maxLength`, `required`, `disabled` and `error` inputs. The error appears as an alert linked to the textarea through `aria-describedby`.
+
+```html
+<ntum-textarea label="Project notes" [formControl]="notesControl" [rows]="4" />
+```
+
+Use `npx ntum-ui add textarea` to customize its source locally and `npx ntum-ui remove textarea` to restore the package version.

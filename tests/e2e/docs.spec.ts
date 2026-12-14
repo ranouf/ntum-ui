@@ -32,6 +32,9 @@ test('documents working button variants', async ({ page }, testInfo) => {
   await name.fill('');
   await name.press('Tab');
   await expect(page.getByRole('alert')).toHaveText('Enter your name');
+  const notes = page.getByRole('textbox', { name: 'Project notes' });
+  await notes.fill('Updated notes');
+  await expect(notes).toHaveValue('Updated notes');
   await expect(page.locator('.theme-swatch')).toHaveCSS('background-color', 'rgb(15, 118, 110)');
   await expect(page.locator('.theme-swatch')).toHaveCSS('color', 'rgb(255, 255, 255)');
   await expect(page.locator('.theme-swatch')).toHaveCSS(

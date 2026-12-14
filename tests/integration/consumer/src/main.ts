@@ -6,6 +6,7 @@ import {
   NtumBadgeComponent,
   NtumButtonComponent,
   NtumInputComponent,
+  NtumTextareaComponent,
 } from '@ntum-ui';
 
 @Component({
@@ -16,16 +17,19 @@ import {
     NtumBadgeComponent,
     NtumButtonComponent,
     NtumInputComponent,
+    NtumTextareaComponent,
   ],
   template: `
     <ntum-button>Packaged button</ntum-button>
     <ntum-badge variant="success">Ready</ntum-badge>
     <ntum-avatar name="Ada Lovelace" />
     <ntum-input label="Name" [formControl]="name" [required]="true" />
+    <ntum-textarea label="Notes" [formControl]="notes" />
   `,
 })
 class App {
   protected readonly name = new FormControl('Ada', { nonNullable: true });
+  protected readonly notes = new FormControl('Consumer notes', { nonNullable: true });
 }
 
 bootstrapApplication(App);
