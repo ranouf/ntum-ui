@@ -59,3 +59,8 @@ export {
   type NtumDataGridRow,
   type NtumDataGridSort,
 } from './lib/components/data-grid/data-grid.component';
+export { NtumFilterBarComponent } from './lib/components/filter-bar/filter-bar.component';
+export {
+  NtumActiveFiltersComponent,
+  type NtumActiveFilter,
+} from './lib/components/active-filters/active-filters.component';

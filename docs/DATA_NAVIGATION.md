@@ -45,6 +45,40 @@ readonly rows: readonly NtumDataGridRow[] = [
 
 The types `NtumDataGridColumn`, `NtumDataGridRow` and `NtumDataGridSort` remain available through `@ntum-ui` after a local override. Use `npx ntum-ui add data-grid` to customize the source and `npx ntum-ui remove data-grid` to restore the package version.
 
+## Filter bar
+
+`NtumFilterBarComponent` (`ntum-filter-bar`, CLI name `filter-bar`) is a named search landmark for projected form controls. Its native `Clear filters` button emits `cleared`; the application resets its own filter values in response. Set `label` to identify the landmark, and `showClear="false"` when no clear action is available.
+
+```html
+<ntum-filter-bar label="Project filters" (cleared)="clearFilters()">
+  <ntum-search-input label="Filter projects" [formControl]="queryControl" />
+</ntum-filter-bar>
+```
+
+Use `npx ntum-ui add filter-bar` to customize the source and `npx ntum-ui remove filter-bar` to restore the package version.
+
+## Active filters
+
+`NtumActiveFiltersComponent` (`ntum-active-filters`, CLI name `active-filters`) displays a named region containing current filters. Each `NtumActiveFilter` has a stable `key`, `label` and displayed `value`. Individual removal buttons emit the key through `removed`; `Clear all filters` emits `cleared`. The application updates the `filters` array after either event. An empty array displays `No active filters`.
+
+```ts
+import type { NtumActiveFilter } from '@ntum-ui';
+
+readonly filters: readonly NtumActiveFilter[] = [
+  { key: 'region', label: 'Region', value: 'North' },
+];
+```
+
+```html
+<ntum-active-filters
+  [filters]="filters"
+  (removed)="removeFilter($event)"
+  (cleared)="clearFilters()"
+/>
+```
+
+The type remains available through `@ntum-ui` after a local override. Use `npx ntum-ui add active-filters` to customize the source and `npx ntum-ui remove active-filters` to restore the package version.
+
 ## Pagination
 
 `NtumPaginationComponent` (`ntum-pagination`, CLI name `pagination`) provides native Previous and Next buttons inside a named navigation region. Pages are one-based. Set `totalItems`, `pageSize`, and the current `page`; update `page` when `pageChange` emits. The component clamps the displayed page to the available range. An empty collection displays page 1 of 1 with both buttons disabled. Use `disabled` to prevent navigation.

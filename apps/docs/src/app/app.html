@@ -160,6 +160,24 @@
       />
       <pre><code>&lt;ntum-data-grid caption="Projects" rowKey="id" [columns]="columns" [rows]="rows" /&gt;</code></pre>
     </section>
+    <section class="component-preview" aria-labelledby="filter-bar-title">
+      <h2 id="filter-bar-title">Filter bar</h2>
+      <p>A named search region for projected filters and a clear action.</p>
+      <ntum-filter-bar label="Project filters" (cleared)="clearFilterQuery()">
+        <ntum-search-input label="Filter projects" [formControl]="filterQueryControl" />
+      </ntum-filter-bar>
+      <pre><code>&lt;ntum-filter-bar label="Project filters" (cleared)="clearFilters()"&gt;...&lt;/ntum-filter-bar&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="active-filters-title">
+      <h2 id="active-filters-title">Active filters</h2>
+      <p>Named filters with individual removal and clear-all actions.</p>
+      <ntum-active-filters
+        [filters]="(activeFilters$ | async) ?? []"
+        (removed)="removeActiveFilter($event)"
+        (cleared)="clearActiveFilters()"
+      />
+      <pre><code>&lt;ntum-active-filters [filters]="activeFilters" (removed)="removeFilter($event)" /&gt;</code></pre>
+    </section>
     <section class="component-preview" aria-labelledby="input-title">
       <h2 id="input-title">Input</h2>
       <p>A required text field connected to a typed reactive form.</p>

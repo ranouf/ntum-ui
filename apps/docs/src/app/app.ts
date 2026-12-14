@@ -20,6 +20,9 @@ import {
   NtumSkeletonComponent,
   NtumTableComponent,
   NtumDataGridComponent,
+  NtumFilterBarComponent,
+  NtumActiveFiltersComponent,
+  type NtumActiveFilter,
   type NtumDataGridColumn,
   type NtumDataGridRow,
   type NtumTableColumn,
@@ -70,6 +73,8 @@ import {
     NtumSkeletonComponent,
     NtumTableComponent,
     NtumDataGridComponent,
+    NtumFilterBarComponent,
+    NtumActiveFiltersComponent,
     NtumCheckboxComponent,
     NtumChipComponent,
     NtumFieldValueComponent,
@@ -141,6 +146,11 @@ export class App {
     { id: 'atlas', name: 'Atlas', tasks: 3 },
     { id: 'orbit', name: 'Orbit', tasks: 7 },
   ];
+  protected readonly filterQueryControl = new FormControl('Atlas', { nonNullable: true });
+  protected readonly activeFilters$ = new BehaviorSubject<readonly NtumActiveFilter[]>([
+    { key: 'region', label: 'Region', value: 'North' },
+    { key: 'status', label: 'Status', value: 'Open' },
+  ]);
   protected readonly percentControl = new FormControl<number | null>(42.5);
   protected readonly moneyControl = new FormControl<number | null>(125.75);
   protected readonly projectCodeControl = new FormControl('NTUM', { nonNullable: true });
@@ -186,5 +196,17 @@ export class App {
 
   protected changeGalleryPage(page: number): void {
     this.galleryPage$.next(page);
+  }
+
+  protected clearFilterQuery(): void {
+    this.filterQueryControl.setValue('');
+  }
+
+  protected removeActiveFilter(key: string): void {
+    this.activeFilters$.next(this.activeFilters$.value.filter((filter) => filter.key !== key));
+  }
+
+  protected clearActiveFilters(): void {
+    this.activeFilters$.next([]);
   }
 }

@@ -23,6 +23,21 @@
       "stableExports": [],
       "stableTypeExports": ["NtumDataGridColumn", "NtumDataGridRow", "NtumDataGridSort"]
     },
+    "filter-bar": {
+      "sourceDirectory": "packages/angular/src/lib/components/filter-bar",
+      "entry": "filter-bar.component.ts",
+      "files": ["filter-bar.component.ts", "filter-bar.component.spec.ts"],
+      "componentExport": "NtumFilterBarComponent",
+      "stableExports": []
+    },
+    "active-filters": {
+      "sourceDirectory": "packages/angular/src/lib/components/active-filters",
+      "entry": "active-filters.component.ts",
+      "files": ["active-filters.component.ts", "active-filters.component.spec.ts"],
+      "componentExport": "NtumActiveFiltersComponent",
+      "stableExports": [],
+      "stableTypeExports": ["NtumActiveFilter"]
+    },
     "empty-state": {
       "sourceDirectory": "packages/angular/src/lib/components/empty-state",
       "entry": "empty-state.component.ts",
