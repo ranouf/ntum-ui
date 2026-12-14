@@ -7,6 +7,20 @@
       "componentExport": "NtumAutocompleteComponent",
       "stableExports": []
     },
+    "date-picker": {
+      "sourceDirectory": "packages/angular/src/lib/components/date-picker",
+      "entry": "date-picker.component.ts",
+      "files": ["date-picker.component.ts", "date-picker.component.spec.ts"],
+      "componentExport": "NtumDatePickerComponent",
+      "stableExports": []
+    },
+    "time-picker": {
+      "sourceDirectory": "packages/angular/src/lib/components/time-picker",
+      "entry": "time-picker.component.ts",
+      "files": ["time-picker.component.ts", "time-picker.component.spec.ts"],
+      "componentExport": "NtumTimePickerComponent",
+      "stableExports": []
+    },
     "avatar": {
       "sourceDirectory": "packages/angular/src/lib/components/avatar",
       "entry": "avatar.component.ts",

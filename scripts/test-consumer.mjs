@@ -302,6 +302,18 @@ try {
   await framework.press('Enter');
   if ((await framework.inputValue()) !== 'React')
     throw new Error('Packaged autocomplete did not select a suggestion');
+  const startDate = page.getByLabel('Start date');
+  if ((await startDate.inputValue()) !== '2026-12-14')
+    throw new Error('Packaged date picker did not receive the typed form value');
+  await startDate.fill('2026-12-20');
+  if ((await startDate.inputValue()) !== '2026-12-20')
+    throw new Error('Packaged date picker did not respond to native input');
+  const startTime = page.getByLabel('Start time');
+  if ((await startTime.inputValue()) !== '09:30')
+    throw new Error('Packaged time picker did not receive the typed form value');
+  await startTime.fill('10:45');
+  if ((await startTime.inputValue()) !== '10:45')
+    throw new Error('Packaged time picker did not respond to native input');
   const occupied = join(facade, 'components', 'button', 'button.component.ts');
   await mkdir(join(facade, 'components', 'button'), { recursive: true });
   await writeFile(occupied, '// Existing consumer content.\n');

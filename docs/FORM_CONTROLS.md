@@ -240,3 +240,23 @@ Use `npx ntum-ui add money-input` to customize the source locally and `npx ntum-
 ```
 
 Use `npx ntum-ui add autocomplete` to customize the source locally and `npx ntum-ui remove autocomplete` to restore the packaged implementation.
+
+## Date picker
+
+`NtumDatePickerComponent` (`ntum-date-picker`, CLI name `date-picker`) uses the browser's native calendar input with `FormControl<string>` values in `YYYY-MM-DD` format. An empty optional value is valid. The component rejects malformed or nonexistent dates and contributes `required`, `date`, `min` and `max` errors. Optional `min` and `max` inputs use the same ISO date format. It supports `disabled` and linked `error` text.
+
+```html
+<ntum-date-picker label="Start date" [formControl]="startDateControl" min="2026-01-01" />
+```
+
+Use `npx ntum-ui add date-picker` to customize it locally and `npx ntum-ui remove date-picker` to restore the package version.
+
+## Time picker
+
+`NtumTimePickerComponent` (`ntum-time-picker`, CLI name `time-picker`) uses the browser's native time input with `FormControl<string>` values in 24-hour `HH:mm` format. It contributes `required`, `time`, `min` and `max` errors. Optional `min` and `max` inputs use the same time format. It supports `disabled` and linked `error` text. For a range crossing midnight, use application-level validation rather than setting a later `min` than `max`.
+
+```html
+<ntum-time-picker label="Start time" [formControl]="startTimeControl" min="09:00" />
+```
+
+Use `npx ntum-ui add time-picker` to customize it locally and `npx ntum-ui remove time-picker` to restore the package version.

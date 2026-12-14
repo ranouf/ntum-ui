@@ -5,6 +5,8 @@ import { BehaviorSubject, startWith } from 'rxjs';
 import {
   NtumAvatarComponent,
   NtumAutocompleteComponent,
+  NtumDatePickerComponent,
+  NtumTimePickerComponent,
   NtumBadgeComponent,
   NtumButtonComponent,
   NtumButtonGroupComponent,
@@ -43,6 +45,8 @@ import {
     ReactiveFormsModule,
     NtumAvatarComponent,
     NtumAutocompleteComponent,
+    NtumDatePickerComponent,
+    NtumTimePickerComponent,
     NtumBadgeComponent,
     NtumButtonComponent,
     NtumButtonGroupComponent,
@@ -110,6 +114,8 @@ export class App {
   protected readonly searchControl = new FormControl('components', { nonNullable: true });
   protected readonly frameworkControl = new FormControl('Angular', { nonNullable: true });
   protected readonly frameworkOptions = ['Angular', 'React', 'Vue'];
+  protected readonly startDateControl = new FormControl('2026-12-14', { nonNullable: true });
+  protected readonly startTimeControl = new FormControl('09:30', { nonNullable: true });
   protected readonly lastSearch$ = new BehaviorSubject<string | null>(null);
   private readonly document = inject(DOCUMENT);
 
