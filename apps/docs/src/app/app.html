@@ -479,9 +479,58 @@ npx ntum-ui doctor</code></pre>
       </section>
       <section class="component-preview" aria-labelledby="table-title">
         <h2 id="table-title">Table</h2>
-        <p>A semantic read-only table with explicit columns and row headings.</p>
+        <p>
+          A semantic table with projected cells, sorting, selection, actions and display variants.
+        </p>
         <ntum-table caption="Project summary" [columns]="projectColumns" [rows]="projectRows" />
-        <pre><code>&lt;ntum-table caption="Projects" [columns]="columns" [rows]="rows" /&gt;</code></pre>
+        <ntum-table
+          caption="Interactive projects"
+          [data]="tableRows"
+          [fields]="['name', 'tasks', 'status']"
+          rowKey="id"
+          [sortable]="true"
+          [selectable]="true"
+          [resizable]="true"
+          [draggable]="true"
+          [rowDraggable]="true"
+          [selectedIds]="tableSelectedIds"
+          [expandedIds]="['atlas']"
+          (selectedIdsChange)="tableSelectedIds = $event"
+          (sortChange)="tableSort = $event.field + ':' + $event.direction"
+        >
+          <ng-template ntumTableHeader="name" width="12rem">Project</ng-template>
+          <ng-template ntumTableHeader="tasks" textAlign="right">Tasks</ng-template>
+          <ng-template ntumTableHeader="status">Status</ng-template>
+          <ng-template ntumTableCell="name" let-row="row"
+            ><strong>{{ row.name }}</strong></ng-template
+          >
+          <ng-template ntumTableCell="status" let-row="row">
+            <ntum-badge>{{ row.status }}</ntum-badge>
+          </ng-template>
+          <ng-template ntumTableActionHeader>Actions</ng-template>
+          <ng-template ntumTableActionCell let-row="row">
+            <ntum-button [variant]="variants.Outline" (click)="tableAction = row.name"
+              >Open</ntum-button
+            >
+          </ng-template>
+          <ng-template ntumTableRowDetail let-row="row">Details for {{ row.name }}</ng-template>
+        </ntum-table>
+        <p>
+          Selected: {{ tableSelectedIds.length }} · Sort: {{ tableSort || 'none' }} · Opened:
+          {{ tableAction || 'none' }}
+        </p>
+        <div class="max-h-48 overflow-auto">
+          <ntum-table
+            caption="Fixed header example"
+            [columns]="projectColumns"
+            [rows]="projectRows"
+            variant="header-fix"
+          />
+        </div>
+        <ntum-table caption="Loading table example" [columns]="projectColumns" variant="skeleton" />
+        <pre><code>&lt;ntum-table caption="Projects" [data]="rows" [fields]="fields" [sortable]="true"&gt;
+  &lt;ng-template ntumTableCell="name" let-row="row"&gt;row.name&lt;/ng-template&gt;
+&lt;/ntum-table&gt;</code></pre>
       </section>
       <section class="component-preview" aria-labelledby="data-grid-title">
         <h2 id="data-grid-title">Data grid</h2>

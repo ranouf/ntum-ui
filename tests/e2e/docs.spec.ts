@@ -1,5 +1,34 @@
 import { expect, test, type Locator } from '@playwright/test';
 
+test('uses projected table cells, sorting, selection, actions and keyboard ordering', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const table = page.getByRole('table', { name: 'Interactive projects' });
+  await expect(table.getByRole('columnheader', { name: /Project/ })).toBeVisible();
+  await expect(table.getByText('Details for Atlas')).toBeVisible();
+  await table.locator('tbody tr[draggable="true"]').first().press('Alt+ArrowDown');
+  await expect(table.locator('tbody tr[draggable="true"]').first()).toContainText('Orbit');
+  await table.getByRole('button', { name: /Tasks/ }).click();
+  await expect(table.locator('th[aria-sort="ascending"]')).toContainText('Tasks');
+  await table.getByRole('checkbox', { name: 'Select Atlas' }).check();
+  await expect(page.getByText('Selected: 1')).toBeVisible();
+  await table.getByRole('button', { name: 'Open' }).first().click();
+  await expect(page.getByText('Opened: Atlas')).toBeVisible();
+  await table.locator('thead th[draggable="true"]').first().press('Alt+ArrowRight');
+  await expect(table.locator('thead th[draggable="true"]').first()).toContainText('Tasks');
+  const tasksHeader = table.locator('thead th[draggable="true"]').first();
+  const widthBefore = (await tasksHeader.boundingBox())!.width;
+  await table.getByRole('separator', { name: 'Resize Tasks column' }).press('ArrowRight');
+  await expect
+    .poll(async () => (await tasksHeader.boundingBox())!.width)
+    .toBeGreaterThan(widthBefore);
+  await expect(page.getByRole('table', { name: 'Loading table example' })).toHaveAttribute(
+    'aria-busy',
+    'true',
+  );
+});
+
 test('selects dates in the compact range picker', async ({ page }, testInfo) => {
   await page.goto('/');
   const picker = page.locator('ntum-date-range-picker');

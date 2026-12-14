@@ -314,6 +314,24 @@ try {
   const consumerTable = page.getByRole('table', { name: 'Consumer projects' });
   if (!(await consumerTable.getByRole('rowheader', { name: 'Atlas' }).isVisible()))
     throw new Error('Packaged table did not render semantic row headings');
+  const interactiveTable = page.getByRole('table', { name: 'Consumer interactive table' });
+  await interactiveTable.getByRole('button', { name: /tasks/i }).click();
+  await interactiveTable.locator('th[aria-sort="ascending"]').waitFor();
+  await interactiveTable.getByRole('checkbox', { name: 'Select Atlas' }).check();
+  await interactiveTable.getByText('Details for Atlas').waitFor();
+  await interactiveTable.getByRole('button', { name: 'Open row' }).first().click();
+  await page.waitForFunction(
+    () =>
+      globalThis.document.querySelector('#consumer-table-state')?.textContent?.includes('atlas'),
+    null,
+    { timeout: 5000 },
+  );
+  const tableState = await page.locator('#consumer-table-state').textContent();
+  if (!tableState?.replace(/\s+/g, ' ').trim().includes('1 selected, tasks:asc, atlas')) {
+    throw new Error(
+      `Packaged table did not preserve selection, sorting and projected actions: ${tableState}`,
+    );
+  }
   const consumerGrid = page.getByRole('table', { name: 'Consumer grid' });
   await consumerGrid.getByRole('button', { name: 'Sort by Tasks' }).click();
   await consumerGrid.locator('th[aria-sort="ascending"]').waitFor();
@@ -589,6 +607,14 @@ try {
     throw new Error('The facade did not switch the badge independently');
   }
   await run(['exec', '--', 'ntum-ui', 'add', 'input', '--project', 'consumer'], temporaryRoot);
+  await run(['exec', '--', 'ntum-ui', 'add', 'table', '--project', 'consumer'], temporaryRoot);
+  const localTableFacade = await readFile(join(facade, 'index.ts'), 'utf8');
+  if (
+    !localTableFacade.includes('./components/table/table.component') ||
+    !localTableFacade.includes('./components/table/table.directives')
+  ) {
+    throw new Error('The local table override did not export its matching template directives');
+  }
   await run(
     ['exec', '--', 'ntum-ui', 'add', 'date-range-picker', '--project', 'consumer'],
     temporaryRoot,
