@@ -44,7 +44,10 @@ export {
   type NtumDateRange,
 } from './lib/components/date-range-picker/date-range-picker.component';
 export { NtumFileUploadComponent } from './lib/components/file-upload/file-upload.component';
-export { NtumPaginationComponent } from './lib/components/pagination/pagination.component';
+export {
+  NtumPaginationComponent,
+  type NtumPaginationVariant,
+} from './lib/components/pagination/pagination.component';
 export { NtumEmptyStateComponent } from './lib/components/empty-state/empty-state.component';
 export { NtumSkeletonComponent } from './lib/components/skeleton/skeleton.component';
 export {

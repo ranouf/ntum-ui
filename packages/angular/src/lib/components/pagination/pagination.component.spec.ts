@@ -24,16 +24,17 @@ describe('NtumPaginationComponent', () => {
     const nav = fixture.nativeElement.querySelector('nav') as HTMLElement;
     const buttons = nav.querySelectorAll('button');
     expect(nav.getAttribute('aria-label')).toBe('Projects pages');
-    expect(nav.textContent).toContain('Page 1 of 3');
+    expect(nav.textContent).toContain('Total: 23');
     expect(buttons[0].disabled).toBe(true);
-    buttons[1].click();
+    expect(nav.querySelector('[aria-current="page"]')?.textContent?.trim()).toBe('1');
+    buttons[2].click();
     fixture.detectChanges();
     expect(fixture.componentInstance.page).toBe(2);
-    expect(nav.textContent).toContain('Page 2 of 3');
-    buttons[1].click();
+    expect(nav.querySelector('[aria-current="page"]')?.textContent?.trim()).toBe('2');
+    buttons[3].click();
     fixture.detectChanges();
     expect(fixture.componentInstance.page).toBe(3);
-    expect(buttons[1].disabled).toBe(true);
+    expect(buttons[4].disabled).toBe(true);
     buttons[0].click();
     fixture.detectChanges();
     expect(fixture.componentInstance.page).toBe(2);
@@ -47,7 +48,39 @@ describe('NtumPaginationComponent', () => {
     fixture.componentInstance.page = 99;
     fixture.detectChanges();
     const nav = fixture.nativeElement.querySelector('nav') as HTMLElement;
-    expect(nav.textContent).toContain('Page 1 of 1');
-    expect([...nav.querySelectorAll('button')].every((button) => button.disabled)).toBe(true);
+    expect(nav.textContent).toContain('Total: 0');
+    expect(nav.querySelector('[aria-current="page"]')?.textContent?.trim()).toBe('1');
+    const buttons = nav.querySelectorAll('button');
+    expect(buttons[0].disabled).toBe(true);
+    expect(buttons[buttons.length - 1].disabled).toBe(true);
+  });
+
+  it('offers a bounded page window and emits page-size changes', async () => {
+    await TestBed.configureTestingModule({
+      imports: [NtumPaginationComponent],
+    }).compileComponents();
+    const fixture = TestBed.createComponent(NtumPaginationComponent);
+    fixture.componentInstance.totalItems = 1000;
+    fixture.componentInstance.currentPage = 50;
+    fixture.componentInstance.pageSizeOptions = [10, 25, 50];
+    fixture.componentInstance.variant = 'fix';
+    const pages: number[] = [];
+    const sizes: number[] = [];
+    fixture.componentInstance.pageChange.subscribe((value) => pages.push(value));
+    fixture.componentInstance.pageSizeChange.subscribe((value) => sizes.push(value));
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelectorAll('.ntum-pagination-ellipsis')).toHaveLength(2);
+    expect(root.querySelector('.ntum-pagination-shell--fix')).not.toBeNull();
+    expect(root.querySelectorAll('.ntum-pagination-pages button').length).toBeLessThan(10);
+    const select = root.querySelector('select')!;
+    select.value = '25';
+    select.dispatchEvent(new Event('change'));
+    expect(sizes).toEqual([25]);
+    root.querySelector<HTMLButtonElement>('button[aria-label="Page 51"]')?.click();
+    expect(pages).toEqual([51]);
+    const nav = root.querySelector('nav')!;
+    nav.dispatchEvent(new KeyboardEvent('keydown', { key: 'Home', bubbles: true }));
+    expect(pages).toEqual([51, 1]);
   });
 });
