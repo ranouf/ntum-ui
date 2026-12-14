@@ -85,6 +85,25 @@ test('selects dates in the compact range picker', async ({ page }, testInfo) => 
   await expect(trigger).toContainText('Choose dates');
 });
 
+test('selects an hour and minute in the gallery time picker', async ({ page }) => {
+  await page.goto('/');
+  const picker = page.locator('ntum-time-picker');
+  const input = picker.locator('input[type="time"]');
+  await expect(input).toHaveValue('09:30');
+  const trigger = picker.getByRole('button', { name: 'Choose Start time' });
+  await trigger.click();
+  const panel = picker.getByRole('dialog', { name: 'Start time choices' });
+  await expect(panel).toBeVisible();
+  await expect(
+    panel.getByRole('group', { name: 'Hours' }).getByRole('button', { name: '08' }),
+  ).toBeDisabled();
+  await panel.getByRole('group', { name: 'Hours' }).getByRole('button', { name: '14' }).click();
+  await panel.getByRole('group', { name: 'Minutes' }).getByRole('button', { name: '30' }).click();
+  await expect(input).toHaveValue('14:30');
+  await expect(panel).toBeHidden();
+  await expect(trigger).toBeFocused();
+});
+
 function contrast(first: string, second: string): number {
   const luminance = (hex: string): number => {
     const channels = [1, 3, 5].map((index) => parseInt(hex.slice(index, index + 2), 16) / 255);

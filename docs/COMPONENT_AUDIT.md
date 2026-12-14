@@ -40,7 +40,7 @@ This tracker covers every component in `packages/registry/components.json`. A re
 | date-picker         | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | date-range-picker   | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | file-upload         | Pending          |                                         |
-| time-picker         | Pending          |                                         |
+| time-picker         | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | avatar              | Pending          |                                         |
 | badge               | Pending          |                                         |
 | button              | Recorded         | [Reference parity](REFERENCE_PARITY.md) |

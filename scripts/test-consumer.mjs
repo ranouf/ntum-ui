@@ -524,12 +524,22 @@ try {
     .click();
   if ((await startDate.inputValue()) !== '2026-12-21')
     throw new Error('Packaged calendar panel did not update the typed date value');
-  const startTime = page.getByLabel('Start time');
+  const startTime = page.locator('ntum-time-picker input[type="time"]');
   if ((await startTime.inputValue()) !== '09:30')
     throw new Error('Packaged time picker did not receive the typed form value');
   await startTime.fill('10:45');
   if ((await startTime.inputValue()) !== '10:45')
     throw new Error('Packaged time picker did not respond to native input');
+  const timePicker = page.locator('ntum-time-picker');
+  await timePicker.getByRole('button', { name: 'Choose Start time' }).click();
+  const timePanel = timePicker.getByRole('dialog', { name: 'Start time choices' });
+  await timePanel.getByRole('group', { name: 'Hours' }).getByRole('button', { name: '11' }).click();
+  await timePanel
+    .getByRole('group', { name: 'Minutes' })
+    .getByRole('button', { name: '30' })
+    .click();
+  if ((await startTime.inputValue()) !== '11:30')
+    throw new Error('Packaged time choices did not update the typed form value');
   const tripDates = page.locator('ntum-date-range-picker');
   const rangeTrigger = tripDates.locator('.ntum-date-range-picker-trigger');
   if (!(await rangeTrigger.textContent()).includes('Dec 14, 2026 – Dec 20, 2026'))
