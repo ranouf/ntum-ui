@@ -35,6 +35,17 @@ test('searches the complete catalog and exposes generated API details', async ({
   await expect(page.locator('html')).toHaveCSS('--ntum-primary', '#ff0000');
   await page.getByRole('button', { name: 'Reset color' }).click();
   await expect(page.locator('html')).not.toHaveAttribute('style', /--ntum-primary/);
+  const comparison = page.getByRole('group', { name: 'Official and local Button comparison' });
+  const official = comparison.getByRole('button', { name: 'Official save' });
+  const local = comparison.getByRole('button', { name: 'Local save' });
+  await expect(official).toBeVisible();
+  await expect(local).toBeVisible();
+  const backgrounds = await Promise.all(
+    [official, local].map((button) =>
+      button.evaluate((element) => getComputedStyle(element).backgroundColor),
+    ),
+  );
+  expect(backgrounds[0]).not.toBe(backgrounds[1]);
   await page.goto('/#calendar-title');
   await expect(api.getByRole('heading', { name: 'Calendar' })).toBeVisible();
 });

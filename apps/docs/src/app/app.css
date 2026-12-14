@@ -23,6 +23,22 @@
   min-width: 0;
   padding: 0 0 5rem;
 }
+.override-comparison {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+.override-comparison > div {
+  padding: 1rem;
+  border: 1px solid var(--ntum-border);
+  border-radius: var(--ntum-radius);
+  background: var(--ntum-surface);
+}
+.override-comparison h3 {
+  margin: 0 0 0.75rem;
+  font-size: var(--ntum-font-size-small);
+}
 .docs-sidebar,
 .docs-api {
   position: sticky;
