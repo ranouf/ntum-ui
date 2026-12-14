@@ -471,8 +471,14 @@ try {
   await firstMonth.locator('[data-date="2026-12-15"]').click();
   await firstMonth.locator('[data-date="2026-12-22"]').click();
   await tripDates.getByRole('button', { name: 'Apply' }).click();
-  if (!(await rangeTrigger.textContent()).includes('Dec 15, 2026 – Dec 22, 2026'))
-    throw new Error('Packaged date range picker did not apply the selected range');
+  await page.waitForFunction(
+    () =>
+      document
+        .querySelector('ntum-date-range-picker .ntum-date-range-picker-trigger')
+        ?.textContent?.includes('Dec 15, 2026 – Dec 22, 2026'),
+    null,
+    { timeout: 5000 },
+  );
   const attachments = page.getByLabel('Attachments');
   await attachments.setInputFiles({
     name: 'example.txt',
