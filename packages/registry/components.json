@@ -44,6 +44,29 @@
       "componentExport": "NtumToolbarComponent",
       "stableExports": []
     },
+    "calendar": {
+      "sourceDirectory": "packages/angular/src/lib/components/calendar",
+      "entry": "calendar.component.ts",
+      "files": ["calendar.component.ts", "calendar.component.spec.ts"],
+      "componentExport": "NtumCalendarComponent",
+      "stableExports": []
+    },
+    "date-range": {
+      "sourceDirectory": "packages/angular/src/lib/components/date-range",
+      "entry": "date-range.component.ts",
+      "files": ["date-range.component.ts", "date-range.component.spec.ts"],
+      "componentExport": "NtumDateRangeComponent",
+      "stableExports": [],
+      "stableTypeExports": ["NtumDateRangeValue"]
+    },
+    "chart": {
+      "sourceDirectory": "packages/angular/src/lib/components/chart",
+      "entry": "chart.component.ts",
+      "files": ["chart.component.ts", "chart.component.spec.ts"],
+      "componentExport": "NtumChartComponent",
+      "stableExports": [],
+      "stableTypeExports": ["NtumChartPoint"]
+    },
     "alert": {
       "sourceDirectory": "packages/angular/src/lib/components/alert",
       "entry": "alert.component.ts",

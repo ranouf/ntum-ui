@@ -163,6 +163,33 @@
       >
       <pre><code>&lt;ntum-toolbar label="Actions"&gt;...&lt;/ntum-toolbar&gt;</code></pre>
     </section>
+    <section class="component-preview" aria-labelledby="calendar-title">
+      <h2 id="calendar-title">Calendar</h2>
+      <p>A monthly date grid with selection and arrow-key movement.</p>
+      <ntum-calendar
+        label="Gallery schedule"
+        [value]="(calendarDate$ | async) ?? ''"
+        (valueChange)="calendarDate$.next($event)"
+      />
+      <p>Selected date: {{ calendarDate$ | async }}</p>
+      <pre><code>&lt;ntum-calendar label="Schedule" [(value)]="date" /&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="date-range-title">
+      <h2 id="date-range-title">Date range</h2>
+      <p>Native start and end dates with common quick ranges.</p>
+      <ntum-date-range
+        label="Report period"
+        [value]="(reportRange$ | async) ?? { start: '', end: '' }"
+        (valueChange)="reportRange$.next($event)"
+      />
+      <pre><code>&lt;ntum-date-range label="Report period" [(value)]="range" /&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="chart-title">
+      <h2 id="chart-title">Chart</h2>
+      <p>Horizontal bars with values readable as text.</p>
+      <ntum-chart label="Tasks by project" [points]="chartPoints" />
+      <pre><code>&lt;ntum-chart label="Tasks by project" [points]="points" /&gt;</code></pre>
+    </section>
     <section class="component-preview" aria-labelledby="pagination-title">
       <h2 id="pagination-title">Pagination</h2>
       <p>One-based navigation for a controlled collection of results.</p>

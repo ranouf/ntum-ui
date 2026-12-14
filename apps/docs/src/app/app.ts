@@ -22,6 +22,11 @@ import {
   NtumSidebarComponent,
   type NtumSidebarItem,
   NtumToolbarComponent,
+  NtumCalendarComponent,
+  NtumDateRangeComponent,
+  type NtumDateRangeValue,
+  NtumChartComponent,
+  type NtumChartPoint,
   NtumAutocompleteComponent,
   NtumDatePickerComponent,
   NtumDateRangePickerComponent,
@@ -105,6 +110,9 @@ import {
     NtumSectionComponent,
     NtumSidebarComponent,
     NtumToolbarComponent,
+    NtumCalendarComponent,
+    NtumDateRangeComponent,
+    NtumChartComponent,
     NtumAutocompleteComponent,
     NtumDatePickerComponent,
     NtumDateRangePickerComponent,
@@ -167,6 +175,15 @@ export class App {
   protected readonly sidebarItems: readonly NtumSidebarItem[] = [
     { id: 'overview', label: 'Overview', href: '#button-title' },
     { id: 'activity', label: 'Activity', href: '#data-grid-title' },
+  ];
+  protected readonly calendarDate$ = new BehaviorSubject('2026-12-14');
+  protected readonly reportRange$ = new BehaviorSubject<NtumDateRangeValue>({
+    start: '2026-12-01',
+    end: '2026-12-14',
+  });
+  protected readonly chartPoints: readonly NtumChartPoint[] = [
+    { label: 'Atlas', value: 42 },
+    { label: 'Boreal', value: 28 },
   ];
   protected readonly dialogOpen$ = new BehaviorSubject(false);
   protected readonly confirmationOpen$ = new BehaviorSubject(false);

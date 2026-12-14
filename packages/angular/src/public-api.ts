@@ -101,3 +101,9 @@ export {
   type NtumSidebarItem,
 } from './lib/components/sidebar/sidebar.component';
 export { NtumToolbarComponent } from './lib/components/toolbar/toolbar.component';
+export { NtumCalendarComponent } from './lib/components/calendar/calendar.component';
+export {
+  NtumDateRangeComponent,
+  type NtumDateRangeValue,
+} from './lib/components/date-range/date-range.component';
+export { NtumChartComponent, type NtumChartPoint } from './lib/components/chart/chart.component';

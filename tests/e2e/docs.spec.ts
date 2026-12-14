@@ -45,6 +45,17 @@ test('documents working button variants', async ({ page }, testInfo) => {
   await toolbar.getByRole('button', { name: 'Save view' }).focus();
   await toolbar.getByRole('button', { name: 'Save view' }).press('ArrowRight');
   await expect(toolbar.getByRole('button', { name: 'Share view' })).toBeFocused();
+  const calendar = page.locator('ntum-calendar');
+  await calendar.locator('[data-date="2026-12-14"]').focus();
+  await calendar.locator('[data-date="2026-12-14"]').press('ArrowRight');
+  await expect(calendar.locator('[data-date="2026-12-15"]')).toBeFocused();
+  await calendar.locator('[data-date="2026-12-16"]').click();
+  await expect(page.getByText('Selected date: 2026-12-16')).toBeVisible();
+  const dateRange = page.locator('ntum-date-range');
+  await dateRange.getByRole('button', { name: 'Last 7 days' }).click();
+  await expect(dateRange.locator('input[type="date"]').first()).not.toHaveValue('');
+  await expect(page.locator('ntum-chart')).toContainText('Atlas');
+  await expect(page.locator('ntum-chart')).toContainText('42');
   const galleryPages = page.getByRole('navigation', { name: 'Gallery pages' });
   await expect(galleryPages).toContainText('Page 1 of 3');
   await galleryPages.getByRole('button', { name: 'Next page' }).click();
