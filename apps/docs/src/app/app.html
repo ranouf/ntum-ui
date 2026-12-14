@@ -1,11 +1,16 @@
 <main class="site-shell">
   <header class="site-header">
-    <strong>NtumUI</strong><span>Use it. Customize it. Own it.</span>
+    <strong>NtumUI</strong>
+    <span>Use it. Customize it. Own it.</span>
+    <ntum-button [variant]="variants.Outline" (click)="toggleTheme()">
+      {{ (theme$ | async) === 'dark' ? 'Light mode' : 'Dark mode' }}
+    </ntum-button>
   </header>
   <section class="hero">
     <p class="eyebrow">Angular component library</p>
     <h1>Build your interface. Own the details.</h1>
     <p>Accessible components with local themes and source customization.</p>
+    <span class="theme-swatch bg-ntum-primary text-ntum-primary-foreground">Local theme</span>
     <div class="actions">
       <ntum-button>Get started</ntum-button>
       <ntum-button [variant]="variants.Outline">Explore components</ntum-button>

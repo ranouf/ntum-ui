@@ -7,7 +7,7 @@
 - `@ntum-ui` will be a consumer-local TypeScript facade. A versioned manifest will generate explicit exports, replacing an official component export with one local export while preserving stable public types. The local components folder starts empty.
 - The CLI must copy source matching the installed package version. `remove` must protect local changes and restore the npm component without changing application imports.
 - Semantic CSS properties form the theme contract. Production consumer tests must verify official and local component styles, especially Tailwind utility detection from packaged components.
-- The initial button uses component CSS and theme variables, so its styles do not depend on a consumer Tailwind scan. Tailwind 4 integration for the rest of the system remains to be built.
+- The initial button uses component CSS and theme variables for its essential styling. The optional Tailwind 4 integration scans packaged components for utility classes and maps semantic tokens to utility names. The external consumer check verifies both paths.
 - No code or assets from the private reference repositories will enter the public package without verified redistribution rights.
 
 ## Reference inventory
@@ -21,8 +21,8 @@
 
 ## Milestones
 
-1. **Monorepo and standards — in progress.** Build the APF package and both applications; add formatting, linting, tests and project guidance. Validate the packed artifact.
-2. **Theme and Tailwind.** Establish tokens and light/dark themes; verify a consumer can edit tokens without rebuilding the package.
+1. **Monorepo and standards — complete.** The APF package and both applications build; formatting, lint, unit and browser checks pass in CI. The packed artifact contains runtime code, types, CSS, README and license.
+2. **Theme and Tailwind — in progress.** Semantic light/dark tokens and an optional Tailwind integration file are packaged. An external Angular app installs the actual archive and verifies local color overrides and package-only utility detection.
 3. **CLI and local override.** Implement `ng add`, `init`, `add`, `remove`, `list`, `status`, `diff`, `sync`, `doctor`, `update`, explicit facade generation and safe rollback. Prove npm → local override → npm restoration in an external application.
 4. **Basic visual components.** Button, icon button, button group, link, badge, chip, avatar, icon, card, separator, title and field value.
 5. **Form controls.** Input, text input, textarea, numeric, money, percent, email, password and phone inputs; checkbox, radio group, switch, select, autocomplete, search, date/time/range pickers, file upload, field and form errors.

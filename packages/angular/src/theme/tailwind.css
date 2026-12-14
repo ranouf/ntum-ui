@@ -1,0 +1,18 @@
+/* Import this after Tailwind's theme and utilities, and after tokens.css. */
+@source '../fesm2022';
+
+@theme inline {
+  --color-ntum-primary: var(--ntum-primary);
+  --color-ntum-primary-foreground: var(--ntum-primary-foreground);
+  --color-ntum-secondary: var(--ntum-secondary);
+  --color-ntum-background: var(--ntum-background);
+  --color-ntum-surface: var(--ntum-surface);
+  --color-ntum-foreground: var(--ntum-foreground);
+  --color-ntum-border: var(--ntum-border);
+  --color-ntum-muted: var(--ntum-muted);
+  --color-ntum-success: var(--ntum-success);
+  --color-ntum-warning: var(--ntum-warning);
+  --color-ntum-danger: var(--ntum-danger);
+  --font-ntum: var(--ntum-font-family);
+  --radius-ntum: var(--ntum-radius);
+}
