@@ -19,6 +19,7 @@ jobs:
       - run: npm run lint
       - run: npm run build
       - run: npm run check:package
+      - run: node --test tests/release-version.test.mjs
       - run: npm test
       - run: npx playwright install --with-deps chromium
       - run: npm run test:consumer
