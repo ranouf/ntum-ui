@@ -187,6 +187,19 @@
       <ntum-popover label="Project details"><p>Created today</p></ntum-popover>
       <pre><code>&lt;ntum-popover label="Project details"&gt;...&lt;/ntum-popover&gt;</code></pre>
     </section>
+    <section class="component-preview" aria-labelledby="dialog-title">
+      <h2 id="dialog-title">Dialog</h2>
+      <p>A native modal with focus management and a named close action.</p>
+      <button type="button" (click)="dialogOpen$.next(true)">Open gallery dialog</button>
+      <ntum-dialog
+        title="Gallery dialog"
+        [open]="(dialogOpen$ | async) ?? false"
+        (openChange)="dialogOpen$.next($event)"
+      >
+        <p>Review the current theme and components.</p>
+      </ntum-dialog>
+      <pre><code>&lt;ntum-dialog title="Details" [open]="open" (openChange)="open = $event"&gt;...&lt;/ntum-dialog&gt;</code></pre>
+    </section>
     <section class="component-preview" aria-labelledby="table-title">
       <h2 id="table-title">Table</h2>
       <p>A semantic read-only table with explicit columns and row headings.</p>

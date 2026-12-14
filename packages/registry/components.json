@@ -49,6 +49,13 @@
       "componentExport": "NtumPopoverComponent",
       "stableExports": []
     },
+    "dialog": {
+      "sourceDirectory": "packages/angular/src/lib/components/dialog",
+      "entry": "dialog.component.ts",
+      "files": ["dialog.component.ts", "dialog.component.spec.ts"],
+      "componentExport": "NtumDialogComponent",
+      "stableExports": []
+    },
     "pagination": {
       "sourceDirectory": "packages/angular/src/lib/components/pagination",
       "entry": "pagination.component.ts",

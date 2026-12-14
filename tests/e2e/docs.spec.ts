@@ -58,6 +58,13 @@ test('documents working button variants', async ({ page }, testInfo) => {
   await popover.press('Escape');
   await expect(popover).toBeHidden();
   await expect(popoverTrigger).toBeFocused();
+  const dialogTrigger = page.getByRole('button', { name: 'Open gallery dialog' });
+  await dialogTrigger.click();
+  const dialog = page.getByRole('dialog', { name: 'Gallery dialog' });
+  await expect(dialog).toBeVisible();
+  await dialog.getByRole('button', { name: 'Close Gallery dialog' }).click();
+  await expect(dialog).toBeHidden();
+  await expect(dialogTrigger).toBeFocused();
   const projectTable = page.getByRole('table', { name: 'Project summary' });
   await expect(projectTable.getByRole('rowheader', { name: 'Atlas' })).toBeVisible();
   await expect(projectTable.getByRole('columnheader', { name: 'Tasks' })).toBeVisible();

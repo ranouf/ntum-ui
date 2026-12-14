@@ -236,6 +236,12 @@ try {
   await consumerPopover.waitFor({ state: 'visible' });
   await consumerPopover.press('Escape');
   await consumerPopover.waitFor({ state: 'hidden' });
+  const consumerDialogTrigger = page.getByRole('button', { name: 'Open consumer dialog' });
+  await consumerDialogTrigger.click();
+  const consumerDialog = page.getByRole('dialog', { name: 'Consumer dialog' });
+  await consumerDialog.waitFor({ state: 'visible' });
+  await consumerDialog.getByRole('button', { name: 'Close Consumer dialog' }).click();
+  await consumerDialog.waitFor({ state: 'hidden' });
   const projectPages = page.getByRole('navigation', { name: 'Project pages' });
   if (!(await projectPages.textContent()).includes('Page 1 of 3'))
     throw new Error('Packaged pagination did not render the initial page');

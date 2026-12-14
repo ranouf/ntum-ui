@@ -11,6 +11,7 @@ import {
   NtumLoadingOverlayComponent,
   NtumToastComponent,
   NtumPopoverComponent,
+  NtumDialogComponent,
   NtumAutocompleteComponent,
   NtumDatePickerComponent,
   NtumDateRangePickerComponent,
@@ -85,6 +86,7 @@ import {
     NtumLoadingOverlayComponent,
     NtumToastComponent,
     NtumPopoverComponent,
+    NtumDialogComponent,
     NtumAutocompleteComponent,
     NtumDatePickerComponent,
     NtumDateRangePickerComponent,
@@ -139,6 +141,7 @@ import {
 export class App {
   protected readonly variants = NtumButtonVariant;
   protected readonly theme$ = new BehaviorSubject<'light' | 'dark'>('light');
+  protected readonly dialogOpen$ = new BehaviorSubject(false);
   protected readonly count$ = new BehaviorSubject(0);
   protected readonly chipVisible$ = new BehaviorSubject(true);
   protected readonly nameControl = new FormControl('Ada', { nonNullable: true });
