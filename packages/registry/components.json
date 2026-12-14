@@ -119,6 +119,13 @@
       "componentExport": "NtumPasswordInputComponent",
       "stableExports": []
     },
+    "phone-input": {
+      "sourceDirectory": "packages/angular/src/lib/components/phone-input",
+      "entry": "phone-input.component.ts",
+      "files": ["phone-input.component.ts", "phone-input.component.spec.ts"],
+      "componentExport": "NtumPhoneInputComponent",
+      "stableExports": []
+    },
     "radio-group": {
       "sourceDirectory": "packages/angular/src/lib/components/radio-group",
       "entry": "radio-group.component.ts",
@@ -126,6 +133,13 @@
       "componentExport": "NtumRadioGroupComponent",
       "stableExports": [],
       "stableTypeExports": ["NtumRadioOption"]
+    },
+    "search-input": {
+      "sourceDirectory": "packages/angular/src/lib/components/search-input",
+      "entry": "search-input.component.ts",
+      "files": ["search-input.component.ts", "search-input.component.spec.ts"],
+      "componentExport": "NtumSearchInputComponent",
+      "stableExports": []
     },
     "separator": {
       "sourceDirectory": "packages/angular/src/lib/components/separator",

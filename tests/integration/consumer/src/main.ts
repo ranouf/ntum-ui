@@ -10,9 +10,11 @@ import {
   NtumInputComponent,
   NtumNumberInputComponent,
   NtumPasswordInputComponent,
+  NtumPhoneInputComponent,
   NtumFieldComponent,
   NtumFormErrorMessageComponent,
   NtumRadioGroupComponent,
+  NtumSearchInputComponent,
   NtumSelectComponent,
   NtumSwitchComponent,
   NtumTextInputComponent,
@@ -32,9 +34,11 @@ import type { NtumRadioOption, NtumSelectOption } from '@ntum-ui';
     NtumInputComponent,
     NtumNumberInputComponent,
     NtumPasswordInputComponent,
+    NtumPhoneInputComponent,
     NtumFieldComponent,
     NtumFormErrorMessageComponent,
     NtumRadioGroupComponent,
+    NtumSearchInputComponent,
     NtumSelectComponent,
     NtumSwitchComponent,
     NtumTextInputComponent,
@@ -81,6 +85,8 @@ import type { NtumRadioOption, NtumSelectOption } from '@ntum-ui';
     <ntum-text-input label="Code name" [formControl]="codeName" [minLength]="3" [maxLength]="8" />
     <ntum-email-input label="Contact email" [formControl]="contactEmail" [required]="true" />
     <ntum-password-input label="Password" [formControl]="password" [minLength]="8" />
+    <ntum-phone-input label="Contact phone" [formControl]="contactPhone" />
+    <ntum-search-input label="Search projects" [formControl]="searchQuery" />
   `,
 })
 class App {
@@ -102,6 +108,8 @@ class App {
   protected readonly codeName = new FormControl('NTUM', { nonNullable: true });
   protected readonly contactEmail = new FormControl('ada@example.com', { nonNullable: true });
   protected readonly password = new FormControl('secret123', { nonNullable: true });
+  protected readonly contactPhone = new FormControl('+14165550123', { nonNullable: true });
+  protected readonly searchQuery = new FormControl('Angular', { nonNullable: true });
 }
 
 bootstrapApplication(App);

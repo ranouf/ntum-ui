@@ -21,7 +21,9 @@ import {
   NtumLinkComponent,
   NtumNumberInputComponent,
   NtumPasswordInputComponent,
+  NtumPhoneInputComponent,
   NtumRadioGroupComponent,
+  NtumSearchInputComponent,
   type NtumRadioOption,
   NtumSeparatorComponent,
   NtumSelectComponent,
@@ -53,7 +55,9 @@ import {
     NtumLinkComponent,
     NtumNumberInputComponent,
     NtumPasswordInputComponent,
+    NtumPhoneInputComponent,
     NtumRadioGroupComponent,
+    NtumSearchInputComponent,
     NtumSeparatorComponent,
     NtumSelectComponent,
     NtumSwitchComponent,
@@ -94,6 +98,9 @@ export class App {
   protected readonly projectCodeControl = new FormControl('NTUM', { nonNullable: true });
   protected readonly emailControl = new FormControl('ada@example.com', { nonNullable: true });
   protected readonly passwordControl = new FormControl('secret123', { nonNullable: true });
+  protected readonly phoneControl = new FormControl('+14165550123', { nonNullable: true });
+  protected readonly searchControl = new FormControl('components', { nonNullable: true });
+  protected readonly lastSearch$ = new BehaviorSubject<string | null>(null);
   private readonly document = inject(DOCUMENT);
 
   protected toggleTheme(): void {
@@ -112,5 +119,9 @@ export class App {
 
   protected restoreChip(): void {
     this.chipVisible$.next(true);
+  }
+
+  protected submitSearch(value: string): void {
+    this.lastSearch$.next(value);
   }
 }
