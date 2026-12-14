@@ -18,4 +18,6 @@ For each future change, check the complete public component contract and its ins
 
 For a projected Dropdown item, set `label` to display its name in the closed trigger. Its projected content appears in the option row. This explicit label keeps selected text reliable when Angular instantiates the row template separately from the trigger.
 
+Air Inuit and Emprez separate a calendar grid (`DatePicker`) from a form field (`CalendarInput`). NtumUI's `ntum-calendar` provides the grid and `ntum-date-picker` provides the form field. The field keeps its published ISO string value and native date entry, and now also opens the calendar for keyboard selection. `min`, `max` and the optional `allowedDates` set constrain both the panel and form validation. Unit tests cover allowed dates and form updates; gallery Playwright and the packed consumer select a day in the panel. This mapping intentionally keeps ISO strings instead of the reference projects' `Date` form values.
+
 The documentation's local Button override exposes the same inputs as the official Button. The desktop and mobile gallery checks render a Lucide icon in each version and verify spacing between the icon and text.

@@ -512,9 +512,18 @@ test('documents working button variants', async ({ page }, testInfo) => {
     'Grace Hopper',
   );
   await expect(page.getByText('Selected recipient ID: 2')).toBeVisible();
-  const startDate = page.locator('ntum-date-picker').getByLabel('Start date');
+  const startDate = page.locator('ntum-date-picker input[type="date"]');
   await startDate.fill('2026-12-20');
   await expect(startDate).toHaveValue('2026-12-20');
+  const datePicker = page.locator('ntum-date-picker');
+  const calendarTrigger = datePicker.getByRole('button', { name: 'Open Start date calendar' });
+  await calendarTrigger.click();
+  const datePanel = datePicker.getByRole('dialog', { name: 'Start date calendar' });
+  await expect(datePanel).toBeVisible();
+  await datePanel.locator('[data-date="2026-12-21"]').click();
+  await expect(startDate).toHaveValue('2026-12-21');
+  await expect(datePanel).toBeHidden();
+  await expect(calendarTrigger).toBeFocused();
   const startTime = page.getByLabel('Start time');
   await startTime.fill('10:45');
   await expect(startTime).toHaveValue('10:45');

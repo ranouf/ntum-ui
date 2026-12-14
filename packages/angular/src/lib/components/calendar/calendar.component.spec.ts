@@ -22,4 +22,25 @@ describe('NtumCalendarComponent', () => {
     (fixture.nativeElement.querySelector('[data-date="2026-12-16"]') as HTMLButtonElement).click();
     expect(emitted).toHaveBeenCalledWith('2026-12-16');
   });
+
+  it('limits calendar selection to the allowed date set', async () => {
+    await TestBed.configureTestingModule({ imports: [NtumCalendarComponent] }).compileComponents();
+    const fixture = TestBed.createComponent(NtumCalendarComponent);
+    fixture.componentRef.setInput('label', 'Available dates');
+    fixture.componentRef.setInput('value', '2026-12-14');
+    fixture.componentRef.setInput('allowedDates', ['2026-12-14', '2026-12-16']);
+    fixture.detectChanges();
+    const excluded = fixture.nativeElement.querySelector(
+      '[data-date="2026-12-15"]',
+    ) as HTMLButtonElement;
+    const included = fixture.nativeElement.querySelector(
+      '[data-date="2026-12-16"]',
+    ) as HTMLButtonElement;
+    expect(excluded.disabled).toBe(true);
+    expect(included.disabled).toBe(false);
+    const emitted = vi.fn();
+    fixture.componentInstance.valueChange.subscribe(emitted);
+    included.click();
+    expect(emitted).toHaveBeenCalledWith('2026-12-16');
+  });
 });

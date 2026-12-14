@@ -10,7 +10,7 @@ This tracker covers every component in `packages/registry/components.json`. A re
 | section             | Pending          |                                         |
 | sidebar             | Pending          |                                         |
 | toolbar             | Pending          |                                         |
-| calendar            | Pending          |                                         |
+| calendar            | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | date-range          | Pending          |                                         |
 | chart               | Pending          |                                         |
 | alert               | Pending          |                                         |
@@ -37,7 +37,7 @@ This tracker covers every component in `packages/registry/components.json`. A re
 | empty-state         | Pending          |                                         |
 | skeleton            | Pending          |                                         |
 | autocomplete        | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
-| date-picker         | Pending          |                                         |
+| date-picker         | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | date-range-picker   | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | file-upload         | Pending          |                                         |
 | time-picker         | Pending          |                                         |

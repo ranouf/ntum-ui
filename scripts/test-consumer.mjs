@@ -510,12 +510,20 @@ try {
   await recipient.getByRole('option', { name: 'Grace' }).click();
   await page.getByText('Selected consumer recipient ID: 2').waitFor();
   await recipient.getByRole('button', { name: 'Consumer recipient' }).getByText('Grace').waitFor();
-  const startDate = page.locator('ntum-date-picker').getByLabel('Start date');
+  const startDate = page.locator('ntum-date-picker input[type="date"]');
   if ((await startDate.inputValue()) !== '2026-12-14')
     throw new Error('Packaged date picker did not receive the typed form value');
   await startDate.fill('2026-12-20');
   if ((await startDate.inputValue()) !== '2026-12-20')
     throw new Error('Packaged date picker did not respond to native input');
+  const datePicker = page.locator('ntum-date-picker');
+  await datePicker.getByRole('button', { name: 'Open Start date calendar' }).click();
+  await datePicker
+    .getByRole('dialog', { name: 'Start date calendar' })
+    .locator('[data-date="2026-12-21"]')
+    .click();
+  if ((await startDate.inputValue()) !== '2026-12-21')
+    throw new Error('Packaged calendar panel did not update the typed date value');
   const startTime = page.getByLabel('Start time');
   if ((await startTime.inputValue()) !== '09:30')
     throw new Error('Packaged time picker did not receive the typed form value');
@@ -665,6 +673,16 @@ try {
     ['exec', '--', 'ntum-ui', 'add', 'date-range-picker', '--project', 'consumer'],
     temporaryRoot,
   );
+  await run(
+    ['exec', '--', 'ntum-ui', 'add', 'date-picker', '--project', 'consumer'],
+    temporaryRoot,
+  );
+  const localDatePicker = await readFile(
+    join(facade, 'components', 'date-picker', 'date-picker.component.ts'),
+    'utf8',
+  );
+  if (localDatePicker.includes("from '../calendar/"))
+    throw new Error('Local date picker has an unresolved calendar import');
   const localRangePicker = await readFile(
     join(facade, 'components', 'date-range-picker', 'date-range-picker.component.ts'),
     'utf8',
