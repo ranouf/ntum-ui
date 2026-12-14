@@ -36,6 +36,7 @@ import {
   NtumFilterBarComponent,
   NtumActiveFiltersComponent,
   NtumTabsComponent,
+  NtumTabComponent,
   NtumAccordionComponent,
   NtumBreadcrumbComponent,
   NtumStepperComponent,
@@ -112,6 +113,7 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
     NtumFilterBarComponent,
     NtumActiveFiltersComponent,
     NtumTabsComponent,
+    NtumTabComponent,
     NtumAccordionComponent,
     NtumBreadcrumbComponent,
     NtumStepperComponent,
@@ -265,6 +267,14 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
       [activeId]="activeTabId"
       (activeIdChange)="activeTabId = $event"
     />
+    <ntum-tabs
+      label="Consumer status sections"
+      [selectedIndex]="projectedTabIndex"
+      (selectedIndexChange)="projectedTabIndex = $event"
+    >
+      <ntum-tab label="All" [count]="11">All consumer items</ntum-tab>
+      <ntum-tab label="Open" [count]="2">Open consumer items</ntum-tab>
+    </ntum-tabs>
     <ntum-accordion
       label="Consumer details"
       [items]="accordionItems"
@@ -375,6 +385,7 @@ class App {
     { id: 'activity', label: 'Activity', content: 'Consumer activity' },
   ];
   protected activeTabId = 'overview';
+  protected projectedTabIndex = 0;
   protected readonly accordionItems: readonly NtumAccordionItem[] = [
     { id: 'summary', title: 'Summary', content: 'Consumer summary' },
     { id: 'details', title: 'Details', content: 'Consumer details content' },

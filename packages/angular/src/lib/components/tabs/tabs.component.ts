@@ -2,12 +2,15 @@ import { NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
+  ContentChildren,
   ElementRef,
   EventEmitter,
   inject,
   Input,
   Output,
+  QueryList,
   TemplateRef,
+  ViewChild,
 } from '@angular/core';
 
 export interface NtumTab {
@@ -16,6 +19,22 @@ export interface NtumTab {
   content?: string;
   template?: TemplateRef<unknown>;
   disabled?: boolean;
+  count?: number | null;
+}
+
+/** Declarative tab panel for projected content. */
+@Component({
+  selector: 'ntum-tab',
+  standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-template #content><ng-content /></ng-template>',
+})
+export class NtumTabComponent {
+  @Input({ required: true }) public label!: string;
+  @Input() public id = '';
+  @Input() public count: number | null = null;
+  @Input() public disabled = false;
+  @ViewChild('content', { static: true }) public template?: TemplateRef<unknown>;
 }
 
 let nextTabsId = 0;
@@ -34,35 +53,40 @@ let nextTabsId = 0;
         [attr.aria-label]="label"
         (keydown)="handleKeydown($event)"
       >
-        @for (tab of tabs; track tab.id; let index = $index) {
+        @for (tab of displayedTabs; track tab.id; let index = $index) {
           <button
             type="button"
             role="tab"
             [id]="tabId(index)"
             [attr.aria-controls]="panelId(index)"
-            [attr.aria-selected]="index === selectedIndex"
-            [attr.tabindex]="index === selectedIndex ? 0 : -1"
+            [attr.aria-selected]="index === activeIndex"
+            [attr.tabindex]="index === activeIndex ? 0 : -1"
             [disabled]="tab.disabled"
             [attr.data-ntum-tab-index]="index"
             (click)="activate(index)"
           >
             {{ tab.label }}
+            @if (tab.count !== null && tab.count !== undefined) {
+              <span class="ntum-tabs-count">{{ tab.count }}</span>
+            }
           </button>
         }
       </div>
-      @for (tab of tabs; track tab.id; let index = $index) {
+      @for (tab of displayedTabs; track tab.id; let index = $index) {
         <div
           class="ntum-tabs-panel"
           role="tabpanel"
           [id]="panelId(index)"
           [attr.aria-labelledby]="tabId(index)"
-          [hidden]="index !== selectedIndex"
+          [hidden]="index !== activeIndex"
           tabindex="0"
         >
-          @if (tab.template; as template) {
-            <ng-container [ngTemplateOutlet]="template" />
-          } @else {
-            {{ tab.content }}
+          @if (index === activeIndex) {
+            @if (tab.template; as template) {
+              <ng-container [ngTemplateOutlet]="template" />
+            } @else {
+              {{ tab.content }}
+            }
           }
         </div>
       }
@@ -95,6 +119,17 @@ let nextTabsId = 0;
       color: var(--ntum-primary);
       font-weight: 600;
     }
+    .ntum-tabs-count {
+      display: inline-flex;
+      min-width: 1.5rem;
+      justify-content: center;
+      margin-left: var(--ntum-space-2);
+      padding: 0 var(--ntum-space-2);
+      border-radius: var(--ntum-radius);
+      background: var(--ntum-secondary);
+      color: var(--ntum-secondary-foreground);
+      font-size: 0.8em;
+    }
     .ntum-tabs-list button:disabled {
       opacity: 0.6;
       cursor: not-allowed;
@@ -113,16 +148,39 @@ let nextTabsId = 0;
   `,
 })
 export class NtumTabsComponent {
+  @ContentChildren(NtumTabComponent) private projectedTabs?: QueryList<NtumTabComponent>;
   @Input({ required: true }) public label!: string;
   @Input() public id = `ntum-tabs-${++nextTabsId}`;
   @Input() public tabs: readonly NtumTab[] = [];
   @Input() public activeId = '';
+  @Input() public selectedIndex: number | null = null;
   @Output() public readonly activeIdChange = new EventEmitter<string>();
+  @Output() public readonly selectedIndexChange = new EventEmitter<number>();
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
-  protected get selectedIndex(): number {
-    const requested = this.tabs.findIndex((tab) => tab.id === this.activeId && !tab.disabled);
-    return requested >= 0 ? requested : this.tabs.findIndex((tab) => !tab.disabled);
+  protected get displayedTabs(): readonly NtumTab[] {
+    const projected = this.projectedTabs?.toArray() ?? [];
+    if (!projected.length) return this.tabs;
+    return projected.map((tab, index) => ({
+      id: tab.id || `projected-${index}`,
+      label: tab.label,
+      count: tab.count,
+      disabled: tab.disabled,
+      template: tab.template,
+    }));
+  }
+
+  protected get activeIndex(): number {
+    const tabs = this.displayedTabs;
+    if (
+      this.selectedIndex !== null &&
+      tabs[this.selectedIndex] &&
+      !tabs[this.selectedIndex].disabled
+    ) {
+      return this.selectedIndex;
+    }
+    const requested = tabs.findIndex((tab) => tab.id === this.activeId && !tab.disabled);
+    return requested >= 0 ? requested : tabs.findIndex((tab) => !tab.disabled);
   }
   protected tabId(index: number): string {
     return `${this.id}-tab-${index}`;
@@ -131,19 +189,23 @@ export class NtumTabsComponent {
     return `${this.id}-panel-${index}`;
   }
   protected activate(index: number): void {
-    const tab = this.tabs[index];
-    if (!tab || tab.disabled || tab.id === this.activeId) return;
+    const tab = this.displayedTabs[index];
+    if (!tab || tab.disabled || index === this.activeIndex) return;
+    if (this.selectedIndex !== null || this.projectedTabs?.length) {
+      this.selectedIndex = index;
+    }
     this.activeId = tab.id;
     this.activeIdChange.emit(tab.id);
+    this.selectedIndexChange.emit(index);
   }
   protected handleKeydown(event: KeyboardEvent): void {
     if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(event.key)) return;
-    const enabled = this.tabs
+    const enabled = this.displayedTabs
       .map((tab, index) => (tab.disabled ? -1 : index))
       .filter((index) => index >= 0);
     if (!enabled.length) return;
     event.preventDefault();
-    const current = this.selectedIndex;
+    const current = this.activeIndex;
     const position = Math.max(0, enabled.indexOf(current));
     const next =
       event.key === 'Home'

@@ -578,6 +578,15 @@ npx ntum-ui doctor</code></pre>
           (activeIdChange)="changeActiveTab($event)"
         />
         <pre><code>&lt;ntum-tabs label="Project sections" [tabs]="tabs" [(activeId)]="activeId" /&gt;</code></pre>
+        <ntum-tabs
+          label="Status sections"
+          [selectedIndex]="statusTabIndex"
+          (selectedIndexChange)="statusTabIndex = $event"
+        >
+          <ntum-tab label="All" [count]="11"><p>All projects</p></ntum-tab>
+          <ntum-tab label="Open" [count]="2"><p>Open projects</p></ntum-tab>
+        </ntum-tabs>
+        <pre><code>&lt;ntum-tabs label="Status sections" [(selectedIndex)]="index"&gt;&lt;ntum-tab label="All" [count]="11"&gt;...&lt;/ntum-tab&gt;&lt;/ntum-tabs&gt;</code></pre>
       </section>
       <section class="component-preview" aria-labelledby="accordion-title">
         <h2 id="accordion-title">Accordion</h2>

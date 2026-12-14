@@ -644,7 +644,7 @@ export const componentCatalog = [
       {
         slug: 'tabs',
         title: 'Tabs',
-        selector: 'ntum-tabs',
+        selector: 'ntum-tab',
         exportName: 'NtumTabsComponent',
         types: ['NtumTab'],
         inputs: [
@@ -652,8 +652,12 @@ export const componentCatalog = [
           { name: 'id', type: 'string', required: false },
           { name: 'tabs', type: 'readonly NtumTab[]', required: false },
           { name: 'activeId', type: 'string', required: false },
+          { name: 'selectedIndex', type: 'number | null', required: false },
         ],
-        outputs: [{ name: 'activeIdChange', type: 'EventEmitter<string>', required: false }],
+        outputs: [
+          { name: 'activeIdChange', type: 'EventEmitter<string>', required: false },
+          { name: 'selectedIndexChange', type: 'EventEmitter<number>', required: false },
+        ],
       },
       {
         slug: 'accordion',

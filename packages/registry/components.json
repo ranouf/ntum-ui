@@ -206,8 +206,12 @@
       "entry": "tabs.component.ts",
       "files": ["tabs.component.ts", "tabs.component.spec.ts"],
       "componentExport": "NtumTabsComponent",
-      "stableExports": [],
-      "stableTypeExports": ["NtumTab"]
+      "stableExports": ["NtumTabComponent"],
+      "stableTypeExports": ["NtumTab"],
+      "localExportSources": {
+        "NtumTabComponent": "tabs.component",
+        "NtumTab": "tabs.component"
+      }
     },
     "accordion": {
       "sourceDirectory": "packages/angular/src/lib/components/accordion",
