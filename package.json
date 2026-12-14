@@ -11,6 +11,7 @@
     "start:playground": "ng serve playground",
     "test": "ng test ntum-ui --watch=false",
     "test:e2e": "playwright test",
+    "check:package": "node scripts/check-package.mjs",
     "format:check": "prettier --check .",
     "lint": "eslint . && npm run lint:no-signals",
     "lint:no-signals": "node scripts/check-no-signals.mjs"
