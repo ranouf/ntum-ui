@@ -112,6 +112,20 @@
       "componentExport": "NtumNumberInputComponent",
       "stableExports": []
     },
+    "percent-input": {
+      "sourceDirectory": "packages/angular/src/lib/components/percent-input",
+      "entry": "percent-input.component.ts",
+      "files": ["percent-input.component.ts", "percent-input.component.spec.ts"],
+      "componentExport": "NtumPercentInputComponent",
+      "stableExports": []
+    },
+    "money-input": {
+      "sourceDirectory": "packages/angular/src/lib/components/money-input",
+      "entry": "money-input.component.ts",
+      "files": ["money-input.component.ts", "money-input.component.spec.ts"],
+      "componentExport": "NtumMoneyInputComponent",
+      "stableExports": []
+    },
     "password-input": {
       "sourceDirectory": "packages/angular/src/lib/components/password-input",
       "entry": "password-input.component.ts",

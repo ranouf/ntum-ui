@@ -182,6 +182,18 @@
       />
       <pre><code>&lt;ntum-number-input label="Quantity" [formControl]="quantityControl" [step]="0.5" /&gt;</code></pre>
     </section>
+    <section class="component-preview" aria-labelledby="percent-input-title">
+      <h2 id="percent-input-title">Percent input</h2>
+      <p>A percentage in the 0 to 100 scale with boundary validation.</p>
+      <ntum-percent-input label="Completion" [formControl]="percentControl" [step]="0.5" />
+      <pre><code>&lt;ntum-percent-input label="Completion" [formControl]="percentControl" /&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="money-input-title">
+      <h2 id="money-input-title">Money input</h2>
+      <p>A currency amount in major units with cent precision.</p>
+      <ntum-money-input label="Budget" currency="CAD" [formControl]="moneyControl" [min]="0" />
+      <pre><code>&lt;ntum-money-input label="Budget" currency="CAD" [formControl]="moneyControl" /&gt;</code></pre>
+    </section>
     <section class="component-preview" aria-labelledby="text-input-title">
       <h2 id="text-input-title">Text input</h2>
       <p>A single-line field with length validation.</p>
