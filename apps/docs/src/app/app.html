@@ -117,6 +117,130 @@
       <ntum-field-value label="Open tasks" [value]="42" />
       <pre><code>&lt;ntum-field-value label="Open tasks" [value]="42" /&gt;</code></pre>
     </section>
+    <section class="component-preview" aria-labelledby="pagination-title">
+      <h2 id="pagination-title">Pagination</h2>
+      <p>One-based navigation for a controlled collection of results.</p>
+      <ntum-pagination
+        label="Gallery pages"
+        [totalItems]="23"
+        [pageSize]="10"
+        [page]="(galleryPage$ | async) ?? 1"
+        (pageChange)="changeGalleryPage($event)"
+      />
+      <pre><code>&lt;ntum-pagination [totalItems]="23" [pageSize]="10" [page]="page" (pageChange)="page = $event" /&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="empty-state-title">
+      <h2 id="empty-state-title">Empty state</h2>
+      <p>A named region with a clear next action.</p>
+      <ntum-empty-state title="No projects" description="Create one to get started">
+        <ntum-button>Create project</ntum-button>
+      </ntum-empty-state>
+      <pre><code>&lt;ntum-empty-state title="No projects" description="Create one to get started"&gt;...&lt;/ntum-empty-state&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="skeleton-title">
+      <h2 id="skeleton-title">Skeleton</h2>
+      <p>A loading placeholder with a readable status and reduced-motion behavior.</p>
+      <ntum-skeleton label="Loading project" width="12rem" height="1.5rem" />
+      <pre><code>&lt;ntum-skeleton label="Loading project" width="12rem" /&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="table-title">
+      <h2 id="table-title">Table</h2>
+      <p>A semantic read-only table with explicit columns and row headings.</p>
+      <ntum-table caption="Project summary" [columns]="projectColumns" [rows]="projectRows" />
+      <pre><code>&lt;ntum-table caption="Projects" [columns]="columns" [rows]="rows" /&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="data-grid-title">
+      <h2 id="data-grid-title">Data grid</h2>
+      <p>A sortable native table with named row selection checkboxes.</p>
+      <ntum-data-grid
+        caption="Project grid"
+        rowKey="id"
+        [columns]="gridColumns"
+        [rows]="gridRows"
+      />
+      <pre><code>&lt;ntum-data-grid caption="Projects" rowKey="id" [columns]="columns" [rows]="rows" /&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="filter-bar-title">
+      <h2 id="filter-bar-title">Filter bar</h2>
+      <p>A named search region for projected filters and a clear action.</p>
+      <ntum-filter-bar label="Project filters" (cleared)="clearFilterQuery()">
+        <ntum-search-input label="Filter projects" [formControl]="filterQueryControl" />
+      </ntum-filter-bar>
+      <pre><code>&lt;ntum-filter-bar label="Project filters" (cleared)="clearFilters()"&gt;...&lt;/ntum-filter-bar&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="active-filters-title">
+      <h2 id="active-filters-title">Active filters</h2>
+      <p>Named filters with individual removal and clear-all actions.</p>
+      <ntum-active-filters
+        [filters]="(activeFilters$ | async) ?? []"
+        (removed)="removeActiveFilter($event)"
+        (cleared)="clearActiveFilters()"
+      />
+      <pre><code>&lt;ntum-active-filters [filters]="activeFilters" (removed)="removeFilter($event)" /&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="tabs-title">
+      <h2 id="tabs-title">Tabs</h2>
+      <p>Keyboard-accessible sections with linked panels.</p>
+      <ntum-tabs
+        label="Project sections"
+        [tabs]="projectTabs"
+        [activeId]="(activeTab$ | async) ?? 'overview'"
+        (activeIdChange)="changeActiveTab($event)"
+      />
+      <pre><code>&lt;ntum-tabs label="Project sections" [tabs]="tabs" [(activeId)]="activeId" /&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="accordion-title">
+      <h2 id="accordion-title">Accordion</h2>
+      <p>Native expandable sections with optional rich content.</p>
+      <ntum-accordion
+        label="Project details"
+        [items]="accordionItems"
+        [expandedIds]="(expandedAccordionIds$ | async) ?? []"
+        (expandedIdsChange)="changeExpandedAccordionIds($event)"
+      />
+      <pre><code>&lt;ntum-accordion [items]="items" [(expandedIds)]="expandedIds" /&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="breadcrumb-title">
+      <h2 id="breadcrumb-title">Breadcrumb</h2>
+      <p>Native ancestor links and a current-page marker.</p>
+      <ntum-breadcrumb [items]="breadcrumbItems" />
+      <pre><code>&lt;ntum-breadcrumb [items]="breadcrumbItems" /&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="stepper-title">
+      <h2 id="stepper-title">Stepper</h2>
+      <p>Ordered progress with a current step and links back to completed steps.</p>
+      <ntum-stepper
+        label="Project progress"
+        [steps]="projectSteps"
+        [currentId]="(currentStep$ | async) ?? 'review'"
+        (currentIdChange)="changeCurrentStep($event)"
+      />
+      <pre><code>&lt;ntum-stepper [steps]="steps" [(currentId)]="currentId" /&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="menu-title">
+      <h2 id="menu-title">Menu</h2>
+      <p>A keyboard-accessible action menu that closes on Escape.</p>
+      <ntum-menu
+        label="Project actions"
+        [items]="projectMenuItems"
+        (selected)="chooseMenuAction($event)"
+      />
+      @if (lastMenuAction$ | async; as action) {
+        <p>Last action: {{ action }}</p>
+      }
+      <pre><code>&lt;ntum-menu label="Project actions" [items]="actions" (selected)="handleAction($event)" /&gt;</code></pre>
+    </section>
+    <section class="component-preview" aria-labelledby="dropdown-title">
+      <h2 id="dropdown-title">Dropdown</h2>
+      <p>A button-triggered single-choice listbox.</p>
+      <ntum-dropdown
+        label="Choose region"
+        [options]="regionChoices"
+        [value]="(regionChoice$ | async) ?? 'north'"
+        (valueChange)="chooseRegion($event)"
+      />
+      <pre><code>&lt;ntum-dropdown label="Choose region" [options]="regions" [(value)]="region" /&gt;</code></pre>
+    </section>
     <section class="component-preview" aria-labelledby="input-title">
       <h2 id="input-title">Input</h2>
       <p>A required text field connected to a typed reactive form.</p>

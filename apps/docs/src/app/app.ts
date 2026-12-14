@@ -15,6 +15,30 @@ import {
   NtumButtonGroupComponent,
   NtumButtonVariant,
   NtumCardComponent,
+  NtumPaginationComponent,
+  NtumEmptyStateComponent,
+  NtumSkeletonComponent,
+  NtumTableComponent,
+  NtumDataGridComponent,
+  NtumFilterBarComponent,
+  NtumActiveFiltersComponent,
+  type NtumActiveFilter,
+  NtumTabsComponent,
+  type NtumTab,
+  NtumAccordionComponent,
+  type NtumAccordionItem,
+  NtumBreadcrumbComponent,
+  type NtumBreadcrumbItem,
+  NtumStepperComponent,
+  type NtumStep,
+  NtumMenuComponent,
+  type NtumMenuItem,
+  NtumDropdownComponent,
+  type NtumDropdownOption,
+  type NtumDataGridColumn,
+  type NtumDataGridRow,
+  type NtumTableColumn,
+  type NtumTableRow,
   NtumCheckboxComponent,
   NtumChipComponent,
   NtumFieldValueComponent,
@@ -56,6 +80,19 @@ import {
     NtumButtonComponent,
     NtumButtonGroupComponent,
     NtumCardComponent,
+    NtumPaginationComponent,
+    NtumEmptyStateComponent,
+    NtumSkeletonComponent,
+    NtumTableComponent,
+    NtumDataGridComponent,
+    NtumFilterBarComponent,
+    NtumActiveFiltersComponent,
+    NtumTabsComponent,
+    NtumAccordionComponent,
+    NtumBreadcrumbComponent,
+    NtumStepperComponent,
+    NtumMenuComponent,
+    NtumDropdownComponent,
     NtumCheckboxComponent,
     NtumChipComponent,
     NtumFieldValueComponent,
@@ -110,6 +147,59 @@ export class App {
     { value: 'mail', label: 'Mail' },
   ];
   protected readonly quantityControl = new FormControl<number | null>(2.5);
+  protected readonly galleryPage$ = new BehaviorSubject(1);
+  protected readonly projectColumns: readonly NtumTableColumn[] = [
+    { key: 'name', header: 'Project' },
+    { key: 'tasks', header: 'Tasks', align: 'right' },
+  ];
+  protected readonly projectRows: readonly NtumTableRow[] = [
+    { name: 'Atlas', tasks: 3 },
+    { name: 'Orbit', tasks: 7 },
+  ];
+  protected readonly gridColumns: readonly NtumDataGridColumn[] = [
+    { key: 'name', header: 'Project', sortable: true },
+    { key: 'tasks', header: 'Tasks', sortable: true, align: 'right' },
+  ];
+  protected readonly gridRows: readonly NtumDataGridRow[] = [
+    { id: 'atlas', name: 'Atlas', tasks: 3 },
+    { id: 'orbit', name: 'Orbit', tasks: 7 },
+  ];
+  protected readonly filterQueryControl = new FormControl('Atlas', { nonNullable: true });
+  protected readonly activeFilters$ = new BehaviorSubject<readonly NtumActiveFilter[]>([
+    { key: 'region', label: 'Region', value: 'North' },
+    { key: 'status', label: 'Status', value: 'Open' },
+  ]);
+  protected readonly projectTabs: readonly NtumTab[] = [
+    { id: 'overview', label: 'Overview', content: 'Project overview' },
+    { id: 'activity', label: 'Activity', content: 'Recent activity' },
+  ];
+  protected readonly activeTab$ = new BehaviorSubject('overview');
+  protected readonly accordionItems: readonly NtumAccordionItem[] = [
+    { id: 'summary', title: 'Summary', content: 'A concise project summary.' },
+    { id: 'details', title: 'Details', content: 'More information about the project.' },
+  ];
+  protected readonly expandedAccordionIds$ = new BehaviorSubject<readonly string[]>([]);
+  protected readonly breadcrumbItems: readonly NtumBreadcrumbItem[] = [
+    { label: 'Home', href: '#button-title' },
+    { label: 'Projects', href: '#table-title' },
+    { label: 'Atlas' },
+  ];
+  protected readonly projectSteps: readonly NtumStep[] = [
+    { id: 'details', label: 'Details' },
+    { id: 'review', label: 'Review' },
+    { id: 'publish', label: 'Publish' },
+  ];
+  protected readonly currentStep$ = new BehaviorSubject('review');
+  protected readonly projectMenuItems: readonly NtumMenuItem[] = [
+    { id: 'edit', label: 'Edit project' },
+    { id: 'share', label: 'Share project' },
+  ];
+  protected readonly lastMenuAction$ = new BehaviorSubject<string | null>(null);
+  protected readonly regionChoices: readonly NtumDropdownOption[] = [
+    { value: 'north', label: 'North' },
+    { value: 'south', label: 'South' },
+  ];
+  protected readonly regionChoice$ = new BehaviorSubject('north');
   protected readonly percentControl = new FormControl<number | null>(42.5);
   protected readonly moneyControl = new FormControl<number | null>(125.75);
   protected readonly projectCodeControl = new FormControl('NTUM', { nonNullable: true });
@@ -151,5 +241,41 @@ export class App {
 
   protected submitSearch(value: string): void {
     this.lastSearch$.next(value);
+  }
+
+  protected changeGalleryPage(page: number): void {
+    this.galleryPage$.next(page);
+  }
+
+  protected clearFilterQuery(): void {
+    this.filterQueryControl.setValue('');
+  }
+
+  protected removeActiveFilter(key: string): void {
+    this.activeFilters$.next(this.activeFilters$.value.filter((filter) => filter.key !== key));
+  }
+
+  protected clearActiveFilters(): void {
+    this.activeFilters$.next([]);
+  }
+
+  protected changeActiveTab(id: string): void {
+    this.activeTab$.next(id);
+  }
+
+  protected changeExpandedAccordionIds(ids: readonly string[]): void {
+    this.expandedAccordionIds$.next(ids);
+  }
+
+  protected changeCurrentStep(id: string): void {
+    this.currentStep$.next(id);
+  }
+
+  protected chooseMenuAction(id: string): void {
+    this.lastMenuAction$.next(id);
+  }
+
+  protected chooseRegion(value: string): void {
+    this.regionChoice$.next(value);
   }
 }

@@ -207,6 +207,68 @@ try {
     throw new Error(`Packaged badge theme failed: ${officialBadgeColor}`);
   if (!(await page.getByRole('img', { name: 'Ada Lovelace' }).isVisible()))
     throw new Error('Packaged avatar is not accessible');
+  const projectPages = page.getByRole('navigation', { name: 'Project pages' });
+  if (!(await projectPages.textContent()).includes('Page 1 of 3'))
+    throw new Error('Packaged pagination did not render the initial page');
+  await projectPages.getByRole('button', { name: 'Next page' }).click();
+  await projectPages.getByText('Page 2 of 3').waitFor();
+  if (!(await page.getByRole('region', { name: 'No archived projects' }).isVisible()))
+    throw new Error('Packaged empty state is not accessible');
+  if (!(await page.getByRole('status', { name: 'Loading report' }).isVisible()))
+    throw new Error('Packaged skeleton did not expose loading status');
+  const consumerTable = page.getByRole('table', { name: 'Consumer projects' });
+  if (!(await consumerTable.getByRole('rowheader', { name: 'Atlas' }).isVisible()))
+    throw new Error('Packaged table did not render semantic row headings');
+  const consumerGrid = page.getByRole('table', { name: 'Consumer grid' });
+  await consumerGrid.getByRole('button', { name: 'Sort by Tasks' }).click();
+  await consumerGrid.locator('th[aria-sort="ascending"]').waitFor();
+  if (
+    (await consumerGrid.getByRole('columnheader', { name: /Tasks/ }).getAttribute('aria-sort')) !==
+    'ascending'
+  )
+    throw new Error('Packaged data grid did not sort');
+  await consumerGrid.getByRole('checkbox', { name: 'Select Atlas' }).check();
+  if (!(await consumerGrid.getByRole('checkbox', { name: 'Select Atlas' }).isChecked()))
+    throw new Error('Packaged data grid did not select a row');
+  const consumerFilters = page.getByRole('search', { name: 'Consumer filters' });
+  if (
+    (await consumerFilters.getByRole('textbox', { name: 'Filter query' }).inputValue()) !== 'Atlas'
+  )
+    throw new Error('Packaged filter bar did not project its filter control');
+  await consumerFilters.getByRole('button', { name: 'Clear filters' }).click();
+  await page.waitForFunction(
+    () => globalThis.document.querySelector('#consumer-filter-query')?.value === '',
+  );
+  const activeFilters = page.getByRole('region', { name: 'Active filters' });
+  await activeFilters.getByRole('button', { name: 'Remove Region filter' }).click();
+  await activeFilters.getByText('No active filters').waitFor();
+  const consumerTabs = page.getByRole('tablist', { name: 'Consumer sections' });
+  await consumerTabs.getByRole('tab', { name: 'Activity' }).click();
+  await page.getByRole('tabpanel', { name: 'Activity' }).getByText('Consumer activity').waitFor();
+  const consumerAccordion = page.locator('ntum-accordion');
+  await consumerAccordion.locator('summary').filter({ hasText: 'Summary' }).click();
+  await consumerAccordion.getByText('Consumer summary').waitFor();
+  const consumerBreadcrumb = page.getByRole('navigation', { name: 'Breadcrumb' });
+  if (
+    (await consumerBreadcrumb.getByRole('link', { name: 'Projects' }).getAttribute('href')) !==
+    '/projects'
+  )
+    throw new Error('Packaged breadcrumb did not preserve native ancestor links');
+  const consumerStepper = page.getByRole('navigation', { name: 'Consumer progress' });
+  await consumerStepper.getByRole('button', { name: 'Go to Details' }).click();
+  await consumerStepper.locator('[aria-current="step"]').getByText('Details').waitFor();
+  await page.getByRole('button', { name: 'Consumer actions' }).click();
+  await page
+    .getByRole('menu', { name: 'Consumer actions' })
+    .getByRole('menuitem', { name: 'Edit project' })
+    .click();
+  await page.getByText('Last menu action: edit').waitFor();
+  await page.getByRole('button', { name: 'Consumer region choice' }).click();
+  await page
+    .getByRole('listbox', { name: 'Consumer region choice' })
+    .getByRole('option', { name: 'South' })
+    .click();
+  await page.getByRole('button', { name: 'Consumer region choice' }).getByText('South').waitFor();
   const input = page.getByRole('textbox', { name: 'Name', exact: true });
   if ((await input.inputValue()) !== 'Ada')
     throw new Error('Packaged input did not receive the typed form value');
