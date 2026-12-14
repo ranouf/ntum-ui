@@ -355,6 +355,13 @@ try {
     throw new Error('Packaged data grid did not select a row');
   const consumerFilters = page.getByRole('search', { name: 'Consumer filters' });
   if (
+    !(await consumerFilters
+      .locator('.ntum-filter-bar-actions')
+      .getByRole('button', { name: 'Export filters' })
+      .isVisible())
+  )
+    throw new Error('Packaged filter bar did not project its actions');
+  if (
     (await consumerFilters.getByRole('textbox', { name: 'Filter query' }).inputValue()) !== 'Atlas'
   )
     throw new Error('Packaged filter bar did not project its filter control');

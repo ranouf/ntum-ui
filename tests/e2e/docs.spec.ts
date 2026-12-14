@@ -367,6 +367,10 @@ test('documents working button variants', async ({ page }, testInfo) => {
   await grid.getByRole('checkbox', { name: 'Select Atlas' }).check();
   await expect(grid.getByRole('checkbox', { name: 'Select Atlas' })).toBeChecked();
   const filterBar = page.getByRole('search', { name: 'Project filters' });
+  await expect(filterBar.locator('.ntum-filter-bar-fields').getByRole('searchbox')).toBeVisible();
+  await expect(
+    filterBar.locator('.ntum-filter-bar-actions').getByRole('button', { name: 'Export' }),
+  ).toBeVisible();
   await expect(filterBar.getByRole('searchbox', { name: 'Filter projects' })).toHaveValue('Atlas');
   await filterBar.getByRole('button', { name: 'Clear filters' }).click();
   await expect(filterBar.getByRole('searchbox', { name: 'Filter projects' })).toHaveValue('');
