@@ -302,7 +302,7 @@ try {
   await framework.press('Enter');
   if ((await framework.inputValue()) !== 'React')
     throw new Error('Packaged autocomplete did not select a suggestion');
-  const startDate = page.getByLabel('Start date');
+  const startDate = page.locator('ntum-date-picker').getByLabel('Start date');
   if ((await startDate.inputValue()) !== '2026-12-14')
     throw new Error('Packaged date picker did not receive the typed form value');
   await startDate.fill('2026-12-20');
@@ -314,6 +314,24 @@ try {
   await startTime.fill('10:45');
   if ((await startTime.inputValue()) !== '10:45')
     throw new Error('Packaged time picker did not respond to native input');
+  const tripDates = page.getByRole('group', { name: 'Trip dates' });
+  if ((await tripDates.getByLabel('Start date').inputValue()) !== '2026-12-14')
+    throw new Error('Packaged date range picker did not receive the typed form value');
+  await tripDates.getByLabel('End date').fill('2026-12-22');
+  if ((await tripDates.getByLabel('End date').inputValue()) !== '2026-12-22')
+    throw new Error('Packaged date range picker did not respond to native input');
+  const attachments = page.getByLabel('Attachments');
+  await attachments.setInputFiles({
+    name: 'example.txt',
+    mimeType: 'text/plain',
+    buffer: globalThis.Buffer.from('hello'),
+  });
+  if (
+    !(await page.getByRole('list', { name: 'Selected files' }).getByText('example.txt').isVisible())
+  )
+    throw new Error('Packaged file upload did not expose the selected file');
+  await page.getByRole('button', { name: 'Clear files' }).click();
+  await page.getByRole('list', { name: 'Selected files' }).waitFor({ state: 'detached' });
   const occupied = join(facade, 'components', 'button', 'button.component.ts');
   await mkdir(join(facade, 'components', 'button'), { recursive: true });
   await writeFile(occupied, '// Existing consumer content.\n');

@@ -40,3 +40,8 @@ export { NtumMoneyInputComponent } from './lib/components/money-input/money-inpu
 export { NtumAutocompleteComponent } from './lib/components/autocomplete/autocomplete.component';
 export { NtumDatePickerComponent } from './lib/components/date-picker/date-picker.component';
 export { NtumTimePickerComponent } from './lib/components/time-picker/time-picker.component';
+export {
+  NtumDateRangePickerComponent,
+  type NtumDateRange,
+} from './lib/components/date-range-picker/date-range-picker.component';
+export { NtumFileUploadComponent } from './lib/components/file-upload/file-upload.component';
