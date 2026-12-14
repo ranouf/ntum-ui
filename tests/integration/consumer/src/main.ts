@@ -27,6 +27,11 @@ import {
   NtumEmptyStateComponent,
   NtumSkeletonComponent,
   NtumTableComponent,
+  NtumTableHeaderDirective,
+  NtumTableCellDirective,
+  NtumTableActionHeaderDirective,
+  NtumTableActionCellDirective,
+  NtumTableRowDetailDirective,
   NtumDataGridComponent,
   NtumFilterBarComponent,
   NtumActiveFiltersComponent,
@@ -98,6 +103,11 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
     NtumEmptyStateComponent,
     NtumSkeletonComponent,
     NtumTableComponent,
+    NtumTableHeaderDirective,
+    NtumTableCellDirective,
+    NtumTableActionHeaderDirective,
+    NtumTableActionCellDirective,
+    NtumTableRowDetailDirective,
     NtumDataGridComponent,
     NtumFilterBarComponent,
     NtumActiveFiltersComponent,
@@ -208,6 +218,29 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
     </ntum-empty-state>
     <ntum-skeleton label="Loading report" width="8rem" height="1rem" />
     <ntum-table caption="Consumer projects" [columns]="projectColumns" [rows]="projectRows" />
+    <ntum-table
+      caption="Consumer interactive table"
+      [data]="interactiveRows"
+      [fields]="['name', 'tasks']"
+      [sortable]="true"
+      [selectable]="true"
+      [expandedIds]="['atlas']"
+      (selectedIdsChange)="tableSelectedIds = $event"
+      (sortChange)="tableSort = $event.field + ':' + $event.direction"
+    >
+      <ng-template ntumTableHeader="name">Project</ng-template>
+      <ng-template ntumTableCell="name" let-row="row"
+        ><strong>{{ row.name }}</strong></ng-template
+      >
+      <ng-template ntumTableActionHeader>Actions</ng-template>
+      <ng-template ntumTableActionCell let-row="row">
+        <ntum-button (click)="tableAction = row.id">Open row</ntum-button>
+      </ng-template>
+      <ng-template ntumTableRowDetail let-row="row">Details for {{ row.name }}</ng-template>
+    </ntum-table>
+    <p id="consumer-table-state">
+      {{ tableSelectedIds.length }} selected, {{ tableSort }}, {{ tableAction }}
+    </p>
     <ntum-data-grid caption="Consumer grid" rowKey="id" [columns]="gridColumns" [rows]="gridRows" />
     <ntum-filter-bar label="Consumer filters" (cleared)="filterQuery = ''">
       <label for="consumer-filter-query">Filter query</label>
@@ -313,6 +346,13 @@ class App {
     { key: 'tasks', header: 'Tasks', align: 'right' },
   ];
   protected readonly projectRows: readonly NtumTableRow[] = [{ name: 'Atlas', tasks: 3 }];
+  protected readonly interactiveRows = [
+    { id: 'atlas', name: 'Atlas', tasks: 3 },
+    { id: 'orbit', name: 'Orbit', tasks: 7 },
+  ];
+  protected tableSelectedIds: readonly (string | number)[] = [];
+  protected tableSort = '';
+  protected tableAction = '';
   protected readonly gridColumns: readonly NtumDataGridColumn[] = [
     { key: 'name', header: 'Project', sortable: true },
     { key: 'tasks', header: 'Tasks', sortable: true, align: 'right' },

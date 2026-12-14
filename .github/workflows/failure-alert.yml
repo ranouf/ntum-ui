@@ -41,5 +41,10 @@ jobs:
           [Open the workflow run and its logs]($RUN_URL). Please correct the failure, then rerun the workflow or update the pull request. A failed required check prevents automatic merging.
           EOF
           )
-          gh issue create --title "Automation failed: $WORKFLOW_NAME (#$RUN_ID)" \
-            --body "$body" --assignee ranouf
+          issue_url=$(gh issue list --state open --search "$RUN_ID in:title" --limit 10 \
+            --json url --jq '.[0].url // empty')
+          if [[ -z "$issue_url" ]]; then
+            issue_url=$(gh issue create --title "Automation failed: $WORKFLOW_NAME (#$RUN_ID)" \
+              --body "$body" --assignee ranouf)
+          fi
+          gh issue comment "$issue_url" --body "$body"
