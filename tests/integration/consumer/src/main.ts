@@ -245,12 +245,14 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
     </p>
     <ntum-data-grid caption="Consumer grid" rowKey="id" [columns]="gridColumns" [rows]="gridRows" />
     <ntum-filter-bar label="Consumer filters" (cleared)="filterQuery = ''">
-      <label for="consumer-filter-query">Filter query</label>
+      <label filterBarMain for="consumer-filter-query">Filter query</label>
       <input
+        filterBarMain
         id="consumer-filter-query"
         [value]="filterQuery"
         (input)="filterQuery = $any($event.target).value"
       />
+      <ntum-button filterBarActions>Export filters</ntum-button>
     </ntum-filter-bar>
     <ntum-active-filters
       [filters]="activeFilters"

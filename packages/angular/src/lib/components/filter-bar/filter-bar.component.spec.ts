@@ -13,6 +13,15 @@ class TestHost {
   public clearCount = 0;
 }
 
+@Component({
+  imports: [NtumFilterBarComponent],
+  template: `<ntum-filter-bar label="Report filters" [showClear]="false">
+    <input filterBarMain aria-label="Search reports" />
+    <button filterBarActions type="button">Export reports</button>
+  </ntum-filter-bar>`,
+})
+class SlottedHost {}
+
 describe('NtumFilterBarComponent', () => {
   it('names projected filter controls and emits the clear action', async () => {
     await TestBed.configureTestingModule({ imports: [TestHost] }).compileComponents();
@@ -25,5 +34,19 @@ describe('NtumFilterBarComponent', () => {
     expect(clear.type).toBe('button');
     clear.click();
     expect(fixture.componentInstance.clearCount).toBe(1);
+  });
+
+  it('separates the main search control from projected actions', async () => {
+    await TestBed.configureTestingModule({ imports: [SlottedHost] }).compileComponents();
+    const fixture = TestBed.createComponent(SlottedHost);
+    fixture.detectChanges();
+    const search = fixture.nativeElement.querySelector('[role="search"]') as HTMLElement;
+    expect(search.querySelector('.ntum-filter-bar-fields input')?.getAttribute('aria-label')).toBe(
+      'Search reports',
+    );
+    expect(search.querySelector('.ntum-filter-bar-actions button')?.textContent).toBe(
+      'Export reports',
+    );
+    expect(search.querySelectorAll('button')).toHaveLength(1);
   });
 });
