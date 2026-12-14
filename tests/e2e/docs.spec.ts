@@ -1,6 +1,10 @@
 import { expect, test } from '@playwright/test';
 
-test('searches the complete catalog and exposes generated API details', async ({ page }) => {
+test('searches the complete catalog and exposes generated API details', async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.goto('/');
   const search = page.locator('#catalog-search');
   await expect(page.getByText('65 of 65 components')).toBeVisible();
@@ -22,6 +26,7 @@ test('searches the complete catalog and exposes generated API details', async ({
   await expect(api.getByRole('rowheader', { name: 'points' })).toBeVisible();
   await api.getByRole('button', { name: 'Copy CLI command' }).click();
   await expect(api.getByRole('status')).toHaveText('Copied to clipboard');
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('npx ntum-ui add chart');
   await search.fill('no-such-component');
   await expect(page.getByText('0 of 65 components')).toBeVisible();
   await expect(page.getByText('No components match “no-such-component”.')).toBeVisible();
