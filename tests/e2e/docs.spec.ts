@@ -26,6 +26,86 @@ test('documents working button variants', async ({ page }, testInfo) => {
   await expect(page.getByRole('img', { name: 'Featured' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Section title', level: 3 })).toBeVisible();
   await expect(page.locator('ntum-field-value dd')).toHaveText('42');
+  const name = page.getByRole('textbox', { name: /Your name/ });
+  await name.fill('Grace');
+  await expect(page.getByText('Value: Grace')).toBeVisible();
+  await name.fill('');
+  await name.press('Tab');
+  await expect(page.getByRole('alert').filter({ hasText: 'Enter your name' })).toHaveText(
+    'Enter your name',
+  );
+  const notes = page.getByRole('textbox', { name: 'Project notes' });
+  await notes.fill('Updated notes');
+  await expect(notes).toHaveValue('Updated notes');
+  const checkbox = page.getByRole('checkbox', { name: /Accept the terms/ });
+  await checkbox.check();
+  await expect(checkbox).toBeChecked();
+  const controlSwitch = page.getByRole('switch', { name: 'Notifications' });
+  await controlSwitch.check();
+  await expect(controlSwitch).toBeChecked();
+  await expect(page.getByRole('textbox', { name: 'Project code' })).toBeVisible();
+  await expect(page.getByRole('alert').filter({ hasText: 'Enter a project code' })).toBeVisible();
+  const region = page.getByRole('combobox', { name: /Region/ });
+  await region.selectOption('south');
+  await expect(region).toHaveValue('south');
+  const deliveryGroup = page.getByRole('group', { name: /Delivery method/ });
+  await deliveryGroup.getByRole('radio', { name: 'Mail' }).check();
+  await expect(deliveryGroup.getByRole('radio', { name: 'Mail' })).toBeChecked();
+  const quantity = page.getByRole('spinbutton', { name: /Quantity/ });
+  await quantity.fill('3.5');
+  await expect(quantity).toHaveValue('3.5');
+  const completion = page.getByRole('spinbutton', { name: /Completion \(%\)/ });
+  await completion.fill('62.5');
+  await expect(completion).toHaveValue('62.5');
+  const budget = page.getByRole('spinbutton', { name: /Budget \(CAD\)/ });
+  await budget.fill('150.25');
+  await expect(budget).toHaveValue('150.25');
+  const codeName = page.getByRole('textbox', { name: 'Code name' });
+  await codeName.fill('APP');
+  await expect(codeName).toHaveValue('APP');
+  const contactEmail = page.getByRole('textbox', { name: 'Contact email' });
+  await contactEmail.fill('grace@example.com');
+  await expect(contactEmail).toHaveValue('grace@example.com');
+  const password = page.locator('ntum-password-input input');
+  await expect(password).toHaveAttribute('type', 'password');
+  await page.getByRole('button', { name: 'Show password' }).click();
+  await expect(password).toHaveAttribute('type', 'text');
+  await expect(page.getByRole('button', { name: 'Hide password' })).toBeVisible();
+  const contactPhone = page.getByRole('textbox', { name: 'Contact phone' });
+  await contactPhone.fill('+15145550123');
+  await expect(contactPhone).toHaveValue('+15145550123');
+  const searchQuery = page.getByRole('searchbox', { name: 'Search components' });
+  await searchQuery.fill('button');
+  await searchQuery.press('Enter');
+  await expect(page.getByText('Last search: button')).toBeVisible();
+  await page.getByRole('button', { name: 'Clear search' }).click();
+  await expect(searchQuery).toHaveValue('');
+  const framework = page.getByRole('combobox', { name: 'Framework' });
+  await framework.fill('Re');
+  await expect(page.getByRole('option', { name: 'React' })).toBeVisible();
+  await framework.press('Enter');
+  await expect(framework).toHaveValue('React');
+  const startDate = page.locator('ntum-date-picker').getByLabel('Start date');
+  await startDate.fill('2026-12-20');
+  await expect(startDate).toHaveValue('2026-12-20');
+  const startTime = page.getByLabel('Start time');
+  await startTime.fill('10:45');
+  await expect(startTime).toHaveValue('10:45');
+  const tripDates = page.getByRole('group', { name: 'Trip dates' });
+  await tripDates.getByLabel('Start date').fill('2026-12-16');
+  await tripDates.getByLabel('End date').fill('2026-12-22');
+  await expect(tripDates.getByLabel('End date')).toHaveValue('2026-12-22');
+  const attachments = page.getByLabel('Attachments');
+  await attachments.setInputFiles({
+    name: 'example.txt',
+    mimeType: 'text/plain',
+    buffer: Buffer.from('hello'),
+  });
+  await expect(
+    page.getByRole('list', { name: 'Selected files' }).getByText('example.txt'),
+  ).toBeVisible();
+  await page.getByRole('button', { name: 'Clear files' }).click();
+  await expect(page.getByRole('list', { name: 'Selected files' })).toHaveCount(0);
   await expect(page.locator('.theme-swatch')).toHaveCSS('background-color', 'rgb(15, 118, 110)');
   await expect(page.locator('.theme-swatch')).toHaveCSS('color', 'rgb(255, 255, 255)');
   await expect(page.locator('.theme-swatch')).toHaveCSS(

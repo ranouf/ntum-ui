@@ -1,36 +1,83 @@
 import { AsyncPipe, DOCUMENT } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { BehaviorSubject } from 'rxjs';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { BehaviorSubject, startWith } from 'rxjs';
 import {
   NtumAvatarComponent,
+  NtumAutocompleteComponent,
+  NtumDatePickerComponent,
+  NtumDateRangePickerComponent,
+  type NtumDateRange,
+  NtumFileUploadComponent,
+  NtumTimePickerComponent,
   NtumBadgeComponent,
   NtumButtonComponent,
   NtumButtonGroupComponent,
   NtumButtonVariant,
   NtumCardComponent,
+  NtumCheckboxComponent,
   NtumChipComponent,
   NtumFieldValueComponent,
+  NtumFieldComponent,
+  NtumEmailInputComponent,
+  NtumFormErrorMessageComponent,
   NtumIconComponent,
   NtumIconButtonComponent,
+  NtumInputComponent,
   NtumLinkComponent,
+  NtumNumberInputComponent,
+  NtumPercentInputComponent,
+  NtumMoneyInputComponent,
+  NtumPasswordInputComponent,
+  NtumPhoneInputComponent,
+  NtumRadioGroupComponent,
+  NtumSearchInputComponent,
+  type NtumRadioOption,
   NtumSeparatorComponent,
+  NtumSelectComponent,
+  type NtumSelectOption,
+  NtumSwitchComponent,
+  NtumTextInputComponent,
+  NtumTextareaComponent,
   NtumTitleComponent,
 } from 'ntum-ui';
 
 @Component({
   imports: [
     AsyncPipe,
+    ReactiveFormsModule,
     NtumAvatarComponent,
+    NtumAutocompleteComponent,
+    NtumDatePickerComponent,
+    NtumDateRangePickerComponent,
+    NtumFileUploadComponent,
+    NtumTimePickerComponent,
     NtumBadgeComponent,
     NtumButtonComponent,
     NtumButtonGroupComponent,
     NtumCardComponent,
+    NtumCheckboxComponent,
     NtumChipComponent,
     NtumFieldValueComponent,
+    NtumFieldComponent,
+    NtumEmailInputComponent,
+    NtumFormErrorMessageComponent,
     NtumIconComponent,
     NtumIconButtonComponent,
+    NtumInputComponent,
     NtumLinkComponent,
+    NtumNumberInputComponent,
+    NtumPercentInputComponent,
+    NtumMoneyInputComponent,
+    NtumPasswordInputComponent,
+    NtumPhoneInputComponent,
+    NtumRadioGroupComponent,
+    NtumSearchInputComponent,
     NtumSeparatorComponent,
+    NtumSelectComponent,
+    NtumSwitchComponent,
+    NtumTextInputComponent,
+    NtumTextareaComponent,
     NtumTitleComponent,
   ],
   selector: 'app-root',
@@ -43,6 +90,45 @@ export class App {
   protected readonly theme$ = new BehaviorSubject<'light' | 'dark'>('light');
   protected readonly count$ = new BehaviorSubject(0);
   protected readonly chipVisible$ = new BehaviorSubject(true);
+  protected readonly nameControl = new FormControl('Ada', { nonNullable: true });
+  protected readonly nameValue$ = this.nameControl.valueChanges.pipe(
+    startWith(this.nameControl.value),
+  );
+  protected readonly notesControl = new FormControl('A note about the project', {
+    nonNullable: true,
+  });
+  protected readonly acceptedControl = new FormControl(false, { nonNullable: true });
+  protected readonly notificationsControl = new FormControl(false, { nonNullable: true });
+  protected readonly regionControl = new FormControl('', { nonNullable: true });
+  protected readonly regionOptions: readonly NtumSelectOption[] = [
+    { value: 'north', label: 'North' },
+    { value: 'south', label: 'South' },
+  ];
+  protected readonly deliveryControl = new FormControl('pickup', { nonNullable: true });
+  protected readonly deliveryOptions: readonly NtumRadioOption[] = [
+    { value: 'pickup', label: 'Pickup' },
+    { value: 'mail', label: 'Mail' },
+  ];
+  protected readonly quantityControl = new FormControl<number | null>(2.5);
+  protected readonly percentControl = new FormControl<number | null>(42.5);
+  protected readonly moneyControl = new FormControl<number | null>(125.75);
+  protected readonly projectCodeControl = new FormControl('NTUM', { nonNullable: true });
+  protected readonly emailControl = new FormControl('ada@example.com', { nonNullable: true });
+  protected readonly passwordControl = new FormControl('secret123', { nonNullable: true });
+  protected readonly phoneControl = new FormControl('+14165550123', { nonNullable: true });
+  protected readonly searchControl = new FormControl('components', { nonNullable: true });
+  protected readonly frameworkControl = new FormControl('Angular', { nonNullable: true });
+  protected readonly frameworkOptions = ['Angular', 'React', 'Vue'];
+  protected readonly startDateControl = new FormControl('2026-12-14', { nonNullable: true });
+  protected readonly startTimeControl = new FormControl('09:30', { nonNullable: true });
+  protected readonly tripDatesControl = new FormControl<NtumDateRange | null>({
+    start: '2026-12-14',
+    end: '2026-12-20',
+  });
+  protected readonly attachmentsControl = new FormControl<readonly File[]>([], {
+    nonNullable: true,
+  });
+  protected readonly lastSearch$ = new BehaviorSubject<string | null>(null);
   private readonly document = inject(DOCUMENT);
 
   protected toggleTheme(): void {
@@ -61,5 +147,9 @@ export class App {
 
   protected restoreChip(): void {
     this.chipVisible$.next(true);
+  }
+
+  protected submitSearch(value: string): void {
+    this.lastSearch$.next(value);
   }
 }

@@ -207,6 +207,131 @@ try {
     throw new Error(`Packaged badge theme failed: ${officialBadgeColor}`);
   if (!(await page.getByRole('img', { name: 'Ada Lovelace' }).isVisible()))
     throw new Error('Packaged avatar is not accessible');
+  const input = page.getByRole('textbox', { name: 'Name', exact: true });
+  if ((await input.inputValue()) !== 'Ada')
+    throw new Error('Packaged input did not receive the typed form value');
+  const officialInputBorder = await input.evaluate(
+    (element) => element.ownerDocument.defaultView.getComputedStyle(element).borderColor,
+  );
+  if (officialInputBorder !== 'rgb(203, 213, 225)')
+    throw new Error(`Packaged input theme failed: ${officialInputBorder}`);
+  const textarea = page.getByRole('textbox', { name: 'Notes' });
+  if ((await textarea.inputValue()) !== 'Consumer notes')
+    throw new Error('Packaged textarea did not receive the typed form value');
+  const checkbox = page.getByRole('checkbox', { name: 'Accept terms' });
+  if (await checkbox.isChecked())
+    throw new Error('Packaged checkbox did not receive the typed form value');
+  await checkbox.check();
+  if (!(await checkbox.isChecked()))
+    throw new Error('Packaged checkbox did not respond to native interaction');
+  const controlSwitch = page.getByRole('switch', { name: 'Notifications' });
+  await controlSwitch.check();
+  if (!(await controlSwitch.isChecked()))
+    throw new Error('Packaged switch did not respond to native interaction');
+  if (!(await page.getByRole('textbox', { name: 'Project code' }).isVisible()))
+    throw new Error('Packaged field did not label its projected control');
+  if (!(await page.getByRole('alert').filter({ hasText: 'Enter a project code' }).isVisible()))
+    throw new Error('Packaged form error message did not render');
+  const select = page.getByRole('combobox', { name: 'Region' });
+  if ((await select.inputValue()) !== 'north')
+    throw new Error('Packaged select did not receive the typed form value');
+  await select.selectOption('south');
+  if ((await select.inputValue()) !== 'south')
+    throw new Error('Packaged select did not respond to native selection');
+  const deliveryGroup = page.getByRole('group', { name: 'Delivery method' });
+  if (!(await deliveryGroup.getByRole('radio', { name: 'Pickup' }).isChecked()))
+    throw new Error('Packaged radio group did not receive the typed form value');
+  await deliveryGroup.getByRole('radio', { name: 'Mail' }).check();
+  if (!(await deliveryGroup.getByRole('radio', { name: 'Mail' }).isChecked()))
+    throw new Error('Packaged radio group did not respond to native interaction');
+  const quantity = page.getByRole('spinbutton', { name: 'Quantity' });
+  if ((await quantity.inputValue()) !== '2.5')
+    throw new Error('Packaged number input did not receive the typed form value');
+  await quantity.fill('4.5');
+  if ((await quantity.inputValue()) !== '4.5')
+    throw new Error('Packaged number input did not respond to native input');
+  const completion = page.getByRole('spinbutton', { name: /Completion \(%\)/ });
+  if ((await completion.inputValue()) !== '42.5')
+    throw new Error('Packaged percent input did not receive the typed form value');
+  await completion.fill('62.5');
+  if ((await completion.inputValue()) !== '62.5')
+    throw new Error('Packaged percent input did not respond to native input');
+  const budget = page.getByRole('spinbutton', { name: /Budget \(CAD\)/ });
+  if ((await budget.inputValue()) !== '125.75')
+    throw new Error('Packaged money input did not receive the typed form value');
+  await budget.fill('150.25');
+  if ((await budget.inputValue()) !== '150.25')
+    throw new Error('Packaged money input did not respond to native input');
+  const codeName = page.getByRole('textbox', { name: 'Code name' });
+  if ((await codeName.inputValue()) !== 'NTUM')
+    throw new Error('Packaged text input did not receive the typed form value');
+  await codeName.fill('CODE');
+  if ((await codeName.inputValue()) !== 'CODE')
+    throw new Error('Packaged text input did not respond to native input');
+  const contactEmail = page.getByRole('textbox', { name: 'Contact email' });
+  if ((await contactEmail.inputValue()) !== 'ada@example.com')
+    throw new Error('Packaged email input did not receive the typed form value');
+  await contactEmail.fill('grace@example.com');
+  if ((await contactEmail.inputValue()) !== 'grace@example.com')
+    throw new Error('Packaged email input did not respond to native input');
+  const password = page.getByLabel('Password', { exact: true });
+  if ((await password.inputValue()) !== 'secret123')
+    throw new Error('Packaged password input did not receive the typed form value');
+  await page.getByRole('button', { name: 'Show password' }).click();
+  await page.waitForFunction(
+    () => globalThis.document.querySelector('ntum-password-input input')?.type === 'text',
+  );
+  if ((await password.getAttribute('type')) !== 'text')
+    throw new Error('Packaged password visibility control did not reveal the native input');
+  const contactPhone = page.getByRole('textbox', { name: 'Contact phone' });
+  if ((await contactPhone.inputValue()) !== '+14165550123')
+    throw new Error('Packaged phone input did not receive the typed form value');
+  await contactPhone.fill('+15145550123');
+  if ((await contactPhone.inputValue()) !== '+15145550123')
+    throw new Error('Packaged phone input did not respond to native input');
+  const searchQuery = page.getByRole('searchbox', { name: 'Search projects' });
+  if ((await searchQuery.inputValue()) !== 'Angular')
+    throw new Error('Packaged search input did not receive the typed form value');
+  await page.getByRole('button', { name: 'Clear search' }).click();
+  if ((await searchQuery.inputValue()) !== '')
+    throw new Error('Packaged search input did not clear the native field');
+  const framework = page.getByRole('combobox', { name: 'Framework' });
+  if ((await framework.inputValue()) !== 'Angular')
+    throw new Error('Packaged autocomplete did not receive the typed form value');
+  await framework.fill('Re');
+  await framework.press('Enter');
+  if ((await framework.inputValue()) !== 'React')
+    throw new Error('Packaged autocomplete did not select a suggestion');
+  const startDate = page.locator('ntum-date-picker').getByLabel('Start date');
+  if ((await startDate.inputValue()) !== '2026-12-14')
+    throw new Error('Packaged date picker did not receive the typed form value');
+  await startDate.fill('2026-12-20');
+  if ((await startDate.inputValue()) !== '2026-12-20')
+    throw new Error('Packaged date picker did not respond to native input');
+  const startTime = page.getByLabel('Start time');
+  if ((await startTime.inputValue()) !== '09:30')
+    throw new Error('Packaged time picker did not receive the typed form value');
+  await startTime.fill('10:45');
+  if ((await startTime.inputValue()) !== '10:45')
+    throw new Error('Packaged time picker did not respond to native input');
+  const tripDates = page.getByRole('group', { name: 'Trip dates' });
+  if ((await tripDates.getByLabel('Start date').inputValue()) !== '2026-12-14')
+    throw new Error('Packaged date range picker did not receive the typed form value');
+  await tripDates.getByLabel('End date').fill('2026-12-22');
+  if ((await tripDates.getByLabel('End date').inputValue()) !== '2026-12-22')
+    throw new Error('Packaged date range picker did not respond to native input');
+  const attachments = page.getByLabel('Attachments');
+  await attachments.setInputFiles({
+    name: 'example.txt',
+    mimeType: 'text/plain',
+    buffer: globalThis.Buffer.from('hello'),
+  });
+  if (
+    !(await page.getByRole('list', { name: 'Selected files' }).getByText('example.txt').isVisible())
+  )
+    throw new Error('Packaged file upload did not expose the selected file');
+  await page.getByRole('button', { name: 'Clear files' }).click();
+  await page.getByRole('list', { name: 'Selected files' }).waitFor({ state: 'detached' });
   const occupied = join(facade, 'components', 'button', 'button.component.ts');
   await mkdir(join(facade, 'components', 'button'), { recursive: true });
   await writeFile(occupied, '// Existing consumer content.\n');
@@ -259,6 +384,21 @@ try {
   ) {
     throw new Error('The facade did not switch the badge independently');
   }
+  await run(['exec', '--', 'ntum-ui', 'add', 'input', '--project', 'consumer'], temporaryRoot);
+  const localInput = join(facade, 'components', 'input', 'input.component.ts');
+  await writeFile(
+    localInput,
+    (await readFile(localInput, 'utf8')).replace(
+      'border: 1px solid var(--ntum-border);',
+      'border: 1px solid #e11d48;',
+    ),
+  );
+  if (
+    !(await readFile(join(facade, 'index.ts'), 'utf8')).includes(
+      './components/input/input.component',
+    )
+  )
+    throw new Error('The facade did not switch the input independently');
   const nextPackageRoot = join(temporaryRoot, 'next-package');
   await cp(packageRoot, nextPackageRoot, { recursive: true });
   const nextPackagePath = join(nextPackageRoot, 'package.json');
@@ -287,6 +427,8 @@ try {
   }
   if (!(await readFile(localBadge, 'utf8')).includes('#f97316'))
     throw new Error('Update changed the badge override');
+  if (!(await readFile(localInput, 'utf8')).includes('#e11d48'))
+    throw new Error('Update changed the input override');
   await run(['exec', '--', 'ntum-ui', 'doctor', '--project', 'consumer'], temporaryRoot);
   await run(['run', 'build'], temporaryRoot);
   await page.reload();
@@ -300,12 +442,18 @@ try {
   );
   if (localBadgeColor !== 'rgb(249, 115, 22)')
     throw new Error(`Local badge override did not render: ${localBadgeColor}`);
+  const localInputBorder = await input.evaluate(
+    (element) => element.ownerDocument.defaultView.getComputedStyle(element).borderColor,
+  );
+  if (localInputBorder !== 'rgb(225, 29, 72)')
+    throw new Error(`Local input override did not render: ${localInputBorder}`);
 
+  await run(['exec', '--', 'ntum-ui', 'remove', 'input', '--project', 'consumer'], temporaryRoot);
   await run(['exec', '--', 'ntum-ui', 'remove', 'badge', '--project', 'consumer'], temporaryRoot);
   await run(['exec', '--', 'ntum-ui', 'remove', 'button', '--project', 'consumer'], temporaryRoot);
   const backups = await readdir(join(facade, 'backups'));
   if (
-    backups.length !== 2 ||
+    backups.length !== 3 ||
     !(
       await readFile(
         join(
@@ -334,6 +482,20 @@ try {
     ).includes('#f97316')
   )
     throw new Error('Remove did not preserve the badge override');
+  if (
+    !(
+      await readFile(
+        join(
+          facade,
+          'backups',
+          backups.find((name) => name.startsWith('input-')),
+          'input.component.ts',
+        ),
+        'utf8',
+      )
+    ).includes('#e11d48')
+  )
+    throw new Error('Remove did not preserve the input override');
   await run(['run', 'build'], temporaryRoot);
   await page.reload();
   const restoredColor = await button.evaluate(
@@ -346,6 +508,11 @@ try {
   );
   if (restoredBadgeColor !== 'rgb(21, 128, 61)')
     throw new Error(`Official badge was not restored: ${restoredBadgeColor}`);
+  const restoredInputBorder = await input.evaluate(
+    (element) => element.ownerDocument.defaultView.getComputedStyle(element).borderColor,
+  );
+  if (restoredInputBorder !== officialInputBorder)
+    throw new Error(`Official input was not restored: ${restoredInputBorder}`);
 
   const directRoot = join(temporaryRoot, 'direct-init');
   await makeBareConsumer(directRoot);
