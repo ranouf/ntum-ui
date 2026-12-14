@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { LucidePlus, LucideSave } from '@lucide/angular';
 import {
   NtumAvatarComponent,
   NtumAlertComponent,
@@ -131,7 +132,8 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
     NtumTextareaComponent,
   ],
   template: `
-    <ntum-button>Packaged button</ntum-button>
+    <ntum-button [icon]="saveIcon">Packaged button</ntum-button>
+    <ntum-button [icon]="plusIcon" label="Add package item" />
     <ntum-badge variant="success">Ready</ntum-badge>
     <ntum-avatar name="Ada Lovelace" />
     <ntum-metric-card label="Consumer tasks" [value]="42" change="+12%" trend="up" />
@@ -295,6 +297,8 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
   `,
 })
 class App {
+  protected readonly saveIcon = LucideSave;
+  protected readonly plusIcon = LucidePlus;
   protected calendarDate = '2026-12-14';
   protected range = { start: '2026-12-01', end: '2026-12-14' };
   protected theme: 'light' | 'dark' = 'light';

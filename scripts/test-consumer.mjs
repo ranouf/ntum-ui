@@ -188,8 +188,17 @@ try {
   const page = await browser.newPage();
   await page.goto(`http://127.0.0.1:${address.port}/`);
   const button = page.locator('ntum-button button');
-  await button.waitFor();
-  const appearance = await button.evaluate((element) => {
+  await button.first().waitFor();
+  await page.locator('ntum-button').first().locator('svg').waitFor();
+  const iconOnlyButton = page.getByRole('button', { name: 'Add package item' });
+  await iconOnlyButton.locator('svg').waitFor();
+  if (
+    !(await iconOnlyButton.evaluate((element) =>
+      element.classList.contains('ntum-button--icon-only'),
+    ))
+  )
+    throw new Error('Packed icon-only button did not use the shared button style');
+  const appearance = await button.first().evaluate((element) => {
     const style = element.ownerDocument.defaultView.getComputedStyle(element);
     return { background: style.backgroundColor, userSelect: style.userSelect };
   });
@@ -645,9 +654,11 @@ try {
   await run(['exec', '--', 'ntum-ui', 'doctor', '--project', 'consumer'], temporaryRoot);
   await run(['run', 'build'], temporaryRoot);
   await page.reload();
-  const localColor = await button.evaluate(
-    (element) => element.ownerDocument.defaultView.getComputedStyle(element).backgroundColor,
-  );
+  const localColor = await button
+    .first()
+    .evaluate(
+      (element) => element.ownerDocument.defaultView.getComputedStyle(element).backgroundColor,
+    );
   if (localColor !== 'rgb(220, 38, 38)')
     throw new Error(`Local override did not render: ${localColor}`);
   const localBadgeColor = await badge.evaluate(
@@ -716,9 +727,11 @@ try {
     throw new Error('Remove did not preserve the input override');
   await run(['run', 'build'], temporaryRoot);
   await page.reload();
-  const restoredColor = await button.evaluate(
-    (element) => element.ownerDocument.defaultView.getComputedStyle(element).backgroundColor,
-  );
+  const restoredColor = await button
+    .first()
+    .evaluate(
+      (element) => element.ownerDocument.defaultView.getComputedStyle(element).backgroundColor,
+    );
   if (restoredColor !== 'rgb(124, 58, 237)')
     throw new Error(`Official component was not restored: ${restoredColor}`);
   const restoredBadgeColor = await badge.evaluate(
