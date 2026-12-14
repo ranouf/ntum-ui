@@ -427,6 +427,17 @@ test('documents working button variants', async ({ page }, testInfo) => {
   await expect(dropdown.getByRole('option', { name: 'South' })).toBeFocused();
   await dropdown.getByRole('option', { name: 'South' }).press('Escape');
   await expect(dropdownTrigger).toBeFocused();
+  const teams = page
+    .locator('ntum-dropdown')
+    .filter({ has: page.getByRole('button', { name: 'Teams' }) });
+  await teams.getByRole('button', { name: 'Teams' }).click();
+  await teams.getByRole('option', { name: 'North team' }).click();
+  await teams.getByRole('option', { name: 'South team' }).click();
+  await expect(teams.getByRole('option', { name: 'West team' })).toBeDisabled();
+  await expect(page.getByText('Selected team IDs: 1, 2')).toBeVisible();
+  await teams.getByRole('option', { name: 'North team' }).click();
+  await expect(teams.getByRole('option', { name: 'West team' })).toBeEnabled();
+  await teams.getByRole('option', { name: 'South team' }).press('Escape');
   const name = page.getByRole('textbox', { name: /Your name/ });
   await name.fill('Grace');
   await expect(page.getByText('Value: Grace')).toBeVisible();
@@ -491,6 +502,16 @@ test('documents working button variants', async ({ page }, testInfo) => {
   await expect(page.getByRole('option', { name: 'React' })).toBeVisible();
   await framework.press('Enter');
   await expect(framework).toHaveValue('React');
+  const recipientAutocomplete = page
+    .locator('ntum-autocomplete')
+    .filter({ has: page.getByRole('button', { name: 'Recipient' }) });
+  await recipientAutocomplete.getByRole('button', { name: 'Recipient' }).click();
+  await recipientAutocomplete.getByRole('combobox', { name: 'Search' }).fill('Grace');
+  await recipientAutocomplete.getByRole('option', { name: /Grace Hopper/ }).click();
+  await expect(recipientAutocomplete.getByRole('button', { name: 'Recipient' })).toContainText(
+    'Grace Hopper',
+  );
+  await expect(page.getByText('Selected recipient ID: 2')).toBeVisible();
   const startDate = page.locator('ntum-date-picker').getByLabel('Start date');
   await startDate.fill('2026-12-20');
   await expect(startDate).toHaveValue('2026-12-20');

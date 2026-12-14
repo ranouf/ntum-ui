@@ -402,6 +402,12 @@ try {
     .getByRole('option', { name: 'South' })
     .click();
   await page.getByRole('button', { name: 'Consumer region choice' }).getByText('South').waitFor();
+  const teamDropdown = page.locator('ntum-dropdown').filter({
+    has: page.getByRole('button', { name: 'Consumer teams' }),
+  });
+  await teamDropdown.getByRole('button', { name: 'Consumer teams' }).click();
+  await teamDropdown.getByRole('option', { name: 'South team' }).click();
+  await page.getByText('Selected consumer team: 2').waitFor();
   const input = page.getByRole('textbox', { name: 'Name', exact: true });
   if ((await input.inputValue()) !== 'Ada')
     throw new Error('Packaged input did not receive the typed form value');
@@ -497,6 +503,13 @@ try {
   await framework.press('Enter');
   if ((await framework.inputValue()) !== 'React')
     throw new Error('Packaged autocomplete did not select a suggestion');
+  const recipient = page
+    .locator('ntum-autocomplete')
+    .filter({ has: page.getByRole('button', { name: 'Consumer recipient' }) });
+  await recipient.getByRole('button', { name: 'Consumer recipient' }).click();
+  await recipient.getByRole('option', { name: 'Grace' }).click();
+  await page.getByText('Selected consumer recipient ID: 2').waitFor();
+  await recipient.getByRole('button', { name: 'Consumer recipient' }).getByText('Grace').waitFor();
   const startDate = page.locator('ntum-date-picker').getByLabel('Start date');
   if ((await startDate.inputValue()) !== '2026-12-14')
     throw new Error('Packaged date picker did not receive the typed form value');
@@ -628,6 +641,19 @@ try {
   }
   await run(['exec', '--', 'ntum-ui', 'add', 'input', '--project', 'consumer'], temporaryRoot);
   await run(['exec', '--', 'ntum-ui', 'add', 'table', '--project', 'consumer'], temporaryRoot);
+  await run(
+    ['exec', '--', 'ntum-ui', 'add', 'autocomplete', '--project', 'consumer'],
+    temporaryRoot,
+  );
+  await run(['exec', '--', 'ntum-ui', 'add', 'dropdown', '--project', 'consumer'], temporaryRoot);
+  const localDropdownFacade = await readFile(join(facade, 'index.ts'), 'utf8');
+  if (!localDropdownFacade.includes('./components/dropdown/dropdown.component')) {
+    throw new Error('The local dropdown override did not export its projected components');
+  }
+  const localAutocompleteFacade = await readFile(join(facade, 'index.ts'), 'utf8');
+  if (!localAutocompleteFacade.includes('./components/autocomplete/autocomplete.component')) {
+    throw new Error('The local autocomplete override did not export its projected components');
+  }
   const localTableFacade = await readFile(join(facade, 'index.ts'), 'utf8');
   if (
     !localTableFacade.includes('./components/table/table.component') ||

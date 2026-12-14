@@ -42,7 +42,11 @@ import {
   NtumStepperComponent,
   NtumMenuComponent,
   NtumDropdownComponent,
+  NtumDropdownContentComponent,
+  NtumDropdownItemComponent,
   NtumAutocompleteComponent,
+  NtumAutocompleteContentComponent,
+  NtumAutocompleteItemComponent,
   NtumDatePickerComponent,
   NtumDateRangePickerComponent,
   NtumFileUploadComponent,
@@ -119,7 +123,11 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
     NtumStepperComponent,
     NtumMenuComponent,
     NtumDropdownComponent,
+    NtumDropdownContentComponent,
+    NtumDropdownItemComponent,
     NtumAutocompleteComponent,
+    NtumAutocompleteContentComponent,
+    NtumAutocompleteItemComponent,
     NtumDatePickerComponent,
     NtumDateRangePickerComponent,
     NtumFileUploadComponent,
@@ -295,6 +303,13 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
       [options]="dropdownOptions"
       [(value)]="dropdownValue"
     />
+    <ntum-dropdown label="Consumer teams" placeholder="Choose team" [formControl]="teamSelection">
+      <ntum-dropdown-content>
+        <ntum-dropdown-item [value]="1" label="North">North team</ntum-dropdown-item>
+        <ntum-dropdown-item [value]="2" label="South">South team</ntum-dropdown-item>
+      </ntum-dropdown-content>
+    </ntum-dropdown>
+    <p>Selected consumer team: {{ teamSelection.value }}</p>
     <ntum-input label="Name" [formControl]="name" [required]="true" />
     <ntum-textarea label="Notes" [formControl]="notes" />
     <ntum-checkbox label="Accept terms" [formControl]="accepted" [required]="true" />
@@ -337,6 +352,21 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
     <ntum-phone-input label="Contact phone" [formControl]="contactPhone" />
     <ntum-search-input label="Search projects" [formControl]="searchQuery" />
     <ntum-autocomplete label="Framework" [formControl]="framework" [options]="frameworkOptions" />
+    <ntum-autocomplete
+      label="Consumer recipient"
+      placeholder="Choose person"
+      [formControl]="recipient"
+      (queryChange)="recipientQuery = $event"
+    >
+      <ntum-autocomplete-content>
+        @for (person of filteredPeople; track person.id) {
+          <ntum-autocomplete-item [value]="person.id" [displayValue]="person.name">{{
+            person.name
+          }}</ntum-autocomplete-item>
+        }
+      </ntum-autocomplete-content>
+    </ntum-autocomplete>
+    <p>Selected consumer recipient ID: {{ recipient.value ?? 'none' }}</p>
     <ntum-date-picker label="Start date" [formControl]="startDate" />
     <ntum-time-picker label="Start time" [formControl]="startTime" />
     <ntum-date-range-picker label="Trip dates" [formControl]="tripDates" />
@@ -412,6 +442,7 @@ class App {
     { value: 'south', label: 'South' },
   ];
   protected dropdownValue = 'north';
+  protected readonly teamSelection = new FormControl<number | null>(null);
   protected removeFilter(key: string): void {
     this.activeFilters = this.activeFilters.filter((filter) => filter.key !== key);
   }
@@ -439,6 +470,17 @@ class App {
   protected readonly searchQuery = new FormControl('Angular', { nonNullable: true });
   protected readonly framework = new FormControl('Angular', { nonNullable: true });
   protected readonly frameworkOptions = ['Angular', 'React', 'Vue'];
+  protected readonly recipient = new FormControl<number | null>(null);
+  protected recipientQuery = '';
+  protected readonly people = [
+    { id: 1, name: 'Ada' },
+    { id: 2, name: 'Grace' },
+  ];
+  protected get filteredPeople(): typeof this.people {
+    return this.people.filter((person) =>
+      person.name.toLowerCase().includes(this.recipientQuery.toLowerCase()),
+    );
+  }
   protected readonly startDate = new FormControl('2026-12-14', { nonNullable: true });
   protected readonly startTime = new FormControl('09:30', { nonNullable: true });
   protected readonly tripDates = new FormControl<NtumDateRange | null>({

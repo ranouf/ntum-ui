@@ -250,7 +250,12 @@
       "entry": "dropdown.component.ts",
       "files": ["dropdown.component.ts", "dropdown.component.spec.ts"],
       "componentExport": "NtumDropdownComponent",
-      "stableExports": [],
+      "stableExports": [
+        "NtumDropdownTriggerComponent",
+        "NtumDropdownContentComponent",
+        "NtumDropdownHeaderComponent",
+        "NtumDropdownItemComponent"
+      ],
       "stableTypeExports": ["NtumDropdownOption"]
     },
     "empty-state": {
@@ -272,7 +277,18 @@
       "entry": "autocomplete.component.ts",
       "files": ["autocomplete.component.ts", "autocomplete.component.spec.ts"],
       "componentExport": "NtumAutocompleteComponent",
-      "stableExports": []
+      "stableExports": [
+        "NtumAutocompleteContentComponent",
+        "NtumAutocompleteItemComponent",
+        "NtumAutocompleteEmptyComponent",
+        "NtumAutocompleteFooterComponent"
+      ],
+      "localExportSources": {
+        "NtumAutocompleteContentComponent": "autocomplete.component",
+        "NtumAutocompleteItemComponent": "autocomplete.component",
+        "NtumAutocompleteEmptyComponent": "autocomplete.component",
+        "NtumAutocompleteFooterComponent": "autocomplete.component"
+      }
     },
     "date-picker": {
       "sourceDirectory": "packages/angular/src/lib/components/date-picker",

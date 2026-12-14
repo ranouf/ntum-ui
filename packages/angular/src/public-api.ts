@@ -36,7 +36,13 @@ export { NtumPhoneInputComponent } from './lib/components/phone-input/phone-inpu
 export { NtumSearchInputComponent } from './lib/components/search-input/search-input.component';
 export { NtumPercentInputComponent } from './lib/components/percent-input/percent-input.component';
 export { NtumMoneyInputComponent } from './lib/components/money-input/money-input.component';
-export { NtumAutocompleteComponent } from './lib/components/autocomplete/autocomplete.component';
+export {
+  NtumAutocompleteComponent,
+  NtumAutocompleteContentComponent,
+  NtumAutocompleteItemComponent,
+  NtumAutocompleteEmptyComponent,
+  NtumAutocompleteFooterComponent,
+} from './lib/components/autocomplete/autocomplete.component';
 export { NtumDatePickerComponent } from './lib/components/date-picker/date-picker.component';
 export { NtumTimePickerComponent } from './lib/components/time-picker/time-picker.component';
 export {
@@ -94,6 +100,10 @@ export { NtumStepperComponent, type NtumStep } from './lib/components/stepper/st
 export { NtumMenuComponent, type NtumMenuItem } from './lib/components/menu/menu.component';
 export {
   NtumDropdownComponent,
+  NtumDropdownTriggerComponent,
+  NtumDropdownContentComponent,
+  NtumDropdownHeaderComponent,
+  NtumDropdownItemComponent,
   type NtumDropdownOption,
 } from './lib/components/dropdown/dropdown.component';
 export { NtumAlertComponent } from './lib/components/alert/alert.component';

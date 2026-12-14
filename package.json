@@ -15,7 +15,8 @@
     "test:consumer": "node scripts/test-consumer.mjs",
     "test:public-consumer": "node scripts/test-public-consumer.mjs",
     "format:check": "prettier --check .",
-    "lint": "eslint . && npm run lint:no-signals && npm run docs:catalog:check",
+    "lint": "eslint . && npm run lint:no-signals && npm run docs:catalog:check && npm run audit:check",
+    "audit:check": "node scripts/check-component-audit.mjs",
     "docs:catalog": "node scripts/generate-docs-catalog.mjs",
     "docs:catalog:check": "node scripts/generate-docs-catalog.mjs --check",
     "lint:no-signals": "node scripts/check-no-signals.mjs"

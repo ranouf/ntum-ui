@@ -631,7 +631,7 @@ npx ntum-ui doctor</code></pre>
       </section>
       <section class="component-preview" aria-labelledby="dropdown-title">
         <h2 id="dropdown-title">Dropdown</h2>
-        <p>A button-triggered single-choice listbox.</p>
+        <p>A keyboard listbox with simple options or projected, typed form values.</p>
         <ntum-dropdown
           label="Choose region"
           [options]="regionChoices"
@@ -639,6 +639,24 @@ npx ntum-ui doctor</code></pre>
           (valueChange)="chooseRegion($event)"
         />
         <pre><code>&lt;ntum-dropdown label="Choose region" [options]="regions" [(value)]="region" /&gt;</code></pre>
+        <ntum-dropdown
+          label="Teams"
+          placeholder="Teams"
+          [multiple]="true"
+          [maxItemSelected]="2"
+          [closeOnSelect]="false"
+          [formControl]="teamControl"
+        >
+          <ntum-dropdown-trigger>Choose teams</ntum-dropdown-trigger>
+          <ntum-dropdown-content>
+            <ntum-dropdown-header>Choose up to two teams</ntum-dropdown-header>
+            <ntum-dropdown-item [value]="1" label="North">North team</ntum-dropdown-item>
+            <ntum-dropdown-item [value]="2" label="South">South team</ntum-dropdown-item>
+            <ntum-dropdown-item [value]="3" label="West">West team</ntum-dropdown-item>
+          </ntum-dropdown-content>
+        </ntum-dropdown>
+        <p>Selected team IDs: {{ teamControl.value.join(', ') || 'none' }}</p>
+        <pre><code>&lt;ntum-dropdown [multiple]="true" [formControl]="teams"&gt;...&lt;/ntum-dropdown&gt;</code></pre>
       </section>
       <section class="component-preview" aria-labelledby="input-title">
         <h2 id="input-title">Input (compatibility)</h2>
@@ -776,6 +794,29 @@ npx ntum-ui doctor</code></pre>
           [options]="frameworkOptions"
         />
         <pre><code>&lt;ntum-autocomplete label="Framework" [formControl]="frameworkControl" [options]="frameworkOptions" /&gt;</code></pre>
+        <p>Projected results can carry typed values and custom content.</p>
+        <ntum-autocomplete
+          label="Recipient"
+          placeholder="Choose recipient"
+          [formControl]="recipientControl"
+          (queryChange)="recipientQuery = $event"
+        >
+          <ntum-autocomplete-content>
+            @for (person of filteredRecipients; track person.id) {
+              <ntum-autocomplete-item
+                [value]="person.id"
+                [displayValue]="person.name"
+                [description]="person.role"
+              >
+                {{ person.name }}
+              </ntum-autocomplete-item>
+            }
+          </ntum-autocomplete-content>
+          <ntum-autocomplete-empty>No recipients found</ntum-autocomplete-empty>
+          <ntum-autocomplete-footer>Choose a recipient from the list</ntum-autocomplete-footer>
+        </ntum-autocomplete>
+        <p>Selected recipient ID: {{ recipientControl.value ?? 'none' }}</p>
+        <pre><code>&lt;ntum-autocomplete [formControl]="recipientControl" (queryChange)="filter($event)"&gt;&lt;ntum-autocomplete-content&gt;&lt;ntum-autocomplete-item [value]="person.id" [displayValue]="person.name"&gt;...&lt;/ntum-autocomplete-item&gt;&lt;/ntum-autocomplete-content&gt;&lt;/ntum-autocomplete&gt;</code></pre>
       </section>
       <section class="component-preview" aria-labelledby="date-picker-title">
         <h2 id="date-picker-title">Date picker</h2>

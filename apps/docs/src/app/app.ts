@@ -38,6 +38,10 @@ import {
   NtumChartComponent,
   type NtumChartPoint,
   NtumAutocompleteComponent,
+  NtumAutocompleteContentComponent,
+  NtumAutocompleteItemComponent,
+  NtumAutocompleteEmptyComponent,
+  NtumAutocompleteFooterComponent,
   NtumDatePickerComponent,
   NtumDateRangePickerComponent,
   type NtumDateRange,
@@ -73,6 +77,10 @@ import {
   NtumMenuComponent,
   type NtumMenuItem,
   NtumDropdownComponent,
+  NtumDropdownTriggerComponent,
+  NtumDropdownContentComponent,
+  NtumDropdownHeaderComponent,
+  NtumDropdownItemComponent,
   type NtumDropdownOption,
   type NtumDataGridColumn,
   type NtumDataGridRow,
@@ -130,6 +138,10 @@ import {
     NtumDateRangeComponent,
     NtumChartComponent,
     NtumAutocompleteComponent,
+    NtumAutocompleteContentComponent,
+    NtumAutocompleteItemComponent,
+    NtumAutocompleteEmptyComponent,
+    NtumAutocompleteFooterComponent,
     NtumDatePickerComponent,
     NtumDateRangePickerComponent,
     NtumFileUploadComponent,
@@ -157,6 +169,10 @@ import {
     NtumStepperComponent,
     NtumMenuComponent,
     NtumDropdownComponent,
+    NtumDropdownTriggerComponent,
+    NtumDropdownContentComponent,
+    NtumDropdownHeaderComponent,
+    NtumDropdownItemComponent,
     NtumCheckboxComponent,
     NtumChipComponent,
     NtumFieldValueComponent,
@@ -316,6 +332,7 @@ export class App implements AfterViewInit {
     { value: 'south', label: 'South' },
   ];
   protected readonly regionChoice$ = new BehaviorSubject('north');
+  protected readonly teamControl = new FormControl<number[]>([], { nonNullable: true });
   protected readonly percentControl = new FormControl<number | null>(42.5);
   protected readonly moneyControl = new FormControl<number | null>(125.75);
   protected readonly projectCodeControl = new FormControl('NTUM', { nonNullable: true });
@@ -325,6 +342,19 @@ export class App implements AfterViewInit {
   protected readonly searchControl = new FormControl('components', { nonNullable: true });
   protected readonly frameworkControl = new FormControl('Angular', { nonNullable: true });
   protected readonly frameworkOptions = ['Angular', 'React', 'Vue'];
+  protected readonly recipientControl = new FormControl<number | null>(null);
+  protected readonly recipientOptions = [
+    { id: 1, name: 'Ada Lovelace', role: 'Engineer' },
+    { id: 2, name: 'Grace Hopper', role: 'Designer' },
+    { id: 3, name: 'Margaret Hamilton', role: 'Architect' },
+  ];
+  protected recipientQuery = '';
+  protected get filteredRecipients(): typeof this.recipientOptions {
+    const query = this.recipientQuery.toLocaleLowerCase();
+    return this.recipientOptions.filter((person) =>
+      person.name.toLocaleLowerCase().includes(query),
+    );
+  }
   protected readonly startDateControl = new FormControl('2026-12-14', { nonNullable: true });
   protected readonly startTimeControl = new FormControl('09:30', { nonNullable: true });
   protected readonly tripDatesControl = new FormControl<NtumDateRange | null>({
