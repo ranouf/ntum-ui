@@ -230,6 +230,18 @@ try {
   await consumerGrid.getByRole('checkbox', { name: 'Select Atlas' }).check();
   if (!(await consumerGrid.getByRole('checkbox', { name: 'Select Atlas' }).isChecked()))
     throw new Error('Packaged data grid did not select a row');
+  const consumerFilters = page.getByRole('search', { name: 'Consumer filters' });
+  if (
+    (await consumerFilters.getByRole('textbox', { name: 'Filter query' }).inputValue()) !== 'Atlas'
+  )
+    throw new Error('Packaged filter bar did not project its filter control');
+  await consumerFilters.getByRole('button', { name: 'Clear filters' }).click();
+  await page.waitForFunction(
+    () => globalThis.document.querySelector('#consumer-filter-query')?.value === '',
+  );
+  const activeFilters = page.getByRole('region', { name: 'Active filters' });
+  await activeFilters.getByRole('button', { name: 'Remove Region filter' }).click();
+  await activeFilters.getByText('No active filters').waitFor();
   const input = page.getByRole('textbox', { name: 'Name', exact: true });
   if ((await input.inputValue()) !== 'Ada')
     throw new Error('Packaged input did not receive the typed form value');

@@ -45,6 +45,13 @@ test('documents working button variants', async ({ page }, testInfo) => {
   );
   await grid.getByRole('checkbox', { name: 'Select Atlas' }).check();
   await expect(grid.getByRole('checkbox', { name: 'Select Atlas' })).toBeChecked();
+  const filterBar = page.getByRole('search', { name: 'Project filters' });
+  await expect(filterBar.getByRole('searchbox', { name: 'Filter projects' })).toHaveValue('Atlas');
+  await filterBar.getByRole('button', { name: 'Clear filters' }).click();
+  await expect(filterBar.getByRole('searchbox', { name: 'Filter projects' })).toHaveValue('');
+  const activeFilters = page.getByRole('region', { name: 'Active filters' });
+  await activeFilters.getByRole('button', { name: 'Remove Region filter' }).click();
+  await expect(activeFilters.getByText('Region: North')).toHaveCount(0);
   const name = page.getByRole('textbox', { name: /Your name/ });
   await name.fill('Grace');
   await expect(page.getByText('Value: Grace')).toBeVisible();
@@ -97,7 +104,10 @@ test('documents working button variants', async ({ page }, testInfo) => {
   await searchQuery.fill('button');
   await searchQuery.press('Enter');
   await expect(page.getByText('Last search: button')).toBeVisible();
-  await page.getByRole('button', { name: 'Clear search' }).click();
+  await page
+    .getByRole('region', { name: 'Search input' })
+    .getByRole('button', { name: 'Clear search' })
+    .click();
   await expect(searchQuery).toHaveValue('');
   const framework = page.getByRole('combobox', { name: 'Framework' });
   await framework.fill('Re');

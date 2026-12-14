@@ -8,6 +8,8 @@ import {
   NtumSkeletonComponent,
   NtumTableComponent,
   NtumDataGridComponent,
+  NtumFilterBarComponent,
+  NtumActiveFiltersComponent,
   NtumAutocompleteComponent,
   NtumDatePickerComponent,
   NtumDateRangePickerComponent,
@@ -36,6 +38,7 @@ import type { NtumRadioOption, NtumSelectOption } from '@ntum-ui';
 import type { NtumDateRange } from '@ntum-ui';
 import type { NtumTableColumn, NtumTableRow } from '@ntum-ui';
 import type { NtumDataGridColumn, NtumDataGridRow } from '@ntum-ui';
+import type { NtumActiveFilter } from '@ntum-ui';
 
 @Component({
   selector: 'app-root',
@@ -47,6 +50,8 @@ import type { NtumDataGridColumn, NtumDataGridRow } from '@ntum-ui';
     NtumSkeletonComponent,
     NtumTableComponent,
     NtumDataGridComponent,
+    NtumFilterBarComponent,
+    NtumActiveFiltersComponent,
     NtumAutocompleteComponent,
     NtumDatePickerComponent,
     NtumDateRangePickerComponent,
@@ -88,6 +93,19 @@ import type { NtumDataGridColumn, NtumDataGridRow } from '@ntum-ui';
     <ntum-skeleton label="Loading report" width="8rem" height="1rem" />
     <ntum-table caption="Consumer projects" [columns]="projectColumns" [rows]="projectRows" />
     <ntum-data-grid caption="Consumer grid" rowKey="id" [columns]="gridColumns" [rows]="gridRows" />
+    <ntum-filter-bar label="Consumer filters" (cleared)="filterQuery = ''">
+      <label for="consumer-filter-query">Filter query</label>
+      <input
+        id="consumer-filter-query"
+        [value]="filterQuery"
+        (input)="filterQuery = $any($event.target).value"
+      />
+    </ntum-filter-bar>
+    <ntum-active-filters
+      [filters]="activeFilters"
+      (removed)="removeFilter($event)"
+      (cleared)="activeFilters = []"
+    />
     <ntum-input label="Name" [formControl]="name" [required]="true" />
     <ntum-textarea label="Notes" [formControl]="notes" />
     <ntum-checkbox label="Accept terms" [formControl]="accepted" [required]="true" />
@@ -151,6 +169,13 @@ class App {
     { id: 'orbit', name: 'Orbit', tasks: 7 },
     { id: 'atlas', name: 'Atlas', tasks: 3 },
   ];
+  protected filterQuery = 'Atlas';
+  protected activeFilters: readonly NtumActiveFilter[] = [
+    { key: 'region', label: 'Region', value: 'North' },
+  ];
+  protected removeFilter(key: string): void {
+    this.activeFilters = this.activeFilters.filter((filter) => filter.key !== key);
+  }
   protected readonly name = new FormControl('Ada', { nonNullable: true });
   protected readonly notes = new FormControl('Consumer notes', { nonNullable: true });
   protected readonly accepted = new FormControl(false, { nonNullable: true });
