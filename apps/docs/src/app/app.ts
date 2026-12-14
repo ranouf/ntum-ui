@@ -52,6 +52,11 @@ import {
   NtumEmptyStateComponent,
   NtumSkeletonComponent,
   NtumTableComponent,
+  NtumTableHeaderDirective,
+  NtumTableCellDirective,
+  NtumTableActionHeaderDirective,
+  NtumTableActionCellDirective,
+  NtumTableRowDetailDirective,
   NtumDataGridComponent,
   NtumFilterBarComponent,
   NtumActiveFiltersComponent,
@@ -136,6 +141,11 @@ import {
     NtumEmptyStateComponent,
     NtumSkeletonComponent,
     NtumTableComponent,
+    NtumTableHeaderDirective,
+    NtumTableCellDirective,
+    NtumTableActionHeaderDirective,
+    NtumTableActionCellDirective,
+    NtumTableRowDetailDirective,
     NtumDataGridComponent,
     NtumFilterBarComponent,
     NtumActiveFiltersComponent,
@@ -251,6 +261,13 @@ export class App implements AfterViewInit {
     { name: 'Atlas', tasks: 3 },
     { name: 'Orbit', tasks: 7 },
   ];
+  protected readonly tableRows = [
+    { id: 'atlas', name: 'Atlas', tasks: 3, status: 'Active' },
+    { id: 'orbit', name: 'Orbit', tasks: 7, status: 'Review' },
+  ];
+  protected tableSelectedIds: readonly (string | number)[] = [];
+  protected tableAction = '';
+  protected tableSort = '';
   protected readonly gridColumns: readonly NtumDataGridColumn[] = [
     { key: 'name', header: 'Project', sortable: true },
     { key: 'tasks', header: 'Tasks', sortable: true, align: 'right' },
