@@ -16,6 +16,9 @@ import {
   NtumMetricCardComponent,
   NtumThemeToggleComponent,
   NtumLanguageSwitcherComponent,
+  NtumSectionComponent,
+  NtumSidebarComponent,
+  NtumToolbarComponent,
   NtumPaginationComponent,
   NtumEmptyStateComponent,
   NtumSkeletonComponent,
@@ -81,6 +84,9 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
     NtumMetricCardComponent,
     NtumThemeToggleComponent,
     NtumLanguageSwitcherComponent,
+    NtumSectionComponent,
+    NtumSidebarComponent,
+    NtumToolbarComponent,
     NtumPaginationComponent,
     NtumEmptyStateComponent,
     NtumSkeletonComponent,
@@ -123,6 +129,19 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
     <ntum-badge variant="success">Ready</ntum-badge>
     <ntum-avatar name="Ada Lovelace" />
     <ntum-metric-card label="Consumer tasks" [value]="42" change="+12%" trend="up" />
+    <ntum-section title="Consumer section" [level]="3"><p>Section body</p></ntum-section>
+    <ntum-sidebar
+      label="Consumer navigation"
+      [items]="[
+        { id: 'home', label: 'Home', href: '#home' },
+        { id: 'reports', label: 'Reports', href: '#reports' },
+      ]"
+      currentId="home"
+    />
+    <ntum-toolbar label="Consumer actions"
+      ><button type="button">Save item</button
+      ><button type="button">Share item</button></ntum-toolbar
+    >
     <ntum-theme-toggle [(theme)]="theme" />
     <ntum-language-switcher
       [languages]="[

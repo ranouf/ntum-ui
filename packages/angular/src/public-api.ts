@@ -95,3 +95,9 @@ export {
   NtumLanguageSwitcherComponent,
   type NtumLanguageOption,
 } from './lib/components/language-switcher/language-switcher.component';
+export { NtumSectionComponent } from './lib/components/section/section.component';
+export {
+  NtumSidebarComponent,
+  type NtumSidebarItem,
+} from './lib/components/sidebar/sidebar.component';
+export { NtumToolbarComponent } from './lib/components/toolbar/toolbar.component';
