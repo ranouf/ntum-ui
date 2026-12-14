@@ -1,0 +1,61 @@
+.site-shell {
+  max-width: 70rem;
+  margin: 0 auto;
+  padding: 0 2rem 5rem;
+}
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--ntum-border);
+}
+.site-header strong {
+  font-size: 1.25rem;
+}
+.site-header span {
+  color: var(--ntum-secondary);
+}
+.hero {
+  padding: 5rem 0;
+}
+.eyebrow {
+  color: var(--ntum-primary);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+h1 {
+  max-width: 45rem;
+  margin: 0 0 1rem;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  line-height: 1.05;
+  letter-spacing: -0.05em;
+}
+h2 {
+  margin: 0 0 0.5rem;
+}
+p {
+  line-height: 1.6;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+.component-preview {
+  padding: 2rem;
+  border: 1px solid var(--ntum-border);
+  border-radius: var(--ntum-radius);
+  background: var(--ntum-surface);
+}
+pre {
+  overflow: auto;
+  padding: 1rem;
+  margin-top: 2rem;
+  background: var(--ntum-background);
+  border: 1px solid var(--ntum-border);
+  border-radius: var(--ntum-radius);
+}
