@@ -15,6 +15,7 @@ const requiredFiles = [
   'bin/files.mjs',
   'bin/facade.mjs',
   'bin/update.mjs',
+  'bin/tailwind.mjs',
   'schematics/collection.json',
   'schematics/ng-add/index.cjs',
   'schematics/ng-add/schema.json',
