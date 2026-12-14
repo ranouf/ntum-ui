@@ -4,6 +4,7 @@ import { dirname, join, relative, sep } from 'node:path';
 import { applyChanges, readOptional } from './files.mjs';
 import { renderFacade } from './facade.mjs';
 import { configText, readConfig, setAlias } from './workspace.mjs';
+import { installTailwind, prepareTailwind } from './tailwind.mjs';
 
 export async function init(project, manifest) {
   const config =
@@ -11,10 +12,12 @@ export async function init(project, manifest) {
       ? { version: manifest.version, project: project.name, overrides: [] }
       : await readConfig(project);
   const styles = await readFile(project.stylesPath, 'utf8');
+  const tailwind = await prepareTailwind(project, styles);
   const theme = join(project.facadeDirectory, 'theme');
   const relativeTheme = relative(dirname(project.stylesPath), theme).split(sep).join('/');
   const prefix = relativeTheme.startsWith('.') ? relativeTheme : `./${relativeTheme}`;
   const imports = [
+    ...tailwind.imports,
     "@import 'ntum-ui/theme/tokens.css';",
     "@import 'ntum-ui/theme/tailwind.css';",
     `@import '${prefix}/colors.css';`,
@@ -38,6 +41,7 @@ export async function init(project, manifest) {
       content: updatedStyles,
     },
   ];
+  if (tailwind.postcssChange) changes.push(tailwind.postcssChange);
   for (const [path, content] of [
     [project.configPath, configText(config)],
     [project.facadePath, renderFacade(manifest, config.overrides)],
@@ -45,6 +49,7 @@ export async function init(project, manifest) {
     [join(theme, 'tokens.css'), '/* Override NtumUI semantic tokens here. */\n'],
   ])
     if ((await readOptional(path)) === null) changes.push({ path, content });
+  await installTailwind(project, tailwind.missing);
   await applyChanges(changes);
   await mkdir(join(project.facadeDirectory, 'components'), { recursive: true });
   return `Initialized ${project.name}`;

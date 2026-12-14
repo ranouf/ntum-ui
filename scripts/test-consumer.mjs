@@ -43,8 +43,25 @@ function run(args, cwd) {
   });
 }
 
+async function makeBareConsumer(root) {
+  await cp(fixtureRoot, root, { recursive: true });
+  const fixturePackagePath = join(root, 'package.json');
+  const barePackage = JSON.parse(await readFile(fixturePackagePath, 'utf8'));
+  for (const name of ['tailwindcss', '@tailwindcss/postcss', 'postcss']) {
+    delete barePackage.devDependencies[name];
+  }
+  await writeFile(fixturePackagePath, JSON.stringify(barePackage));
+  await unlink(join(root, '.postcssrc.json'));
+  await writeFile(join(root, 'src', 'styles.css'), '/* Consumer styles */\n');
+  const tsconfigPath = join(root, 'tsconfig.app.json');
+  await writeFile(
+    tsconfigPath,
+    `// Keep this application comment.\n${await readFile(tsconfigPath, 'utf8')}`,
+  );
+}
+
 try {
-  await cp(fixtureRoot, temporaryRoot, { recursive: true });
+  await makeBareConsumer(temporaryRoot);
   const packResult = JSON.parse(
     await run(['pack', packageRoot, '--pack-destination', temporaryRoot, '--json'], workspaceRoot),
   );
@@ -66,6 +83,19 @@ try {
   const consumerPackage = JSON.parse(await readFile(join(temporaryRoot, 'package.json'), 'utf8'));
   if (!consumerPackage.dependencies?.['ntum-ui'])
     throw new Error('ng add did not save the package dependency');
+  if (!consumerPackage.devDependencies?.['@tailwindcss/postcss']) {
+    throw new Error('ng add did not install Tailwind 4');
+  }
+  const postcss = JSON.parse(await readFile(join(temporaryRoot, '.postcssrc.json'), 'utf8'));
+  if (!postcss.plugins?.['@tailwindcss/postcss'])
+    throw new Error('ng add did not configure PostCSS');
+  if (
+    !(await readFile(join(temporaryRoot, 'tsconfig.app.json'), 'utf8')).startsWith(
+      '// Keep this application comment.',
+    )
+  ) {
+    throw new Error('ng add removed a TypeScript configuration comment');
+  }
 
   const angularPath = join(temporaryRoot, 'angular.json');
   const angular = JSON.parse(await readFile(angularPath, 'utf8'));
@@ -95,6 +125,12 @@ try {
     missingConfig = error.message.includes('ENOENT');
   }
   if (!missingConfig) throw new Error('Missing application files did not stop initialization');
+  try {
+    await readFile(join(temporaryRoot, 'another', 'src', 'app', 'ntum-ui', 'ntum-ui.json'));
+    throw new Error('Failed init left a partial NtumUI configuration');
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+  }
   await run(
     ['exec', '--', 'ng', 'generate', 'ntum-ui:ng-add', '--project', 'consumer'],
     temporaryRoot,
@@ -194,7 +230,29 @@ try {
   );
   if (!changes.includes('+      background: #dc2626;'))
     throw new Error('Diff did not report the local modification');
-  await run(['exec', '--', 'ntum-ui', 'update', archive, '--project', 'consumer'], temporaryRoot);
+  const nextPackageRoot = join(temporaryRoot, 'next-package');
+  await cp(packageRoot, nextPackageRoot, { recursive: true });
+  const nextPackagePath = join(nextPackageRoot, 'package.json');
+  const nextPackage = JSON.parse(await readFile(nextPackagePath, 'utf8'));
+  nextPackage.version = '0.0.2';
+  await writeFile(nextPackagePath, JSON.stringify(nextPackage));
+  const nextManifestPath = join(nextPackageRoot, 'registry', 'manifest.json');
+  const nextManifest = JSON.parse(await readFile(nextManifestPath, 'utf8'));
+  nextManifest.version = '0.0.2';
+  await writeFile(nextManifestPath, JSON.stringify(nextManifest));
+  const nextPack = JSON.parse(
+    await run(
+      ['pack', nextPackageRoot, '--pack-destination', temporaryRoot, '--json'],
+      workspaceRoot,
+    ),
+  );
+  const nextArchive = join(temporaryRoot, nextPack[0].filename);
+  await run(
+    ['exec', '--', 'ntum-ui', 'update', nextArchive, '--project', 'consumer'],
+    temporaryRoot,
+  );
+  const updatedConfig = JSON.parse(await readFile(join(facade, 'ntum-ui.json'), 'utf8'));
+  if (updatedConfig.version !== '0.0.2') throw new Error('Update did not synchronize the version');
   if (!(await readFile(localButton, 'utf8')).includes('#dc2626')) {
     throw new Error('Update changed a local override');
   }
@@ -224,8 +282,27 @@ try {
   );
   if (restoredColor !== 'rgb(124, 58, 237)')
     throw new Error(`Official component was not restored: ${restoredColor}`);
+
+  const directRoot = join(temporaryRoot, 'direct-init');
+  await makeBareConsumer(directRoot);
+  await run(['install', '--no-audit', '--no-fund'], directRoot);
+  await run(['install', '--save', '--no-audit', '--no-fund', archive], directRoot);
+  await run(['exec', '--', 'ntum-ui', 'init'], directRoot);
+  const directPackage = JSON.parse(await readFile(join(directRoot, 'package.json'), 'utf8'));
+  if (!directPackage.devDependencies?.['@tailwindcss/postcss']) {
+    throw new Error('Direct init did not install Tailwind 4');
+  }
+  await run(['run', 'build'], directRoot);
+  const directOutput = join(directRoot, 'dist', 'consumer', 'browser');
+  const directStyles = (await readdir(directOutput)).find((name) => /^styles.*\.css$/.test(name));
+  if (
+    !directStyles ||
+    !(await readFile(join(directOutput, directStyles), 'utf8')).includes('.select-none')
+  ) {
+    throw new Error('Direct init did not configure Tailwind source detection');
+  }
   process.stdout.write(
-    'External Angular consumer verified ng add, init, update, local override, backup, restoration, and theme.\n',
+    'External Angular consumer verified ng add, direct init, update, local override, backup, restoration, and Tailwind.\n',
   );
 } finally {
   if (browser) await browser.close();

@@ -1,5 +1,6 @@
 const { posix } = require('node:path');
 const { applyEdits, modify, parse } = require('jsonc-parser');
+const { NodePackageInstallTask } = require('@angular-devkit/schematics/tasks');
 const packageManifest = require('../../package.json');
 
 function read(tree, path) {
@@ -57,6 +58,57 @@ function ngAdd(options) {
     const stylesPath = safe(css);
     const tsconfig = read(tree, tsconfigPath);
     const styles = read(tree, stylesPath);
+    const packageText = read(tree, '/package.json');
+    const consumerPackage = JSON.parse(packageText);
+    const installedTailwind =
+      consumerPackage.dependencies?.tailwindcss ?? consumerPackage.devDependencies?.tailwindcss;
+    if (installedTailwind && !/^\^?4(?:\.|$)/.test(installedTailwind)) {
+      throw new Error(
+        `NtumUI requires Tailwind 4, but this workspace declares ${installedTailwind}`,
+      );
+    }
+    let installTailwind = false;
+    consumerPackage.devDependencies ??= {};
+    for (const [dependency, version] of [
+      ['tailwindcss', '^4.0.0'],
+      ['@tailwindcss/postcss', '^4.0.0'],
+      ['postcss', '^8.5.0'],
+    ]) {
+      if (
+        !consumerPackage.dependencies?.[dependency] &&
+        !consumerPackage.devDependencies[dependency]
+      ) {
+        consumerPackage.devDependencies[dependency] = version;
+        installTailwind = true;
+      }
+    }
+    const postcssFiles = [
+      '/.postcssrc.json',
+      '/.postcssrc',
+      '/postcss.config.js',
+      '/postcss.config.cjs',
+      '/postcss.config.mjs',
+    ];
+    const postcssPath = postcssFiles.find((path) => tree.exists(path));
+    if (postcssPath && postcssPath.endsWith('.json')) {
+      const configured = JSON.parse(read(tree, postcssPath));
+      const hasPlugin = Array.isArray(configured.plugins)
+        ? configured.plugins.includes('@tailwindcss/postcss')
+        : Object.hasOwn(configured.plugins ?? {}, '@tailwindcss/postcss');
+      if (!hasPlugin) {
+        configured.plugins ??= {};
+        if (Array.isArray(configured.plugins)) configured.plugins.push('@tailwindcss/postcss');
+        else configured.plugins['@tailwindcss/postcss'] = {};
+        write(tree, postcssPath, JSON.stringify(configured, null, 2) + '\n');
+      }
+    } else if (postcssPath) {
+      throw new Error(`Add @tailwindcss/postcss to ${postcssPath} before running ng add`);
+    } else {
+      tree.create(
+        '/.postcssrc.json',
+        JSON.stringify({ plugins: { '@tailwindcss/postcss': {} } }, null, 2) + '\n',
+      );
+    }
     const existing = tree.exists(configPath) ? JSON.parse(read(tree, configPath)) : null;
     if (existing && (existing.project !== name || !Array.isArray(existing.overrides)))
       throw new Error(`Invalid NtumUI configuration: ${configPath}`);
@@ -79,6 +131,13 @@ function ngAdd(options) {
     const themePath = posix.relative(posix.dirname(stylesPath), `${facade}/theme`);
     const themePrefix = themePath.startsWith('.') ? themePath : `./${themePath}`;
     const imports = [
+      ...(/@import\s+['"]tailwindcss(?:\/|['"])/.test(styles)
+        ? []
+        : [
+            '@layer theme, base, components, utilities;',
+            "@import 'tailwindcss/theme.css' layer(theme);",
+            "@import 'tailwindcss/utilities.css' layer(utilities);",
+          ]),
       "@import 'ntum-ui/theme/tokens.css';",
       "@import 'ntum-ui/theme/tailwind.css';",
       `@import '${themePrefix}/colors.css';`,
@@ -95,6 +154,10 @@ function ngAdd(options) {
 
     if (nextTsconfig !== tsconfig) write(tree, tsconfigPath, nextTsconfig);
     if (nextStyles !== styles) write(tree, stylesPath, nextStyles);
+    if (installTailwind) {
+      write(tree, '/package.json', JSON.stringify(consumerPackage, null, 2) + '\n');
+      context.addTask(new NodePackageInstallTask());
+    }
     for (const [path, content] of [
       [configPath, JSON.stringify(config, null, 2) + '\n'],
       [facadePath, "export * from 'ntum-ui';\n"],
