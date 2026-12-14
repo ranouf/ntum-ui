@@ -26,6 +26,13 @@ test('documents working button variants', async ({ page }, testInfo) => {
   await expect(page.getByRole('img', { name: 'Featured' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Section title', level: 3 })).toBeVisible();
   await expect(page.locator('ntum-field-value dd')).toHaveText('42');
+  await expect(page.locator('ntum-metric-card')).toContainText('+12% this week');
+  await page.getByRole('button', { name: 'Switch to dark theme' }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await page.getByRole('button', { name: 'Switch to light theme' }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await page.getByRole('combobox', { name: 'Language' }).selectOption('fr');
+  await expect(page.getByText('Selected language: fr')).toBeVisible();
   const galleryPages = page.getByRole('navigation', { name: 'Gallery pages' });
   await expect(galleryPages).toContainText('Page 1 of 3');
   await galleryPages.getByRole('button', { name: 'Next page' }).click();

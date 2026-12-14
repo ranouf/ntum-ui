@@ -13,6 +13,9 @@ import {
   NtumDialogComponent,
   NtumConfirmationDialogComponent,
   NtumDrawerComponent,
+  NtumMetricCardComponent,
+  NtumThemeToggleComponent,
+  NtumLanguageSwitcherComponent,
   NtumPaginationComponent,
   NtumEmptyStateComponent,
   NtumSkeletonComponent,
@@ -75,6 +78,9 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
     NtumDialogComponent,
     NtumConfirmationDialogComponent,
     NtumDrawerComponent,
+    NtumMetricCardComponent,
+    NtumThemeToggleComponent,
+    NtumLanguageSwitcherComponent,
     NtumPaginationComponent,
     NtumEmptyStateComponent,
     NtumSkeletonComponent,
@@ -116,6 +122,16 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
     <ntum-button>Packaged button</ntum-button>
     <ntum-badge variant="success">Ready</ntum-badge>
     <ntum-avatar name="Ada Lovelace" />
+    <ntum-metric-card label="Consumer tasks" [value]="42" change="+12%" trend="up" />
+    <ntum-theme-toggle [(theme)]="theme" />
+    <ntum-language-switcher
+      [languages]="[
+        { code: 'en', label: 'English' },
+        { code: 'fr', label: 'Français' },
+      ]"
+      [(value)]="language"
+    />
+    <p id="consumer-language">{{ language }}</p>
     <ntum-alert title="External consumer ready" variant="success">Package works.</ntum-alert>
     <ntum-progress-bar label="Consumer upload" [value]="65" />
     <ntum-spinner label="Loading external data" />
@@ -245,6 +261,8 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
   `,
 })
 class App {
+  protected theme: 'light' | 'dark' = 'light';
+  protected language = 'en';
   protected dialogOpen = false;
   protected confirmationOpen = false;
   protected drawerOpen = false;

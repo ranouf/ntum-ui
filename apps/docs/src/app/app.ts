@@ -14,6 +14,10 @@ import {
   NtumDialogComponent,
   NtumConfirmationDialogComponent,
   NtumDrawerComponent,
+  NtumMetricCardComponent,
+  NtumThemeToggleComponent,
+  NtumLanguageSwitcherComponent,
+  type NtumLanguageOption,
   NtumAutocompleteComponent,
   NtumDatePickerComponent,
   NtumDateRangePickerComponent,
@@ -91,6 +95,9 @@ import {
     NtumDialogComponent,
     NtumConfirmationDialogComponent,
     NtumDrawerComponent,
+    NtumMetricCardComponent,
+    NtumThemeToggleComponent,
+    NtumLanguageSwitcherComponent,
     NtumAutocompleteComponent,
     NtumDatePickerComponent,
     NtumDateRangePickerComponent,
@@ -145,6 +152,11 @@ import {
 export class App {
   protected readonly variants = NtumButtonVariant;
   protected readonly theme$ = new BehaviorSubject<'light' | 'dark'>('light');
+  protected readonly language$ = new BehaviorSubject('en');
+  protected readonly languages: readonly NtumLanguageOption[] = [
+    { code: 'en', label: 'English' },
+    { code: 'fr', label: 'Français' },
+  ];
   protected readonly dialogOpen$ = new BehaviorSubject(false);
   protected readonly confirmationOpen$ = new BehaviorSubject(false);
   protected readonly drawerOpen$ = new BehaviorSubject(false);
@@ -247,6 +259,10 @@ export class App {
 
   protected toggleTheme(): void {
     const nextTheme = this.theme$.value === 'light' ? 'dark' : 'light';
+    this.setTheme(nextTheme);
+  }
+
+  protected setTheme(nextTheme: 'light' | 'dark'): void {
     this.document.documentElement.dataset['theme'] = nextTheme;
     this.theme$.next(nextTheme);
   }

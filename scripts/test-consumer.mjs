@@ -207,6 +207,12 @@ try {
     throw new Error(`Packaged badge theme failed: ${officialBadgeColor}`);
   if (!(await page.getByRole('img', { name: 'Ada Lovelace' }).isVisible()))
     throw new Error('Packaged avatar is not accessible');
+  if (!(await page.locator('ntum-metric-card').textContent()).includes('+12%'))
+    throw new Error('Packaged metric card did not render the comparison');
+  await page.getByRole('button', { name: 'Switch to dark theme' }).click();
+  await page.getByRole('button', { name: 'Switch to light theme' }).waitFor();
+  await page.getByRole('combobox', { name: 'Language' }).selectOption('fr');
+  await page.getByText('fr', { exact: true }).waitFor();
   if (!(await page.getByRole('status').filter({ hasText: 'External consumer ready' }).isVisible()))
     throw new Error('Packaged alert did not render its message');
   const upload = page.getByRole('progressbar', { name: 'Consumer upload' });
