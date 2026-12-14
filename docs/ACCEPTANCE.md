@@ -15,4 +15,4 @@ This checklist records verified evidence and the remaining release gate. It does
 
 The tests aim at WCAG 2.2 AA behavior for applicable components. They cover representative keyboard, focus, labeling and state behavior; they are not a formal conformance certification for every component and assistive technology.
 
-The delivery goal is complete only when the public `ntum-ui@1.0.0` registry entry, GitHub release, and a fresh Angular application using that registry package have been verified. See [the release procedure](RELEASING.md).
+The delivery goal is complete only when the public `ntum-ui@1.0.0` registry entry, GitHub release, and `npm run test:public-consumer -- 1.0.0` have been verified. See [the release procedure](RELEASING.md).

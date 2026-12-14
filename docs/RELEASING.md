@@ -15,6 +15,6 @@ For a release after trusted publishing is configured:
 1. Merge the reviewed changes into `main` and wait for PR validation.
 2. Update `packages/angular/package.json` and `package-lock.json` to the release version, and verify `npm run build:lib`, `npm run check:package`, `npm test`, `npm run test:consumer`, and `npm run test:e2e`.
 3. Tag that commit as `vX.Y.Z` and push the tag. The release workflow publishes the matching package and generates a GitHub release.
-4. Confirm the workflow succeeds, `npm view ntum-ui@X.Y.Z` returns the published version, and a fresh Angular application can install `ntum-ui@X.Y.Z` and run `ng add ntum-ui`.
+4. Confirm the workflow succeeds, `npm view ntum-ui@X.Y.Z` returns the published version, and run `npm run test:public-consumer -- X.Y.Z` to install that registry package in a fresh Angular application, run `ng add`, build, and render it.
 
 The initial publish requires interactive npm authentication because Trusted Publishing cannot be configured before the package exists. Never add credentials to the repository or workflow files.
