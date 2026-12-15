@@ -264,6 +264,12 @@ test('documents working button variants', async ({ page }, testInfo) => {
     '#button-title',
   );
   await expect(page.getByRole('img', { name: 'Ada Lovelace' })).toBeVisible();
+  await expect(page.getByRole('img', { name: 'Alerts' }).locator('svg path').first()).toBeVisible();
+  for (const variant of ['neutral', 'inverse', 'modal-header']) {
+    await expect(
+      page.locator(`ntum-icon [data-variant="${variant}"] svg path`).first(),
+    ).toBeVisible();
+  }
   await expect(page.getByRole('img', { name: 'Featured' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Section title', level: 3 })).toBeVisible();
   await expect(page.locator('ntum-field-value dd')).toHaveText('42');

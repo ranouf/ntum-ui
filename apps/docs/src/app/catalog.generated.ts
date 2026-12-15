@@ -99,8 +99,13 @@ export const componentCatalog = [
         title: 'Icon',
         selector: 'ntum-icon',
         exportName: 'NtumIconComponent',
-        types: [],
+        types: ['NtumIconVariant'],
         inputs: [
+          { name: 'icon', type: 'LucideIconInput | null', required: false },
+          { name: 'name', type: 'LucideIconInput | null', required: false },
+          { name: 'size', type: 'number', required: false },
+          { name: 'strokeWidth', type: 'number', required: false },
+          { name: 'variant', type: 'NtumIconVariant', required: false },
           { name: 'decorative', type: 'boolean', required: false },
           { name: 'label', type: 'string', required: false },
         ],
@@ -135,7 +140,7 @@ export const componentCatalog = [
         types: [],
         inputs: [
           { name: 'text', type: 'string', required: true },
-          { name: 'level', type: '1 | 2 | 3 | 4 | 5 | 6', required: false },
+          { name: 'level', type: '2 | 1 | 3 | 4 | 5 | 6', required: false },
         ],
         outputs: [],
       },

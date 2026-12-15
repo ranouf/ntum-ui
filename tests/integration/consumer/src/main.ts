@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
-import { LucideMoon, LucidePlus, LucideSave } from '@lucide/angular';
+import { LucideBell, LucideMoon, LucidePlus, LucideSave } from '@lucide/angular';
 import {
   NtumAvatarComponent,
   NtumAlertComponent,
@@ -53,6 +53,7 @@ import {
   NtumTimePickerComponent,
   NtumBadgeComponent,
   NtumButtonComponent,
+  NtumIconComponent,
   NtumCheckboxComponent,
   NtumCheckboxGroupComponent,
   NtumEmailInputComponent,
@@ -137,6 +138,7 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
     NtumTimePickerComponent,
     NtumBadgeComponent,
     NtumButtonComponent,
+    NtumIconComponent,
     NtumCheckboxComponent,
     NtumCheckboxGroupComponent,
     NtumEmailInputComponent,
@@ -160,6 +162,10 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
   template: `
     <ntum-button [icon]="saveIcon">Packaged button</ntum-button>
     <ntum-button [icon]="plusIcon" label="Add package item" />
+    <ntum-icon [icon]="bellIcon" [size]="24" [decorative]="false" label="Consumer alerts" />
+    <ntum-icon [name]="bellIcon" variant="neutral" />
+    <ntum-icon [icon]="bellIcon" variant="inverse" />
+    <ntum-icon [icon]="bellIcon" variant="modal-header" />
     <ntum-badge variant="success">Ready</ntum-badge>
     <ntum-field-value label="Tasks" [value]="42" />
     <ntum-field-value value="ada@example.com" variant="email" />
@@ -444,6 +450,7 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
 })
 class App {
   protected readonly saveIcon = LucideSave;
+  protected readonly bellIcon = LucideBell;
   protected readonly moonIcon = LucideMoon;
   protected readonly plusIcon = LucidePlus;
   protected calendarDate = '2026-12-14';

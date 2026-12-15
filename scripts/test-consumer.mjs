@@ -216,6 +216,18 @@ try {
     throw new Error(`Packaged badge theme failed: ${officialBadgeColor}`);
   if (!(await page.getByRole('img', { name: 'Ada Lovelace' }).isVisible()))
     throw new Error('Packaged avatar is not accessible');
+  if (
+    !(await page
+      .getByRole('img', { name: 'Consumer alerts' })
+      .locator('svg path')
+      .first()
+      .isVisible())
+  )
+    throw new Error('Packaged Lucide icon is not visible');
+  for (const variant of ['neutral', 'inverse', 'modal-header']) {
+    if (!(await page.locator(`ntum-icon [data-variant="${variant}"] svg path`).first().isVisible()))
+      throw new Error(`Packaged icon variant ${variant} did not render`);
+  }
   if ((await page.locator('ntum-field-value dl dd').textContent()).trim() !== '42')
     throw new Error('Packaged field value lost its labelled form');
   if (

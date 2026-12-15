@@ -52,7 +52,7 @@ This tracker covers every component in `packages/registry/components.json`. A re
 | email-input         | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | field               | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | form-error-message  | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
-| icon                | Pending          |                                         |
+| icon                | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | input               | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | link                | Pending          |                                         |
 | number-input        | Recorded         | [Reference parity](REFERENCE_PARITY.md) |

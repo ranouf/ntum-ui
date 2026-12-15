@@ -11,6 +11,7 @@ export { NtumLinkComponent } from './lib/components/link/link.component';
 export { NtumChipComponent } from './lib/components/chip/chip.component';
 export { NtumAvatarComponent } from './lib/components/avatar/avatar.component';
 export { NtumIconComponent } from './lib/components/icon/icon.component';
+export type { NtumIconVariant } from './lib/components/icon/icon.component';
 export { NtumSeparatorComponent } from './lib/components/separator/separator.component';
 export { NtumTitleComponent } from './lib/components/title/title.component';
 export { NtumFieldValueComponent } from './lib/components/field-value/field-value.component';

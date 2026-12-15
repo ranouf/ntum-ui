@@ -407,7 +407,8 @@
       "entry": "icon.component.ts",
       "files": ["icon.component.ts", "icon.component.spec.ts"],
       "componentExport": "NtumIconComponent",
-      "stableExports": []
+      "stableExports": [],
+      "stableTypeExports": ["NtumIconVariant"]
     },
     "input": {
       "sourceDirectory": "packages/angular/src/lib/components/input",

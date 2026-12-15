@@ -267,9 +267,18 @@ npx ntum-ui doctor</code></pre>
       </section>
       <section class="component-preview" aria-labelledby="icon-title">
         <h2 id="icon-title">Icon</h2>
-        <p>Decorative by default; meaningful glyphs need a label.</p>
-        <ntum-icon [decorative]="false" label="Featured">★</ntum-icon>
-        <pre><code>&lt;ntum-icon [decorative]="false" label="Featured"&gt;★&lt;/ntum-icon&gt;</code></pre>
+        <p>
+          Lucide icons with optional themed backgrounds. Decorative by default; meaningful icons
+          need a label.
+        </p>
+        <div class="preview-row">
+          <ntum-icon [icon]="bellIcon" [size]="24" [decorative]="false" label="Alerts" />
+          <ntum-icon [name]="mailIcon" variant="neutral" />
+          <ntum-icon [icon]="bellIcon" variant="inverse" />
+          <ntum-icon [icon]="mailIcon" variant="modal-header" />
+          <ntum-icon [decorative]="false" label="Featured">★</ntum-icon>
+        </div>
+        <pre><code>&lt;ntum-icon [icon]="bellIcon" [size]="24" [decorative]="false" label="Alerts" /&gt;</code></pre>
       </section>
       <section class="component-preview" aria-labelledby="separator-title">
         <h2 id="separator-title">Separator</h2>
