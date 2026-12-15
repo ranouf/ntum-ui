@@ -312,6 +312,8 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
     <p>Selected consumer team: {{ teamSelection.value }}</p>
     <ntum-input label="Name" [formControl]="name" [required]="true" />
     <ntum-textarea label="Notes" [formControl]="notes" />
+    <ntum-textarea label="Rich notes" [formControl]="richNotes" [enableRichContent]="true" />
+    <p id="consumer-rich-notes-value">Rich value: {{ richNotes.value }}</p>
     <ntum-checkbox label="Accept terms" [formControl]="accepted" [required]="true" />
     <ntum-switch label="Notifications" [formControl]="notifications" />
     <ntum-field label="Project code" forId="consumer-project-code" hint="Use 3 to 8 letters">
@@ -472,6 +474,9 @@ class App {
   }
   protected readonly name = new FormControl('Ada', { nonNullable: true });
   protected readonly notes = new FormControl('Consumer notes', { nonNullable: true });
+  protected readonly richNotes = new FormControl('<p>Consumer rich notes</p>', {
+    nonNullable: true,
+  });
   protected readonly accepted = new FormControl(false, { nonNullable: true });
   protected readonly notifications = new FormControl(false, { nonNullable: true });
   protected readonly region = new FormControl('north', { nonNullable: true });

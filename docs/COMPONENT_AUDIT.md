@@ -67,6 +67,6 @@ This tracker covers every component in `packages/registry/components.json`. A re
 | switch              | Pending          |                                         |
 | text-input          | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | title               | Pending          |                                         |
-| textarea            | Pending          |                                         |
+| textarea            | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 
 The master plan names 65 components. `IconButton` is intentionally absent: the user chose one Button component with a Lucide `icon` input and an accessible icon-only form.

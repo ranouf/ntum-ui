@@ -420,9 +420,14 @@ try {
   );
   if (officialInputBorder !== 'rgb(203, 213, 225)')
     throw new Error(`Packaged input theme failed: ${officialInputBorder}`);
-  const textarea = page.getByRole('textbox', { name: 'Notes' });
+  const textarea = page.getByRole('textbox', { name: 'Notes', exact: true });
   if ((await textarea.inputValue()) !== 'Consumer notes')
     throw new Error('Packaged textarea did not receive the typed form value');
+  const richNotes = page.getByRole('textbox', { name: 'Rich notes' });
+  if (!(await richNotes.textContent()).includes('Consumer rich notes'))
+    throw new Error('Packaged rich textarea did not receive its form value');
+  await richNotes.fill('Updated rich notes');
+  await page.getByText('Rich value: <p>Updated rich notes</p>').waitFor();
   const checkbox = page.getByRole('checkbox', { name: 'Accept terms' });
   if (await checkbox.isChecked())
     throw new Error('Packaged checkbox did not receive the typed form value');

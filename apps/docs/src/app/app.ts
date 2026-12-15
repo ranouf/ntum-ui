@@ -257,6 +257,9 @@ export class App implements AfterViewInit {
   protected readonly notesControl = new FormControl('A note about the project', {
     nonNullable: true,
   });
+  protected readonly richNotesControl = new FormControl('<p>Rich project notes</p>', {
+    nonNullable: true,
+  });
   protected readonly acceptedControl = new FormControl(false, { nonNullable: true });
   protected readonly notificationsControl = new FormControl(false, { nonNullable: true });
   protected readonly regionControl = new FormControl('', { nonNullable: true });

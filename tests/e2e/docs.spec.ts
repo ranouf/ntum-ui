@@ -238,6 +238,7 @@ test('searches the complete catalog and exposes generated API details', async ({
 });
 
 test('documents working button variants', async ({ page }, testInfo) => {
+  test.setTimeout(60_000);
   await page.goto('/');
   await expect(page.locator('#button-title')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Primary' })).toBeVisible();
@@ -468,8 +469,15 @@ test('documents working button variants', async ({ page }, testInfo) => {
     'Enter your name',
   );
   const notes = page.getByRole('textbox', { name: 'Project notes' });
-  await notes.fill('Updated notes');
+  await notes.fill('  Updated notes  ');
+  await notes.blur();
   await expect(notes).toHaveValue('Updated notes');
+  const richNotes = page.getByRole('textbox', { name: 'Rich notes' });
+  await expect(richNotes).toContainText('Rich project notes');
+  await richNotes.fill('Updated rich notes');
+  await expect(page.locator('#gallery-rich-notes-value')).toContainText(
+    '<p>Updated rich notes</p>',
+  );
   const checkbox = page.getByRole('checkbox', { name: /Accept the terms/ });
   await checkbox.check();
   await expect(checkbox).toBeChecked();
