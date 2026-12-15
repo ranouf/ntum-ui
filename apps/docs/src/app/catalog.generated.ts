@@ -933,10 +933,12 @@ export const componentCatalog = [
         title: 'Progress Bar',
         selector: 'ntum-progress-bar',
         exportName: 'NtumProgressBarComponent',
-        types: [],
+        types: ['NtumProgressBarVariant'],
         inputs: [
           { name: 'label', type: 'string', required: true },
           { name: 'value', type: 'number', required: false },
+          { name: 'max', type: 'number', required: false },
+          { name: 'variant', type: 'NtumProgressBarVariant', required: false },
         ],
         outputs: [],
       },

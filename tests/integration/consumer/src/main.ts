@@ -226,6 +226,7 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
       Check the form.
     </ntum-alert>
     <ntum-progress-bar label="Consumer upload" [value]="65" />
+    <ntum-progress-bar label="Messages read" [value]="83" [max]="120" variant="max" />
     <ntum-spinner label="Loading external data" />
     <ntum-tooltip text="Consumer hint">More info</ntum-tooltip>
     <ntum-loading-overlay [loading]="true" label="Loading consumer content"

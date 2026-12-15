@@ -330,6 +330,15 @@ try {
   const upload = page.getByRole('progressbar', { name: 'Consumer upload' });
   if ((await upload.getAttribute('aria-valuenow')) !== '65')
     throw new Error('Packaged progress bar did not announce its value');
+  const readProgress = page.getByRole('progressbar', { name: 'Messages read' });
+  if ((await readProgress.getAttribute('aria-valuemax')) !== '120')
+    throw new Error('Packaged progress bar did not announce its reference maximum');
+  if (
+    !(await page.locator('ntum-progress-bar').filter({ has: readProgress }).textContent()).includes(
+      '69%',
+    )
+  )
+    throw new Error('Packaged progress bar did not render its reference percentage');
   if (!(await page.getByRole('status', { name: 'Loading external data' }).isVisible()))
     throw new Error('Packaged spinner did not announce loading');
   const consumerTooltip = page.locator('ntum-tooltip .ntum-tooltip-trigger');

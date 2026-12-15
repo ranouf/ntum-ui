@@ -14,7 +14,7 @@ This tracker covers every component in `packages/registry/components.json`. A re
 | date-range          | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | chart               | Pending          |                                         |
 | alert               | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
-| progress-bar        | Pending          |                                         |
+| progress-bar        | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | spinner             | Pending          |                                         |
 | tooltip             | Pending          |                                         |
 | loading-overlay     | Pending          |                                         |

@@ -113,6 +113,7 @@ export {
 export { NtumAlertComponent } from './lib/components/alert/alert.component';
 export type { NtumAlertVariant } from './lib/components/alert/alert.component';
 export { NtumProgressBarComponent } from './lib/components/progress-bar/progress-bar.component';
+export type { NtumProgressBarVariant } from './lib/components/progress-bar/progress-bar.component';
 export { NtumSpinnerComponent } from './lib/components/spinner/spinner.component';
 export { NtumTooltipComponent } from './lib/components/tooltip/tooltip.component';
 export { NtumLoadingOverlayComponent } from './lib/components/loading-overlay/loading-overlay.component';

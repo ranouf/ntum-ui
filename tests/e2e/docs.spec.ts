@@ -349,6 +349,12 @@ test('documents working button variants', async ({ page }, testInfo) => {
     'aria-valuenow',
     '65',
   );
+  const messageProgress = page.getByRole('progressbar', { name: 'Messages read' });
+  await expect(messageProgress).toHaveAttribute('aria-valuemax', '120');
+  await expect(messageProgress.locator('.ntum-progress-fill')).toHaveCSS('width', /.+/);
+  await expect(page.locator('ntum-progress-bar').filter({ has: messageProgress })).toContainText(
+    '69%',
+  );
   await expect(page.getByRole('status', { name: 'Loading gallery' })).toBeVisible();
   const tooltipTrigger = page.locator('ntum-tooltip .ntum-tooltip-trigger');
   await tooltipTrigger.focus();

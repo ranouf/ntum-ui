@@ -80,7 +80,8 @@
       "entry": "progress-bar.component.ts",
       "files": ["progress-bar.component.ts", "progress-bar.component.spec.ts"],
       "componentExport": "NtumProgressBarComponent",
-      "stableExports": []
+      "stableExports": [],
+      "stableTypeExports": ["NtumProgressBarVariant"]
     },
     "spinner": {
       "sourceDirectory": "packages/angular/src/lib/components/spinner",
