@@ -31,6 +31,9 @@ import { NtumButtonSize, NtumButtonVariant } from './button.types';
       [attr.aria-label]="label || null"
       [attr.aria-current]="ariaCurrent"
       [attr.aria-pressed]="ariaPressed"
+      [attr.aria-haspopup]="ariaHaspopup"
+      [attr.aria-expanded]="ariaExpanded"
+      [attr.aria-controls]="ariaControls"
     >
       @if (loading) {
         <svg
@@ -134,6 +137,9 @@ export class NtumButtonComponent implements AfterContentChecked {
   @Input() public ariaCurrent: 'page' | 'step' | 'location' | 'date' | 'time' | 'true' | null =
     null;
   @Input() public ariaPressed: boolean | null = null;
+  @Input() public ariaHaspopup: 'dialog' | 'menu' | 'listbox' | 'tree' | 'grid' | null = null;
+  @Input() public ariaExpanded: boolean | null = null;
+  @Input() public ariaControls: string | null = null;
   @Input({ transform: booleanAttribute }) public fullWidth = false;
   @Input() public disabled = false;
   @Input() public loading = false;

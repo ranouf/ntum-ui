@@ -367,9 +367,22 @@ try {
     throw new Error('Packaged loading overlay did not block pending content');
   if (!(await page.locator('ntum-toast').getByRole('status').isVisible()))
     throw new Error('Packaged toast did not announce its message');
-  await page.locator('ntum-toast').getByRole('button', { name: 'Dismiss Consumer notice' }).click();
+  const toastDismiss = page
+    .locator('ntum-toast')
+    .getByRole('button', { name: 'Dismiss Consumer notice' });
+  if (
+    !(await toastDismiss.locator('svg').isVisible()) ||
+    !(await toastDismiss.getAttribute('class')).includes('ntum-button--outline')
+  )
+    throw new Error('Packaged toast did not use the shared Lucide Button');
+  await toastDismiss.click();
   await page.locator('ntum-toast').getByRole('status').waitFor({ state: 'hidden' });
   const consumerPopoverTrigger = page.getByRole('button', { name: 'Consumer details' });
+  if (
+    (await consumerPopoverTrigger.getAttribute('aria-haspopup')) !== 'dialog' ||
+    !(await consumerPopoverTrigger.locator('svg').isVisible())
+  )
+    throw new Error('Packaged popover trigger did not use the accessible icon Button');
   await consumerPopoverTrigger.click();
   const consumerPopover = page.getByRole('dialog', { name: 'Consumer details' });
   await consumerPopover.waitFor({ state: 'visible' });

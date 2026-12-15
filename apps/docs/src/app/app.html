@@ -470,8 +470,10 @@ npx ntum-ui doctor</code></pre>
       </section>
       <section class="component-preview" aria-labelledby="popover-title">
         <h2 id="popover-title">Popover</h2>
-        <p>A nonmodal panel opened by a native button and dismissed with Escape.</p>
-        <ntum-popover label="Project details"><p>Created today</p></ntum-popover>
+        <p>A nonmodal panel opened by the shared Button and dismissed with Escape.</p>
+        <ntum-popover label="Project details" [variant]="variants.Outline" [icon]="infoIcon"
+          ><p>Created today</p></ntum-popover
+        >
         <pre><code>&lt;ntum-popover label="Project details"&gt;...&lt;/ntum-popover&gt;</code></pre>
       </section>
       <section class="component-preview" aria-labelledby="dialog-title">

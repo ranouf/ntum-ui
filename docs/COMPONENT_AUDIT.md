@@ -18,8 +18,8 @@ This tracker covers every component in `packages/registry/components.json`. A re
 | spinner             | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | tooltip             | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | loading-overlay     | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
-| toast               | Pending          |                                         |
-| popover             | Pending          |                                         |
+| toast               | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
+| popover             | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | dialog              | Pending          |                                         |
 | confirmation-dialog | Pending          |                                         |
 | drawer              | Pending          |                                         |

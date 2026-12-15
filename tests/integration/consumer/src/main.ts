@@ -239,7 +239,9 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
       ><button>Pending action</button></ntum-loading-overlay
     >
     <ntum-toast title="Consumer notice" message="Package loaded" variant="success" />
-    <ntum-popover label="Consumer details"><p>Package panel</p></ntum-popover>
+    <ntum-popover label="Consumer details" [variant]="outlineVariant" [icon]="infoIcon"
+      ><p>Package panel</p></ntum-popover
+    >
     <button type="button" (click)="dialogOpen = true">Open consumer dialog</button>
     <ntum-dialog title="Consumer dialog" [open]="dialogOpen" (openChange)="dialogOpen = $event"
       ><p>Package modal</p></ntum-dialog

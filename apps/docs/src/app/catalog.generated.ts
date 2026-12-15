@@ -22,6 +22,13 @@ export const componentCatalog = [
             required: false,
           },
           { name: 'ariaPressed', type: 'boolean | null', required: false },
+          {
+            name: 'ariaHaspopup',
+            type: '"dialog" | "menu" | "listbox" | "tree" | "grid" | null',
+            required: false,
+          },
+          { name: 'ariaExpanded', type: 'boolean | null', required: false },
+          { name: 'ariaControls', type: 'string | null', required: false },
           { name: 'fullWidth', type: 'boolean', required: false },
           { name: 'disabled', type: 'boolean', required: false },
           { name: 'loading', type: 'boolean', required: false },
@@ -878,6 +885,8 @@ export const componentCatalog = [
         inputs: [
           { name: 'label', type: 'string', required: true },
           { name: 'id', type: 'string', required: false },
+          { name: 'variant', type: 'NtumButtonVariant', required: false },
+          { name: 'icon', type: 'LucideIconInput | null', required: false },
           { name: 'open', type: 'boolean', required: false },
         ],
         outputs: [{ name: 'openChange', type: 'EventEmitter<boolean>', required: false }],

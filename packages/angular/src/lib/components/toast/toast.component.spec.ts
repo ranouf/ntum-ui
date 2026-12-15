@@ -19,7 +19,11 @@ describe('NtumToastComponent', () => {
     fixture.detectChanges();
     const status = fixture.nativeElement.querySelector('[role="status"]') as HTMLElement;
     expect(status.textContent).toContain('Profile updated');
-    (status.querySelector('button') as HTMLButtonElement).click();
+    const dismiss = status.querySelector('ntum-button > button') as HTMLButtonElement;
+    expect(dismiss.classList.contains('ntum-button--outline')).toBe(true);
+    expect(dismiss.classList.contains('ntum-button--icon-only')).toBe(true);
+    expect(dismiss.querySelector('svg')).not.toBeNull();
+    dismiss.click();
     fixture.detectChanges();
     expect(fixture.componentInstance.visible).toBe(false);
     expect(fixture.componentInstance.dismissed).toBe(true);

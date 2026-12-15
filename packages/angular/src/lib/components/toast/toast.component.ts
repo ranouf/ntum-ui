@@ -1,9 +1,13 @@
 import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
+import { LucideX } from '@lucide/angular';
+import { NtumButtonComponent } from '../button/button.component';
+import { NtumButtonSize, NtumButtonVariant } from '../button/button.types';
 
 /** Controlled transient notification with a named dismiss action. */
 @Component({
   selector: 'ntum-toast',
   standalone: true,
+  imports: [NtumButtonComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (visible) {
@@ -21,14 +25,13 @@ import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from 
           }
         </div>
         @if (dismissible) {
-          <button
-            type="button"
-            class="ntum-toast-dismiss"
-            [attr.aria-label]="'Dismiss ' + title"
+          <ntum-button
+            [variant]="outlineVariant"
+            [size]="smallSize"
+            [icon]="closeIcon"
+            [label]="'Dismiss ' + title"
             (click)="dismiss()"
-          >
-            ×
-          </button>
+          />
         }
       </div>
     }
@@ -62,29 +65,12 @@ import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from 
       flex: 1;
       line-height: 1.4;
     }
-    .ntum-toast-dismiss {
-      display: grid;
-      place-items: center;
-      width: 1.5rem;
-      height: 1.5rem;
-      border: 0;
-      border-radius: var(--ntum-radius-small);
-      background: transparent;
-      color: inherit;
-      font: inherit;
-      font-size: 1.25rem;
-      cursor: pointer;
-    }
-    .ntum-toast-dismiss:hover {
-      background: var(--ntum-surface);
-    }
-    .ntum-toast-dismiss:focus-visible {
-      outline: var(--ntum-focus-ring-width) solid var(--ntum-focus);
-      outline-offset: 2px;
-    }
   `,
 })
 export class NtumToastComponent {
+  protected readonly closeIcon = LucideX;
+  protected readonly outlineVariant = NtumButtonVariant.Outline;
+  protected readonly smallSize = NtumButtonSize.Small;
   @Input({ required: true }) public title!: string;
   @Input() public message = '';
   @Input() public variant: 'info' | 'success' | 'warning' | 'danger' = 'info';

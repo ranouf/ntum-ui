@@ -39,12 +39,18 @@ describe('NtumButtonComponent', () => {
       size: NtumButtonSize.Large,
       disabled: true,
       ariaPressed: true,
+      ariaHaspopup: 'dialog',
+      ariaExpanded: false,
+      ariaControls: 'details-panel',
     });
     const button = fixture.nativeElement.querySelector('button') as HTMLButtonElement;
     expect(button.classList.contains('ntum-button--outline')).toBe(true);
     expect(button.classList.contains('ntum-button--large')).toBe(true);
     expect(button.disabled).toBe(true);
     expect(button.getAttribute('aria-pressed')).toBe('true');
+    expect(button.getAttribute('aria-haspopup')).toBe('dialog');
+    expect(button.getAttribute('aria-expanded')).toBe('false');
+    expect(button.getAttribute('aria-controls')).toBe('details-panel');
   });
 
   it('renders Lucide icons with text or an accessible icon-only action', async () => {

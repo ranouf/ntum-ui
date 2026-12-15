@@ -405,10 +405,20 @@ test('documents working button variants', async ({ page }, testInfo) => {
   ).toHaveCount(1);
   await expect(loadingRegion.getByRole('status')).toHaveCount(1);
   await expect(page.locator('ntum-toast').getByRole('status')).toContainText('Profile updated');
-  await page.locator('ntum-toast').getByRole('button', { name: 'Dismiss Profile updated' }).click();
+  const toastDismiss = page
+    .locator('ntum-toast')
+    .getByRole('button', { name: 'Dismiss Profile updated' });
+  await expect(toastDismiss).toHaveClass(/ntum-button--outline/);
+  await expect(toastDismiss.locator('svg')).toBeVisible();
+  await toastDismiss.click();
   await expect(page.locator('ntum-toast').getByRole('status')).toHaveCount(0);
   const popoverTrigger = page.getByRole('button', { name: 'Project details' });
+  await expect(popoverTrigger).toHaveClass(/ntum-button--outline/);
+  await expect(popoverTrigger.locator('svg')).toBeVisible();
+  await expect(popoverTrigger).toHaveAttribute('aria-haspopup', 'dialog');
+  await expect(popoverTrigger).toHaveAttribute('aria-expanded', 'false');
   await popoverTrigger.click();
+  await expect(popoverTrigger).toHaveAttribute('aria-expanded', 'true');
   const popover = page.getByRole('dialog', { name: 'Project details' });
   await expect(popover).toBeVisible();
   await popover.press('Escape');
