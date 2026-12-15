@@ -87,4 +87,12 @@ describe('NtumButtonComponent', () => {
     expect(button.type).toBe('submit');
     expect(button.classList.contains('ntum-button--full-width')).toBe(true);
   });
+
+  it('uses the semantic danger variant for destructive actions', async () => {
+    const fixture = await renderStandalone(NtumButtonComponent, {
+      variant: NtumButtonVariant.Danger,
+    });
+    const button = fixture.nativeElement.querySelector('button') as HTMLButtonElement;
+    expect(button.classList.contains('ntum-button--danger')).toBe(true);
+  });
 });

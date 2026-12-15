@@ -125,6 +125,10 @@ export { NtumToastComponent } from './lib/components/toast/toast.component';
 export { NtumPopoverComponent } from './lib/components/popover/popover.component';
 export { NtumDialogComponent } from './lib/components/dialog/dialog.component';
 export { NtumConfirmationDialogComponent } from './lib/components/confirmation-dialog/confirmation-dialog.component';
+export type {
+  NtumConfirmationWarning,
+  NtumConfirmationImportant,
+} from './lib/components/confirmation-dialog/confirmation-dialog.component';
 export { NtumDrawerComponent } from './lib/components/drawer/drawer.component';
 export { NtumMetricCardComponent } from './lib/components/metric-card/metric-card.component';
 export { NtumThemeToggleComponent } from './lib/components/theme-toggle/theme-toggle.component';

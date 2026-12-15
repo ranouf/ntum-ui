@@ -429,6 +429,12 @@ test('documents working button variants', async ({ page }, testInfo) => {
   await dialogTrigger.click();
   const dialog = page.getByRole('dialog', { name: 'Gallery dialog' });
   await expect(dialog).toBeVisible();
+  await expect(dialog.getByRole('button', { name: 'Close Gallery dialog' })).toHaveClass(
+    /ntum-button--outline/,
+  );
+  await expect(
+    dialog.getByRole('button', { name: 'Close Gallery dialog' }).locator('svg'),
+  ).toBeVisible();
   await dialog.getByRole('button', { name: 'Close Gallery dialog' }).click();
   await expect(dialog).toBeHidden();
   await expect(dialogTrigger).toBeFocused();
@@ -441,6 +447,15 @@ test('documents working button variants', async ({ page }, testInfo) => {
   await confirmationTrigger.click();
   const confirmation = page.getByRole('dialog', { name: 'Delete project?' });
   await expect(confirmation).toBeVisible();
+  await expect(confirmation.locator('.ntum-confirmation-heading svg')).toBeVisible();
+  await expect(confirmation.getByText('Permanent action')).toBeVisible();
+  await expect(confirmation.getByText('Affected project')).toBeVisible();
+  await expect(confirmation.getByRole('button', { name: 'Cancel' })).toHaveClass(
+    /ntum-button--outline/,
+  );
+  await expect(confirmation.getByRole('button', { name: 'Delete' })).toHaveClass(
+    /ntum-button--danger/,
+  );
   await expect(confirmation.getByRole('button', { name: 'Cancel' })).toBeFocused();
   await confirmation.getByRole('button', { name: 'Delete' }).click();
   await expect(confirmation).toBeHidden();
@@ -456,6 +471,12 @@ test('documents working button variants', async ({ page }, testInfo) => {
   await drawerTrigger.click();
   const drawer = page.getByRole('dialog', { name: 'Gallery drawer' });
   await expect(drawer).toBeVisible();
+  await expect(drawer.getByRole('button', { name: 'Close Gallery drawer' })).toHaveClass(
+    /ntum-button--outline/,
+  );
+  await expect(
+    drawer.getByRole('button', { name: 'Close Gallery drawer' }).locator('svg'),
+  ).toBeVisible();
   await drawer.getByRole('button', { name: 'Close Gallery drawer' }).click();
   await expect(drawer).toBeHidden();
   await expect(drawerTrigger).toBeFocused();

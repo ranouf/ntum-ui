@@ -22,6 +22,7 @@ import { NtumButtonSize, NtumButtonVariant } from './button.types';
       class="ntum-button select-none"
       [class.ntum-button--secondary]="variant === variants.Secondary"
       [class.ntum-button--outline]="variant === variants.Outline"
+      [class.ntum-button--danger]="variant === variants.Danger"
       [class.ntum-button--small]="size === sizes.Small"
       [class.ntum-button--large]="size === sizes.Large"
       [class.ntum-button--icon-only]="iconOnly"
@@ -85,6 +86,10 @@ import { NtumButtonSize, NtumButtonVariant } from './button.types';
       border-color: var(--ntum-border);
       background: transparent;
       color: var(--ntum-foreground);
+    }
+    .ntum-button--danger {
+      background: var(--ntum-danger);
+      color: var(--ntum-danger-foreground);
     }
     .ntum-button--small {
       min-height: var(--ntum-control-height-small);

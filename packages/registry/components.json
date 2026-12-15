@@ -135,7 +135,12 @@
       "entry": "confirmation-dialog.component.ts",
       "files": ["confirmation-dialog.component.ts", "confirmation-dialog.component.spec.ts"],
       "componentExport": "NtumConfirmationDialogComponent",
-      "stableExports": []
+      "stableExports": [],
+      "stableTypeExports": ["NtumConfirmationWarning", "NtumConfirmationImportant"],
+      "localExportSources": {
+        "NtumConfirmationWarning": "confirmation-dialog.component",
+        "NtumConfirmationImportant": "confirmation-dialog.component"
+      }
     },
     "drawer": {
       "sourceDirectory": "packages/angular/src/lib/components/drawer",

@@ -20,9 +20,9 @@ This tracker covers every component in `packages/registry/components.json`. A re
 | loading-overlay     | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | toast               | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | popover             | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
-| dialog              | Pending          |                                         |
-| confirmation-dialog | Pending          |                                         |
-| drawer              | Pending          |                                         |
+| dialog              | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
+| confirmation-dialog | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
+| drawer              | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | pagination          | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | table               | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | filter-bar          | Recorded         | [Reference parity](REFERENCE_PARITY.md) |

@@ -392,6 +392,18 @@ try {
   await consumerDialogTrigger.click();
   const consumerDialog = page.getByRole('dialog', { name: 'Consumer dialog' });
   await consumerDialog.waitFor({ state: 'visible' });
+  if (
+    !(await consumerDialog
+      .getByRole('button', { name: 'Close Consumer dialog' })
+      .locator('svg')
+      .isVisible()) ||
+    !(
+      await consumerDialog
+        .getByRole('button', { name: 'Close Consumer dialog' })
+        .getAttribute('class')
+    ).includes('ntum-button--outline')
+  )
+    throw new Error('Packaged dialog close action did not use the shared Lucide Button');
   await consumerDialog.getByRole('button', { name: 'Close Consumer dialog' }).click();
   await consumerDialog.waitFor({ state: 'hidden' });
   const consumerConfirmationTrigger = page.getByRole('button', {
@@ -400,12 +412,36 @@ try {
   await consumerConfirmationTrigger.click();
   const consumerConfirmation = page.getByRole('dialog', { name: 'Delete consumer item?' });
   await consumerConfirmation.waitFor({ state: 'visible' });
+  if (
+    !(await consumerConfirmation.locator('.ntum-confirmation-heading svg').isVisible()) ||
+    !(await consumerConfirmation.getByText('Permanent action').isVisible()) ||
+    !(await consumerConfirmation.getByText('Affected item').isVisible()) ||
+    !(
+      await consumerConfirmation.getByRole('button', { name: 'Cancel' }).getAttribute('class')
+    ).includes('ntum-button--outline') ||
+    !(
+      await consumerConfirmation.getByRole('button', { name: 'Delete' }).getAttribute('class')
+    ).includes('ntum-button--danger')
+  )
+    throw new Error('Packaged confirmation did not render the reference controls and content');
   await consumerConfirmation.getByRole('button', { name: 'Delete' }).click();
   await consumerConfirmation.waitFor({ state: 'hidden' });
   await page.getByText('confirmed', { exact: true }).waitFor({ state: 'visible' });
   await page.getByRole('button', { name: 'Open consumer drawer' }).click();
   const consumerDrawer = page.getByRole('dialog', { name: 'Consumer drawer' });
   await consumerDrawer.waitFor({ state: 'visible' });
+  if (
+    !(await consumerDrawer
+      .getByRole('button', { name: 'Close Consumer drawer' })
+      .locator('svg')
+      .isVisible()) ||
+    !(
+      await consumerDrawer
+        .getByRole('button', { name: 'Close Consumer drawer' })
+        .getAttribute('class')
+    ).includes('ntum-button--outline')
+  )
+    throw new Error('Packaged drawer close action did not use the shared Lucide Button');
   await consumerDrawer.getByRole('button', { name: 'Close Consumer drawer' }).click();
   await consumerDrawer.waitFor({ state: 'hidden' });
   const projectPages = page.getByRole('navigation', { name: 'Project pages' });

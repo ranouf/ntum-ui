@@ -845,7 +845,7 @@ export const componentCatalog = [
         title: 'Confirmation Dialog',
         selector: 'ntum-confirmation-dialog',
         exportName: 'NtumConfirmationDialogComponent',
-        types: [],
+        types: ['NtumConfirmationWarning', 'NtumConfirmationImportant'],
         inputs: [
           { name: 'title', type: 'string', required: true },
           { name: 'message', type: 'string', required: true },
@@ -853,6 +853,14 @@ export const componentCatalog = [
           { name: 'confirmLabel', type: 'string', required: false },
           { name: 'cancelLabel', type: 'string', required: false },
           { name: 'danger', type: 'boolean', required: false },
+          {
+            name: 'confirmVariant',
+            type: 'NtumButtonVariant.Primary | NtumButtonVariant.Danger | null',
+            required: false,
+          },
+          { name: 'icon', type: 'LucideIconInput | null', required: false },
+          { name: 'warning', type: 'NtumConfirmationWarning | null', required: false },
+          { name: 'important', type: 'NtumConfirmationImportant | null', required: false },
         ],
         outputs: [
           { name: 'openChange', type: 'EventEmitter<boolean>', required: false },

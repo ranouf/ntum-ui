@@ -242,22 +242,25 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
     <ntum-popover label="Consumer details" [variant]="outlineVariant" [icon]="infoIcon"
       ><p>Package panel</p></ntum-popover
     >
-    <button type="button" (click)="dialogOpen = true">Open consumer dialog</button>
+    <ntum-button (click)="dialogOpen = true">Open consumer dialog</ntum-button>
     <ntum-dialog title="Consumer dialog" [open]="dialogOpen" (openChange)="dialogOpen = $event"
       ><p>Package modal</p></ntum-dialog
     >
-    <button type="button" (click)="confirmationOpen = true">Open consumer confirmation</button>
+    <ntum-button (click)="confirmationOpen = true">Open consumer confirmation</ntum-button>
     <ntum-confirmation-dialog
       title="Delete consumer item?"
       message="This cannot be undone."
       confirmLabel="Delete"
       [danger]="true"
+      [icon]="infoIcon"
+      [warning]="{ title: 'Permanent action', description: 'Review related items.' }"
+      [important]="{ label: 'Affected item', message: 'Consumer item' }"
       [open]="confirmationOpen"
       (openChange)="confirmationOpen = $event"
       (confirmed)="confirmationResult = 'confirmed'"
     />
     <p id="consumer-confirmation-result">{{ confirmationResult }}</p>
-    <button type="button" (click)="drawerOpen = true">Open consumer drawer</button>
+    <ntum-button (click)="drawerOpen = true">Open consumer drawer</ntum-button>
     <ntum-drawer title="Consumer drawer" [open]="drawerOpen" (openChange)="drawerOpen = $event"
       ><p>Package drawer</p></ntum-drawer
     >
