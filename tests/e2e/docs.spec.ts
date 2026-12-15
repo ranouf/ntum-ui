@@ -251,6 +251,12 @@ test('documents working button variants', async ({ page }, testInfo) => {
   await iconOnlyButton.click();
   await expect(page.getByText('Count: 1')).toBeVisible();
   await expect(page.locator('ntum-badge').filter({ hasText: 'Success' })).toBeVisible();
+  await expect(page.locator('ntum-badge [data-variant="info"] svg').first()).toBeVisible();
+  await expect(page.locator('ntum-badge [data-variant="tag"]').first()).toBeVisible();
+  await page.getByRole('button', { name: 'Remove All Staff' }).click();
+  await expect(page.getByRole('button', { name: 'Restore badge' })).toBeVisible();
+  await page.getByRole('button', { name: 'Restore badge' }).click();
+  await expect(page.getByRole('button', { name: 'Remove All Staff' })).toBeVisible();
   await expect(
     page.locator('ntum-card').getByRole('heading', { name: 'Project summary' }),
   ).toBeVisible();

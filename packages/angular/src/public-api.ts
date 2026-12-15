@@ -5,6 +5,7 @@
 export { NtumButtonComponent } from './lib/components/button/button.component';
 export { NtumButtonSize, NtumButtonVariant } from './lib/components/button/button.types';
 export { NtumBadgeComponent } from './lib/components/badge/badge.component';
+export type { NtumBadgeVariant } from './lib/components/badge/badge.component';
 export { NtumCardComponent } from './lib/components/card/card.component';
 export { NtumButtonGroupComponent } from './lib/components/button-group/button-group.component';
 export { NtumLinkComponent } from './lib/components/link/link.component';

@@ -58,15 +58,16 @@ export const componentCatalog = [
         title: 'Badge',
         selector: 'ntum-badge',
         exportName: 'NtumBadgeComponent',
-        types: [],
+        types: ['NtumBadgeVariant'],
         inputs: [
-          {
-            name: 'variant',
-            type: '"neutral" | "success" | "warning" | "danger"',
-            required: false,
-          },
+          { name: 'label', type: 'string', required: false },
+          { name: 'variant', type: 'NtumBadgeVariant', required: false },
+          { name: 'icon', type: 'LucideIconInput | null', required: false },
+          { name: 'removable', type: 'boolean | null', required: false },
+          { name: 'removeLabel', type: 'string', required: false },
+          { name: 'disabled', type: 'boolean', required: false },
         ],
-        outputs: [],
+        outputs: [{ name: 'remove', type: 'EventEmitter<void>', required: false }],
       },
       {
         slug: 'chip',

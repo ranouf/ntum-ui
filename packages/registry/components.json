@@ -323,7 +323,8 @@
       "entry": "badge.component.ts",
       "files": ["badge.component.ts", "badge.component.spec.ts"],
       "componentExport": "NtumBadgeComponent",
-      "stableExports": []
+      "stableExports": [],
+      "stableTypeExports": ["NtumBadgeVariant"]
     },
     "button": {
       "sourceDirectory": "packages/angular/src/lib/components/button",

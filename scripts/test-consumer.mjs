@@ -227,13 +227,24 @@ try {
     throw new Error('Packaged button group lost the button variant');
   await groupedActions.getByRole('button', { name: 'Group save' }).click();
   await expect(page.locator('#grouped-clicks')).toHaveText('Grouped clicks: 1');
-  const badge = page.locator('ntum-badge span.ntum-badge');
+  const badge = page.locator('ntum-badge span.ntum-badge').filter({ hasText: 'Ready' });
   await badge.waitFor();
   const officialBadgeColor = await badge.evaluate(
     (element) => element.ownerDocument.defaultView.getComputedStyle(element).backgroundColor,
   );
   if (officialBadgeColor !== 'rgb(21, 128, 61)')
     throw new Error(`Packaged badge theme failed: ${officialBadgeColor}`);
+  if (
+    !(await page.locator('ntum-badge [data-variant="info"] svg').first().isVisible()) ||
+    !(await page.locator('ntum-badge [data-variant="tag"]').first().isVisible())
+  )
+    throw new Error('Packaged badge lost reference variants or Lucide icon');
+  await page.getByRole('button', { name: 'Remove All Staff' }).click();
+  await expect(page.locator('#consumer-badge-state')).toHaveText('Badge visible: false');
+  if (!(await page.getByRole('button', { name: 'Remove Priority' }).locator('svg').isVisible()))
+    throw new Error('Packaged chip did not render a Lucide remove icon');
+  await page.getByRole('button', { name: 'Remove Priority' }).click();
+  await expect(page.locator('#consumer-chip-state')).toHaveText('Chip visible: false');
   if (!(await page.getByRole('img', { name: 'Ada Lovelace' }).isVisible()))
     throw new Error('Packaged avatar is not accessible');
   if (

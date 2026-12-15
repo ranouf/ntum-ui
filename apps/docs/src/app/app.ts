@@ -9,7 +9,14 @@ import {
 } from '@angular/core';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { BehaviorSubject, startWith } from 'rxjs';
-import { LucideBell, LucideMail, LucideMoon, LucidePlus, LucideSave } from '@lucide/angular';
+import {
+  LucideBell,
+  LucideInfo,
+  LucideMail,
+  LucideMoon,
+  LucidePlus,
+  LucideSave,
+} from '@lucide/angular';
 import { catalog, type CatalogComponent } from './catalog';
 import { LocalButtonDemoComponent } from './local-button-demo.component';
 import {
@@ -251,8 +258,10 @@ export class App implements AfterViewInit {
   protected readonly saveIcon = LucideSave;
   protected readonly moonIcon = LucideMoon;
   protected readonly bellIcon = LucideBell;
+  protected readonly infoIcon = LucideInfo;
   protected readonly mailIcon = LucideMail;
   protected readonly chipVisible$ = new BehaviorSubject(true);
+  protected readonly badgeVisible$ = new BehaviorSubject(true);
   protected readonly nameControl = new FormControl('Ada', { nonNullable: true });
   protected readonly nameValue$ = this.nameControl.valueChanges.pipe(
     startWith(this.nameControl.value),
@@ -546,6 +555,14 @@ export class App implements AfterViewInit {
 
   protected removeChip(): void {
     this.chipVisible$.next(false);
+  }
+
+  protected removeBadge(): void {
+    this.badgeVisible$.next(false);
+  }
+
+  protected restoreBadge(): void {
+    this.badgeVisible$.next(true);
   }
 
   protected restoreChip(): void {

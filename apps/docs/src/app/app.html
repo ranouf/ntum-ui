@@ -212,14 +212,24 @@ npx ntum-ui doctor</code></pre>
     <div class="component-grid">
       <section class="component-preview" aria-labelledby="badge-title">
         <h2 id="badge-title">Badge</h2>
-        <p>Concise labels that use semantic theme tokens.</p>
+        <p>Status labels and removable tags using semantic theme tokens.</p>
         <div class="actions">
           <ntum-badge>Neutral</ntum-badge>
           <ntum-badge variant="success">Success</ntum-badge>
           <ntum-badge variant="warning">Warning</ntum-badge>
           <ntum-badge variant="danger">Danger</ntum-badge>
+          <ntum-badge label="Bulletin" variant="info" [icon]="infoIcon" />
+          <ntum-badge label="Muted" variant="muted" />
+          <ntum-badge label="Draft" variant="tag" />
+          @if (badgeVisible$ | async) {
+            <ntum-badge label="All Staff" variant="tag" (remove)="removeBadge()" />
+          } @else {
+            <ntum-button [variant]="variants.Outline" (click)="restoreBadge()"
+              >Restore badge</ntum-button
+            >
+          }
         </div>
-        <pre><code>&lt;ntum-badge variant="success"&gt;Ready&lt;/ntum-badge&gt;</code></pre>
+        <pre><code>&lt;ntum-badge label="All Staff" variant="tag" (remove)="removeBadge()" /&gt;</code></pre>
       </section>
       <section class="component-preview" aria-labelledby="card-title">
         <h2 id="card-title">Card</h2>

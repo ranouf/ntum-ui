@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
-import { LucideBell, LucideMoon, LucidePlus, LucideSave } from '@lucide/angular';
+import { LucideBell, LucideInfo, LucideMoon, LucidePlus, LucideSave } from '@lucide/angular';
 import {
   NtumAvatarComponent,
   NtumAlertComponent,
@@ -51,6 +51,7 @@ import {
   NtumFileUploadComponent,
   NtumTimePickerComponent,
   NtumBadgeComponent,
+  NtumChipComponent,
   NtumButtonComponent,
   NtumButtonGroupComponent,
   NtumButtonVariant,
@@ -136,6 +137,7 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
     NtumFileUploadComponent,
     NtumTimePickerComponent,
     NtumBadgeComponent,
+    NtumChipComponent,
     NtumButtonComponent,
     NtumButtonGroupComponent,
     NtumIconComponent,
@@ -172,6 +174,16 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
     <ntum-icon [icon]="bellIcon" variant="inverse" />
     <ntum-icon [icon]="bellIcon" variant="modal-header" />
     <ntum-badge variant="success">Ready</ntum-badge>
+    <ntum-badge label="Bulletin" variant="info" [icon]="infoIcon" />
+    <ntum-badge label="Draft" variant="tag" />
+    @if (badgeVisible) {
+      <ntum-badge label="All Staff" variant="tag" (remove)="badgeVisible = false" />
+    }
+    <p id="consumer-badge-state">Badge visible: {{ badgeVisible }}</p>
+    @if (chipVisible) {
+      <ntum-chip label="Priority" [removable]="true" (removed)="chipVisible = false" />
+    }
+    <p id="consumer-chip-state">Chip visible: {{ chipVisible }}</p>
     <ntum-field-value label="Tasks" [value]="42" />
     <ntum-field-value value="ada@example.com" variant="email" />
     <ntum-field-value value="5145550199" variant="phone" />
@@ -457,6 +469,9 @@ class App {
   protected groupedClicks = 0;
   protected readonly saveIcon = LucideSave;
   protected readonly bellIcon = LucideBell;
+  protected readonly infoIcon = LucideInfo;
+  protected badgeVisible = true;
+  protected chipVisible = true;
   protected readonly moonIcon = LucideMoon;
   protected readonly plusIcon = LucidePlus;
   protected calendarDate = '2026-12-14';

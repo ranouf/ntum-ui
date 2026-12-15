@@ -1,9 +1,11 @@
 import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
+import { LucideDynamicIcon, LucideX } from '@lucide/angular';
 
 /** A short label with an optional native removal action. */
 @Component({
   selector: 'ntum-chip',
   standalone: true,
+  imports: [LucideDynamicIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <span class="ntum-chip">
@@ -16,7 +18,7 @@ import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from 
           [disabled]="disabled"
           (click)="removed.emit()"
         >
-          ×
+          <svg [lucideIcon]="xIcon" aria-hidden="true"></svg>
         </button>
       }
     </span>
@@ -51,6 +53,11 @@ import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from 
     .ntum-chip__remove:hover:not(:disabled) {
       background: var(--ntum-background);
     }
+    .ntum-chip__remove svg {
+      width: 0.875rem;
+      height: 0.875rem;
+      fill: none;
+    }
     .ntum-chip__remove:focus-visible {
       outline: var(--ntum-focus-ring-width) solid var(--ntum-focus);
       outline-offset: 1px;
@@ -62,6 +69,7 @@ import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from 
   `,
 })
 export class NtumChipComponent {
+  protected readonly xIcon = LucideX;
   @Input({ required: true }) public label!: string;
   @Input() public removable = false;
   @Input() public disabled = false;

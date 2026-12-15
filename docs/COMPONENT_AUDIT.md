@@ -41,12 +41,12 @@ This tracker covers every component in `packages/registry/components.json`. A re
 | file-upload         | Pending          |                                         |
 | time-picker         | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | avatar              | Pending          |                                         |
-| badge               | Pending          |                                         |
+| badge               | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | button              | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | button-group        | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | card                | Pending          |                                         |
 | checkbox            | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
-| chip                | Pending          |                                         |
+| chip                | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | field-value         | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | email-input         | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | field               | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
