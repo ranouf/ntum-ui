@@ -5,14 +5,16 @@
       "entry": "metric-card.component.ts",
       "files": ["metric-card.component.ts", "metric-card.component.spec.ts"],
       "componentExport": "NtumMetricCardComponent",
-      "stableExports": []
+      "stableExports": [],
+      "stableTypeExports": ["NtumMetricCardVariant"]
     },
     "theme-toggle": {
       "sourceDirectory": "packages/angular/src/lib/components/theme-toggle",
       "entry": "theme-toggle.component.ts",
       "files": ["theme-toggle.component.ts", "theme-toggle.component.spec.ts"],
       "componentExport": "NtumThemeToggleComponent",
-      "stableExports": []
+      "stableExports": [],
+      "stableTypeExports": ["NtumThemeToggleVariant"]
     },
     "language-switcher": {
       "sourceDirectory": "packages/angular/src/lib/components/language-switcher",
@@ -20,7 +22,7 @@
       "files": ["language-switcher.component.ts", "language-switcher.component.spec.ts"],
       "componentExport": "NtumLanguageSwitcherComponent",
       "stableExports": [],
-      "stableTypeExports": ["NtumLanguageOption"]
+      "stableTypeExports": ["NtumLanguageOption", "NtumLanguageSwitcherVariant"]
     },
     "section": {
       "sourceDirectory": "packages/angular/src/lib/components/section",
@@ -256,10 +258,16 @@
     "menu": {
       "sourceDirectory": "packages/angular/src/lib/components/menu",
       "entry": "menu.component.ts",
-      "files": ["menu.component.ts", "menu.component.spec.ts"],
+      "files": ["menu.component.ts", "menu-parts.component.ts", "menu.component.spec.ts"],
       "componentExport": "NtumMenuComponent",
-      "stableExports": [],
-      "stableTypeExports": ["NtumMenuItem"]
+      "stableExports": [
+        "NtumMenuTriggerComponent",
+        "NtumMenuContentComponent",
+        "NtumMenuItemComponent",
+        "NtumMenuSeparatorComponent",
+        "NtumMenuSubmenuComponent"
+      ],
+      "stableTypeExports": ["NtumMenuItem", "NtumMenuXPosition", "NtumMenuYPosition"]
     },
     "dropdown": {
       "sourceDirectory": "packages/angular/src/lib/components/dropdown",
@@ -439,7 +447,8 @@
       "entry": "link.component.ts",
       "files": ["link.component.ts", "link.component.spec.ts"],
       "componentExport": "NtumLinkComponent",
-      "stableExports": []
+      "stableExports": [],
+      "stableTypeExports": ["NtumLinkVariant"]
     },
     "number-input": {
       "sourceDirectory": "packages/angular/src/lib/components/number-input",

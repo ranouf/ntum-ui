@@ -274,6 +274,16 @@ test('documents working button variants', async ({ page }, testInfo) => {
     'href',
     '#button-title',
   );
+  const backLink = page.getByRole('link', { name: 'Back to reports' });
+  await expect(backLink).toHaveAttribute('data-variant', 'navigation-back');
+  await expect(backLink.locator('ntum-icon svg')).toBeVisible();
+  await backLink.click();
+  await expect(page.getByText('Last link path: /reports')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Inbox' })).toHaveAttribute('aria-current', 'page');
+  const linkAction = page.getByRole('button', { name: 'Refresh links' });
+  await expect(linkAction).toHaveClass(/ntum-button--ghost/);
+  await linkAction.click();
+  await expect(page.getByText('Link actions: 1')).toBeVisible();
   await expect(page.getByRole('img', { name: 'Ada Lovelace' })).toBeVisible();
   await expect(page.getByRole('img', { name: 'Alerts' }).locator('svg path').first()).toBeVisible();
   for (const variant of ['neutral', 'inverse', 'modal-header']) {
@@ -291,16 +301,37 @@ test('documents working button variants', async ({ page }, testInfo) => {
   await expect(page.locator('ntum-field-value [data-variant="phone"]')).toContainText(
     '514 555-0199',
   );
-  await expect(page.locator('ntum-metric-card')).toContainText('+12% this week');
+  await expect(page.locator('ntum-metric-card').first()).toContainText('+12% this week');
+  await expect(page.locator('ntum-metric-card').nth(1).locator('ntum-icon svg')).toBeVisible();
+  await expect(page.locator('ntum-metric-card').nth(1)).toContainText('Needs follow-up');
+  await expect(page.locator('ntum-metric-card').nth(2).locator('section')).toHaveAttribute(
+    'data-variant',
+    'inline',
+  );
   await expect(page.locator('ntum-title h3[data-variant="card"]')).toHaveText(
     'Projected card title',
   );
-  await page.getByRole('button', { name: 'Switch to dark theme' }).click();
+  await page
+    .locator('ntum-theme-toggle')
+    .first()
+    .getByRole('button', { name: 'Switch to dark theme' })
+    .click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-  await page.getByRole('button', { name: 'Switch to light theme' }).click();
+  const themeSwitch = page.locator('ntum-theme-toggle').nth(1);
+  await expect(themeSwitch.locator('.ntum-theme-track--dark ntum-icon svg')).toBeVisible();
+  await themeSwitch.getByRole('button', { name: 'Switch to light theme' }).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   await page.getByRole('combobox', { name: 'Language' }).selectOption('fr');
   await expect(page.getByText('Selected language: fr')).toBeVisible();
+  const languageGroups = page.getByRole('group', { name: 'Language' });
+  await expect(languageGroups).toHaveCount(2);
+  await expect(languageGroups.first().getByRole('button', { name: 'Français' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+  await expect(languageGroups.nth(1).getByRole('button').first()).toHaveText('FR');
+  await languageGroups.first().getByRole('button', { name: 'English' }).click();
+  await expect(page.getByText('Selected language: en')).toBeVisible();
   await expect(
     page.locator('ntum-section').getByRole('region', { name: 'Project summary' }),
   ).toContainText('Latest project activity');
@@ -315,6 +346,13 @@ test('documents working button variants', async ({ page }, testInfo) => {
       .getByRole('navigation', { name: 'Gallery navigation' })
       .getByRole('link', { name: 'Overview' }),
   ).toHaveAttribute('aria-current', 'page');
+  const sidebar = page.getByRole('navigation', { name: 'Gallery navigation' });
+  const monitoring = sidebar.getByRole('button', { name: 'Monitoring' });
+  await expect(monitoring).toHaveClass(/ntum-button--ghost/);
+  await expect(monitoring).toHaveAttribute('aria-expanded', 'false');
+  await monitoring.click();
+  await expect(monitoring).toHaveAttribute('aria-expanded', 'true');
+  await expect(sidebar.getByRole('link', { name: 'Activity' })).toBeVisible();
   const toolbar = page.getByRole('toolbar', { name: 'Gallery actions' });
   await expect(toolbar.getByRole('button', { name: 'Save view' })).toHaveClass(/ntum-button/);
   await toolbar.getByRole('button', { name: 'Save view' }).focus();
@@ -563,11 +601,11 @@ test('documents working button variants', async ({ page }, testInfo) => {
   );
   await stepper.getByRole('button', { name: 'Go to Details' }).click();
   await expect(stepper.getByText('Details')).toHaveAttribute('aria-current', 'step');
-  await page.getByRole('button', { name: 'Project actions' }).click();
-  const menu = page.getByRole('menu', { name: 'Project actions' });
+  await page.getByRole('button', { name: 'Project actions', exact: true }).click();
+  const menu = page.getByRole('menu', { name: 'Project actions', exact: true });
   await menu.getByRole('menuitem', { name: 'Edit project' }).click();
   await expect(page.getByText('Last action: edit')).toBeVisible();
-  const menuTrigger = page.getByRole('button', { name: 'Project actions' });
+  const menuTrigger = page.getByRole('button', { name: 'Project actions', exact: true });
   await expect(menuTrigger).toHaveClass(/ntum-button--outline/);
   await menuTrigger.focus();
   await menuTrigger.press('ArrowDown');
@@ -587,6 +625,39 @@ test('documents working button variants', async ({ page }, testInfo) => {
   await expect(tableMenuItem).toHaveClass(/ntum-button--menu/);
   await tableMenuItem.click();
   await expect(page.getByText('Last action: view')).toBeVisible();
+  const projectedTrigger = page.getByRole('button', { name: 'More project actions' });
+  await expect(projectedTrigger).toHaveAttribute('aria-haspopup', 'menu');
+  await projectedTrigger.click();
+  await expect(projectedTrigger).toHaveAttribute('aria-expanded', 'true');
+  const projectedMenu = page.getByRole('menu', { name: 'More project actions' });
+  await expect(projectedMenu.getByText('Signed in as Ada')).toBeVisible();
+  await expect(projectedMenu.getByRole('separator')).toHaveCount(1);
+  const triggerBox = await projectedTrigger.boundingBox();
+  const menuBox = await projectedMenu.boundingBox();
+  const viewportWidth = page.viewportSize()?.width ?? 0;
+  expect(menuBox && menuBox.x >= 0 && menuBox.x + menuBox.width <= viewportWidth + 1).toBeTruthy();
+  if (triggerBox && menuBox && triggerBox.x + triggerBox.width >= menuBox.width + 8) {
+    expect(menuBox.x + menuBox.width).toBeLessThanOrEqual(triggerBox.x + triggerBox.width + 1);
+  }
+  const sharing = projectedMenu.getByRole('menuitem', { name: 'Share project' });
+  await sharing.press('ArrowRight');
+  const submenu = page.getByRole('menu', { name: 'Share project' });
+  await expect(submenu.getByRole('menuitem', { name: 'Copy link' })).toBeFocused();
+  const submenuBox = await submenu.boundingBox();
+  const viewportHeight = page.viewportSize()?.height ?? 0;
+  expect(
+    submenuBox &&
+      submenuBox.x >= 0 &&
+      submenuBox.x + submenuBox.width <= viewportWidth + 1 &&
+      submenuBox.y >= 0 &&
+      submenuBox.y + submenuBox.height <= viewportHeight + 1,
+  ).toBeTruthy();
+  await submenu.getByRole('menuitem', { name: 'Copy link' }).press('ArrowLeft');
+  await expect(sharing).toBeFocused();
+  await sharing.press('ArrowRight');
+  await submenu.getByRole('menuitem', { name: 'Copy link' }).click();
+  await expect(page.getByText('Last action: copy-link')).toBeVisible();
+  await expect(projectedTrigger).toHaveAttribute('aria-expanded', 'false');
   await page.getByRole('button', { name: 'Choose region' }).click();
   const dropdown = page.getByRole('listbox', { name: 'Choose region' });
   await dropdown.getByRole('option', { name: 'South' }).click();
@@ -811,6 +882,10 @@ test('documents working button variants', async ({ page }, testInfo) => {
   await expect(
     page.getByRole('list', { name: 'Selected files' }).getByText('example.txt'),
   ).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Clear files' })).toHaveClass(
+    /ntum-button--outline/,
+  );
+  await expect(page.getByRole('button', { name: 'Clear files' }).locator('svg')).toBeVisible();
   await page.getByRole('button', { name: 'Clear files' }).click();
   await expect(page.getByRole('list', { name: 'Selected files' })).toHaveCount(0);
   await expect(page.locator('.theme-swatch')).toHaveCSS('background-color', 'rgb(37, 99, 235)');

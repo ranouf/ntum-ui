@@ -227,6 +227,19 @@ try {
     throw new Error('Packaged button group lost the button variant');
   await groupedActions.getByRole('button', { name: 'Group save' }).click();
   await expect(page.locator('#grouped-clicks')).toHaveText('Grouped clicks: 1');
+  const backLink = page.getByRole('link', { name: 'Back to consumer reports' });
+  await expect(backLink.locator('ntum-icon svg')).toBeVisible();
+  await backLink.click();
+  await expect(page.getByText('Consumer link path: /consumer-reports')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Consumer inbox' })).toHaveAttribute(
+    'aria-current',
+    'page',
+  );
+  await expect(page.getByRole('button', { name: 'Refresh consumer links' })).toHaveClass(
+    /ntum-button--ghost/,
+  );
+  await page.getByRole('button', { name: 'Refresh consumer links' }).click();
+  await expect(page.getByText('Consumer link actions: 1')).toBeVisible();
   const badge = page.locator('ntum-badge span.ntum-badge').filter({ hasText: 'Ready' });
   await badge.waitFor();
   const officialBadgeColor = await badge.evaluate(
@@ -281,12 +294,31 @@ try {
     )
   )
     throw new Error('Packaged field value did not format the date');
-  if (!(await page.locator('ntum-metric-card').textContent()).includes('+12%'))
+  if (!(await page.locator('ntum-metric-card').first().textContent()).includes('+12%'))
     throw new Error('Packaged metric card did not render the comparison');
-  await page.getByRole('button', { name: 'Switch to dark theme' }).click();
-  await page.getByRole('button', { name: 'Switch to light theme' }).waitFor();
+  await expect(page.locator('ntum-metric-card').nth(1)).toContainText('Needs follow-up');
+  await expect(page.locator('ntum-metric-card').nth(1).locator('ntum-icon svg')).toBeVisible();
+  await expect(page.locator('ntum-metric-card').nth(2).locator('section')).toHaveAttribute(
+    'data-variant',
+    'inline',
+  );
+  await page
+    .locator('ntum-theme-toggle')
+    .first()
+    .getByRole('button', { name: 'Switch to dark theme' })
+    .click();
+  const themeSwitch = page.locator('ntum-theme-toggle').nth(1);
+  await expect(themeSwitch.locator('.ntum-theme-track--dark ntum-icon svg')).toBeVisible();
+  await themeSwitch.getByRole('button', { name: 'Switch to light theme' }).click();
   await page.getByRole('combobox', { name: 'Language' }).selectOption('fr');
   await page.getByText('fr', { exact: true }).waitFor();
+  const languageGroup = page.getByRole('group', { name: 'Language' });
+  await expect(languageGroup.getByRole('button', { name: 'Français' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+  await languageGroup.getByRole('button', { name: 'English' }).click();
+  await expect(page.locator('#consumer-language')).toHaveText('en');
   if (
     !(await page
       .locator('ntum-section')
@@ -309,6 +341,17 @@ try {
       .getAttribute('aria-current')) !== 'page'
   )
     throw new Error('Packaged sidebar did not mark the current page');
+  const sidebarGroup = page
+    .getByRole('navigation', { name: 'Consumer navigation' })
+    .getByRole('button', { name: 'Monitoring' });
+  await expect(sidebarGroup).toHaveAttribute('aria-expanded', 'false');
+  await sidebarGroup.click();
+  await expect(sidebarGroup).toHaveAttribute('aria-expanded', 'true');
+  await expect(
+    page.getByRole('navigation', { name: 'Consumer navigation' }).getByRole('link', {
+      name: 'Reports',
+    }),
+  ).toBeVisible();
   const consumerToolbar = page.getByRole('toolbar', { name: 'Consumer actions' });
   await consumerToolbar.getByRole('button', { name: 'Save item' }).focus();
   await consumerToolbar.getByRole('button', { name: 'Save item' }).press('ArrowRight');
@@ -581,6 +624,17 @@ try {
     throw new Error('Packaged menu item did not use the shared Button variant');
   await tableMenuItem.click();
   await page.getByText('Last menu action: view').waitFor();
+  const projectedMenuTrigger = page.getByRole('button', { name: 'Consumer more actions' });
+  await projectedMenuTrigger.click();
+  const projectedMenu = page.getByRole('menu', { name: 'Consumer more actions' });
+  await expect(projectedMenu.getByText('Consumer profile')).toBeVisible();
+  await expect(projectedMenu.getByRole('separator')).toHaveCount(1);
+  await projectedMenu.getByRole('menuitem', { name: 'Consumer sharing' }).press('ArrowRight');
+  await page
+    .getByRole('menu', { name: 'Consumer sharing' })
+    .getByRole('menuitem', { name: 'Copy consumer link' })
+    .click();
+  await page.getByText('Last menu action: copy').waitFor();
   await page.getByRole('button', { name: 'Consumer region choice' }).click();
   await page
     .getByRole('listbox', { name: 'Consumer region choice' })
@@ -857,6 +911,10 @@ try {
     !(await page.getByRole('list', { name: 'Selected files' }).getByText('example.txt').isVisible())
   )
     throw new Error('Packaged file upload did not expose the selected file');
+  await expect(page.getByRole('button', { name: 'Clear files' })).toHaveClass(
+    /ntum-button--outline/,
+  );
+  await expect(page.getByRole('button', { name: 'Clear files' }).locator('svg')).toBeVisible();
   await page.getByRole('button', { name: 'Clear files' }).click();
   await page.getByRole('list', { name: 'Selected files' }).waitFor({ state: 'detached' });
   const occupied = join(facade, 'components', 'button', 'button.component.ts');

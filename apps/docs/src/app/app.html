@@ -257,8 +257,19 @@ npx ntum-ui doctor</code></pre>
       </section>
       <section class="component-preview" aria-labelledby="link-title">
         <h2 id="link-title">Link</h2>
-        <p>Native navigation with a visible keyboard focus ring.</p>
+        <p>Native navigation with reference variants and a visible keyboard focus ring.</p>
         <ntum-link href="#button-title">Jump to Button</ntum-link>
+        <ntum-link
+          variant="navigation-back"
+          routerLink="/reports"
+          (navigate)="lastLinkNavigation = $event"
+          >Back to reports</ntum-link
+        >
+        <ntum-link variant="section-header" href="#table-title">See all tables</ntum-link>
+        <ntum-link variant="list-item" href="#link-title" selected>Inbox</ntum-link>
+        <ntum-link (activated)="linkActionCount = linkActionCount + 1">Refresh links</ntum-link>
+        <p>Last link path: {{ lastLinkNavigation }}</p>
+        <p>Link actions: {{ linkActionCount }}</p>
         <pre><code>&lt;ntum-link href="/guide"&gt;Read the guide&lt;/ntum-link&gt;</code></pre>
       </section>
       <section class="component-preview" aria-labelledby="chip-title">
@@ -326,18 +337,42 @@ npx ntum-ui doctor</code></pre>
         <h2 id="metric-card-title">Metric card</h2>
         <p>A key value with a readable comparison note.</p>
         <ntum-metric-card label="Open tasks" [value]="42" change="+12% this week" trend="up" />
+        <ntum-metric-card
+          label="Unread users"
+          [value]="12"
+          supportText="Needs follow-up"
+          [icon]="infoIcon"
+        />
+        <ntum-metric-card label="Engagement" value="89%" variant="inline" />
         <pre><code>&lt;ntum-metric-card label="Open tasks" [value]="42" change="+12%" trend="up" /&gt;</code></pre>
       </section>
       <section class="component-preview" aria-labelledby="theme-toggle-title">
         <h2 id="theme-toggle-title">Theme toggle</h2>
         <p>Switch the gallery between light and dark semantic tokens.</p>
         <ntum-theme-toggle [theme]="(theme$ | async) ?? 'light'" (themeChange)="setTheme($event)" />
+        <ntum-theme-toggle
+          variant="switch"
+          [theme]="(theme$ | async) ?? 'light'"
+          (themeChange)="setTheme($event)"
+        />
         <pre><code>&lt;ntum-theme-toggle [(theme)]="theme" /&gt;</code></pre>
       </section>
       <section class="component-preview" aria-labelledby="language-switcher-title">
         <h2 id="language-switcher-title">Language switcher</h2>
-        <p>A native language selector controlled by the application.</p>
+        <p>A native selector and pill or inline Button variants controlled by the application.</p>
         <ntum-language-switcher
+          [languages]="languages"
+          [value]="(language$ | async) ?? 'en'"
+          (valueChange)="language$.next($event)"
+        />
+        <ntum-language-switcher
+          variant="pill"
+          [languages]="languages"
+          [value]="(language$ | async) ?? 'en'"
+          (valueChange)="language$.next($event)"
+        />
+        <ntum-language-switcher
+          variant="inline"
           [languages]="languages"
           [value]="(language$ | async) ?? 'en'"
           (valueChange)="language$.next($event)"
@@ -361,8 +396,11 @@ npx ntum-ui doctor</code></pre>
       </section>
       <section class="component-preview" aria-labelledby="sidebar-title">
         <h2 id="sidebar-title">Sidebar</h2>
-        <p>Native navigation links with a current-page marker.</p>
-        <ntum-sidebar label="Gallery navigation" [items]="sidebarItems" currentId="overview" />
+        <p>Navigation links, icons and expandable groups with a current-page marker.</p>
+        <ntum-sidebar label="Gallery navigation" [items]="sidebarItems" currentId="overview">
+          <strong ntumSidebarBrand>NtumUI</strong>
+          <span ntumSidebarFooter>Gallery</span>
+        </ntum-sidebar>
         <pre><code>&lt;ntum-sidebar label="Navigation" [items]="items" currentId="overview" /&gt;</code></pre>
       </section>
       <section class="component-preview" aria-labelledby="toolbar-title">
@@ -698,6 +736,28 @@ npx ntum-ui doctor</code></pre>
           [items]="[{ id: 'view', label: 'View row' }]"
           (selected)="chooseMenuAction($event)"
         />
+        <ntum-menu
+          label="More project actions"
+          xPosition="before"
+          [minPanelWidth]="220"
+          (selected)="chooseMenuAction($event)"
+        >
+          <ntum-menu-trigger>
+            <ntum-button [variant]="variants.Outline">More project actions</ntum-button>
+          </ntum-menu-trigger>
+          <ntum-menu-content>
+            <ntum-menu-item [interactive]="false">Signed in as Ada</ntum-menu-item>
+            <ntum-menu-separator />
+            <ntum-menu-item id="rename">Rename project</ntum-menu-item>
+            <ntum-menu-submenu>
+              <ntum-menu-item label="Share project">Share project</ntum-menu-item>
+              <ntum-menu-content>
+                <ntum-menu-item id="copy-link">Copy link</ntum-menu-item>
+                <ntum-menu-item id="invite">Invite teammate</ntum-menu-item>
+              </ntum-menu-content>
+            </ntum-menu-submenu>
+          </ntum-menu-content>
+        </ntum-menu>
         @if (lastMenuAction$ | async; as action) {
           <p>Last action: {{ action }}</p>
         }

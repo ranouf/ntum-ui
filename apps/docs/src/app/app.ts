@@ -85,6 +85,11 @@ import {
   NtumStepperComponent,
   type NtumStep,
   NtumMenuComponent,
+  NtumMenuTriggerComponent,
+  NtumMenuContentComponent,
+  NtumMenuItemComponent,
+  NtumMenuSeparatorComponent,
+  NtumMenuSubmenuComponent,
   type NtumMenuItem,
   NtumDropdownComponent,
   NtumDropdownTriggerComponent,
@@ -180,6 +185,11 @@ import {
     NtumBreadcrumbComponent,
     NtumStepperComponent,
     NtumMenuComponent,
+    NtumMenuTriggerComponent,
+    NtumMenuContentComponent,
+    NtumMenuItemComponent,
+    NtumMenuSeparatorComponent,
+    NtumMenuSubmenuComponent,
     NtumDropdownComponent,
     NtumDropdownTriggerComponent,
     NtumDropdownContentComponent,
@@ -244,8 +254,16 @@ export class App implements AfterViewInit {
     { code: 'fr', label: 'Français' },
   ];
   protected readonly sidebarItems: readonly NtumSidebarItem[] = [
-    { id: 'overview', label: 'Overview', href: '#button-title' },
-    { id: 'activity', label: 'Activity', href: '#table-title' },
+    { id: 'overview', label: 'Overview', href: '#button-title', icon: LucideBell },
+    {
+      id: 'monitoring',
+      label: 'Monitoring',
+      icon: LucideInfo,
+      children: [
+        { id: 'activity', label: 'Activity', href: '#table-title' },
+        { id: 'reports', label: 'Reports', href: '#chart-title' },
+      ],
+    },
   ];
   protected readonly calendarDate$ = new BehaviorSubject('2026-12-14');
   protected readonly reportRange$ = new BehaviorSubject<NtumDateRangeValue>({
@@ -318,6 +336,8 @@ export class App implements AfterViewInit {
   ];
   protected tableSelectedIds: readonly (string | number)[] = [];
   protected tableAction = '';
+  protected lastLinkNavigation = '';
+  protected linkActionCount = 0;
   protected tableSort = '';
   protected readonly filterQueryControl = new FormControl('Atlas', { nonNullable: true });
   protected readonly activeFilters$ = new BehaviorSubject<readonly NtumActiveFilter[]>([

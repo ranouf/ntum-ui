@@ -51,6 +51,11 @@ import {
   NtumBreadcrumbComponent,
   NtumStepperComponent,
   NtumMenuComponent,
+  NtumMenuTriggerComponent,
+  NtumMenuContentComponent,
+  NtumMenuItemComponent,
+  NtumMenuSeparatorComponent,
+  NtumMenuSubmenuComponent,
   NtumDropdownComponent,
   NtumDropdownContentComponent,
   NtumDropdownItemComponent,
@@ -66,6 +71,7 @@ import {
   NtumButtonComponent,
   NtumButtonGroupComponent,
   NtumButtonVariant,
+  NtumLinkComponent,
   NtumIconComponent,
   NtumCheckboxComponent,
   NtumCheckboxGroupComponent,
@@ -141,6 +147,11 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
     NtumBreadcrumbComponent,
     NtumStepperComponent,
     NtumMenuComponent,
+    NtumMenuTriggerComponent,
+    NtumMenuContentComponent,
+    NtumMenuItemComponent,
+    NtumMenuSeparatorComponent,
+    NtumMenuSubmenuComponent,
     NtumDropdownComponent,
     NtumDropdownContentComponent,
     NtumDropdownItemComponent,
@@ -155,6 +166,7 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
     NtumChipComponent,
     NtumButtonComponent,
     NtumButtonGroupComponent,
+    NtumLinkComponent,
     NtumIconComponent,
     NtumCheckboxComponent,
     NtumCheckboxGroupComponent,
@@ -205,6 +217,25 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
     <ntum-field-value value="2026-06-15" variant="date" locale="en-US" />
     <ntum-avatar name="Ada Lovelace" />
     <ntum-metric-card label="Consumer tasks" [value]="42" change="+12%" trend="up" />
+    <ntum-metric-card
+      label="Consumer unread users"
+      [value]="12"
+      supportText="Needs follow-up"
+      [icon]="infoIcon"
+    />
+    <ntum-metric-card label="Consumer engagement" value="89%" variant="inline" />
+    <ntum-link
+      variant="navigation-back"
+      routerLink="/consumer-reports"
+      (navigate)="lastLinkNavigation = $event"
+      >Back to consumer reports</ntum-link
+    >
+    <ntum-link variant="list-item" href="#consumer-inbox" selected>Consumer inbox</ntum-link>
+    <ntum-link (activated)="linkActionCount = linkActionCount + 1"
+      >Refresh consumer links</ntum-link
+    >
+    <p>Consumer link path: {{ lastLinkNavigation }}</p>
+    <p>Consumer link actions: {{ linkActionCount }}</p>
     <ntum-section title="Consumer section" [level]="3"><p>Section body</p></ntum-section>
     <ntum-title variant="card" [level]="3">Consumer card title</ntum-title>
     <ntum-section title="Consumer messages" variant="plain" [icon]="mailIcon">
@@ -217,7 +248,12 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
       label="Consumer navigation"
       [items]="[
         { id: 'home', label: 'Home', href: '#home' },
-        { id: 'reports', label: 'Reports', href: '#reports' },
+        {
+          id: 'monitoring',
+          label: 'Monitoring',
+          icon: mailIcon,
+          children: [{ id: 'reports', label: 'Reports', href: '#reports' }],
+        },
       ]"
       currentId="home"
     />
@@ -235,6 +271,7 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
       ]"
     />
     <ntum-theme-toggle [(theme)]="theme" />
+    <ntum-theme-toggle variant="switch" [(theme)]="theme" />
     <ntum-language-switcher
       [languages]="[
         { code: 'en', label: 'English' },
@@ -243,6 +280,14 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
       [(value)]="language"
     />
     <p id="consumer-language">{{ language }}</p>
+    <ntum-language-switcher
+      variant="pill"
+      [languages]="[
+        { code: 'en', label: 'English' },
+        { code: 'fr', label: 'Français' },
+      ]"
+      [(value)]="language"
+    />
     <ntum-alert title="External consumer ready" variant="success">Package works.</ntum-alert>
     <ntum-alert title="Review needed" variant="warning" [icon]="infoIcon" [dismissible]="true">
       Check the form.
@@ -387,6 +432,22 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
       (currentIdChange)="currentStepId = $event"
     />
     <ntum-menu label="Consumer actions" [items]="menuItems" (selected)="lastMenuAction = $event" />
+    <ntum-menu label="Consumer more actions" (selected)="lastMenuAction = $event">
+      <ntum-menu-trigger>
+        <ntum-button [variant]="outlineVariant">Consumer more actions</ntum-button>
+      </ntum-menu-trigger>
+      <ntum-menu-content>
+        <ntum-menu-item [interactive]="false">Consumer profile</ntum-menu-item>
+        <ntum-menu-separator />
+        <ntum-menu-item id="rename">Rename</ntum-menu-item>
+        <ntum-menu-submenu>
+          <ntum-menu-item label="Consumer sharing">Consumer sharing</ntum-menu-item>
+          <ntum-menu-content>
+            <ntum-menu-item id="copy">Copy consumer link</ntum-menu-item>
+          </ntum-menu-content>
+        </ntum-menu-submenu>
+      </ntum-menu-content>
+    </ntum-menu>
     <ntum-menu
       label="Consumer table actions"
       variant="table-action"
@@ -561,6 +622,8 @@ class App {
   protected tableSelectedIds: readonly (string | number)[] = [];
   protected tableSort = '';
   protected tableAction = '';
+  protected lastLinkNavigation = '';
+  protected linkActionCount = 0;
   protected filterQuery = 'Atlas';
   protected activeFilters: readonly NtumActiveFilter[] = [
     { key: 'region', label: 'Region', value: 'North' },

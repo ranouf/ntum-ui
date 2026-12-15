@@ -39,6 +39,8 @@ describe('NtumFileUploadComponent', () => {
     expect(control.valid).toBe(true);
     expect(fixture.nativeElement.querySelector('li')?.textContent).toBe('hello.txt');
     const clear = fixture.nativeElement.querySelector('button') as HTMLButtonElement;
+    expect(clear.classList.contains('ntum-button--outline')).toBe(true);
+    expect(clear.querySelector('svg')).not.toBeNull();
     clear.click();
     fixture.detectChanges();
     expect(control.value).toEqual([]);

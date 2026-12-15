@@ -4,15 +4,15 @@ This tracker covers every component in `packages/registry/components.json`. A re
 
 | Component           | Reference review | Evidence                                |
 | ------------------- | ---------------- | --------------------------------------- |
-| metric-card         | Pending          |                                         |
-| theme-toggle        | Pending          |                                         |
-| language-switcher   | Pending          |                                         |
+| metric-card         | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
+| theme-toggle        | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
+| language-switcher   | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | section             | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
-| sidebar             | Pending          |                                         |
-| toolbar             | Pending          |                                         |
+| sidebar             | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
+| toolbar             | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | calendar            | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | date-range          | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
-| chart               | Pending          |                                         |
+| chart               | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | alert               | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | progress-bar        | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | spinner             | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
@@ -31,20 +31,20 @@ This tracker covers every component in `packages/registry/components.json`. A re
 | accordion           | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | breadcrumb          | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | stepper             | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
-| menu                | Pending          |                                         |
+| menu                | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | dropdown            | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
-| empty-state         | Pending          |                                         |
-| skeleton            | Pending          |                                         |
+| empty-state         | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
+| skeleton            | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | autocomplete        | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | date-picker         | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | date-range-picker   | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
-| file-upload         | Pending          |                                         |
+| file-upload         | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | time-picker         | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
-| avatar              | Pending          |                                         |
+| avatar              | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | badge               | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | button              | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | button-group        | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
-| card                | Pending          |                                         |
+| card                | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | checkbox            | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | chip                | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | field-value         | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
@@ -53,7 +53,7 @@ This tracker covers every component in `packages/registry/components.json`. A re
 | form-error-message  | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | icon                | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | input               | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
-| link                | Pending          |                                         |
+| link                | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | number-input        | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | percent-input       | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | money-input         | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
@@ -61,7 +61,7 @@ This tracker covers every component in `packages/registry/components.json`. A re
 | phone-input         | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | radio-group         | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | search-input        | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
-| separator           | Pending          |                                         |
+| separator           | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | select              | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | switch              | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | text-input          | Recorded         | [Reference parity](REFERENCE_PARITY.md) |

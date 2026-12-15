@@ -33,9 +33,8 @@ jobs:
             failed_steps='- The workflow failed before a job reported a failed step.'
           fi
           diagnostic=''
-          if [[ "$WORKFLOW_NAME" == 'Auto-merge validated updates' &&
-                "$failed_steps" == *'Refresh outdated branches with an authorized identity'* ]]; then
-            diagnostic='Branch refresh needs the DEPENDABOT_REBASE_TOKEN repository secret. Add a fine-grained personal access token with Pull requests write access for this repository, then rerun the workflow. A GitHub App token also needs Contents write access to the head repository. If the secret is already set, check its permissions and the linked logs.'
+          if [[ "$WORKFLOW_NAME" == 'Auto-merge validated updates' ]]; then
+            diagnostic='Dependabot branch refresh uses an @dependabot rebase comment from the DEPENDABOT_REBASE_TOKEN identity. Check the linked logs for a missing token, denied comment, or a branch that stayed behind after the command. Resolve the PR conflict or token permission, then rerun the workflow.'
           fi
           body=$(cat <<EOF
           The automated update or deployment failed on branch \`$HEAD_BRANCH\`.
@@ -53,5 +52,6 @@ jobs:
           if [[ -z "$issue_url" ]]; then
             issue_url=$(gh issue create --title "Automation failed: $WORKFLOW_NAME (#$RUN_ID)" \
               --body "$body" --assignee ranouf)
+          else
+            gh issue comment "$issue_url" --body "$body"
           fi
-          gh issue comment "$issue_url" --body "$body"

@@ -8,7 +8,7 @@ export { NtumBadgeComponent } from './lib/components/badge/badge.component';
 export type { NtumBadgeVariant } from './lib/components/badge/badge.component';
 export { NtumCardComponent } from './lib/components/card/card.component';
 export { NtumButtonGroupComponent } from './lib/components/button-group/button-group.component';
-export { NtumLinkComponent } from './lib/components/link/link.component';
+export { NtumLinkComponent, type NtumLinkVariant } from './lib/components/link/link.component';
 export { NtumChipComponent } from './lib/components/chip/chip.component';
 export { NtumAvatarComponent } from './lib/components/avatar/avatar.component';
 export { NtumIconComponent } from './lib/components/icon/icon.component';
@@ -104,7 +104,19 @@ export {
   type NtumBreadcrumbRouteSnapshot,
 } from './lib/components/breadcrumb/breadcrumb.component';
 export { NtumStepperComponent, type NtumStep } from './lib/components/stepper/stepper.component';
-export { NtumMenuComponent, type NtumMenuItem } from './lib/components/menu/menu.component';
+export {
+  NtumMenuComponent,
+  type NtumMenuItem,
+  type NtumMenuXPosition,
+  type NtumMenuYPosition,
+} from './lib/components/menu/menu.component';
+export {
+  NtumMenuTriggerComponent,
+  NtumMenuContentComponent,
+  NtumMenuItemComponent,
+  NtumMenuSeparatorComponent,
+  NtumMenuSubmenuComponent,
+} from './lib/components/menu/menu-parts.component';
 export {
   NtumDropdownComponent,
   NtumDropdownTriggerComponent,
@@ -133,11 +145,18 @@ export type {
   NtumConfirmationImportant,
 } from './lib/components/confirmation-dialog/confirmation-dialog.component';
 export { NtumDrawerComponent } from './lib/components/drawer/drawer.component';
-export { NtumMetricCardComponent } from './lib/components/metric-card/metric-card.component';
-export { NtumThemeToggleComponent } from './lib/components/theme-toggle/theme-toggle.component';
+export {
+  NtumMetricCardComponent,
+  type NtumMetricCardVariant,
+} from './lib/components/metric-card/metric-card.component';
+export {
+  NtumThemeToggleComponent,
+  type NtumThemeToggleVariant,
+} from './lib/components/theme-toggle/theme-toggle.component';
 export {
   NtumLanguageSwitcherComponent,
   type NtumLanguageOption,
+  type NtumLanguageSwitcherVariant,
 } from './lib/components/language-switcher/language-switcher.component';
 export {
   NtumSectionComponent,
