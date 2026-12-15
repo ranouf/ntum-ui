@@ -352,6 +352,11 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
     <ntum-password-input label="Password" [formControl]="password" [minLength]="8" />
     <ntum-password-input label="Static password" [formControl]="password" [showToggle]="false" />
     <ntum-phone-input label="Contact phone" [formControl]="contactPhone" />
+    <ntum-phone-input
+      label="Country phone"
+      [(countryCode)]="consumerCountryCode"
+      [formControl]="countryPhone"
+    />
     <ntum-search-input label="Search projects" [formControl]="searchQuery" />
     <ntum-autocomplete label="Framework" [formControl]="framework" [options]="frameworkOptions" />
     <ntum-autocomplete
@@ -470,6 +475,8 @@ class App {
   protected readonly contactEmail = new FormControl('ada@example.com', { nonNullable: true });
   protected readonly password = new FormControl('secret123', { nonNullable: true });
   protected readonly contactPhone = new FormControl('+14165550123', { nonNullable: true });
+  protected readonly countryPhone = new FormControl('123 456-789', { nonNullable: true });
+  protected consumerCountryCode = '+1';
   protected readonly searchQuery = new FormControl('Angular', { nonNullable: true });
   protected readonly framework = new FormControl('Angular', { nonNullable: true });
   protected readonly frameworkOptions = ['Angular', 'React', 'Vue'];

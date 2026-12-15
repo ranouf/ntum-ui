@@ -515,6 +515,13 @@ try {
   await contactPhone.fill('+15145550123');
   if ((await contactPhone.inputValue()) !== '+15145550123')
     throw new Error('Packaged phone input did not respond to native input');
+  const countryPhone = page.locator('ntum-phone-input').last();
+  if ((await countryPhone.locator('input[type="tel"]').inputValue()) !== '123 456-789')
+    throw new Error('Packaged country phone input did not receive its form value');
+  await countryPhone.getByRole('button', { name: 'Country phone country code' }).click();
+  await countryPhone.getByRole('option', { name: '+33' }).click();
+  if ((await countryPhone.locator('input[type="tel"]').inputValue()) !== '1 23 45 67 89')
+    throw new Error('Packaged country phone did not reformat on country selection');
   const searchQuery = page.getByRole('searchbox', { name: 'Search projects' });
   if ((await searchQuery.inputValue()) !== 'Angular')
     throw new Error('Packaged search input did not receive the typed form value');

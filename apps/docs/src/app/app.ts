@@ -340,6 +340,8 @@ export class App implements AfterViewInit {
   protected readonly emailControl = new FormControl('ada@example.com', { nonNullable: true });
   protected readonly passwordControl = new FormControl('secret123', { nonNullable: true });
   protected readonly phoneControl = new FormControl('+14165550123', { nonNullable: true });
+  protected readonly formattedPhoneControl = new FormControl('123 456-789', { nonNullable: true });
+  protected galleryCountryCode = '+1';
   protected readonly searchControl = new FormControl('components', { nonNullable: true });
   protected readonly frameworkControl = new FormControl('Angular', { nonNullable: true });
   protected readonly frameworkOptions = ['Angular', 'React', 'Vue'];

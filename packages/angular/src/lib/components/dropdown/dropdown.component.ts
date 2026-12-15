@@ -83,9 +83,14 @@ let nextDropdownId = 0;
     },
   ],
   template: `
-    <div class="ntum-dropdown" [class.ntum-dropdown-full-width]="fullWidth">
+    <div
+      class="ntum-dropdown"
+      [class.ntum-dropdown-full-width]="fullWidth"
+      [class.ntum-dropdown-compact]="compact"
+    >
       <button
         #trigger
+        [id]="triggerId"
         type="button"
         class="ntum-dropdown-trigger"
         [disabled]="disabled"
@@ -183,6 +188,11 @@ let nextDropdownId = 0;
       border-radius: var(--ntum-radius);
       text-align: left;
     }
+    .ntum-dropdown-compact .ntum-dropdown-trigger {
+      min-width: 5rem;
+      padding: 0 var(--ntum-space-2);
+      text-align: center;
+    }
     .ntum-dropdown-full-width .ntum-dropdown-trigger {
       width: 100%;
     }
@@ -237,6 +247,7 @@ export class NtumDropdownComponent implements ControlValueAccessor, OnDestroy {
   protected projectedContent?: NtumDropdownContentComponent;
   @Input() public label = '';
   @Input() public id = `ntum-dropdown-${++nextDropdownId}`;
+  @Input() public triggerId: string | null = null;
   @Input() public options: readonly NtumDropdownOption[] = [];
   @Input() public placeholder = 'Choose an option';
   @Input() public value = '';
@@ -244,6 +255,7 @@ export class NtumDropdownComponent implements ControlValueAccessor, OnDestroy {
   @Input() public closeOnSelect = true;
   @Input() public maxItemSelected: number | null = null;
   @Input() public fullWidth = false;
+  @Input() public compact = false;
   @Input() public showSelectedCount = true;
   @Input() public disabled = false;
   @Output() public readonly valueChange = new EventEmitter<string>();

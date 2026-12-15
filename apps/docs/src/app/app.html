@@ -791,8 +791,15 @@ npx ntum-ui doctor</code></pre>
       </section>
       <section class="component-preview" aria-labelledby="phone-input-title">
         <h2 id="phone-input-title">Phone input</h2>
-        <p>A telephone field with an optional application pattern.</p>
+        <p>
+          A telephone field with optional country selection, formatting and application validation.
+        </p>
         <ntum-phone-input label="Contact phone" [formControl]="phoneControl" [required]="true" />
+        <ntum-phone-input
+          label="Country phone"
+          [(countryCode)]="galleryCountryCode"
+          [formControl]="formattedPhoneControl"
+        />
         <pre><code>&lt;ntum-phone-input label="Contact phone" [formControl]="phoneControl" /&gt;</code></pre>
       </section>
       <section class="component-preview" aria-labelledby="search-input-title">

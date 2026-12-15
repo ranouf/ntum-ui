@@ -529,6 +529,11 @@ test('documents working button variants', async ({ page }, testInfo) => {
   const contactPhone = page.getByRole('textbox', { name: 'Contact phone' });
   await contactPhone.fill('+15145550123');
   await expect(contactPhone).toHaveValue('+15145550123');
+  const countryPhone = page.locator('ntum-phone-input').last();
+  await expect(countryPhone.locator('input[type="tel"]')).toHaveValue('123 456-789');
+  await countryPhone.getByRole('button', { name: 'Country phone country code' }).click();
+  await countryPhone.getByRole('option', { name: '+33' }).click();
+  await expect(countryPhone.locator('input[type="tel"]')).toHaveValue('1 23 45 67 89');
   const searchQuery = page
     .locator('ntum-search-input')
     .getByRole('searchbox', { name: 'Search components' });
