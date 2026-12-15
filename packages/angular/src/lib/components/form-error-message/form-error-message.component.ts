@@ -1,11 +1,15 @@
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 
+let nextErrorMessageId = 0;
+
 /** A visible validation message that can be referenced by aria-describedby. */
 @Component({
   selector: 'ntum-form-error-message',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<p [id]="messageId" role="alert">{{ message }}</p>`,
+  template: `<p [id]="messageId" role="alert">
+    <ng-content>{{ message }}</ng-content>
+  </p>`,
   styles: `
     :host {
       display: block;
@@ -18,6 +22,6 @@ import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
   `,
 })
 export class NtumFormErrorMessageComponent {
-  @Input({ required: true }) public messageId!: string;
-  @Input({ required: true }) public message!: string;
+  @Input() public messageId = `ntum-form-error-${++nextErrorMessageId}`;
+  @Input() public message = '';
 }

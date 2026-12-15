@@ -5,14 +5,16 @@
       "entry": "metric-card.component.ts",
       "files": ["metric-card.component.ts", "metric-card.component.spec.ts"],
       "componentExport": "NtumMetricCardComponent",
-      "stableExports": []
+      "stableExports": [],
+      "stableTypeExports": ["NtumMetricCardVariant"]
     },
     "theme-toggle": {
       "sourceDirectory": "packages/angular/src/lib/components/theme-toggle",
       "entry": "theme-toggle.component.ts",
       "files": ["theme-toggle.component.ts", "theme-toggle.component.spec.ts"],
       "componentExport": "NtumThemeToggleComponent",
-      "stableExports": []
+      "stableExports": [],
+      "stableTypeExports": ["NtumThemeToggleVariant"]
     },
     "language-switcher": {
       "sourceDirectory": "packages/angular/src/lib/components/language-switcher",
@@ -20,14 +22,19 @@
       "files": ["language-switcher.component.ts", "language-switcher.component.spec.ts"],
       "componentExport": "NtumLanguageSwitcherComponent",
       "stableExports": [],
-      "stableTypeExports": ["NtumLanguageOption"]
+      "stableTypeExports": ["NtumLanguageOption", "NtumLanguageSwitcherVariant"]
     },
     "section": {
       "sourceDirectory": "packages/angular/src/lib/components/section",
       "entry": "section.component.ts",
-      "files": ["section.component.ts", "section.component.spec.ts"],
+      "files": [
+        "section.component.ts",
+        "section-header-action.directive.ts",
+        "section.component.spec.ts"
+      ],
       "componentExport": "NtumSectionComponent",
-      "stableExports": []
+      "stableExports": ["NtumSectionHeaderActionDirective"],
+      "stableTypeExports": ["NtumSectionVariant"]
     },
     "sidebar": {
       "sourceDirectory": "packages/angular/src/lib/components/sidebar",
@@ -72,14 +79,16 @@
       "entry": "alert.component.ts",
       "files": ["alert.component.ts", "alert.component.spec.ts"],
       "componentExport": "NtumAlertComponent",
-      "stableExports": []
+      "stableExports": [],
+      "stableTypeExports": ["NtumAlertVariant"]
     },
     "progress-bar": {
       "sourceDirectory": "packages/angular/src/lib/components/progress-bar",
       "entry": "progress-bar.component.ts",
       "files": ["progress-bar.component.ts", "progress-bar.component.spec.ts"],
       "componentExport": "NtumProgressBarComponent",
-      "stableExports": []
+      "stableExports": [],
+      "stableTypeExports": ["NtumProgressBarVariant"]
     },
     "spinner": {
       "sourceDirectory": "packages/angular/src/lib/components/spinner",
@@ -93,7 +102,12 @@
       "entry": "tooltip.component.ts",
       "files": ["tooltip.component.ts", "tooltip.component.spec.ts"],
       "componentExport": "NtumTooltipComponent",
-      "stableExports": []
+      "stableExports": ["NtumTooltipTriggerDirective"],
+      "stableTypeExports": ["NtumTooltipVariant"],
+      "localExportSources": {
+        "NtumTooltipTriggerDirective": "tooltip.component",
+        "NtumTooltipVariant": "tooltip.component"
+      }
     },
     "loading-overlay": {
       "sourceDirectory": "packages/angular/src/lib/components/loading-overlay",
@@ -128,7 +142,12 @@
       "entry": "confirmation-dialog.component.ts",
       "files": ["confirmation-dialog.component.ts", "confirmation-dialog.component.spec.ts"],
       "componentExport": "NtumConfirmationDialogComponent",
-      "stableExports": []
+      "stableExports": [],
+      "stableTypeExports": ["NtumConfirmationWarning", "NtumConfirmationImportant"],
+      "localExportSources": {
+        "NtumConfirmationWarning": "confirmation-dialog.component",
+        "NtumConfirmationImportant": "confirmation-dialog.component"
+      }
     },
     "drawer": {
       "sourceDirectory": "packages/angular/src/lib/components/drawer",
@@ -178,14 +197,6 @@
         "NtumTableSelectionChange": "table.component"
       }
     },
-    "data-grid": {
-      "sourceDirectory": "packages/angular/src/lib/components/data-grid",
-      "entry": "data-grid.component.ts",
-      "files": ["data-grid.component.ts", "data-grid.component.spec.ts"],
-      "componentExport": "NtumDataGridComponent",
-      "stableExports": [],
-      "stableTypeExports": ["NtumDataGridColumn", "NtumDataGridRow", "NtumDataGridSort"]
-    },
     "filter-bar": {
       "sourceDirectory": "packages/angular/src/lib/components/filter-bar",
       "entry": "filter-bar.component.ts",
@@ -196,10 +207,17 @@
     "active-filters": {
       "sourceDirectory": "packages/angular/src/lib/components/active-filters",
       "entry": "active-filters.component.ts",
-      "files": ["active-filters.component.ts", "active-filters.component.spec.ts"],
+      "files": [
+        "active-filters.component.ts",
+        "active-filter-value.directive.ts",
+        "active-filters.component.spec.ts"
+      ],
       "componentExport": "NtumActiveFiltersComponent",
-      "stableExports": [],
-      "stableTypeExports": ["NtumActiveFilter"]
+      "stableExports": ["NtumActiveFilterValueDirective"],
+      "stableTypeExports": ["NtumActiveFilter"],
+      "localExportSources": {
+        "NtumActiveFilterValueDirective": "active-filter-value.directive"
+      }
     },
     "tabs": {
       "sourceDirectory": "packages/angular/src/lib/components/tabs",
@@ -219,7 +237,7 @@
       "files": ["accordion.component.ts", "accordion.component.spec.ts"],
       "componentExport": "NtumAccordionComponent",
       "stableExports": [],
-      "stableTypeExports": ["NtumAccordionItem"]
+      "stableTypeExports": ["NtumAccordionItem", "NtumAccordionVariant"]
     },
     "breadcrumb": {
       "sourceDirectory": "packages/angular/src/lib/components/breadcrumb",
@@ -227,7 +245,7 @@
       "files": ["breadcrumb.component.ts", "breadcrumb.component.spec.ts"],
       "componentExport": "NtumBreadcrumbComponent",
       "stableExports": [],
-      "stableTypeExports": ["NtumBreadcrumbItem"]
+      "stableTypeExports": ["NtumBreadcrumbItem", "NtumBreadcrumbRouteSnapshot"]
     },
     "stepper": {
       "sourceDirectory": "packages/angular/src/lib/components/stepper",
@@ -240,17 +258,28 @@
     "menu": {
       "sourceDirectory": "packages/angular/src/lib/components/menu",
       "entry": "menu.component.ts",
-      "files": ["menu.component.ts", "menu.component.spec.ts"],
+      "files": ["menu.component.ts", "menu-parts.component.ts", "menu.component.spec.ts"],
       "componentExport": "NtumMenuComponent",
-      "stableExports": [],
-      "stableTypeExports": ["NtumMenuItem"]
+      "stableExports": [
+        "NtumMenuTriggerComponent",
+        "NtumMenuContentComponent",
+        "NtumMenuItemComponent",
+        "NtumMenuSeparatorComponent",
+        "NtumMenuSubmenuComponent"
+      ],
+      "stableTypeExports": ["NtumMenuItem", "NtumMenuXPosition", "NtumMenuYPosition"]
     },
     "dropdown": {
       "sourceDirectory": "packages/angular/src/lib/components/dropdown",
       "entry": "dropdown.component.ts",
       "files": ["dropdown.component.ts", "dropdown.component.spec.ts"],
       "componentExport": "NtumDropdownComponent",
-      "stableExports": [],
+      "stableExports": [
+        "NtumDropdownTriggerComponent",
+        "NtumDropdownContentComponent",
+        "NtumDropdownHeaderComponent",
+        "NtumDropdownItemComponent"
+      ],
       "stableTypeExports": ["NtumDropdownOption"]
     },
     "empty-state": {
@@ -272,7 +301,18 @@
       "entry": "autocomplete.component.ts",
       "files": ["autocomplete.component.ts", "autocomplete.component.spec.ts"],
       "componentExport": "NtumAutocompleteComponent",
-      "stableExports": []
+      "stableExports": [
+        "NtumAutocompleteContentComponent",
+        "NtumAutocompleteItemComponent",
+        "NtumAutocompleteEmptyComponent",
+        "NtumAutocompleteFooterComponent"
+      ],
+      "localExportSources": {
+        "NtumAutocompleteContentComponent": "autocomplete.component",
+        "NtumAutocompleteItemComponent": "autocomplete.component",
+        "NtumAutocompleteEmptyComponent": "autocomplete.component",
+        "NtumAutocompleteFooterComponent": "autocomplete.component"
+      }
     },
     "date-picker": {
       "sourceDirectory": "packages/angular/src/lib/components/date-picker",
@@ -315,7 +355,8 @@
       "entry": "badge.component.ts",
       "files": ["badge.component.ts", "badge.component.spec.ts"],
       "componentExport": "NtumBadgeComponent",
-      "stableExports": []
+      "stableExports": [],
+      "stableTypeExports": ["NtumBadgeVariant"]
     },
     "button": {
       "sourceDirectory": "packages/angular/src/lib/components/button",
@@ -341,9 +382,13 @@
     "checkbox": {
       "sourceDirectory": "packages/angular/src/lib/components/checkbox",
       "entry": "checkbox.component.ts",
-      "files": ["checkbox.component.ts", "checkbox.component.spec.ts"],
+      "files": [
+        "checkbox.component.ts",
+        "checkbox-group.component.ts",
+        "checkbox.component.spec.ts"
+      ],
       "componentExport": "NtumCheckboxComponent",
-      "stableExports": []
+      "stableExports": ["NtumCheckboxGroupComponent"]
     },
     "chip": {
       "sourceDirectory": "packages/angular/src/lib/components/chip",
@@ -357,7 +402,8 @@
       "entry": "field-value.component.ts",
       "files": ["field-value.component.ts", "field-value.component.spec.ts"],
       "componentExport": "NtumFieldValueComponent",
-      "stableExports": []
+      "stableExports": [],
+      "stableTypeExports": ["NtumFieldValueVariant"]
     },
     "email-input": {
       "sourceDirectory": "packages/angular/src/lib/components/email-input",
@@ -371,7 +417,8 @@
       "entry": "field.component.ts",
       "files": ["field.component.ts", "field.component.spec.ts"],
       "componentExport": "NtumFieldComponent",
-      "stableExports": []
+      "stableExports": [],
+      "stableTypeExports": ["NtumFieldVariant"]
     },
     "form-error-message": {
       "sourceDirectory": "packages/angular/src/lib/components/form-error-message",
@@ -385,7 +432,8 @@
       "entry": "icon.component.ts",
       "files": ["icon.component.ts", "icon.component.spec.ts"],
       "componentExport": "NtumIconComponent",
-      "stableExports": []
+      "stableExports": [],
+      "stableTypeExports": ["NtumIconVariant"]
     },
     "input": {
       "sourceDirectory": "packages/angular/src/lib/components/input",
@@ -399,7 +447,8 @@
       "entry": "link.component.ts",
       "files": ["link.component.ts", "link.component.spec.ts"],
       "componentExport": "NtumLinkComponent",
-      "stableExports": []
+      "stableExports": [],
+      "stableTypeExports": ["NtumLinkVariant"]
     },
     "number-input": {
       "sourceDirectory": "packages/angular/src/lib/components/number-input",
@@ -439,9 +488,9 @@
     "radio-group": {
       "sourceDirectory": "packages/angular/src/lib/components/radio-group",
       "entry": "radio-group.component.ts",
-      "files": ["radio-group.component.ts", "radio-group.component.spec.ts"],
+      "files": ["radio-group.component.ts", "radio.component.ts", "radio-group.component.spec.ts"],
       "componentExport": "NtumRadioGroupComponent",
-      "stableExports": [],
+      "stableExports": ["NtumRadioComponent"],
       "stableTypeExports": ["NtumRadioOption"]
     },
     "search-input": {
@@ -471,7 +520,8 @@
       "entry": "switch.component.ts",
       "files": ["switch.component.ts", "switch.component.spec.ts"],
       "componentExport": "NtumSwitchComponent",
-      "stableExports": []
+      "stableExports": [],
+      "stableTypeExports": ["NtumSwitchVariant"]
     },
     "text-input": {
       "sourceDirectory": "packages/angular/src/lib/components/text-input",
@@ -485,7 +535,8 @@
       "entry": "title.component.ts",
       "files": ["title.component.ts", "title.component.spec.ts"],
       "componentExport": "NtumTitleComponent",
-      "stableExports": []
+      "stableExports": [],
+      "stableTypeExports": ["NtumTitleVariant"]
     },
     "textarea": {
       "sourceDirectory": "packages/angular/src/lib/components/textarea",

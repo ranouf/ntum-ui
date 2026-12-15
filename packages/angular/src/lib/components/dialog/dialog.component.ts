@@ -8,6 +8,9 @@ import {
   Output,
   ViewChild,
 } from '@angular/core';
+import { LucideX } from '@lucide/angular';
+import { NtumButtonComponent } from '../button/button.component';
+import { NtumButtonSize, NtumButtonVariant } from '../button/button.types';
 
 let nextDialogId = 0;
 
@@ -15,6 +18,7 @@ let nextDialogId = 0;
 @Component({
   selector: 'ntum-dialog',
   standalone: true,
+  imports: [NtumButtonComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <dialog
@@ -28,14 +32,13 @@ let nextDialogId = 0;
       <div class="ntum-dialog-surface">
         <header class="ntum-dialog-header">
           <h2 [id]="titleId">{{ title }}</h2>
-          <button
-            type="button"
-            class="ntum-dialog-close"
-            [attr.aria-label]="'Close ' + title"
+          <ntum-button
+            [variant]="outlineVariant"
+            [size]="smallSize"
+            [icon]="closeIcon"
+            [label]="'Close ' + title"
             (click)="dismiss()"
-          >
-            ×
-          </button>
+          />
         </header>
         <div class="ntum-dialog-content"><ng-content /></div>
       </div>
@@ -73,26 +76,6 @@ let nextDialogId = 0;
       margin: 0;
       font-size: var(--ntum-font-size-large);
     }
-    .ntum-dialog-close {
-      display: grid;
-      place-items: center;
-      width: 2rem;
-      height: 2rem;
-      border: 0;
-      border-radius: var(--ntum-radius-small);
-      background: transparent;
-      color: inherit;
-      font: inherit;
-      font-size: 1.5rem;
-      cursor: pointer;
-    }
-    .ntum-dialog-close:hover {
-      background: var(--ntum-surface);
-    }
-    .ntum-dialog-close:focus-visible {
-      outline: var(--ntum-focus-ring-width) solid var(--ntum-focus);
-      outline-offset: 2px;
-    }
     .ntum-dialog-content {
       min-width: 0;
       overflow: auto;
@@ -101,6 +84,9 @@ let nextDialogId = 0;
   `,
 })
 export class NtumDialogComponent implements AfterViewInit {
+  protected readonly closeIcon = LucideX;
+  protected readonly outlineVariant = NtumButtonVariant.Outline;
+  protected readonly smallSize = NtumButtonSize.Small;
   @ViewChild('dialog') private dialog?: ElementRef<HTMLDialogElement>;
   @Input({ required: true }) public title!: string;
   @Input() public id = `ntum-dialog-${++nextDialogId}`;

@@ -12,7 +12,10 @@ describe('NtumDialogComponent', () => {
     expect(dialog.getAttribute('aria-labelledby')).toBe(dialog.querySelector('h2')?.id);
     const dismissed = vi.fn();
     fixture.componentInstance.dismissed.subscribe(dismissed);
-    (dialog.querySelector('button') as HTMLButtonElement).click();
+    const close = dialog.querySelector('ntum-button > button') as HTMLButtonElement;
+    expect(close.classList.contains('ntum-button--outline')).toBe(true);
+    expect(close.querySelector('svg')).not.toBeNull();
+    close.click();
     fixture.detectChanges();
     expect(dialog.open).toBe(false);
     expect(dismissed).toHaveBeenCalledOnce();

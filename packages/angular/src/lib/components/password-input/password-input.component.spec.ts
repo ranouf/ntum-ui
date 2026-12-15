@@ -28,6 +28,8 @@ describe('NtumPasswordInputComponent', () => {
     expect(input.type).toBe('password');
     expect(input.labels?.[0]?.textContent?.trim()).toBe('Password *');
     expect(button.getAttribute('aria-label')).toBe('Show password');
+    expect(button.classList.contains('ntum-button--outline')).toBe(true);
+    expect(button.querySelector('svg')).not.toBeNull();
     expect(fixture.componentInstance.password.hasError('required')).toBe(true);
 
     input.value = 'short';
@@ -58,5 +60,20 @@ describe('NtumPasswordInputComponent', () => {
     const error = fixture.nativeElement.querySelector('[role="alert"]') as HTMLElement;
     expect(input.getAttribute('aria-invalid')).toBe('true');
     expect(input.getAttribute('aria-describedby')).toBe(error.id);
+  });
+
+  it('supports a named password field without a visibility control', async () => {
+    await TestBed.configureTestingModule({
+      imports: [NtumPasswordInputComponent],
+    }).compileComponents();
+    const fixture = TestBed.createComponent(NtumPasswordInputComponent);
+    fixture.componentRef.setInput('label', 'Confirmation password');
+    fixture.componentRef.setInput('name', 'confirm-password');
+    fixture.componentRef.setInput('showToggle', false);
+    fixture.detectChanges();
+    const input = fixture.nativeElement.querySelector('input') as HTMLInputElement;
+    expect(input.name).toBe('confirm-password');
+    expect(input.type).toBe('password');
+    expect(fixture.nativeElement.querySelector('button')).toBeNull();
   });
 });

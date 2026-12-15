@@ -77,7 +77,7 @@ export async function add(project, manifest, packageRoot, name) {
     changes.push({
       path,
       content: template.replace(
-        /from ['"](?:\.\/button\.types|\.\.\/(?:button\/button\.component|button\/button\.types|calendar\/calendar\.component))['"]/g,
+        /from ['"](?:\.\/button\.types|\.\.\/[\w-]+\/[\w.-]+)['"]/g,
         "from 'ntum-ui'",
       ),
     });

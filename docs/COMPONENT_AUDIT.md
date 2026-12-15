@@ -1,0 +1,71 @@
+# Component audit tracker
+
+This tracker covers every component in `packages/registry/components.json`. A recorded reference review means its behavior, public API, gallery and installed-package path have been checked against real Air Inuit or Emprez usage. It is not a claim that the entire library is complete. Pending components require a source, template, styles and usage review before the consolidated PR is merged.
+
+| Component           | Reference review | Evidence                                |
+| ------------------- | ---------------- | --------------------------------------- |
+| metric-card         | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
+| theme-toggle        | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
+| language-switcher   | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
+| section             | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
+| sidebar             | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
+| toolbar             | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
+| calendar            | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
+| date-range          | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
+| chart               | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
+| alert               | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
+| progress-bar        | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
+| spinner             | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
+| tooltip             | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
+| loading-overlay     | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
+| toast               | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
+| popover             | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
+| dialog              | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
+| confirmation-dialog | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
+| drawer              | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
+| pagination          | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
+| table               | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
+| filter-bar          | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
+| active-filters      | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
+| tabs                | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
+| accordion           | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
+| breadcrumb          | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
+| stepper             | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
+| menu                | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
+| dropdown            | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
+| empty-state         | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
+| skeleton            | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
+| autocomplete        | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
+| date-picker         | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
+| date-range-picker   | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
+| file-upload         | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
+| time-picker         | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
+| avatar              | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
+| badge               | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
+| button              | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
+| button-group        | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
+| card                | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
+| checkbox            | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
+| chip                | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
+| field-value         | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
+| email-input         | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
+| field               | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
+| form-error-message  | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
+| icon                | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
+| input               | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
+| link                | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
+| number-input        | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
+| percent-input       | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
+| money-input         | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
+| password-input      | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
+| phone-input         | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
+| radio-group         | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
+| search-input        | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
+| separator           | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
+| select              | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
+| switch              | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
+| text-input          | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
+| title               | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
+| textarea            | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
+
+The master plan names 65 components. `IconButton` is intentionally absent: the user chose one Button component with a Lucide `icon` input and an accessible icon-only form. `DataGrid` was removed at the user's request because `ntum-table` supplies the full table behavior.

@@ -19,13 +19,17 @@ import {
   ValidationErrors,
   Validator,
 } from '@angular/forms';
+import { LucideDollarSign, LucideDynamicIcon } from '@lucide/angular';
 
 let nextMoneyInputId = 0;
+
+export type NtumMoneyInputVariant = 'native' | 'formatted';
 
 /** A currency amount in major units, exposed as a number-or-null form value. */
 @Component({
   selector: 'ntum-money-input',
   standalone: true,
+  imports: [LucideDynamicIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [
     {
@@ -48,23 +52,36 @@ let nextMoneyInputId = 0;
         }
       </label>
       <div class="ntum-money-input-control">
-        <span aria-hidden="true">{{ currency }}</span>
+        @if (variant === 'native') {
+          <span class="ntum-money-input-prefix" aria-hidden="true">{{ currency }}</span>
+        }
         <input
           #nativeInput
           [id]="id"
-          type="number"
-          [value]="value ?? ''"
+          [type]="variant === 'native' ? 'number' : 'text'"
+          [attr.inputmode]="variant === 'formatted' ? 'decimal' : null"
+          [value]="displayText"
           [attr.min]="min"
           [attr.max]="max"
           [attr.step]="step"
           [placeholder]="placeholder"
+          [attr.name]="name"
+          [attr.autocomplete]="autocomplete"
           [required]="required"
           [disabled]="disabled"
+          [readOnly]="readOnly"
           [attr.aria-invalid]="error ? 'true' : null"
           [attr.aria-describedby]="error ? errorId : null"
           (input)="handleInput($event)"
-          (blur)="onTouched()"
+          (blur)="handleBlur()"
         />
+        @if (variant === 'formatted') {
+          @if (currency === 'CAD' || currency === 'USD') {
+            <svg class="ntum-money-input-suffix" [lucideIcon]="dollarIcon" aria-hidden="true"></svg>
+          } @else {
+            <span class="ntum-money-input-suffix" aria-hidden="true">{{ currency }}</span>
+          }
+        }
       </div>
       @if (error) {
         <p class="ntum-money-input-error" [id]="errorId" role="alert">{{ error }}</p>
@@ -88,8 +105,15 @@ let nextMoneyInputId = 0;
       border-radius: var(--ntum-radius);
       background: var(--ntum-background);
     }
-    .ntum-money-input-control span {
+    .ntum-money-input-prefix {
       padding-left: var(--ntum-space-3);
+    }
+    .ntum-money-input-suffix {
+      width: auto;
+      height: 1.1rem;
+      margin-right: var(--ntum-space-3);
+      color: var(--ntum-muted);
+      flex: none;
     }
     .ntum-money-input-field input {
       box-sizing: border-box;
@@ -110,6 +134,9 @@ let nextMoneyInputId = 0;
       opacity: 0.6;
       cursor: not-allowed;
     }
+    .ntum-money-input-field input:read-only {
+      cursor: default;
+    }
     .ntum-money-input-control:has(input[aria-invalid='true']) {
       border-color: var(--ntum-danger);
     }
@@ -124,8 +151,17 @@ export class NtumMoneyInputComponent implements ControlValueAccessor, Validator,
   @ViewChild('nativeInput') private nativeInput?: ElementRef<HTMLInputElement>;
   @Input({ required: true }) public label!: string;
   @Input() public id = `ntum-money-input-${++nextMoneyInputId}`;
+  @Input() public variant: NtumMoneyInputVariant = 'native';
   @Input() public placeholder = '';
   @Input() public currency = 'CAD';
+  @Input() public name: string | null = null;
+  @Input() public autocomplete: string | null = null;
+  @Input({ transform: booleanAttribute }) public readOnly = false;
+  @Input() public set displayValue(value: number | null | undefined) {
+    this.hasExternalDisplayValue = true;
+    this.externalDisplayValue = value;
+    this.renderDisplayValue();
+  }
   @Input() public min: number | null = null;
   @Input() public max: number | null = null;
   @Input() public step: number | 'any' = 0.01;
@@ -140,23 +176,33 @@ export class NtumMoneyInputComponent implements ControlValueAccessor, Validator,
   }
 
   protected value: number | null = null;
+  protected displayText = '';
+  protected readonly dollarIcon = LucideDollarSign;
   protected onTouched: () => void = () => {};
   private readonly changeDetector = inject(ChangeDetectorRef);
   private onChange: (value: number | null) => void = () => {};
   private onValidatorChange: () => void = () => {};
   private isRequired = false;
+  private hasExternalDisplayValue = false;
+  private externalDisplayValue: number | null | undefined;
+  private readonly numberFormatter = new Intl.NumberFormat('en-US', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+    useGrouping: false,
+  });
 
   protected get errorId(): string {
     return `${this.id}-error`;
   }
 
   public ngOnChanges(changes: SimpleChanges): void {
-    if (changes['min'] || changes['max'] || changes['step']) this.onValidatorChange();
+    if (changes['variant']) this.renderDisplayValue();
+    if (changes['min'] || changes['max'] || changes['step'] || changes['variant'])
+      this.onValidatorChange();
   }
   public writeValue(value: number | null): void {
     this.value = value !== null && Number.isFinite(value) ? value : null;
-    if (this.nativeInput) this.nativeInput.nativeElement.value = this.value?.toString() ?? '';
-    this.changeDetector.markForCheck();
+    this.renderDisplayValue();
   }
   public registerOnChange(fn: (value: number | null) => void): void {
     this.onChange = fn;
@@ -173,6 +219,8 @@ export class NtumMoneyInputComponent implements ControlValueAccessor, Validator,
     const value = control.value as number | null;
     if (value === null || value === undefined) return this.required ? { required: true } : null;
     if (!Number.isFinite(value)) return { number: true };
+    if (this.variant === 'formatted' && Math.abs(value * 100 - Math.round(value * 100)) > 1e-8)
+      return { decimal: true };
     if (this.min !== null && value < this.min) return { min: { min: this.min, actual: value } };
     if (this.max !== null && value > this.max) return { max: { max: this.max, actual: value } };
     if (this.step !== 'any' && this.step > 0) {
@@ -189,8 +237,44 @@ export class NtumMoneyInputComponent implements ControlValueAccessor, Validator,
   }
   protected handleInput(event: Event): void {
     const input = event.target as HTMLInputElement;
-    this.value =
-      input.value === '' || !Number.isFinite(input.valueAsNumber) ? null : input.valueAsNumber;
+    if (this.variant === 'native') {
+      this.displayText = input.value;
+      this.value =
+        input.value === '' || !Number.isFinite(input.valueAsNumber) ? null : input.valueAsNumber;
+    } else {
+      this.displayText = this.sanitize(input.value);
+      if (input.value !== this.displayText) input.value = this.displayText;
+      const parsed = Number(this.displayText);
+      this.value = this.displayText && Number.isFinite(parsed) ? parsed : null;
+    }
     this.onChange(this.value);
+  }
+  protected handleBlur(): void {
+    if (this.variant === 'formatted' && this.displayText) {
+      const parsed = Number(this.displayText);
+      if (Number.isFinite(parsed)) {
+        this.displayText = this.numberFormatter.format(parsed);
+        if (this.nativeInput) this.nativeInput.nativeElement.value = this.displayText;
+      }
+    }
+    this.onTouched();
+  }
+  private sanitize(value: string): string {
+    return value
+      .replace(',', '.')
+      .replace(/[^\d.]/g, '')
+      .replace(/^(\d*\.\d{0,2}).*$/, '$1')
+      .replace(/^\./, '0.');
+  }
+  private toDisplayText(value: number | null | undefined): string {
+    if (value === null || value === undefined || !Number.isFinite(value)) return '';
+    return this.variant === 'formatted' ? this.numberFormatter.format(value) : value.toString();
+  }
+  private renderDisplayValue(): void {
+    this.displayText = this.toDisplayText(
+      this.hasExternalDisplayValue ? this.externalDisplayValue : this.value,
+    );
+    if (this.nativeInput) this.nativeInput.nativeElement.value = this.displayText;
+    this.changeDetector.markForCheck();
   }
 }

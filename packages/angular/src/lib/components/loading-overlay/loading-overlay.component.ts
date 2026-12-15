@@ -1,16 +1,18 @@
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { NtumSpinnerComponent } from '../spinner/spinner.component';
 
 /** Temporarily blocks a content region and announces its loading state. */
 @Component({
   selector: 'ntum-loading-overlay',
   standalone: true,
+  imports: [NtumSpinnerComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="ntum-loading-region" [attr.aria-busy]="loading">
       <div class="ntum-loading-content" [attr.inert]="loading ? '' : null"><ng-content /></div>
       @if (loading) {
         <div class="ntum-loading-cover" role="status" [attr.aria-label]="label">
-          <span class="ntum-loading-ring" aria-hidden="true"></span>
+          <ntum-spinner [decorative]="true" />
         </div>
       }
     </div>
@@ -33,27 +35,6 @@ import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
       border-radius: var(--ntum-radius);
       background: color-mix(in srgb, var(--ntum-background) 75%, transparent);
       color: var(--ntum-primary);
-    }
-    .ntum-loading-ring {
-      display: block;
-      width: 1.5rem;
-      height: 1.5rem;
-      border: 0.2rem solid currentColor;
-      border-right-color: transparent;
-      border-radius: 50%;
-      animation: ntum-loading-spin 0.8s linear infinite;
-    }
-    @keyframes ntum-loading-spin {
-      to {
-        transform: rotate(360deg);
-      }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .ntum-loading-ring {
-        animation: none;
-        border-right-color: currentColor;
-        border-style: dotted;
-      }
     }
   `,
 })

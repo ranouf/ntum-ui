@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { booleanAttribute, ChangeDetectionStrategy, Component, Input } from '@angular/core';
 
 /** A labelled, reduced-motion aware loading indicator. */
 @Component({
@@ -6,7 +6,12 @@ import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <span class="ntum-spinner" role="status" [attr.aria-label]="label">
+    <span
+      class="ntum-spinner"
+      [attr.role]="decorative ? null : 'status'"
+      [attr.aria-label]="decorative ? null : label"
+      [attr.aria-hidden]="decorative ? 'true' : null"
+    >
       <span
         class="ntum-spinner-ring"
         [class.ntum-spinner-ring--small]="size === 'small'"
@@ -53,4 +58,5 @@ import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 export class NtumSpinnerComponent {
   @Input() public label = 'Loading';
   @Input() public size: 'small' | 'medium' = 'medium';
+  @Input({ transform: booleanAttribute }) public decorative = false;
 }

@@ -57,4 +57,42 @@ describe('NtumTimePickerComponent', () => {
     expect(input.getAttribute('aria-invalid')).toBe('true');
     expect(input.getAttribute('aria-describedby')).toBe(error.id);
   });
+
+  it('selects a bounded hour and minute from the panel and updates the form', async () => {
+    await TestBed.configureTestingModule({ imports: [TestHost] }).compileComponents();
+    const fixture = TestBed.createComponent(TestHost);
+    fixture.detectChanges();
+    const trigger = fixture.nativeElement.querySelector(
+      '.ntum-time-picker-trigger',
+    ) as HTMLButtonElement;
+    trigger.click();
+    fixture.detectChanges();
+    const panel = fixture.nativeElement.querySelector('[role="dialog"]') as HTMLElement;
+    expect(panel.getAttribute('aria-label')).toBe('Start time choices');
+    const hours = panel.querySelectorAll('.ntum-time-picker-column')[0] as HTMLElement;
+    const minutes = panel.querySelectorAll('.ntum-time-picker-column')[1] as HTMLElement;
+    expect(
+      (
+        Array.from(hours.querySelectorAll('button')).find(
+          (button) => button.textContent?.trim() === '08',
+        ) as HTMLButtonElement
+      ).disabled,
+    ).toBe(true);
+    (
+      Array.from(hours.querySelectorAll('button')).find(
+        (button) => button.textContent?.trim() === '14',
+      ) as HTMLButtonElement
+    ).click();
+    fixture.detectChanges();
+    (
+      Array.from(minutes.querySelectorAll('button')).find(
+        (button) => button.textContent?.trim() === '30',
+      ) as HTMLButtonElement
+    ).click();
+    fixture.detectChanges();
+    expect(fixture.componentInstance.time.value).toBe('14:30');
+    expect((fixture.nativeElement.querySelector('input') as HTMLInputElement).value).toBe('14:30');
+    expect(fixture.nativeElement.querySelector('[role="dialog"]')).toBeNull();
+    expect(fixture.nativeElement.ownerDocument.activeElement).toBe(trigger);
+  });
 });

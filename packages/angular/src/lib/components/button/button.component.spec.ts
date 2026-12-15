@@ -38,11 +38,19 @@ describe('NtumButtonComponent', () => {
       variant: NtumButtonVariant.Outline,
       size: NtumButtonSize.Large,
       disabled: true,
+      ariaPressed: true,
+      ariaHaspopup: 'dialog',
+      ariaExpanded: false,
+      ariaControls: 'details-panel',
     });
     const button = fixture.nativeElement.querySelector('button') as HTMLButtonElement;
     expect(button.classList.contains('ntum-button--outline')).toBe(true);
     expect(button.classList.contains('ntum-button--large')).toBe(true);
     expect(button.disabled).toBe(true);
+    expect(button.getAttribute('aria-pressed')).toBe('true');
+    expect(button.getAttribute('aria-haspopup')).toBe('dialog');
+    expect(button.getAttribute('aria-expanded')).toBe('false');
+    expect(button.getAttribute('aria-controls')).toBe('details-panel');
   });
 
   it('renders Lucide icons with text or an accessible icon-only action', async () => {
@@ -78,5 +86,36 @@ describe('NtumButtonComponent', () => {
     const button = named.nativeElement.querySelector('button') as HTMLButtonElement;
     expect(button.type).toBe('submit');
     expect(button.classList.contains('ntum-button--full-width')).toBe(true);
+  });
+
+  it('uses the semantic danger variant for destructive actions', async () => {
+    const fixture = await renderStandalone(NtumButtonComponent, {
+      variant: NtumButtonVariant.Danger,
+    });
+    const button = fixture.nativeElement.querySelector('button') as HTMLButtonElement;
+    expect(button.classList.contains('ntum-button--danger')).toBe(true);
+  });
+
+  it('supports accessible menu items through the menu variant', async () => {
+    const fixture = await renderStandalone(NtumButtonComponent, {
+      variant: NtumButtonVariant.Menu,
+      nativeRole: 'menuitem',
+      tabIndex: -1,
+    });
+    const button = fixture.nativeElement.querySelector('button') as HTMLButtonElement;
+    expect(button.classList.contains('ntum-button--menu')).toBe(true);
+    expect(button.getAttribute('role')).toBe('menuitem');
+    expect(button.tabIndex).toBe(-1);
+  });
+
+  it('supports the reference ghost variant for icon actions', async () => {
+    const fixture = await renderStandalone(NtumButtonComponent, {
+      variant: NtumButtonVariant.Ghost,
+    });
+    expect(
+      (fixture.nativeElement.querySelector('button') as HTMLButtonElement).classList.contains(
+        'ntum-button--ghost',
+      ),
+    ).toBe(true);
   });
 });

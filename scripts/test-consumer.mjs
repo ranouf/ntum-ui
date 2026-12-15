@@ -79,6 +79,9 @@ try {
   if (componentList.trim() !== expectedComponents) {
     throw new Error(`The installed CLI did not read its packaged registry: ${componentList}`);
   }
+  if ('data-grid' in packedRegistry.components || componentList.split('\n').includes('data-grid')) {
+    throw new Error('Removed data-grid is still exposed by the packaged CLI');
+  }
 
   const installedPackage = await realpath(join(temporaryRoot, 'node_modules', 'ntum-ui'));
   if (!installedPackage.startsWith(`${temporaryRoot}${sep}`)) {
@@ -207,21 +210,115 @@ try {
       `The packed component did not use the local theme and Tailwind: ${JSON.stringify(appearance)}`,
     );
   }
-  const badge = page.locator('ntum-badge span.ntum-badge');
+  const groupedActions = page.getByRole('group', { name: 'Grouped consumer actions' });
+  if (!(await groupedActions.isVisible()))
+    throw new Error('Packaged button group is not accessible');
+  if (
+    !(await groupedActions.evaluate((element) =>
+      element.classList.contains('ntum-button-group--vertical'),
+    ))
+  )
+    throw new Error('Packaged button group lost its vertical orientation');
+  if (
+    !(await groupedActions
+      .getByRole('button', { name: 'Group share' })
+      .evaluate((element) => element.classList.contains('ntum-button--outline')))
+  )
+    throw new Error('Packaged button group lost the button variant');
+  await groupedActions.getByRole('button', { name: 'Group save' }).click();
+  await expect(page.locator('#grouped-clicks')).toHaveText('Grouped clicks: 1');
+  const backLink = page.getByRole('link', { name: 'Back to consumer reports' });
+  await expect(backLink.locator('ntum-icon svg')).toBeVisible();
+  await backLink.click();
+  await expect(page.getByText('Consumer link path: /consumer-reports')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Consumer inbox' })).toHaveAttribute(
+    'aria-current',
+    'page',
+  );
+  await expect(page.getByRole('button', { name: 'Refresh consumer links' })).toHaveClass(
+    /ntum-button--ghost/,
+  );
+  await page.getByRole('button', { name: 'Refresh consumer links' }).click();
+  await expect(page.getByText('Consumer link actions: 1')).toBeVisible();
+  const badge = page.locator('ntum-badge span.ntum-badge').filter({ hasText: 'Ready' });
   await badge.waitFor();
   const officialBadgeColor = await badge.evaluate(
     (element) => element.ownerDocument.defaultView.getComputedStyle(element).backgroundColor,
   );
   if (officialBadgeColor !== 'rgb(21, 128, 61)')
     throw new Error(`Packaged badge theme failed: ${officialBadgeColor}`);
+  if (
+    !(await page.locator('ntum-badge [data-variant="info"] svg').first().isVisible()) ||
+    !(await page.locator('ntum-badge [data-variant="tag"]').first().isVisible())
+  )
+    throw new Error('Packaged badge lost reference variants or Lucide icon');
+  await page.getByRole('button', { name: 'Remove All Staff' }).click();
+  await expect(page.locator('#consumer-badge-state')).toHaveText('Badge visible: false');
+  if (!(await page.getByRole('button', { name: 'Remove Priority' }).locator('svg').isVisible()))
+    throw new Error('Packaged chip did not render a Lucide remove icon');
+  await page.getByRole('button', { name: 'Remove Priority' }).click();
+  await expect(page.locator('#consumer-chip-state')).toHaveText('Chip visible: false');
   if (!(await page.getByRole('img', { name: 'Ada Lovelace' }).isVisible()))
     throw new Error('Packaged avatar is not accessible');
-  if (!(await page.locator('ntum-metric-card').textContent()).includes('+12%'))
+  await expect(page.locator('ntum-title h3[data-variant="card"]')).toHaveText(
+    'Consumer card title',
+  );
+  if (
+    !(await page
+      .getByRole('img', { name: 'Consumer alerts' })
+      .locator('svg path')
+      .first()
+      .isVisible())
+  )
+    throw new Error('Packaged Lucide icon is not visible');
+  for (const variant of ['neutral', 'inverse', 'modal-header']) {
+    if (!(await page.locator(`ntum-icon [data-variant="${variant}"] svg path`).first().isVisible()))
+      throw new Error(`Packaged icon variant ${variant} did not render`);
+  }
+  if ((await page.locator('ntum-field-value dl dd').textContent()).trim() !== '42')
+    throw new Error('Packaged field value lost its labelled form');
+  if (
+    (await page.getByRole('link', { name: 'ada@example.com' }).getAttribute('href')) !==
+    'mailto:ada@example.com'
+  )
+    throw new Error('Packaged field value did not render a mailto link');
+  if (
+    !(await page.locator('ntum-field-value [data-variant="phone"]').textContent()).includes(
+      '514 555-0199',
+    )
+  )
+    throw new Error('Packaged field value did not format the phone number');
+  if (
+    !(await page.locator('ntum-field-value [data-variant="date"]').textContent()).includes(
+      '06/15/2026',
+    )
+  )
+    throw new Error('Packaged field value did not format the date');
+  if (!(await page.locator('ntum-metric-card').first().textContent()).includes('+12%'))
     throw new Error('Packaged metric card did not render the comparison');
-  await page.getByRole('button', { name: 'Switch to dark theme' }).click();
-  await page.getByRole('button', { name: 'Switch to light theme' }).waitFor();
+  await expect(page.locator('ntum-metric-card').nth(1)).toContainText('Needs follow-up');
+  await expect(page.locator('ntum-metric-card').nth(1).locator('ntum-icon svg')).toBeVisible();
+  await expect(page.locator('ntum-metric-card').nth(2).locator('section')).toHaveAttribute(
+    'data-variant',
+    'inline',
+  );
+  await page
+    .locator('ntum-theme-toggle')
+    .first()
+    .getByRole('button', { name: 'Switch to dark theme' })
+    .click();
+  const themeSwitch = page.locator('ntum-theme-toggle').nth(1);
+  await expect(themeSwitch.locator('.ntum-theme-track--dark ntum-icon svg')).toBeVisible();
+  await themeSwitch.getByRole('button', { name: 'Switch to light theme' }).click();
   await page.getByRole('combobox', { name: 'Language' }).selectOption('fr');
   await page.getByText('fr', { exact: true }).waitFor();
+  const languageGroup = page.getByRole('group', { name: 'Language' });
+  await expect(languageGroup.getByRole('button', { name: 'Français' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+  await languageGroup.getByRole('button', { name: 'English' }).click();
+  await expect(page.locator('#consumer-language')).toHaveText('en');
   if (
     !(await page
       .locator('ntum-section')
@@ -229,6 +326,14 @@ try {
       .isVisible())
   )
     throw new Error('Packaged section did not expose its named region');
+  const plainSection = page.locator('ntum-section').getByRole('region', {
+    name: 'Consumer messages',
+  });
+  await expect(plainSection).toHaveAttribute('data-variant', 'plain');
+  await expect(plainSection.locator('ntum-icon svg')).toBeVisible();
+  await expect(plainSection.getByRole('button', { name: 'See all' })).toHaveClass(
+    /ntum-button--outline/,
+  );
   if (
     (await page
       .getByRole('navigation', { name: 'Consumer navigation' })
@@ -236,6 +341,17 @@ try {
       .getAttribute('aria-current')) !== 'page'
   )
     throw new Error('Packaged sidebar did not mark the current page');
+  const sidebarGroup = page
+    .getByRole('navigation', { name: 'Consumer navigation' })
+    .getByRole('button', { name: 'Monitoring' });
+  await expect(sidebarGroup).toHaveAttribute('aria-expanded', 'false');
+  await sidebarGroup.click();
+  await expect(sidebarGroup).toHaveAttribute('aria-expanded', 'true');
+  await expect(
+    page.getByRole('navigation', { name: 'Consumer navigation' }).getByRole('link', {
+      name: 'Reports',
+    }),
+  ).toBeVisible();
   const consumerToolbar = page.getByRole('toolbar', { name: 'Consumer actions' });
   await consumerToolbar.getByRole('button', { name: 'Save item' }).focus();
   await consumerToolbar.getByRole('button', { name: 'Save item' }).press('ArrowRight');
@@ -250,23 +366,54 @@ try {
   await consumerCalendar.locator('[data-date="2026-12-16"][aria-pressed="true"]').waitFor();
   const consumerRange = page.locator('ntum-date-range');
   await consumerRange.getByRole('button', { name: 'Last 7 days' }).click();
-  if (!(await consumerRange.locator('input[type="date"]').first().inputValue()))
-    throw new Error('Packaged date range preset did not set a start date');
+  if (
+    (await consumerRange.locator('.ntum-date-range-picker-trigger').textContent()).includes(
+      'Choose dates',
+    )
+  )
+    throw new Error('Packaged date range preset did not set a range');
   if (!(await page.locator('ntum-chart').textContent()).includes('Boreal'))
     throw new Error('Packaged chart did not expose its values');
   if (!(await page.getByRole('status').filter({ hasText: 'External consumer ready' }).isVisible()))
     throw new Error('Packaged alert did not render its message');
+  const reviewAlert = page.locator('ntum-alert').filter({ hasText: 'Review needed' });
+  if (!(await reviewAlert.locator('svg').first().isVisible()))
+    throw new Error('Packaged alert did not render its Lucide icon');
+  await reviewAlert.getByRole('button', { name: 'Dismiss alert' }).click();
+  await reviewAlert.getByRole('status').waitFor({ state: 'detached' });
   const upload = page.getByRole('progressbar', { name: 'Consumer upload' });
   if ((await upload.getAttribute('aria-valuenow')) !== '65')
     throw new Error('Packaged progress bar did not announce its value');
+  const readProgress = page.getByRole('progressbar', { name: 'Messages read' });
+  if ((await readProgress.getAttribute('aria-valuemax')) !== '120')
+    throw new Error('Packaged progress bar did not announce its reference maximum');
+  if (
+    !(await page.locator('ntum-progress-bar').filter({ has: readProgress }).textContent()).includes(
+      '69%',
+    )
+  )
+    throw new Error('Packaged progress bar did not render its reference percentage');
   if (!(await page.getByRole('status', { name: 'Loading external data' }).isVisible()))
     throw new Error('Packaged spinner did not announce loading');
-  const consumerTooltip = page.locator('ntum-tooltip .ntum-tooltip-trigger');
+  const legacyTooltip = page.locator('ntum-tooltip').filter({ hasText: 'More info' });
+  const consumerTooltip = legacyTooltip.locator('.ntum-tooltip-trigger');
   await consumerTooltip.focus();
-  await page.locator('ntum-tooltip [role="tooltip"]').waitFor({ state: 'visible' });
+  await legacyTooltip.locator('[role="tooltip"]').waitFor({ state: 'visible' });
   await consumerTooltip.press('Escape');
-  await page.locator('ntum-tooltip [role="tooltip"]').waitFor({ state: 'hidden' });
+  await legacyTooltip.locator('[role="tooltip"]').waitFor({ state: 'hidden' });
+  const warningTooltip = page
+    .locator('ntum-tooltip')
+    .filter({ hasText: 'Manager approval required.' });
+  const warningTrigger = page.getByRole('button', { name: 'Review tooltip' });
+  await warningTrigger.focus();
+  await warningTooltip.locator('[role="tooltip"]').waitFor({ state: 'visible' });
+  await warningTrigger.press('Escape');
+  await warningTooltip.locator('[role="tooltip"]').waitFor({ state: 'hidden' });
   const loadingRegion = page.locator('ntum-loading-overlay .ntum-loading-region');
+  if (
+    !(await loadingRegion.locator('ntum-spinner > .ntum-spinner[aria-hidden="true"]').isVisible())
+  )
+    throw new Error('Packaged loading overlay did not reuse the decorative spinner');
   if (
     (await loadingRegion.getAttribute('aria-busy')) !== 'true' ||
     (await loadingRegion.locator('.ntum-loading-content').getAttribute('inert')) !== ''
@@ -274,9 +421,22 @@ try {
     throw new Error('Packaged loading overlay did not block pending content');
   if (!(await page.locator('ntum-toast').getByRole('status').isVisible()))
     throw new Error('Packaged toast did not announce its message');
-  await page.locator('ntum-toast').getByRole('button', { name: 'Dismiss Consumer notice' }).click();
+  const toastDismiss = page
+    .locator('ntum-toast')
+    .getByRole('button', { name: 'Dismiss Consumer notice' });
+  if (
+    !(await toastDismiss.locator('svg').isVisible()) ||
+    !(await toastDismiss.getAttribute('class')).includes('ntum-button--outline')
+  )
+    throw new Error('Packaged toast did not use the shared Lucide Button');
+  await toastDismiss.click();
   await page.locator('ntum-toast').getByRole('status').waitFor({ state: 'hidden' });
   const consumerPopoverTrigger = page.getByRole('button', { name: 'Consumer details' });
+  if (
+    (await consumerPopoverTrigger.getAttribute('aria-haspopup')) !== 'dialog' ||
+    !(await consumerPopoverTrigger.locator('svg').isVisible())
+  )
+    throw new Error('Packaged popover trigger did not use the accessible icon Button');
   await consumerPopoverTrigger.click();
   const consumerPopover = page.getByRole('dialog', { name: 'Consumer details' });
   await consumerPopover.waitFor({ state: 'visible' });
@@ -286,6 +446,18 @@ try {
   await consumerDialogTrigger.click();
   const consumerDialog = page.getByRole('dialog', { name: 'Consumer dialog' });
   await consumerDialog.waitFor({ state: 'visible' });
+  if (
+    !(await consumerDialog
+      .getByRole('button', { name: 'Close Consumer dialog' })
+      .locator('svg')
+      .isVisible()) ||
+    !(
+      await consumerDialog
+        .getByRole('button', { name: 'Close Consumer dialog' })
+        .getAttribute('class')
+    ).includes('ntum-button--outline')
+  )
+    throw new Error('Packaged dialog close action did not use the shared Lucide Button');
   await consumerDialog.getByRole('button', { name: 'Close Consumer dialog' }).click();
   await consumerDialog.waitFor({ state: 'hidden' });
   const consumerConfirmationTrigger = page.getByRole('button', {
@@ -294,12 +466,36 @@ try {
   await consumerConfirmationTrigger.click();
   const consumerConfirmation = page.getByRole('dialog', { name: 'Delete consumer item?' });
   await consumerConfirmation.waitFor({ state: 'visible' });
+  if (
+    !(await consumerConfirmation.locator('.ntum-confirmation-heading svg').isVisible()) ||
+    !(await consumerConfirmation.getByText('Permanent action').isVisible()) ||
+    !(await consumerConfirmation.getByText('Affected item').isVisible()) ||
+    !(
+      await consumerConfirmation.getByRole('button', { name: 'Cancel' }).getAttribute('class')
+    ).includes('ntum-button--outline') ||
+    !(
+      await consumerConfirmation.getByRole('button', { name: 'Delete' }).getAttribute('class')
+    ).includes('ntum-button--danger')
+  )
+    throw new Error('Packaged confirmation did not render the reference controls and content');
   await consumerConfirmation.getByRole('button', { name: 'Delete' }).click();
   await consumerConfirmation.waitFor({ state: 'hidden' });
   await page.getByText('confirmed', { exact: true }).waitFor({ state: 'visible' });
   await page.getByRole('button', { name: 'Open consumer drawer' }).click();
   const consumerDrawer = page.getByRole('dialog', { name: 'Consumer drawer' });
   await consumerDrawer.waitFor({ state: 'visible' });
+  if (
+    !(await consumerDrawer
+      .getByRole('button', { name: 'Close Consumer drawer' })
+      .locator('svg')
+      .isVisible()) ||
+    !(
+      await consumerDrawer
+        .getByRole('button', { name: 'Close Consumer drawer' })
+        .getAttribute('class')
+    ).includes('ntum-button--outline')
+  )
+    throw new Error('Packaged drawer close action did not use the shared Lucide Button');
   await consumerDrawer.getByRole('button', { name: 'Close Consumer drawer' }).click();
   await consumerDrawer.waitFor({ state: 'hidden' });
   const projectPages = page.getByRole('navigation', { name: 'Project pages' });
@@ -342,17 +538,6 @@ try {
       `Packaged table did not preserve selection, sorting and projected actions: ${tableState}`,
     );
   }
-  const consumerGrid = page.getByRole('table', { name: 'Consumer grid' });
-  await consumerGrid.getByRole('button', { name: 'Sort by Tasks' }).click();
-  await consumerGrid.locator('th[aria-sort="ascending"]').waitFor();
-  if (
-    (await consumerGrid.getByRole('columnheader', { name: /Tasks/ }).getAttribute('aria-sort')) !==
-    'ascending'
-  )
-    throw new Error('Packaged data grid did not sort');
-  await consumerGrid.getByRole('checkbox', { name: 'Select Atlas' }).check();
-  if (!(await consumerGrid.getByRole('checkbox', { name: 'Select Atlas' }).isChecked()))
-    throw new Error('Packaged data grid did not select a row');
   const consumerFilters = page.getByRole('search', { name: 'Consumer filters' });
   if (
     !(await consumerFilters
@@ -370,8 +555,17 @@ try {
     () => globalThis.document.querySelector('#consumer-filter-query')?.value === '',
   );
   const activeFilters = page.getByRole('region', { name: 'Active filters' });
+  if ((await activeFilters.locator('ntum-badge [data-variant="tag"]').count()) !== 1)
+    throw new Error('Packaged active filters did not reuse tag badges');
   await activeFilters.getByRole('button', { name: 'Remove Region filter' }).click();
   await activeFilters.getByText('No active filters').waitFor();
+  const formFilters = page.getByRole('region', { name: 'Consumer form filters' });
+  await page.getByText('Form active filters: 3').waitFor();
+  await formFilters.getByText('2026-10-01 – 2026-10-31').waitFor();
+  await formFilters.getByRole('button', { name: 'Remove Region filter' }).first().click();
+  await formFilters.getByText(/Region:\s*South/).waitFor();
+  await formFilters.getByRole('button', { name: 'Clear all filters' }).click();
+  await page.getByText('Form active filters: 0').waitFor();
   const consumerTabs = page.getByRole('tablist', { name: 'Consumer sections' });
   await consumerTabs.getByRole('tab', { name: 'Activity' }).click();
   await page.getByRole('tabpanel', { name: 'Activity' }).getByText('Consumer activity').waitFor();
@@ -381,13 +575,32 @@ try {
   const consumerAccordion = page.locator('ntum-accordion');
   await consumerAccordion.locator('summary').filter({ hasText: 'Summary' }).click();
   await consumerAccordion.getByText('Consumer summary').waitFor();
-  const consumerBreadcrumb = page.getByRole('navigation', { name: 'Breadcrumb' });
+  const projectedAccordion = page.locator('ntum-accordion').nth(1);
+  await projectedAccordion.locator('summary').click();
+  await expect(projectedAccordion.locator('details')).toHaveAttribute('open', '');
+  await projectedAccordion.getByText('Export from the installed package.').waitFor();
+  const consumerBreadcrumb = page.getByRole('navigation', { name: 'Breadcrumb', exact: true });
   if (
     (await consumerBreadcrumb.getByRole('link', { name: 'Projects' }).getAttribute('href')) !==
     '/projects'
   )
     throw new Error('Packaged breadcrumb did not preserve native ancestor links');
+  const routeBreadcrumb = page.getByRole('navigation', { name: 'Consumer route breadcrumb' });
+  if (
+    (await routeBreadcrumb.getByRole('link', { name: 'Projects' }).getAttribute('href')) !==
+      '/projects' ||
+    !(await routeBreadcrumb.locator('[aria-current="page"] svg').isVisible())
+  )
+    throw new Error('Packaged breadcrumb did not derive route links and current icon');
+  await routeBreadcrumb.getByRole('link', { name: 'Projects' }).click();
+  await page.getByText('Route selected: /projects').waitFor();
   const consumerStepper = page.getByRole('navigation', { name: 'Consumer progress' });
+  if (
+    !(
+      await consumerStepper.getByRole('button', { name: 'Go to Details' }).getAttribute('class')
+    ).includes('ntum-button--outline')
+  )
+    throw new Error('Packaged stepper did not reuse the shared Button');
   await consumerStepper.getByRole('button', { name: 'Go to Details' }).click();
   await consumerStepper.locator('[aria-current="step"]').getByText('Details').waitFor();
   await page.getByRole('button', { name: 'Consumer actions' }).click();
@@ -396,12 +609,44 @@ try {
     .getByRole('menuitem', { name: 'Edit project' })
     .click();
   await page.getByText('Last menu action: edit').waitFor();
+  const tableMenuTrigger = page.getByRole('button', { name: 'Consumer table actions' });
+  if (
+    !(await tableMenuTrigger.locator('svg').isVisible()) ||
+    !(await tableMenuTrigger.getAttribute('class')).includes('ntum-button--icon-only') ||
+    !(await tableMenuTrigger.getAttribute('class')).includes('ntum-button--ghost')
+  )
+    throw new Error('Packaged table-action menu did not use the shared icon Button');
+  await tableMenuTrigger.click();
+  const tableMenuItem = page
+    .getByRole('menu', { name: 'Consumer table actions' })
+    .getByRole('menuitem', { name: 'View row' });
+  if (!(await tableMenuItem.getAttribute('class')).includes('ntum-button--menu'))
+    throw new Error('Packaged menu item did not use the shared Button variant');
+  await tableMenuItem.click();
+  await page.getByText('Last menu action: view').waitFor();
+  const projectedMenuTrigger = page.getByRole('button', { name: 'Consumer more actions' });
+  await projectedMenuTrigger.click();
+  const projectedMenu = page.getByRole('menu', { name: 'Consumer more actions' });
+  await expect(projectedMenu.getByText('Consumer profile')).toBeVisible();
+  await expect(projectedMenu.getByRole('separator')).toHaveCount(1);
+  await projectedMenu.getByRole('menuitem', { name: 'Consumer sharing' }).press('ArrowRight');
+  await page
+    .getByRole('menu', { name: 'Consumer sharing' })
+    .getByRole('menuitem', { name: 'Copy consumer link' })
+    .click();
+  await page.getByText('Last menu action: copy').waitFor();
   await page.getByRole('button', { name: 'Consumer region choice' }).click();
   await page
     .getByRole('listbox', { name: 'Consumer region choice' })
     .getByRole('option', { name: 'South' })
     .click();
   await page.getByRole('button', { name: 'Consumer region choice' }).getByText('South').waitFor();
+  const teamDropdown = page.locator('ntum-dropdown').filter({
+    has: page.getByRole('button', { name: 'Consumer teams' }),
+  });
+  await teamDropdown.getByRole('button', { name: 'Consumer teams' }).click();
+  await teamDropdown.getByRole('option', { name: 'South team' }).click();
+  await page.getByText('Selected consumer team: 2').waitFor();
   const input = page.getByRole('textbox', { name: 'Name', exact: true });
   if ((await input.inputValue()) !== 'Ada')
     throw new Error('Packaged input did not receive the typed form value');
@@ -410,23 +655,69 @@ try {
   );
   if (officialInputBorder !== 'rgb(203, 213, 225)')
     throw new Error(`Packaged input theme failed: ${officialInputBorder}`);
-  const textarea = page.getByRole('textbox', { name: 'Notes' });
+  const textarea = page.getByRole('textbox', { name: 'Notes', exact: true });
   if ((await textarea.inputValue()) !== 'Consumer notes')
     throw new Error('Packaged textarea did not receive the typed form value');
+  const richNotes = page.getByRole('textbox', { name: 'Rich notes' });
+  if (!(await richNotes.textContent()).includes('Consumer rich notes'))
+    throw new Error('Packaged rich textarea did not receive its form value');
+  await richNotes.fill('Updated rich notes');
+  await page.getByText('Rich value: <p>Updated rich notes</p>').waitFor();
   const checkbox = page.getByRole('checkbox', { name: 'Accept terms' });
   if (await checkbox.isChecked())
     throw new Error('Packaged checkbox did not receive the typed form value');
   await checkbox.check();
   if (!(await checkbox.isChecked()))
     throw new Error('Packaged checkbox did not respond to native interaction');
+  const partialCheckbox = page.getByRole('checkbox', { name: 'Some teams selected' });
+  if (!(await partialCheckbox.evaluate((input) => input.indeterminate)))
+    throw new Error('Packaged checkbox did not expose its partial state');
+  await partialCheckbox.check();
+  if (await partialCheckbox.evaluate((input) => input.indeterminate))
+    throw new Error('Packaged checkbox did not clear its partial state');
+  if (!(await page.getByRole('checkbox', { name: 'Select all teams' }).isVisible()))
+    throw new Error('Packaged icon-only checkbox lost its accessible name');
+  const checkboxGroup = page.getByRole('group', { name: 'Consumer teams' });
+  if (!(await checkboxGroup.getByRole('checkbox', { name: 'North team' }).isChecked()))
+    throw new Error('Packaged checkbox group did not receive its typed form value');
+  await checkboxGroup.getByRole('checkbox', { name: 'South team' }).check();
+  await page.getByText('Selected teams: 1, 2').waitFor();
   const controlSwitch = page.getByRole('switch', { name: 'Notifications' });
   await controlSwitch.check();
   if (!(await controlSwitch.isChecked()))
     throw new Error('Packaged switch did not respond to native interaction');
+  const settingSwitch = page.getByRole('switch', { name: 'Dark mode preference' });
+  if ((await settingSwitch.getAttribute('name')) !== 'darkMode')
+    throw new Error('Packaged switch did not expose its native name');
+  if ((await settingSwitch.locator('..').getAttribute('data-variant')) !== 'setting')
+    throw new Error('Packaged switch did not render its setting variant');
+  await settingSwitch.check();
+  if (!(await settingSwitch.isChecked()))
+    throw new Error('Packaged setting switch did not update its boolean form');
   if (!(await page.getByRole('textbox', { name: 'Project code' }).isVisible()))
     throw new Error('Packaged field did not label its projected control');
   if (!(await page.getByRole('alert').filter({ hasText: 'Enter a project code' }).isVisible()))
     throw new Error('Packaged form error message did not render');
+  if (!(await page.getByRole('textbox', { name: 'Notification email' }).isVisible()))
+    throw new Error('Packaged field did not derive the projected control ID');
+  const notificationField = page.locator('ntum-field').filter({ hasText: 'Notification email' });
+  if (!(await notificationField.locator('label').textContent()).includes('*'))
+    throw new Error('Packaged field did not derive required validation');
+  if (!(await notificationField.getByText('Optional action').isVisible()))
+    throw new Error('Packaged field did not project its label action');
+  const fieldSetting = page.locator('ntum-field').filter({ hasText: 'Field dark mode' });
+  if ((await fieldSetting.locator('.ntum-field').getAttribute('data-variant')) !== 'setting')
+    throw new Error('Packaged field did not render its setting variant');
+  await fieldSetting.getByRole('switch', { name: 'Field dark mode' }).check();
+  if (!(await fieldSetting.getByRole('switch', { name: 'Field dark mode' }).isChecked()))
+    throw new Error('Packaged field setting switch did not update');
+  if (
+    !(await page
+      .getByRole('alert')
+      .filter({ hasText: 'Please enter a valid company email address.' })
+      .isVisible())
+  )
+    throw new Error('Packaged projected form error message did not render');
   const select = page.getByRole('combobox', { name: 'Region' });
   if ((await select.inputValue()) !== 'north')
     throw new Error('Packaged select did not receive the typed form value');
@@ -439,39 +730,92 @@ try {
   await deliveryGroup.getByRole('radio', { name: 'Mail' }).check();
   if (!(await deliveryGroup.getByRole('radio', { name: 'Mail' }).isChecked()))
     throw new Error('Packaged radio group did not respond to native interaction');
+  const priorityGroup = page.getByRole('group', { name: 'Consumer priority' });
+  if (!(await priorityGroup.getByRole('radio', { name: 'Normal' }).isChecked()))
+    throw new Error('Packaged projected radio did not receive its typed form value');
+  await priorityGroup.getByRole('radio', { name: 'Urgent' }).check();
+  await page.getByText('Selected priority: 2').waitFor();
   const quantity = page.getByRole('spinbutton', { name: 'Quantity' });
   if ((await quantity.inputValue()) !== '2.5')
     throw new Error('Packaged number input did not receive the typed form value');
   await quantity.fill('4.5');
   if ((await quantity.inputValue()) !== '4.5')
     throw new Error('Packaged number input did not respond to native input');
+  const hours = page.getByRole('textbox', { name: 'Hours' });
+  if ((await hours.inputValue()) !== '8')
+    throw new Error('Packaged integer input did not receive the typed form value');
+  await hours.fill('a1-2.3');
+  if ((await hours.inputValue()) !== '123')
+    throw new Error('Packaged integer input did not sanitize pasted text');
+  const decimalQuantity = page.getByRole('textbox', { name: 'Decimal quantity' });
+  await decimalQuantity.fill('12,345x');
+  if ((await decimalQuantity.inputValue()) !== '12,34')
+    throw new Error('Packaged decimal input did not sanitize pasted text');
   const completion = page.getByRole('spinbutton', { name: /Completion \(%\)/ });
   if ((await completion.inputValue()) !== '42.5')
     throw new Error('Packaged percent input did not receive the typed form value');
   await completion.fill('62.5');
   if ((await completion.inputValue()) !== '62.5')
     throw new Error('Packaged percent input did not respond to native input');
+  const completionRate = page.getByRole('textbox', { name: /Completion rate/ });
+  await completionRate.fill('42,345x');
+  if ((await completionRate.inputValue()) !== '42.34')
+    throw new Error('Packaged decimal percent input did not normalize and limit the value');
   const budget = page.getByRole('spinbutton', { name: /Budget \(CAD\)/ });
   if ((await budget.inputValue()) !== '125.75')
     throw new Error('Packaged money input did not receive the typed form value');
   await budget.fill('150.25');
   if ((await budget.inputValue()) !== '150.25')
     throw new Error('Packaged money input did not respond to native input');
+  const hourlyRate = page.getByRole('textbox', { name: /Hourly rate/ });
+  if ((await hourlyRate.inputValue()) !== '16.60')
+    throw new Error('Packaged formatted money input did not format its form value');
+  await hourlyRate.fill('12,345x');
+  if ((await hourlyRate.inputValue()) !== '12.34')
+    throw new Error('Packaged formatted money input did not sanitize its value');
+  await hourlyRate.fill('5');
+  await hourlyRate.blur();
+  if ((await hourlyRate.inputValue()) !== '5.00')
+    throw new Error('Packaged formatted money input did not format on blur');
+  const calculatedAmount = page.getByRole('textbox', { name: /Calculated amount/ });
+  if ((await calculatedAmount.inputValue()) !== '12.30')
+    throw new Error('Packaged money displayValue did not override the visible value');
   const codeName = page.getByRole('textbox', { name: 'Code name' });
   if ((await codeName.inputValue()) !== 'NTUM')
     throw new Error('Packaged text input did not receive the typed form value');
   await codeName.fill('CODE');
   if ((await codeName.inputValue()) !== 'CODE')
     throw new Error('Packaged text input did not respond to native input');
+  const chatMessage = page.getByRole('textbox', { name: 'Chat message' });
+  if ((await chatMessage.getAttribute('data-variant')) !== 'chat')
+    throw new Error('Packaged text input did not expose its chat variant');
+  await chatMessage.fill('  Hello team  ');
+  await chatMessage.press('Tab');
+  if ((await chatMessage.inputValue()) !== 'Hello team')
+    throw new Error('Packaged text input did not trim its value on blur');
   const contactEmail = page.getByRole('textbox', { name: 'Contact email' });
   if ((await contactEmail.inputValue()) !== 'ada@example.com')
     throw new Error('Packaged email input did not receive the typed form value');
-  await contactEmail.fill('grace@example.com');
+  if (!(await page.locator('ntum-email-input .ntum-email-input-icon').count()))
+    throw new Error('Packaged email input did not render its mail icon');
+  await contactEmail.fill('  grace@example.com  ');
+  await contactEmail.press('Tab');
   if ((await contactEmail.inputValue()) !== 'grace@example.com')
-    throw new Error('Packaged email input did not respond to native input');
+    throw new Error('Packaged email input did not trim its native input');
   const password = page.getByLabel('Password', { exact: true });
   if ((await password.inputValue()) !== 'secret123')
     throw new Error('Packaged password input did not receive the typed form value');
+  if (
+    !(await page
+      .locator('ntum-password-input')
+      .first()
+      .getByRole('button', { name: 'Show password' })
+      .locator('svg')
+      .count())
+  )
+    throw new Error('Packaged password visibility control did not render its icon');
+  if (await page.locator('ntum-password-input').last().locator('button').count())
+    throw new Error('Packaged static password field exposed a visibility control');
   await page.getByRole('button', { name: 'Show password' }).click();
   await page.waitForFunction(
     () => globalThis.document.querySelector('ntum-password-input input')?.type === 'text',
@@ -484,9 +828,18 @@ try {
   await contactPhone.fill('+15145550123');
   if ((await contactPhone.inputValue()) !== '+15145550123')
     throw new Error('Packaged phone input did not respond to native input');
+  const countryPhone = page.locator('ntum-phone-input').last();
+  if ((await countryPhone.locator('input[type="tel"]').inputValue()) !== '123 456-789')
+    throw new Error('Packaged country phone input did not receive its form value');
+  await countryPhone.getByRole('button', { name: 'Country phone country code' }).click();
+  await countryPhone.getByRole('option', { name: '+33' }).click();
+  if ((await countryPhone.locator('input[type="tel"]').inputValue()) !== '1 23 45 67 89')
+    throw new Error('Packaged country phone did not reformat on country selection');
   const searchQuery = page.getByRole('searchbox', { name: 'Search projects' });
   if ((await searchQuery.inputValue()) !== 'Angular')
     throw new Error('Packaged search input did not receive the typed form value');
+  await searchQuery.fill('library');
+  await page.getByText('Debounced search: library').waitFor();
   await page.getByRole('button', { name: 'Clear search' }).click();
   if ((await searchQuery.inputValue()) !== '')
     throw new Error('Packaged search input did not clear the native field');
@@ -497,19 +850,44 @@ try {
   await framework.press('Enter');
   if ((await framework.inputValue()) !== 'React')
     throw new Error('Packaged autocomplete did not select a suggestion');
-  const startDate = page.locator('ntum-date-picker').getByLabel('Start date');
+  const recipient = page
+    .locator('ntum-autocomplete')
+    .filter({ has: page.getByRole('button', { name: 'Consumer recipient' }) });
+  await recipient.getByRole('button', { name: 'Consumer recipient' }).click();
+  await recipient.getByRole('option', { name: 'Grace' }).click();
+  await page.getByText('Selected consumer recipient ID: 2').waitFor();
+  await recipient.getByRole('button', { name: 'Consumer recipient' }).getByText('Grace').waitFor();
+  const startDate = page.locator('ntum-date-picker input[type="date"]');
   if ((await startDate.inputValue()) !== '2026-12-14')
     throw new Error('Packaged date picker did not receive the typed form value');
   await startDate.fill('2026-12-20');
   if ((await startDate.inputValue()) !== '2026-12-20')
     throw new Error('Packaged date picker did not respond to native input');
-  const startTime = page.getByLabel('Start time');
+  const datePicker = page.locator('ntum-date-picker');
+  await datePicker.getByRole('button', { name: 'Open Start date calendar' }).click();
+  await datePicker
+    .getByRole('dialog', { name: 'Start date calendar' })
+    .locator('[data-date="2026-12-21"]')
+    .click();
+  if ((await startDate.inputValue()) !== '2026-12-21')
+    throw new Error('Packaged calendar panel did not update the typed date value');
+  const startTime = page.locator('ntum-time-picker input[type="time"]');
   if ((await startTime.inputValue()) !== '09:30')
     throw new Error('Packaged time picker did not receive the typed form value');
   await startTime.fill('10:45');
   if ((await startTime.inputValue()) !== '10:45')
     throw new Error('Packaged time picker did not respond to native input');
-  const tripDates = page.locator('ntum-date-range-picker');
+  const timePicker = page.locator('ntum-time-picker');
+  await timePicker.getByRole('button', { name: 'Choose Start time' }).click();
+  const timePanel = timePicker.getByRole('dialog', { name: 'Start time choices' });
+  await timePanel.getByRole('group', { name: 'Hours' }).getByRole('button', { name: '11' }).click();
+  await timePanel
+    .getByRole('group', { name: 'Minutes' })
+    .getByRole('button', { name: '30' })
+    .click();
+  if ((await startTime.inputValue()) !== '11:30')
+    throw new Error('Packaged time choices did not update the typed form value');
+  const tripDates = page.locator('ntum-date-range-picker').last();
   const rangeTrigger = tripDates.locator('.ntum-date-range-picker-trigger');
   if (!(await rangeTrigger.textContent()).includes('Dec 14, 2026 – Dec 20, 2026'))
     throw new Error('Packaged date range picker did not receive the typed form value');
@@ -533,6 +911,10 @@ try {
     !(await page.getByRole('list', { name: 'Selected files' }).getByText('example.txt').isVisible())
   )
     throw new Error('Packaged file upload did not expose the selected file');
+  await expect(page.getByRole('button', { name: 'Clear files' })).toHaveClass(
+    /ntum-button--outline/,
+  );
+  await expect(page.getByRole('button', { name: 'Clear files' }).locator('svg')).toBeVisible();
   await page.getByRole('button', { name: 'Clear files' }).click();
   await page.getByRole('list', { name: 'Selected files' }).waitFor({ state: 'detached' });
   const occupied = join(facade, 'components', 'button', 'button.component.ts');
@@ -628,6 +1010,19 @@ try {
   }
   await run(['exec', '--', 'ntum-ui', 'add', 'input', '--project', 'consumer'], temporaryRoot);
   await run(['exec', '--', 'ntum-ui', 'add', 'table', '--project', 'consumer'], temporaryRoot);
+  await run(
+    ['exec', '--', 'ntum-ui', 'add', 'autocomplete', '--project', 'consumer'],
+    temporaryRoot,
+  );
+  await run(['exec', '--', 'ntum-ui', 'add', 'dropdown', '--project', 'consumer'], temporaryRoot);
+  const localDropdownFacade = await readFile(join(facade, 'index.ts'), 'utf8');
+  if (!localDropdownFacade.includes('./components/dropdown/dropdown.component')) {
+    throw new Error('The local dropdown override did not export its projected components');
+  }
+  const localAutocompleteFacade = await readFile(join(facade, 'index.ts'), 'utf8');
+  if (!localAutocompleteFacade.includes('./components/autocomplete/autocomplete.component')) {
+    throw new Error('The local autocomplete override did not export its projected components');
+  }
   const localTableFacade = await readFile(join(facade, 'index.ts'), 'utf8');
   if (
     !localTableFacade.includes('./components/table/table.component') ||
@@ -639,6 +1034,43 @@ try {
     ['exec', '--', 'ntum-ui', 'add', 'date-range-picker', '--project', 'consumer'],
     temporaryRoot,
   );
+  await run(
+    ['exec', '--', 'ntum-ui', 'add', 'date-picker', '--project', 'consumer'],
+    temporaryRoot,
+  );
+  await run(
+    ['exec', '--', 'ntum-ui', 'add', 'loading-overlay', '--project', 'consumer'],
+    temporaryRoot,
+  );
+  await run(
+    ['exec', '--', 'ntum-ui', 'add', 'phone-input', '--project', 'consumer'],
+    temporaryRoot,
+  );
+  await run(['exec', '--', 'ntum-ui', 'add', 'tooltip', '--project', 'consumer'], temporaryRoot);
+  const localTooltipFacade = await readFile(join(facade, 'index.ts'), 'utf8');
+  if (
+    !localTooltipFacade.includes('NtumTooltipTriggerDirective') ||
+    !localTooltipFacade.includes('./components/tooltip/tooltip.component')
+  )
+    throw new Error('Local tooltip override did not export its trigger directive');
+  const localLoadingOverlay = await readFile(
+    join(facade, 'components', 'loading-overlay', 'loading-overlay.component.ts'),
+    'utf8',
+  );
+  if (localLoadingOverlay.includes("from '../spinner/"))
+    throw new Error('Local loading overlay has an unresolved spinner import');
+  const localPhoneInput = await readFile(
+    join(facade, 'components', 'phone-input', 'phone-input.component.ts'),
+    'utf8',
+  );
+  if (localPhoneInput.includes("from '../dropdown/"))
+    throw new Error('Local phone input has an unresolved dropdown import');
+  const localDatePicker = await readFile(
+    join(facade, 'components', 'date-picker', 'date-picker.component.ts'),
+    'utf8',
+  );
+  if (localDatePicker.includes("from '../calendar/"))
+    throw new Error('Local date picker has an unresolved calendar import');
   const localRangePicker = await readFile(
     join(facade, 'components', 'date-range-picker', 'date-range-picker.component.ts'),
     'utf8',
