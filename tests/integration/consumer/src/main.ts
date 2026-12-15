@@ -336,6 +336,10 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
       [expandedIds]="expandedAccordionIds"
       (expandedIdsChange)="expandedAccordionIds = $event"
     />
+    <ntum-accordion label="Consumer export" variant="plain" [(open)]="projectedAccordionOpen">
+      <span accordionTitle>Consumer export code</span>
+      <p>Export from the installed package.</p>
+    </ntum-accordion>
     <ntum-breadcrumb [items]="breadcrumbItems" />
     <ntum-stepper
       label="Consumer progress"
@@ -526,6 +530,7 @@ class App {
     { id: 'details', title: 'Details', content: 'Consumer details content' },
   ];
   protected expandedAccordionIds: readonly string[] = [];
+  protected projectedAccordionOpen = false;
   protected readonly breadcrumbItems: readonly NtumBreadcrumbItem[] = [
     { label: 'Home', href: '/' },
     { label: 'Projects', href: '/projects' },

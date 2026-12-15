@@ -631,6 +631,11 @@ npx ntum-ui doctor</code></pre>
           (expandedIdsChange)="changeExpandedAccordionIds($event)"
         />
         <pre><code>&lt;ntum-accordion [items]="items" [(expandedIds)]="expandedIds" /&gt;</code></pre>
+        <ntum-accordion label="Export details" variant="plain" [(open)]="projectedAccordionOpen">
+          <span accordionTitle>Export code</span>
+          <p>Use this code when exporting the project.</p>
+        </ntum-accordion>
+        <pre><code>&lt;ntum-accordion variant="plain" [(open)]="open"&gt;&lt;span accordionTitle&gt;Export code&lt;/span&gt;...&lt;/ntum-accordion&gt;</code></pre>
       </section>
       <section class="component-preview" aria-labelledby="breadcrumb-title">
         <h2 id="breadcrumb-title">Breadcrumb</h2>

@@ -514,6 +514,12 @@ test('documents working button variants', async ({ page }, testInfo) => {
   const accordion = page.locator('ntum-accordion');
   await accordion.locator('summary').filter({ hasText: 'Summary' }).click();
   await expect(accordion.locator('details').first()).toHaveAttribute('open', '');
+  const projectedAccordion = page.locator('ntum-accordion').nth(1);
+  await projectedAccordion.locator('summary').click();
+  await expect(projectedAccordion.locator('details')).toHaveAttribute('open', '');
+  await expect(
+    projectedAccordion.getByText('Use this code when exporting the project.'),
+  ).toBeVisible();
   const breadcrumb = page.getByRole('navigation', { name: 'Breadcrumb' });
   await expect(breadcrumb.getByRole('link', { name: 'Projects' })).toHaveAttribute(
     'href',

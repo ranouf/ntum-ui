@@ -716,15 +716,18 @@ export const componentCatalog = [
         title: 'Accordion',
         selector: 'ntum-accordion',
         exportName: 'NtumAccordionComponent',
-        types: ['NtumAccordionItem'],
+        types: ['NtumAccordionItem', 'NtumAccordionVariant'],
         inputs: [
           { name: 'label', type: 'string', required: false },
-          { name: 'items', type: 'readonly NtumAccordionItem[]', required: false },
+          { name: 'items', type: 'readonly NtumAccordionItem[] | null', required: false },
           { name: 'multiple', type: 'boolean', required: false },
           { name: 'expandedIds', type: 'readonly string[]', required: false },
+          { name: 'open', type: 'boolean', required: false },
+          { name: 'variant', type: 'NtumAccordionVariant', required: false },
         ],
         outputs: [
           { name: 'expandedIdsChange', type: 'EventEmitter<readonly string[]>', required: false },
+          { name: 'openChange', type: 'EventEmitter<boolean>', required: false },
         ],
       },
       {

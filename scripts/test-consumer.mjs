@@ -512,6 +512,10 @@ try {
   const consumerAccordion = page.locator('ntum-accordion');
   await consumerAccordion.locator('summary').filter({ hasText: 'Summary' }).click();
   await consumerAccordion.getByText('Consumer summary').waitFor();
+  const projectedAccordion = page.locator('ntum-accordion').nth(1);
+  await projectedAccordion.locator('summary').click();
+  await expect(projectedAccordion.locator('details')).toHaveAttribute('open', '');
+  await projectedAccordion.getByText('Export from the installed package.').waitFor();
   const consumerBreadcrumb = page.getByRole('navigation', { name: 'Breadcrumb' });
   if (
     (await consumerBreadcrumb.getByRole('link', { name: 'Projects' }).getAttribute('href')) !==

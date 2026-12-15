@@ -330,6 +330,7 @@ export class App implements AfterViewInit {
     { id: 'details', title: 'Details', content: 'More information about the project.' },
   ];
   protected readonly expandedAccordionIds$ = new BehaviorSubject<readonly string[]>([]);
+  protected projectedAccordionOpen = false;
   protected readonly breadcrumbItems: readonly NtumBreadcrumbItem[] = [
     { label: 'Home', href: '#button-title' },
     { label: 'Projects', href: '#table-title' },

@@ -16,7 +16,9 @@ export interface NtumAccordionItem {
   disabled?: boolean;
 }
 
-/** Native details-based accordion with optional Angular content templates. */
+export type NtumAccordionVariant = 'default' | 'plain';
+
+/** Native details-based accordion with projected content or a legacy items list. */
 @Component({
   selector: 'ntum-accordion',
   standalone: true,
@@ -24,7 +26,15 @@ export interface NtumAccordionItem {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="ntum-accordion" [attr.aria-label]="label">
-      @for (item of items; track item.id) {
+      @if (!items) {
+        <details [class.ntum-accordion-plain]="variant === 'plain'" [open]="open">
+          <summary (click)="toggleProjected($event)">
+            <ng-content select="[accordionTitle]" />
+          </summary>
+          <div class="ntum-accordion-panel"><ng-content /></div>
+        </details>
+      }
+      @for (item of items ?? []; track item.id) {
         <details [open]="expandedIds.includes(item.id)">
           <summary
             [attr.aria-disabled]="item.disabled ? 'true' : null"
@@ -50,6 +60,16 @@ export interface NtumAccordionItem {
       color: var(--ntum-foreground);
       font: inherit;
     }
+    .ntum-accordion:has(.ntum-accordion-plain) {
+      border: 0;
+    }
+    .ntum-accordion .ntum-accordion-plain summary {
+      padding: var(--ntum-space-2) 0;
+      background: transparent;
+    }
+    .ntum-accordion .ntum-accordion-plain .ntum-accordion-panel {
+      padding: var(--ntum-space-2) 0;
+    }
     .ntum-accordion details + details {
       border-top: 1px solid var(--ntum-border);
     }
@@ -74,10 +94,19 @@ export interface NtumAccordionItem {
 })
 export class NtumAccordionComponent {
   @Input() public label = 'Accordion';
-  @Input() public items: readonly NtumAccordionItem[] = [];
+  @Input() public items: readonly NtumAccordionItem[] | null = null;
   @Input() public multiple = false;
   @Input() public expandedIds: readonly string[] = [];
+  @Input() public open = false;
+  @Input() public variant: NtumAccordionVariant = 'default';
   @Output() public readonly expandedIdsChange = new EventEmitter<readonly string[]>();
+  @Output() public readonly openChange = new EventEmitter<boolean>();
+
+  protected toggleProjected(event: MouseEvent): void {
+    event.preventDefault();
+    this.open = !this.open;
+    this.openChange.emit(this.open);
+  }
 
   protected toggle(event: MouseEvent, item: NtumAccordionItem): void {
     event.preventDefault();

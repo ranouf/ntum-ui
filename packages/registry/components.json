@@ -223,7 +223,7 @@
       "files": ["accordion.component.ts", "accordion.component.spec.ts"],
       "componentExport": "NtumAccordionComponent",
       "stableExports": [],
-      "stableTypeExports": ["NtumAccordionItem"]
+      "stableTypeExports": ["NtumAccordionItem", "NtumAccordionVariant"]
     },
     "breadcrumb": {
       "sourceDirectory": "packages/angular/src/lib/components/breadcrumb",

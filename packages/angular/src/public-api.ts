@@ -95,6 +95,7 @@ export {
 export {
   NtumAccordionComponent,
   type NtumAccordionItem,
+  type NtumAccordionVariant,
 } from './lib/components/accordion/accordion.component';
 export {
   NtumBreadcrumbComponent,
