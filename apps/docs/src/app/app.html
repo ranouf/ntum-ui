@@ -775,12 +775,17 @@ npx ntum-ui doctor</code></pre>
       </section>
       <section class="component-preview" aria-labelledby="password-input-title">
         <h2 id="password-input-title">Password input</h2>
-        <p>A password field with a named show or hide control.</p>
+        <p>A password field with a Lucide show or hide button and an optional static mode.</p>
         <ntum-password-input
           label="Account password"
           [formControl]="passwordControl"
           [required]="true"
           [minLength]="8"
+        />
+        <ntum-password-input
+          label="Static password"
+          [formControl]="passwordControl"
+          [showToggle]="false"
         />
         <pre><code>&lt;ntum-password-input label="Account password" [formControl]="passwordControl" /&gt;</code></pre>
       </section>

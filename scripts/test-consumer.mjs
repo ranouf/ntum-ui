@@ -492,6 +492,17 @@ try {
   const password = page.getByLabel('Password', { exact: true });
   if ((await password.inputValue()) !== 'secret123')
     throw new Error('Packaged password input did not receive the typed form value');
+  if (
+    !(await page
+      .locator('ntum-password-input')
+      .first()
+      .getByRole('button', { name: 'Show password' })
+      .locator('svg')
+      .count())
+  )
+    throw new Error('Packaged password visibility control did not render its icon');
+  if (await page.locator('ntum-password-input').last().locator('button').count())
+    throw new Error('Packaged static password field exposed a visibility control');
   await page.getByRole('button', { name: 'Show password' }).click();
   await page.waitForFunction(
     () => globalThis.document.querySelector('ntum-password-input input')?.type === 'text',

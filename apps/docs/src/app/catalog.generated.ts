@@ -21,6 +21,7 @@ export const componentCatalog = [
             type: '"page" | "step" | "location" | "date" | "time" | "true" | null',
             required: false,
           },
+          { name: 'ariaPressed', type: 'boolean | null', required: false },
           { name: 'fullWidth', type: 'boolean', required: false },
           { name: 'disabled', type: 'boolean', required: false },
           { name: 'loading', type: 'boolean', required: false },
@@ -356,6 +357,8 @@ export const componentCatalog = [
           { name: 'label', type: 'string', required: true },
           { name: 'id', type: 'string', required: false },
           { name: 'placeholder', type: 'string', required: false },
+          { name: 'name', type: 'string | null', required: false },
+          { name: 'showToggle', type: 'boolean', required: false },
           {
             name: 'autocomplete',
             type: '"current-password" | "new-password" | "off"',

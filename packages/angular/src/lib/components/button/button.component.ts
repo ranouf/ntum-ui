@@ -30,6 +30,7 @@ import { NtumButtonSize, NtumButtonVariant } from './button.types';
       [attr.aria-busy]="loading"
       [attr.aria-label]="label || null"
       [attr.aria-current]="ariaCurrent"
+      [attr.aria-pressed]="ariaPressed"
     >
       @if (loading) {
         <svg
@@ -132,6 +133,7 @@ export class NtumButtonComponent implements AfterContentChecked {
   @Input() public label = '';
   @Input() public ariaCurrent: 'page' | 'step' | 'location' | 'date' | 'time' | 'true' | null =
     null;
+  @Input() public ariaPressed: boolean | null = null;
   @Input({ transform: booleanAttribute }) public fullWidth = false;
   @Input() public disabled = false;
   @Input() public loading = false;

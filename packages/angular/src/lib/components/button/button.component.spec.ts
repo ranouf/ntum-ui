@@ -38,11 +38,13 @@ describe('NtumButtonComponent', () => {
       variant: NtumButtonVariant.Outline,
       size: NtumButtonSize.Large,
       disabled: true,
+      ariaPressed: true,
     });
     const button = fixture.nativeElement.querySelector('button') as HTMLButtonElement;
     expect(button.classList.contains('ntum-button--outline')).toBe(true);
     expect(button.classList.contains('ntum-button--large')).toBe(true);
     expect(button.disabled).toBe(true);
+    expect(button.getAttribute('aria-pressed')).toBe('true');
   });
 
   it('renders Lucide icons with text or an accessible icon-only action', async () => {

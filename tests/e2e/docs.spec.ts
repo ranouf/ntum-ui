@@ -516,8 +516,13 @@ test('documents working button variants', async ({ page }, testInfo) => {
   await expect(
     page.locator('ntum-email-input').last().locator('.ntum-email-input-icon'),
   ).toHaveCount(0);
-  const password = page.locator('ntum-password-input input');
+  const passwordInput = page.locator('ntum-password-input').first();
+  const password = passwordInput.locator('input');
   await expect(password).toHaveAttribute('type', 'password');
+  await expect(
+    passwordInput.getByRole('button', { name: 'Show password' }).locator('svg'),
+  ).toBeVisible();
+  await expect(page.locator('ntum-password-input').last().locator('button')).toHaveCount(0);
   await page.getByRole('button', { name: 'Show password' }).click();
   await expect(password).toHaveAttribute('type', 'text');
   await expect(page.getByRole('button', { name: 'Hide password' })).toBeVisible();

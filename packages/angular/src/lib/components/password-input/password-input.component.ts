@@ -19,6 +19,9 @@ import {
   ValidationErrors,
   Validator,
 } from '@angular/forms';
+import { LucideEye, LucideEyeOff } from '@lucide/angular';
+import { NtumButtonComponent } from '../button/button.component';
+import { NtumButtonSize, NtumButtonVariant } from '../button/button.types';
 
 let nextPasswordInputId = 0;
 
@@ -26,6 +29,7 @@ let nextPasswordInputId = 0;
 @Component({
   selector: 'ntum-password-input',
   standalone: true,
+  imports: [NtumButtonComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [
     {
@@ -53,6 +57,8 @@ let nextPasswordInputId = 0;
           [id]="id"
           [type]="visible ? 'text' : 'password'"
           [attr.autocomplete]="autocomplete"
+          [attr.name]="name"
+          [class.has-toggle]="showToggle"
           [value]="value"
           [placeholder]="placeholder"
           [attr.minlength]="minLength"
@@ -63,15 +69,18 @@ let nextPasswordInputId = 0;
           (input)="handleInput($event)"
           (blur)="onTouched()"
         />
-        <button
-          type="button"
-          [disabled]="disabled"
-          [attr.aria-label]="visible ? 'Hide password' : 'Show password'"
-          [attr.aria-pressed]="visible"
-          (click)="toggleVisibility()"
-        >
-          {{ visible ? 'Hide' : 'Show' }}
-        </button>
+        @if (showToggle) {
+          <ntum-button
+            class="ntum-password-input-toggle"
+            [variant]="outlineVariant"
+            [size]="smallSize"
+            [icon]="visible ? eyeOffIcon : eyeIcon"
+            [label]="visible ? 'Hide password' : 'Show password'"
+            [ariaPressed]="visible"
+            [disabled]="disabled"
+            (click)="toggleVisibility()"
+          />
+        }
       </div>
       @if (error) {
         <p class="ntum-password-input-error" [id]="errorId" role="alert">{{ error }}</p>
@@ -89,37 +98,34 @@ let nextPasswordInputId = 0;
       font-weight: 600;
     }
     .ntum-password-input-control {
-      display: flex;
-      align-items: stretch;
+      position: relative;
+      min-width: 0;
     }
     .ntum-password-input-control input {
       box-sizing: border-box;
-      flex: 1;
-      min-width: 0;
+      width: 100%;
       min-height: var(--ntum-control-height);
       padding: 0 var(--ntum-space-3);
       border: 1px solid var(--ntum-border);
-      border-radius: var(--ntum-radius) 0 0 var(--ntum-radius);
+      border-radius: var(--ntum-radius);
       background: var(--ntum-background);
       color: var(--ntum-foreground);
       font: inherit;
     }
-    .ntum-password-input-control button {
-      min-height: var(--ntum-control-height);
-      padding: 0 var(--ntum-space-3);
-      border: 1px solid var(--ntum-border);
-      border-left: 0;
-      border-radius: 0 var(--ntum-radius) var(--ntum-radius) 0;
-      background: var(--ntum-surface);
-      color: var(--ntum-foreground);
-      font: inherit;
-      cursor: pointer;
+    .ntum-password-input-control input.has-toggle {
+      padding-right: calc(var(--ntum-control-height-small) + var(--ntum-space-3));
     }
-    .ntum-password-input-control :is(input, button):focus-visible {
+    .ntum-password-input-toggle {
+      position: absolute;
+      top: 50%;
+      right: var(--ntum-space-1);
+      transform: translateY(-50%);
+    }
+    .ntum-password-input-control input:focus-visible {
       outline: var(--ntum-focus-ring-width) solid var(--ntum-focus);
       outline-offset: 2px;
     }
-    .ntum-password-input-control :is(input, button):disabled {
+    .ntum-password-input-control input:disabled {
       opacity: 0.6;
       cursor: not-allowed;
     }
@@ -138,6 +144,8 @@ export class NtumPasswordInputComponent implements ControlValueAccessor, Validat
   @Input({ required: true }) public label!: string;
   @Input() public id = `ntum-password-input-${++nextPasswordInputId}`;
   @Input() public placeholder = '';
+  @Input() public name: string | null = null;
+  @Input({ transform: booleanAttribute }) public showToggle = true;
   @Input() public autocomplete: 'current-password' | 'new-password' | 'off' = 'current-password';
   @Input() public minLength: number | null = null;
   @Input() public error: string | null = null;
@@ -152,6 +160,10 @@ export class NtumPasswordInputComponent implements ControlValueAccessor, Validat
 
   protected value = '';
   protected visible = false;
+  protected readonly eyeIcon = LucideEye;
+  protected readonly eyeOffIcon = LucideEyeOff;
+  protected readonly outlineVariant = NtumButtonVariant.Outline;
+  protected readonly smallSize = NtumButtonSize.Small;
   protected onTouched: () => void = () => {};
   private readonly changeDetector = inject(ChangeDetectorRef);
   private onChange: (value: string) => void = () => {};
@@ -197,6 +209,7 @@ export class NtumPasswordInputComponent implements ControlValueAccessor, Validat
     this.onChange(this.value);
   }
   protected toggleVisibility(): void {
+    if (this.disabled) return;
     this.visible = !this.visible;
   }
 }

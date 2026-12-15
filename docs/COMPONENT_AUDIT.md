@@ -58,7 +58,7 @@ This tracker covers every component in `packages/registry/components.json`. A re
 | number-input        | Pending          |                                         |
 | percent-input       | Pending          |                                         |
 | money-input         | Pending          |                                         |
-| password-input      | Pending          |                                         |
+| password-input      | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | phone-input         | Pending          |                                         |
 | radio-group         | Pending          |                                         |
 | search-input        | Pending          |                                         |

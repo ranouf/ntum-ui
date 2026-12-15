@@ -350,6 +350,7 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
     <ntum-text-input label="Chat message" variant="chat" [formControl]="chatMessage" />
     <ntum-email-input label="Contact email" [formControl]="contactEmail" [required]="true" />
     <ntum-password-input label="Password" [formControl]="password" [minLength]="8" />
+    <ntum-password-input label="Static password" [formControl]="password" [showToggle]="false" />
     <ntum-phone-input label="Contact phone" [formControl]="contactPhone" />
     <ntum-search-input label="Search projects" [formControl]="searchQuery" />
     <ntum-autocomplete label="Framework" [formControl]="framework" [options]="frameworkOptions" />
