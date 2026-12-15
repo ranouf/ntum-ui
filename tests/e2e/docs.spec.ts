@@ -537,7 +537,11 @@ test('documents working button variants', async ({ page }, testInfo) => {
   const searchQuery = page
     .locator('ntum-search-input')
     .getByRole('searchbox', { name: 'Search components' });
+  await expect(
+    page.getByRole('region', { name: 'Search input' }).locator('svg').first(),
+  ).toBeVisible();
   await searchQuery.fill('button');
+  await expect(page.getByText('Debounced search: button')).toBeVisible();
   await searchQuery.press('Enter');
   await expect(page.getByText('Last search: button')).toBeVisible();
   await page

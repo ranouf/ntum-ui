@@ -357,7 +357,12 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
       [(countryCode)]="consumerCountryCode"
       [formControl]="countryPhone"
     />
-    <ntum-search-input label="Search projects" [formControl]="searchQuery" />
+    <ntum-search-input
+      label="Search projects"
+      [formControl]="searchQuery"
+      (debouncedChange)="lastDebouncedSearch = $event"
+    />
+    <p id="consumer-debounced-search">Debounced search: {{ lastDebouncedSearch ?? 'none' }}</p>
     <ntum-autocomplete label="Framework" [formControl]="framework" [options]="frameworkOptions" />
     <ntum-autocomplete
       label="Consumer recipient"
@@ -478,6 +483,7 @@ class App {
   protected readonly countryPhone = new FormControl('123 456-789', { nonNullable: true });
   protected consumerCountryCode = '+1';
   protected readonly searchQuery = new FormControl('Angular', { nonNullable: true });
+  protected lastDebouncedSearch: string | null = null;
   protected readonly framework = new FormControl('Angular', { nonNullable: true });
   protected readonly frameworkOptions = ['Angular', 'React', 'Vue'];
   protected readonly recipient = new FormControl<number | null>(null);

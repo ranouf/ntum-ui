@@ -8,6 +8,7 @@ import {
   forwardRef,
   inject,
   Input,
+  OnDestroy,
   Output,
   ViewChild,
 } from '@angular/core';
@@ -19,13 +20,17 @@ import {
   ValidationErrors,
   Validator,
 } from '@angular/forms';
+import { LucideDynamicIcon, LucideSearch, LucideX } from '@lucide/angular';
+import { NtumButtonComponent } from '../button/button.component';
+import { NtumButtonSize, NtumButtonVariant } from '../button/button.types';
 
 let nextSearchInputId = 0;
 
-/** A native search field with a clear action and Enter submission event. */
+/** A native search field with clear, debounced change and Enter submission events. */
 @Component({
   selector: 'ntum-search-input',
   standalone: true,
+  imports: [LucideDynamicIcon, NtumButtonComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [
     {
@@ -48,28 +53,34 @@ let nextSearchInputId = 0;
         }
       </label>
       <div class="ntum-search-input-control">
+        <svg class="ntum-search-input-icon" [lucideIcon]="searchIcon" aria-hidden="true"></svg>
         <input
           #nativeInput
           [id]="id"
           type="search"
           [value]="value"
           [placeholder]="placeholder"
+          [attr.name]="name"
+          [attr.autocomplete]="autocomplete"
           [required]="required"
           [disabled]="disabled"
+          [readOnly]="readOnly"
           [attr.aria-invalid]="error ? 'true' : null"
           [attr.aria-describedby]="error ? errorId : null"
           (input)="handleInput($event)"
           (keydown.enter)="submit()"
-          (blur)="onTouched()"
+          (blur)="handleBlur()"
         />
-        <button
-          type="button"
-          aria-label="Clear search"
-          [disabled]="disabled || value === ''"
-          (click)="clear()"
-        >
-          Clear
-        </button>
+        @if (value && !disabled && !readOnly) {
+          <ntum-button
+            class="ntum-search-input-clear"
+            label="Clear search"
+            [icon]="clearIcon"
+            [variant]="outlineVariant"
+            [size]="smallSize"
+            (click)="clear()"
+          />
+        }
       </div>
       @if (error) {
         <p class="ntum-search-input-error" [id]="errorId" role="alert">{{ error }}</p>
@@ -87,39 +98,50 @@ let nextSearchInputId = 0;
       font-weight: 600;
     }
     .ntum-search-input-control {
-      display: flex;
-      align-items: stretch;
+      position: relative;
+      min-width: 0;
+    }
+    .ntum-search-input-icon {
+      position: absolute;
+      top: 50%;
+      left: var(--ntum-space-3);
+      width: 1.1rem;
+      height: 1.1rem;
+      color: var(--ntum-muted);
+      pointer-events: none;
+      transform: translateY(-50%);
     }
     .ntum-search-input-control input {
       box-sizing: border-box;
-      flex: 1;
+      width: 100%;
       min-width: 0;
       min-height: var(--ntum-control-height);
-      padding: 0 var(--ntum-space-3);
+      padding: 0 calc(var(--ntum-control-height-small) + var(--ntum-space-4)) 0 2.75rem;
       border: 1px solid var(--ntum-border);
-      border-radius: var(--ntum-radius) 0 0 var(--ntum-radius);
+      border-radius: var(--ntum-radius);
       background: var(--ntum-background);
       color: var(--ntum-foreground);
       font: inherit;
     }
-    .ntum-search-input-control button {
-      min-height: var(--ntum-control-height);
-      padding: 0 var(--ntum-space-3);
-      border: 1px solid var(--ntum-border);
-      border-left: 0;
-      border-radius: 0 var(--ntum-radius) var(--ntum-radius) 0;
-      background: var(--ntum-surface);
-      color: var(--ntum-foreground);
-      font: inherit;
-      cursor: pointer;
+    .ntum-search-input-control input::-webkit-search-cancel-button {
+      display: none;
     }
-    .ntum-search-input-control :is(input, button):focus-visible {
+    .ntum-search-input-clear {
+      position: absolute;
+      top: 50%;
+      right: var(--ntum-space-1);
+      transform: translateY(-50%);
+    }
+    .ntum-search-input-control input:focus-visible {
       outline: var(--ntum-focus-ring-width) solid var(--ntum-focus);
       outline-offset: 2px;
     }
-    .ntum-search-input-control :is(input, button):disabled {
+    .ntum-search-input-control input:disabled {
       opacity: 0.6;
       cursor: not-allowed;
+    }
+    .ntum-search-input-control input:read-only {
+      cursor: default;
     }
     .ntum-search-input-control input[aria-invalid='true'] {
       border-color: var(--ntum-danger);
@@ -131,11 +153,15 @@ let nextSearchInputId = 0;
     }
   `,
 })
-export class NtumSearchInputComponent implements ControlValueAccessor, Validator {
+export class NtumSearchInputComponent implements ControlValueAccessor, Validator, OnDestroy {
   @ViewChild('nativeInput') private nativeInput?: ElementRef<HTMLInputElement>;
   @Input({ required: true }) public label!: string;
   @Input() public id = `ntum-search-input-${++nextSearchInputId}`;
   @Input() public placeholder = '';
+  @Input() public name: string | null = null;
+  @Input() public autocomplete: string | null = null;
+  @Input({ transform: booleanAttribute }) public readOnly = false;
+  @Input({ transform: booleanAttribute }) public trimOnBlur = true;
   @Input() public error: string | null = null;
   @Input() public disabled = false;
   @Input({ transform: booleanAttribute }) public set required(value: boolean) {
@@ -146,19 +172,26 @@ export class NtumSearchInputComponent implements ControlValueAccessor, Validator
     return this.isRequired;
   }
   @Output() public readonly submitted = new EventEmitter<string>();
+  @Output() public readonly debouncedChange = new EventEmitter<string>();
 
   protected value = '';
+  protected readonly searchIcon = LucideSearch;
+  protected readonly clearIcon = LucideX;
+  protected readonly outlineVariant = NtumButtonVariant.Outline;
+  protected readonly smallSize = NtumButtonSize.Small;
   protected onTouched: () => void = () => {};
   private readonly changeDetector = inject(ChangeDetectorRef);
   private onChange: (value: string) => void = () => {};
   private onValidatorChange: () => void = () => {};
   private isRequired = false;
+  private pendingChange: ReturnType<typeof setTimeout> | undefined;
 
   protected get errorId(): string {
     return `${this.id}-error`;
   }
 
   public writeValue(value: string | null): void {
+    this.cancelPendingSearch();
     this.value = value ?? '';
     if (this.nativeInput) this.nativeInput.nativeElement.value = this.value;
     this.changeDetector.markForCheck();
@@ -182,20 +215,47 @@ export class NtumSearchInputComponent implements ControlValueAccessor, Validator
   public registerOnValidatorChange(fn: () => void): void {
     this.onValidatorChange = fn;
   }
+  public ngOnDestroy(): void {
+    this.cancelPendingSearch();
+  }
   protected handleInput(event: Event): void {
     this.value = (event.target as HTMLInputElement).value;
     this.onChange(this.value);
+    this.debounce(this.value);
+  }
+  protected handleBlur(): void {
+    if (this.trimOnBlur && !this.readOnly && !this.disabled) {
+      const trimmed = this.value.trim();
+      if (trimmed !== this.value) {
+        this.value = trimmed;
+        if (this.nativeInput) this.nativeInput.nativeElement.value = trimmed;
+        this.onChange(trimmed);
+        this.debounce(trimmed);
+      }
+    }
+    this.onTouched();
   }
   protected submit(): void {
     this.submitted.emit(this.value);
   }
   protected clear(): void {
+    if (this.disabled || this.readOnly || !this.value) return;
     this.value = '';
     this.onChange(this.value);
+    this.debounce(this.value);
+    this.onTouched();
     if (this.nativeInput) {
       this.nativeInput.nativeElement.value = '';
       this.nativeInput.nativeElement.focus();
     }
     this.changeDetector.markForCheck();
+  }
+  private debounce(value: string): void {
+    this.cancelPendingSearch();
+    this.pendingChange = setTimeout(() => this.debouncedChange.emit(value), 250);
+  }
+  private cancelPendingSearch(): void {
+    if (this.pendingChange !== undefined) clearTimeout(this.pendingChange);
+    this.pendingChange = undefined;
   }
 }

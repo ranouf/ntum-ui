@@ -804,16 +804,22 @@ npx ntum-ui doctor</code></pre>
       </section>
       <section class="component-preview" aria-labelledby="search-input-title">
         <h2 id="search-input-title">Search input</h2>
-        <p>A search field with a clear action and Enter submission.</p>
+        <p>
+          A search field with a Lucide icon, clear action, debounced changes and Enter submission.
+        </p>
         <ntum-search-input
           label="Search components"
           [formControl]="searchControl"
           (submitted)="submitSearch($event)"
+          (debouncedChange)="debouncedSearch$.next($event)"
         />
         @if (lastSearch$ | async; as lastSearch) {
           <p>Last search: {{ lastSearch }}</p>
         }
-        <pre><code>&lt;ntum-search-input label="Search components" [formControl]="searchControl" (submitted)="onSearch($event)" /&gt;</code></pre>
+        @if (debouncedSearch$ | async; as debouncedSearch) {
+          <p>Debounced search: {{ debouncedSearch }}</p>
+        }
+        <pre><code>&lt;ntum-search-input label="Search components" [formControl]="searchControl" (debouncedChange)="onSearch($event)" (submitted)="onSubmit($event)" /&gt;</code></pre>
       </section>
       <section class="component-preview" aria-labelledby="autocomplete-title">
         <h2 id="autocomplete-title">Autocomplete</h2>

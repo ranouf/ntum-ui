@@ -525,6 +525,8 @@ try {
   const searchQuery = page.getByRole('searchbox', { name: 'Search projects' });
   if ((await searchQuery.inputValue()) !== 'Angular')
     throw new Error('Packaged search input did not receive the typed form value');
+  await searchQuery.fill('library');
+  await page.getByText('Debounced search: library').waitFor();
   await page.getByRole('button', { name: 'Clear search' }).click();
   if ((await searchQuery.inputValue()) !== '')
     throw new Error('Packaged search input did not clear the native field');

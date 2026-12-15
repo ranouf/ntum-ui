@@ -402,10 +402,17 @@ export const componentCatalog = [
           { name: 'label', type: 'string', required: true },
           { name: 'id', type: 'string', required: false },
           { name: 'placeholder', type: 'string', required: false },
+          { name: 'name', type: 'string | null', required: false },
+          { name: 'autocomplete', type: 'string | null', required: false },
+          { name: 'readOnly', type: 'boolean', required: false },
+          { name: 'trimOnBlur', type: 'boolean', required: false },
           { name: 'error', type: 'string | null', required: false },
           { name: 'disabled', type: 'boolean', required: false },
         ],
-        outputs: [{ name: 'submitted', type: 'EventEmitter<string>', required: false }],
+        outputs: [
+          { name: 'submitted', type: 'EventEmitter<string>', required: false },
+          { name: 'debouncedChange', type: 'EventEmitter<string>', required: false },
+        ],
       },
       {
         slug: 'autocomplete',

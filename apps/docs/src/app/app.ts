@@ -368,6 +368,7 @@ export class App implements AfterViewInit {
     nonNullable: true,
   });
   protected readonly lastSearch$ = new BehaviorSubject<string | null>(null);
+  protected readonly debouncedSearch$ = new BehaviorSubject<string | null>(null);
   private readonly document = inject(DOCUMENT);
   protected readonly localButtonComponent = LocalButtonDemoComponent;
   protected readonly localButtonInputs = { icon: LucideSave };
