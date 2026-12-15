@@ -463,6 +463,26 @@ try {
     throw new Error('Packaged field did not label its projected control');
   if (!(await page.getByRole('alert').filter({ hasText: 'Enter a project code' }).isVisible()))
     throw new Error('Packaged form error message did not render');
+  if (!(await page.getByRole('textbox', { name: 'Notification email' }).isVisible()))
+    throw new Error('Packaged field did not derive the projected control ID');
+  const notificationField = page.locator('ntum-field').filter({ hasText: 'Notification email' });
+  if (!(await notificationField.locator('label').textContent()).includes('*'))
+    throw new Error('Packaged field did not derive required validation');
+  if (!(await notificationField.getByText('Optional action').isVisible()))
+    throw new Error('Packaged field did not project its label action');
+  const fieldSetting = page.locator('ntum-field').filter({ hasText: 'Field dark mode' });
+  if ((await fieldSetting.locator('.ntum-field').getAttribute('data-variant')) !== 'setting')
+    throw new Error('Packaged field did not render its setting variant');
+  await fieldSetting.getByRole('switch', { name: 'Field dark mode' }).check();
+  if (!(await fieldSetting.getByRole('switch', { name: 'Field dark mode' }).isChecked()))
+    throw new Error('Packaged field setting switch did not update');
+  if (
+    !(await page
+      .getByRole('alert')
+      .filter({ hasText: 'Please enter a valid company email address.' })
+      .isVisible())
+  )
+    throw new Error('Packaged projected form error message did not render');
   const select = page.getByRole('combobox', { name: 'Region' });
   if ((await select.inputValue()) !== 'north')
     throw new Error('Packaged select did not receive the typed form value');

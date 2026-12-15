@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
-import { FormControl, ReactiveFormsModule } from '@angular/forms';
-import { LucidePlus, LucideSave } from '@lucide/angular';
+import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
+import { LucideMoon, LucidePlus, LucideSave } from '@lucide/angular';
 import {
   NtumAvatarComponent,
   NtumAlertComponent,
@@ -342,10 +342,23 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
         aria-invalid="true"
       />
     </ntum-field>
+    <ntum-field label="Notification email" description="Used for project updates" [icon]="moonIcon">
+      <span ntumFieldLabelAction>Optional action</span>
+      <input id="consumer-notification-email" type="email" [formControl]="fieldEmail" />
+    </ntum-field>
+    <ntum-field
+      label="Field dark mode"
+      description="Use the dark theme"
+      [icon]="moonIcon"
+      variant="setting"
+    >
+      <ntum-switch label="Field dark mode" [hideLabel]="true" [formControl]="fieldDarkMode" />
+    </ntum-field>
     <ntum-form-error-message
       messageId="consumer-project-code-error"
       message="Enter a project code"
     />
+    <ntum-form-error-message>Please enter a valid company email address.</ntum-form-error-message>
     <ntum-select
       label="Region"
       [options]="regionOptions"
@@ -425,6 +438,7 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
 })
 class App {
   protected readonly saveIcon = LucideSave;
+  protected readonly moonIcon = LucideMoon;
   protected readonly plusIcon = LucidePlus;
   protected calendarDate = '2026-12-14';
   protected range = { start: '2026-12-01', end: '2026-12-14' };
@@ -505,6 +519,11 @@ class App {
   protected readonly selectedTeams = new FormControl<unknown[]>([1], { nonNullable: true });
   protected readonly notifications = new FormControl(false, { nonNullable: true });
   protected readonly darkModeSetting = new FormControl(false, { nonNullable: true });
+  protected readonly fieldDarkMode = new FormControl(false, { nonNullable: true });
+  protected readonly fieldEmail = new FormControl('', {
+    nonNullable: true,
+    validators: Validators.required,
+  });
   protected readonly region = new FormControl('north', { nonNullable: true });
   protected readonly regionOptions: readonly NtumSelectOption[] = [
     { value: 'north', label: 'North' },

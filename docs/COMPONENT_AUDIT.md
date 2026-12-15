@@ -50,8 +50,8 @@ This tracker covers every component in `packages/registry/components.json`. A re
 | chip                | Pending          |                                         |
 | field-value         | Pending          |                                         |
 | email-input         | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
-| field               | Pending          |                                         |
-| form-error-message  | Pending          |                                         |
+| field               | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
+| form-error-message  | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | icon                | Pending          |                                         |
 | input               | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | link                | Pending          |                                         |

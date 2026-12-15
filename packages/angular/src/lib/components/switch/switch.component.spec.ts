@@ -30,6 +30,14 @@ class SettingHost {
   public readonly darkMode = new FormControl(false, { nonNullable: true });
 }
 
+@Component({
+  imports: [NtumSwitchComponent, ReactiveFormsModule],
+  template: `<ntum-switch label="Dark mode" [hideLabel]="true" [formControl]="darkMode" />`,
+})
+class CompactHost {
+  public readonly darkMode = new FormControl(false, { nonNullable: true });
+}
+
 describe('NtumSwitchComponent', () => {
   it('uses a native checkbox with switch semantics and a boolean CVA', async () => {
     await TestBed.configureTestingModule({ imports: [TestHost] }).compileComponents();
@@ -78,5 +86,14 @@ describe('NtumSwitchComponent', () => {
     expect(fixture.componentInstance.darkMode.value).toBe(true);
     fixture.componentInstance.darkMode.disable();
     expect(input.disabled).toBe(true);
+  });
+
+  it('keeps an accessible name when its visible label is supplied by a field wrapper', async () => {
+    await TestBed.configureTestingModule({ imports: [CompactHost] }).compileComponents();
+    const fixture = TestBed.createComponent(CompactHost);
+    fixture.detectChanges();
+    const input = fixture.nativeElement.querySelector('input') as HTMLInputElement;
+    expect(input.getAttribute('aria-label')).toBe('Dark mode');
+    expect(fixture.nativeElement.querySelector('label')).toBeNull();
   });
 });

@@ -43,17 +43,20 @@ export type NtumSwitchVariant = 'default' | 'setting';
           [checked]="checked"
           [required]="required"
           [disabled]="disabled"
+          [attr.aria-label]="hideLabel ? label : null"
           [attr.aria-invalid]="error ? 'true' : null"
           [attr.aria-describedby]="error ? errorId : null"
           (change)="handleChange($event)"
           (blur)="onTouched()"
         />
-        <label [for]="id"
-          >{{ label }}
-          @if (required) {
-            <span aria-hidden="true">*</span>
-          }
-        </label>
+        @if (!hideLabel) {
+          <label [for]="id"
+            >{{ label }}
+            @if (required) {
+              <span aria-hidden="true">*</span>
+            }
+          </label>
+        }
       </div>
       @if (error) {
         <p class="ntum-switch-error" [id]="errorId" role="alert">{{ error }}</p>
@@ -143,6 +146,7 @@ export class NtumSwitchComponent implements ControlValueAccessor, Validator {
   @Input() public id = `ntum-switch-${++nextSwitchId}`;
   @Input() public name: string | null = null;
   @Input() public variant: NtumSwitchVariant = 'default';
+  @Input({ transform: booleanAttribute }) public hideLabel = false;
   @Input() public error: string | null = null;
   @Input() public disabled = false;
   @Input({ transform: booleanAttribute }) public set required(value: boolean) {

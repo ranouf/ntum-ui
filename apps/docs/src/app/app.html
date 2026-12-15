@@ -955,7 +955,28 @@ npx ntum-ui doctor</code></pre>
         <ntum-field label="Project code" forId="gallery-project-code" hint="Use 3 to 8 letters">
           <input id="gallery-project-code" aria-describedby="gallery-project-code-hint" />
         </ntum-field>
+        <ntum-field
+          label="Notification email"
+          description="Used for project updates"
+          [icon]="moonIcon"
+        >
+          <a ntumFieldLabelAction href="#form-error-message-title">Validation help</a>
+          <input id="gallery-notification-email" type="email" [formControl]="fieldEmailControl" />
+        </ntum-field>
+        <ntum-field
+          label="Field dark mode"
+          description="Use the dark theme for this workspace"
+          [icon]="moonIcon"
+          variant="setting"
+        >
+          <ntum-switch
+            label="Field dark mode"
+            [hideLabel]="true"
+            [formControl]="fieldDarkModeControl"
+          />
+        </ntum-field>
         <pre><code>&lt;ntum-field label="Project code" forId="project-code" hint="Use 3 to 8 letters"&gt;...&lt;/ntum-field&gt;</code></pre>
+        <pre><code>&lt;ntum-field label="Field dark mode" variant="setting"&gt;&lt;ntum-switch label="Field dark mode" [hideLabel]="true" [formControl]="fieldDarkModeControl" /&gt;&lt;/ntum-field&gt;</code></pre>
       </section>
       <section class="component-preview" aria-labelledby="form-error-message-title">
         <h2 id="form-error-message-title">Form error message</h2>
@@ -969,6 +990,9 @@ npx ntum-ui doctor</code></pre>
           messageId="gallery-error-input-message"
           message="Enter a project code"
         />
+        <ntum-form-error-message
+          >Please enter a valid company email address.</ntum-form-error-message
+        >
         <pre><code>&lt;ntum-form-error-message messageId="project-code-error" message="Enter a project code" /&gt;</code></pre>
       </section>
     </div>

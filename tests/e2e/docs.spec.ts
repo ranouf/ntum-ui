@@ -503,6 +503,22 @@ test('documents working button variants', async ({ page }, testInfo) => {
   await expect(settingSwitch).toBeChecked();
   await expect(page.getByRole('textbox', { name: 'Project code' })).toBeVisible();
   await expect(page.getByRole('alert').filter({ hasText: 'Enter a project code' })).toBeVisible();
+  await expect(page.getByRole('textbox', { name: 'Notification email' })).toBeVisible();
+  const notificationField = page.locator('ntum-field').filter({ hasText: 'Notification email' });
+  await expect(notificationField.locator('label')).toContainText('*');
+  await expect(notificationField.locator('svg[aria-hidden="true"]')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Validation help' })).toHaveAttribute(
+    'href',
+    '#form-error-message-title',
+  );
+  const fieldSetting = page.locator('ntum-field').filter({ hasText: 'Field dark mode' });
+  await expect(fieldSetting.locator('.ntum-field')).toHaveAttribute('data-variant', 'setting');
+  await expect(fieldSetting.locator('.ntum-field-description')).toContainText('dark theme');
+  await fieldSetting.getByRole('switch', { name: 'Field dark mode' }).check();
+  await expect(fieldSetting.getByRole('switch', { name: 'Field dark mode' })).toBeChecked();
+  await expect(
+    page.getByRole('alert').filter({ hasText: 'Please enter a valid company email address.' }),
+  ).toBeVisible();
   const region = page.getByRole('combobox', { name: /Region/ });
   await region.selectOption('south');
   await expect(region).toHaveValue('south');

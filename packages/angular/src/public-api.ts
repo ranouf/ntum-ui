@@ -21,6 +21,7 @@ export { NtumCheckboxGroupComponent } from './lib/components/checkbox/checkbox-g
 export { NtumSwitchComponent } from './lib/components/switch/switch.component';
 export type { NtumSwitchVariant } from './lib/components/switch/switch.component';
 export { NtumFieldComponent } from './lib/components/field/field.component';
+export type { NtumFieldVariant } from './lib/components/field/field.component';
 export { NtumFormErrorMessageComponent } from './lib/components/form-error-message/form-error-message.component';
 export {
   NtumSelectComponent,

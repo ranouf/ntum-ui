@@ -391,7 +391,8 @@
       "entry": "field.component.ts",
       "files": ["field.component.ts", "field.component.spec.ts"],
       "componentExport": "NtumFieldComponent",
-      "stableExports": []
+      "stableExports": [],
+      "stableTypeExports": ["NtumFieldVariant"]
     },
     "form-error-message": {
       "sourceDirectory": "packages/angular/src/lib/components/form-error-message",

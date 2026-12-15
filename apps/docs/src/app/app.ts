@@ -7,9 +7,9 @@ import {
   HostListener,
   inject,
 } from '@angular/core';
-import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { BehaviorSubject, startWith } from 'rxjs';
-import { LucidePlus, LucideSave } from '@lucide/angular';
+import { LucideMoon, LucidePlus, LucideSave } from '@lucide/angular';
 import { catalog, type CatalogComponent } from './catalog';
 import { LocalButtonDemoComponent } from './local-button-demo.component';
 import {
@@ -253,6 +253,7 @@ export class App implements AfterViewInit {
   protected readonly count$ = new BehaviorSubject(0);
   protected readonly plusIcon = LucidePlus;
   protected readonly saveIcon = LucideSave;
+  protected readonly moonIcon = LucideMoon;
   protected readonly chipVisible$ = new BehaviorSubject(true);
   protected readonly nameControl = new FormControl('Ada', { nonNullable: true });
   protected readonly nameValue$ = this.nameControl.valueChanges.pipe(
@@ -268,6 +269,11 @@ export class App implements AfterViewInit {
   protected readonly selectedTeamControl = new FormControl<unknown[]>([1], { nonNullable: true });
   protected readonly notificationsControl = new FormControl(false, { nonNullable: true });
   protected readonly darkModeSettingControl = new FormControl(false, { nonNullable: true });
+  protected readonly fieldDarkModeControl = new FormControl(false, { nonNullable: true });
+  protected readonly fieldEmailControl = new FormControl('', {
+    nonNullable: true,
+    validators: Validators.required,
+  });
   protected readonly regionControl = new FormControl('', { nonNullable: true });
   protected readonly regionOptions: readonly NtumSelectOption[] = [
     { value: 'north', label: 'North' },
