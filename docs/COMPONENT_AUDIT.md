@@ -53,7 +53,7 @@ This tracker covers every component in `packages/registry/components.json`. A re
 | field               | Pending          |                                         |
 | form-error-message  | Pending          |                                         |
 | icon                | Pending          |                                         |
-| input               | Pending          |                                         |
+| input               | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | link                | Pending          |                                         |
 | number-input        | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | percent-input       | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
@@ -63,7 +63,7 @@ This tracker covers every component in `packages/registry/components.json`. A re
 | radio-group         | Pending          |                                         |
 | search-input        | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | separator           | Pending          |                                         |
-| select              | Pending          |                                         |
+| select              | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | switch              | Pending          |                                         |
 | text-input          | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | title               | Pending          |                                         |
