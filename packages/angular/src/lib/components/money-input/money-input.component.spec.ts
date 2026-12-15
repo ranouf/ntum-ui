@@ -20,6 +20,33 @@ class TestHost {
   public error: string | null = null;
 }
 
+@Component({
+  imports: [NtumMoneyInputComponent, ReactiveFormsModule],
+  template: `
+    <ntum-money-input
+      label="Hourly rate"
+      variant="formatted"
+      currency="CAD"
+      name="hourly-rate"
+      autocomplete="off"
+      [formControl]="rate"
+    />
+    <ntum-money-input
+      label="Calculated amount"
+      variant="formatted"
+      currency="EUR"
+      [formControl]="calculated"
+      [displayValue]="preview"
+      [readOnly]="true"
+    />
+  `,
+})
+class FormattedHost {
+  public readonly rate = new FormControl<number | null>(16.6);
+  public readonly calculated = new FormControl<number | null>(9);
+  public preview = 12.3;
+}
+
 describe('NtumMoneyInputComponent', () => {
   it('converts native numeric input to number-or-null form values', async () => {
     await TestBed.configureTestingModule({ imports: [TestHost] }).compileComponents();
@@ -58,5 +85,37 @@ describe('NtumMoneyInputComponent', () => {
     const error = fixture.nativeElement.querySelector('[role="alert"]') as HTMLElement;
     expect(input.getAttribute('aria-invalid')).toBe('true');
     expect(input.getAttribute('aria-describedby')).toBe(error.id);
+  });
+
+  it('formats the reference text variant while preserving numeric form values', async () => {
+    await TestBed.configureTestingModule({ imports: [FormattedHost] }).compileComponents();
+    const fixture = TestBed.createComponent(FormattedHost);
+    fixture.detectChanges();
+    const [rate, calculated] = Array.from(
+      fixture.nativeElement.querySelectorAll('input'),
+    ) as HTMLInputElement[];
+    expect(rate.type).toBe('text');
+    expect(rate.inputMode).toBe('decimal');
+    expect(rate.name).toBe('hourly-rate');
+    expect(rate.autocomplete).toBe('off');
+    expect(rate.value).toBe('16.60');
+    rate.value = '12,345x';
+    rate.dispatchEvent(new Event('input', { bubbles: true }));
+    expect(rate.value).toBe('12.34');
+    expect(fixture.componentInstance.rate.value).toBe(12.34);
+    rate.value = '5';
+    rate.dispatchEvent(new Event('input', { bubbles: true }));
+    rate.dispatchEvent(new Event('blur'));
+    expect(rate.value).toBe('5.00');
+    expect(fixture.componentInstance.rate.value).toBe(5);
+    fixture.componentInstance.rate.setValue(3.1);
+    expect(rate.value).toBe('3.10');
+    fixture.componentInstance.rate.setValue(3.123);
+    expect(fixture.componentInstance.rate.hasError('decimal')).toBe(true);
+
+    expect(calculated.readOnly).toBe(true);
+    expect(calculated.value).toBe('12.30');
+    expect(fixture.componentInstance.calculated.value).toBe(9);
+    expect(fixture.nativeElement.textContent).toContain('EUR');
   });
 });

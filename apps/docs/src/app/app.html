@@ -754,9 +754,24 @@ npx ntum-ui doctor</code></pre>
       </section>
       <section class="component-preview" aria-labelledby="money-input-title">
         <h2 id="money-input-title">Money input</h2>
-        <p>A currency amount in major units with cent precision.</p>
+        <p>A currency amount in major units with cent precision and a formatted text variant.</p>
         <ntum-money-input label="Budget" currency="CAD" [formControl]="moneyControl" [min]="0" />
+        <ntum-money-input
+          label="Hourly rate"
+          variant="formatted"
+          currency="CAD"
+          [formControl]="hourlyRateControl"
+        />
+        <ntum-money-input
+          label="Calculated amount"
+          variant="formatted"
+          currency="EUR"
+          [formControl]="calculatedAmountControl"
+          [displayValue]="12.3"
+          [readOnly]="true"
+        />
         <pre><code>&lt;ntum-money-input label="Budget" currency="CAD" [formControl]="moneyControl" /&gt;</code></pre>
+        <pre><code>&lt;ntum-money-input label="Hourly rate" variant="formatted" currency="CAD" [formControl]="hourlyRateControl" /&gt;</code></pre>
       </section>
       <section class="component-preview" aria-labelledby="text-input-title">
         <h2 id="text-input-title">Text input</h2>

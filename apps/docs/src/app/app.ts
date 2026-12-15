@@ -338,6 +338,8 @@ export class App implements AfterViewInit {
   protected readonly percentControl = new FormControl<number | null>(42.5);
   protected readonly percentDecimalControl = new FormControl<number | null>(12.5);
   protected readonly moneyControl = new FormControl<number | null>(125.75);
+  protected readonly hourlyRateControl = new FormControl<number | null>(16.6);
+  protected readonly calculatedAmountControl = new FormControl<number | null>(9);
   protected readonly projectCodeControl = new FormControl('NTUM', { nonNullable: true });
   protected readonly chatMessageControl = new FormControl('Hello team', { nonNullable: true });
   protected readonly emailControl = new FormControl('ada@example.com', { nonNullable: true });

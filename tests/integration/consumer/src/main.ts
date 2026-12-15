@@ -349,6 +349,15 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
     <ntum-percent-input label="Completion" [formControl]="completion" [step]="0.5" />
     <ntum-percent-input label="Completion rate" variant="decimal" [formControl]="completionRate" />
     <ntum-money-input label="Budget" currency="CAD" [formControl]="budget" [min]="0" />
+    <ntum-money-input label="Hourly rate" variant="formatted" [formControl]="hourlyRate" />
+    <ntum-money-input
+      label="Calculated amount"
+      variant="formatted"
+      currency="EUR"
+      [formControl]="calculatedAmount"
+      [displayValue]="12.3"
+      [readOnly]="true"
+    />
     <ntum-text-input label="Code name" [formControl]="codeName" [minLength]="3" [maxLength]="8" />
     <ntum-text-input label="Chat message" variant="chat" [formControl]="chatMessage" />
     <ntum-email-input label="Contact email" [formControl]="contactEmail" [required]="true" />
@@ -481,6 +490,8 @@ class App {
   protected readonly completion = new FormControl<number | null>(42.5);
   protected readonly completionRate = new FormControl<number | null>(12.5);
   protected readonly budget = new FormControl<number | null>(125.75);
+  protected readonly hourlyRate = new FormControl<number | null>(16.6);
+  protected readonly calculatedAmount = new FormControl<number | null>(9);
   protected readonly codeName = new FormControl('NTUM', { nonNullable: true });
   protected readonly chatMessage = new FormControl('Hello team', { nonNullable: true });
   protected readonly contactEmail = new FormControl('ada@example.com', { nonNullable: true });

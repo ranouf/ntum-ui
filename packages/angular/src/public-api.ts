@@ -38,6 +38,7 @@ export { NtumSearchInputComponent } from './lib/components/search-input/search-i
 export { NtumPercentInputComponent } from './lib/components/percent-input/percent-input.component';
 export type { NtumPercentInputVariant } from './lib/components/percent-input/percent-input.component';
 export { NtumMoneyInputComponent } from './lib/components/money-input/money-input.component';
+export type { NtumMoneyInputVariant } from './lib/components/money-input/money-input.component';
 export {
   NtumAutocompleteComponent,
   NtumAutocompleteContentComponent,

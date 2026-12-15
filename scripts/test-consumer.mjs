@@ -481,6 +481,19 @@ try {
   await budget.fill('150.25');
   if ((await budget.inputValue()) !== '150.25')
     throw new Error('Packaged money input did not respond to native input');
+  const hourlyRate = page.getByRole('textbox', { name: /Hourly rate/ });
+  if ((await hourlyRate.inputValue()) !== '16.60')
+    throw new Error('Packaged formatted money input did not format its form value');
+  await hourlyRate.fill('12,345x');
+  if ((await hourlyRate.inputValue()) !== '12.34')
+    throw new Error('Packaged formatted money input did not sanitize its value');
+  await hourlyRate.fill('5');
+  await hourlyRate.blur();
+  if ((await hourlyRate.inputValue()) !== '5.00')
+    throw new Error('Packaged formatted money input did not format on blur');
+  const calculatedAmount = page.getByRole('textbox', { name: /Calculated amount/ });
+  if ((await calculatedAmount.inputValue()) !== '12.30')
+    throw new Error('Packaged money displayValue did not override the visible value');
   const codeName = page.getByRole('textbox', { name: 'Code name' });
   if ((await codeName.inputValue()) !== 'NTUM')
     throw new Error('Packaged text input did not receive the typed form value');

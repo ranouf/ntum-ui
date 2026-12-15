@@ -325,8 +325,12 @@ export const componentCatalog = [
         inputs: [
           { name: 'label', type: 'string', required: true },
           { name: 'id', type: 'string', required: false },
+          { name: 'variant', type: 'NtumMoneyInputVariant', required: false },
           { name: 'placeholder', type: 'string', required: false },
           { name: 'currency', type: 'string', required: false },
+          { name: 'name', type: 'string | null', required: false },
+          { name: 'autocomplete', type: 'string | null', required: false },
+          { name: 'readOnly', type: 'boolean', required: false },
           { name: 'min', type: 'number | null', required: false },
           { name: 'max', type: 'number | null', required: false },
           { name: 'step', type: 'number | "any"', required: false },

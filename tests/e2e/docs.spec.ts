@@ -502,6 +502,14 @@ test('documents working button variants', async ({ page }, testInfo) => {
   const budget = page.getByRole('spinbutton', { name: /Budget \(CAD\)/ });
   await budget.fill('150.25');
   await expect(budget).toHaveValue('150.25');
+  const hourlyRate = page.getByRole('textbox', { name: /Hourly rate/ });
+  await expect(hourlyRate).toHaveValue('16.60');
+  await hourlyRate.fill('12,345x');
+  await expect(hourlyRate).toHaveValue('12.34');
+  await hourlyRate.fill('5');
+  await hourlyRate.blur();
+  await expect(hourlyRate).toHaveValue('5.00');
+  await expect(page.getByRole('textbox', { name: /Calculated amount/ })).toHaveValue('12.30');
   const codeName = page.getByRole('textbox', { name: 'Code name' });
   await codeName.fill('APP');
   await expect(codeName).toHaveValue('APP');
