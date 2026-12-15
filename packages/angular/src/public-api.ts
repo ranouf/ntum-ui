@@ -29,6 +29,7 @@ export {
   NtumRadioGroupComponent,
   type NtumRadioOption,
 } from './lib/components/radio-group/radio-group.component';
+export { NtumRadioComponent } from './lib/components/radio-group/radio.component';
 export { NtumNumberInputComponent } from './lib/components/number-input/number-input.component';
 export type { NtumNumberInputVariant } from './lib/components/number-input/number-input.component';
 export { NtumTextInputComponent } from './lib/components/text-input/text-input.component';

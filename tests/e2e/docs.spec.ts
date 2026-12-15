@@ -501,6 +501,13 @@ test('documents working button variants', async ({ page }, testInfo) => {
   const deliveryGroup = page.getByRole('group', { name: /Delivery method/ });
   await deliveryGroup.getByRole('radio', { name: 'Mail' }).check();
   await expect(deliveryGroup.getByRole('radio', { name: 'Mail' })).toBeChecked();
+  const priorityGroup = page.getByRole('group', { name: 'Priority' });
+  await expect(priorityGroup.getByRole('radio', { name: 'Normal' })).toBeChecked();
+  await priorityGroup.getByRole('radio', { name: 'Normal' }).focus();
+  await priorityGroup.getByRole('radio', { name: 'Normal' }).press('ArrowDown');
+  await expect(priorityGroup.getByRole('radio', { name: 'Urgent' })).toBeChecked();
+  await expect(page.getByText('Selected priority: 2')).toBeVisible();
+  await expect(priorityGroup.getByRole('radio', { name: 'Hidden priority' })).toBeVisible();
   const quantity = page.getByRole('spinbutton', { name: /Quantity/ });
   await quantity.fill('3.5');
   await expect(quantity).toHaveValue('3.5');

@@ -467,6 +467,11 @@ try {
   await deliveryGroup.getByRole('radio', { name: 'Mail' }).check();
   if (!(await deliveryGroup.getByRole('radio', { name: 'Mail' }).isChecked()))
     throw new Error('Packaged radio group did not respond to native interaction');
+  const priorityGroup = page.getByRole('group', { name: 'Consumer priority' });
+  if (!(await priorityGroup.getByRole('radio', { name: 'Normal' }).isChecked()))
+    throw new Error('Packaged projected radio did not receive its typed form value');
+  await priorityGroup.getByRole('radio', { name: 'Urgent' }).check();
+  await page.getByText('Selected priority: 2').waitFor();
   const quantity = page.getByRole('spinbutton', { name: 'Quantity' });
   if ((await quantity.inputValue()) !== '2.5')
     throw new Error('Packaged number input did not receive the typed form value');

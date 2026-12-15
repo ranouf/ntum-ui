@@ -102,6 +102,7 @@ import {
   NtumPasswordInputComponent,
   NtumPhoneInputComponent,
   NtumRadioGroupComponent,
+  NtumRadioComponent,
   NtumSearchInputComponent,
   type NtumRadioOption,
   NtumSeparatorComponent,
@@ -190,6 +191,7 @@ import {
     NtumPasswordInputComponent,
     NtumPhoneInputComponent,
     NtumRadioGroupComponent,
+    NtumRadioComponent,
     NtumSearchInputComponent,
     NtumSeparatorComponent,
     NtumSelectComponent,
@@ -271,6 +273,7 @@ export class App implements AfterViewInit {
     { value: 'south', label: 'South' },
   ];
   protected readonly deliveryControl = new FormControl('pickup', { nonNullable: true });
+  protected readonly priorityControl = new FormControl<unknown>(1);
   protected readonly deliveryOptions: readonly NtumRadioOption[] = [
     { value: 'pickup', label: 'Pickup' },
     { value: 'mail', label: 'Mail' },

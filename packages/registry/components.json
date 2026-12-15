@@ -459,9 +459,9 @@
     "radio-group": {
       "sourceDirectory": "packages/angular/src/lib/components/radio-group",
       "entry": "radio-group.component.ts",
-      "files": ["radio-group.component.ts", "radio-group.component.spec.ts"],
+      "files": ["radio-group.component.ts", "radio.component.ts", "radio-group.component.spec.ts"],
       "componentExport": "NtumRadioGroupComponent",
-      "stableExports": [],
+      "stableExports": ["NtumRadioComponent"],
       "stableTypeExports": ["NtumRadioOption"]
     },
     "search-input": {

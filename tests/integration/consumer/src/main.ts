@@ -65,6 +65,7 @@ import {
   NtumFieldComponent,
   NtumFormErrorMessageComponent,
   NtumRadioGroupComponent,
+  NtumRadioComponent,
   NtumSearchInputComponent,
   NtumSelectComponent,
   NtumSwitchComponent,
@@ -147,6 +148,7 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
     NtumFieldComponent,
     NtumFormErrorMessageComponent,
     NtumRadioGroupComponent,
+    NtumRadioComponent,
     NtumSearchInputComponent,
     NtumSelectComponent,
     NtumSwitchComponent,
@@ -350,6 +352,11 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
       [formControl]="delivery"
       [required]="true"
     />
+    <ntum-radio-group label="Consumer priority" [formControl]="priority">
+      <ntum-radio [value]="1">Normal</ntum-radio>
+      <ntum-radio [value]="2">Urgent</ntum-radio>
+    </ntum-radio-group>
+    <p id="consumer-priority-value">Selected priority: {{ priority.value }}</p>
     <ntum-number-input
       label="Quantity"
       [formControl]="quantity"
@@ -497,6 +504,7 @@ class App {
     { value: 'south', label: 'South' },
   ];
   protected readonly delivery = new FormControl('pickup', { nonNullable: true });
+  protected readonly priority = new FormControl<unknown>(1);
   protected readonly deliveryOptions: readonly NtumRadioOption[] = [
     { value: 'pickup', label: 'Pickup' },
     { value: 'mail', label: 'Mail' },
