@@ -64,7 +64,7 @@ This tracker covers every component in `packages/registry/components.json`. A re
 | search-input        | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | separator           | Pending          |                                         |
 | select              | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
-| switch              | Pending          |                                         |
+| switch              | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | text-input          | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | title               | Pending          |                                         |
 | textarea            | Recorded         | [Reference parity](REFERENCE_PARITY.md) |

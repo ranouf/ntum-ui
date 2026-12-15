@@ -491,7 +491,8 @@
       "entry": "switch.component.ts",
       "files": ["switch.component.ts", "switch.component.spec.ts"],
       "componentExport": "NtumSwitchComponent",
-      "stableExports": []
+      "stableExports": [],
+      "stableTypeExports": ["NtumSwitchVariant"]
     },
     "text-input": {
       "sourceDirectory": "packages/angular/src/lib/components/text-input",

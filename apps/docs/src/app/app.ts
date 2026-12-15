@@ -267,6 +267,7 @@ export class App implements AfterViewInit {
   protected readonly acceptedControl = new FormControl(false, { nonNullable: true });
   protected readonly selectedTeamControl = new FormControl<unknown[]>([1], { nonNullable: true });
   protected readonly notificationsControl = new FormControl(false, { nonNullable: true });
+  protected readonly darkModeSettingControl = new FormControl(false, { nonNullable: true });
   protected readonly regionControl = new FormControl('', { nonNullable: true });
   protected readonly regionOptions: readonly NtumSelectOption[] = [
     { value: 'north', label: 'North' },

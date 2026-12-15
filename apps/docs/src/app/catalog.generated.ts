@@ -245,10 +245,12 @@ export const componentCatalog = [
         title: 'Switch',
         selector: 'ntum-switch',
         exportName: 'NtumSwitchComponent',
-        types: [],
+        types: ['NtumSwitchVariant'],
         inputs: [
           { name: 'label', type: 'string', required: true },
           { name: 'id', type: 'string', required: false },
+          { name: 'name', type: 'string | null', required: false },
+          { name: 'variant', type: 'NtumSwitchVariant', required: false },
           { name: 'error', type: 'string | null', required: false },
           { name: 'disabled', type: 'boolean', required: false },
         ],

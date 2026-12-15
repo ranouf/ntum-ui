@@ -707,9 +707,16 @@ npx ntum-ui doctor</code></pre>
       </section>
       <section class="component-preview" aria-labelledby="switch-title">
         <h2 id="switch-title">Switch</h2>
-        <p>A native checkbox presented as an on/off setting.</p>
+        <p>A native checkbox presented as an on/off control or a preference row.</p>
         <ntum-switch label="Notifications" [formControl]="notificationsControl" />
+        <ntum-switch
+          label="Dark mode preference"
+          name="darkMode"
+          variant="setting"
+          [formControl]="darkModeSettingControl"
+        />
         <pre><code>&lt;ntum-switch label="Notifications" [formControl]="notificationsControl" /&gt;</code></pre>
+        <pre><code>&lt;ntum-switch label="Dark mode preference" name="darkMode" variant="setting" [formControl]="darkModeSettingControl" /&gt;</code></pre>
       </section>
       <section class="component-preview" aria-labelledby="select-title">
         <h2 id="select-title">Select</h2>

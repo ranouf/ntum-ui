@@ -451,6 +451,14 @@ try {
   await controlSwitch.check();
   if (!(await controlSwitch.isChecked()))
     throw new Error('Packaged switch did not respond to native interaction');
+  const settingSwitch = page.getByRole('switch', { name: 'Dark mode preference' });
+  if ((await settingSwitch.getAttribute('name')) !== 'darkMode')
+    throw new Error('Packaged switch did not expose its native name');
+  if ((await settingSwitch.locator('..').getAttribute('data-variant')) !== 'setting')
+    throw new Error('Packaged switch did not render its setting variant');
+  await settingSwitch.check();
+  if (!(await settingSwitch.isChecked()))
+    throw new Error('Packaged setting switch did not update its boolean form');
   if (!(await page.getByRole('textbox', { name: 'Project code' }).isVisible()))
     throw new Error('Packaged field did not label its projected control');
   if (!(await page.getByRole('alert').filter({ hasText: 'Enter a project code' }).isVisible()))

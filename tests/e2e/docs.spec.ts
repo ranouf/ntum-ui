@@ -493,6 +493,14 @@ test('documents working button variants', async ({ page }, testInfo) => {
   const controlSwitch = page.getByRole('switch', { name: 'Notifications' });
   await controlSwitch.check();
   await expect(controlSwitch).toBeChecked();
+  const settingSwitch = page.getByRole('switch', { name: 'Dark mode preference' });
+  await expect(settingSwitch).toHaveAttribute('name', 'darkMode');
+  await expect(settingSwitch.locator('..')).toHaveAttribute('data-variant', 'setting');
+  const settingLabel = await settingSwitch.locator('..').locator('label').boundingBox();
+  const settingControl = await settingSwitch.boundingBox();
+  expect(settingLabel!.x).toBeLessThan(settingControl!.x);
+  await settingSwitch.check();
+  await expect(settingSwitch).toBeChecked();
   await expect(page.getByRole('textbox', { name: 'Project code' })).toBeVisible();
   await expect(page.getByRole('alert').filter({ hasText: 'Enter a project code' })).toBeVisible();
   const region = page.getByRole('combobox', { name: /Region/ });
