@@ -83,7 +83,7 @@ import type { NtumDateRange } from '@ntum-ui';
 import type { NtumTableColumn, NtumTableRow } from '@ntum-ui';
 import type { NtumActiveFilter } from '@ntum-ui';
 import type { NtumTab } from '@ntum-ui';
-import type { NtumAccordionItem, NtumBreadcrumbItem } from '@ntum-ui';
+import type { NtumAccordionItem, NtumBreadcrumbItem, NtumBreadcrumbRouteSnapshot } from '@ntum-ui';
 import type { NtumStep } from '@ntum-ui';
 import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
 
@@ -354,6 +354,14 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
       <p>Export from the installed package.</p>
     </ntum-accordion>
     <ntum-breadcrumb [items]="breadcrumbItems" />
+    <ntum-breadcrumb
+      label="Consumer route breadcrumb"
+      [routeSnapshot]="breadcrumbRoute"
+      [titleMap]="breadcrumbTitleMap"
+      [icon]="infoIcon"
+      (navigate)="lastBreadcrumbNavigation = $event"
+    />
+    <p>Route selected: {{ lastBreadcrumbNavigation }}</p>
     <ntum-stepper
       label="Consumer progress"
       [steps]="steps"
@@ -557,6 +565,19 @@ class App {
     { label: 'Projects', href: '/projects' },
     { label: 'Atlas' },
   ];
+  protected readonly breadcrumbRoute: NtumBreadcrumbRouteSnapshot = {
+    url: [],
+    firstChild: {
+      data: { title: 'routes.projects' },
+      url: [{ path: 'projects' }],
+      firstChild: { data: { title: 'routes.atlas' }, url: [{ path: 'atlas' }] },
+    },
+  };
+  protected readonly breadcrumbTitleMap = {
+    'routes.projects': 'Projects',
+    'routes.atlas': 'Atlas',
+  };
+  protected lastBreadcrumbNavigation = '';
   protected readonly steps: readonly NtumStep[] = [
     { id: 'details', label: 'Details' },
     { id: 'review', label: 'Review' },

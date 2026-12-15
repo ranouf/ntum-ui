@@ -238,7 +238,7 @@
       "files": ["breadcrumb.component.ts", "breadcrumb.component.spec.ts"],
       "componentExport": "NtumBreadcrumbComponent",
       "stableExports": [],
-      "stableTypeExports": ["NtumBreadcrumbItem"]
+      "stableTypeExports": ["NtumBreadcrumbItem", "NtumBreadcrumbRouteSnapshot"]
     },
     "stepper": {
       "sourceDirectory": "packages/angular/src/lib/components/stepper",

@@ -80,6 +80,7 @@ import {
   type NtumAccordionItem,
   NtumBreadcrumbComponent,
   type NtumBreadcrumbItem,
+  type NtumBreadcrumbRouteSnapshot,
   NtumStepperComponent,
   type NtumStep,
   NtumMenuComponent,
@@ -346,6 +347,19 @@ export class App implements AfterViewInit {
     { label: 'Projects', href: '#table-title' },
     { label: 'Atlas' },
   ];
+  protected readonly breadcrumbRoute: NtumBreadcrumbRouteSnapshot = {
+    url: [],
+    firstChild: {
+      data: { title: 'routes.projects' },
+      url: [{ path: 'projects' }],
+      firstChild: { data: { title: 'routes.atlas' }, url: [{ path: 'atlas' }] },
+    },
+  };
+  protected readonly breadcrumbTitleMap = {
+    'routes.projects': 'Projects',
+    'routes.atlas': 'Atlas',
+  };
+  protected lastBreadcrumbNavigation = '';
   protected readonly projectSteps: readonly NtumStep[] = [
     { id: 'details', label: 'Details' },
     { id: 'review', label: 'Review' },

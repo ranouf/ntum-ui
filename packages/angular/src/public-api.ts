@@ -101,6 +101,7 @@ export {
 export {
   NtumBreadcrumbComponent,
   type NtumBreadcrumbItem,
+  type NtumBreadcrumbRouteSnapshot,
 } from './lib/components/breadcrumb/breadcrumb.component';
 export { NtumStepperComponent, type NtumStep } from './lib/components/stepper/stepper.component';
 export { NtumMenuComponent, type NtumMenuItem } from './lib/components/menu/menu.component';

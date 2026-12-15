@@ -529,12 +529,24 @@ test('documents working button variants', async ({ page }, testInfo) => {
   await expect(
     projectedAccordion.getByText('Use this code when exporting the project.'),
   ).toBeVisible();
-  const breadcrumb = page.getByRole('navigation', { name: 'Breadcrumb' });
+  const breadcrumb = page.getByRole('navigation', { name: 'Breadcrumb', exact: true });
   await expect(breadcrumb.getByRole('link', { name: 'Projects' })).toHaveAttribute(
     'href',
     '#table-title',
   );
   await expect(breadcrumb.getByText('Atlas')).toHaveAttribute('aria-current', 'page');
+  const routeBreadcrumb = page.getByRole('navigation', { name: 'Route breadcrumb' });
+  await expect(routeBreadcrumb.getByRole('link', { name: 'Dashboard' })).toHaveAttribute(
+    'href',
+    '#breadcrumb-title',
+  );
+  await expect(routeBreadcrumb.getByRole('link', { name: 'Projects' })).toHaveAttribute(
+    'href',
+    '/projects',
+  );
+  await expect(routeBreadcrumb.locator('[aria-current="page"] svg')).toBeVisible();
+  await routeBreadcrumb.getByRole('link', { name: 'Projects' }).click();
+  await expect(page.getByText('Route selected: /projects')).toBeVisible();
   const stepper = page.getByRole('navigation', { name: 'Project progress' });
   await expect(stepper.getByText('Review')).toHaveAttribute('aria-current', 'step');
   await expect(stepper.getByRole('button', { name: 'Go to Details' })).toHaveClass(

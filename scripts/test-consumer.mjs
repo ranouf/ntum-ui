@@ -525,12 +525,21 @@ try {
   await projectedAccordion.locator('summary').click();
   await expect(projectedAccordion.locator('details')).toHaveAttribute('open', '');
   await projectedAccordion.getByText('Export from the installed package.').waitFor();
-  const consumerBreadcrumb = page.getByRole('navigation', { name: 'Breadcrumb' });
+  const consumerBreadcrumb = page.getByRole('navigation', { name: 'Breadcrumb', exact: true });
   if (
     (await consumerBreadcrumb.getByRole('link', { name: 'Projects' }).getAttribute('href')) !==
     '/projects'
   )
     throw new Error('Packaged breadcrumb did not preserve native ancestor links');
+  const routeBreadcrumb = page.getByRole('navigation', { name: 'Consumer route breadcrumb' });
+  if (
+    (await routeBreadcrumb.getByRole('link', { name: 'Projects' }).getAttribute('href')) !==
+      '/projects' ||
+    !(await routeBreadcrumb.locator('[aria-current="page"] svg').isVisible())
+  )
+    throw new Error('Packaged breadcrumb did not derive route links and current icon');
+  await routeBreadcrumb.getByRole('link', { name: 'Projects' }).click();
+  await page.getByText('Route selected: /projects').waitFor();
   const consumerStepper = page.getByRole('navigation', { name: 'Consumer progress' });
   if (
     !(

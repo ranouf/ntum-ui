@@ -29,7 +29,7 @@ This tracker covers every component in `packages/registry/components.json`. A re
 | active-filters      | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | tabs                | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | accordion           | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
-| breadcrumb          | Pending          |                                         |
+| breadcrumb          | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | stepper             | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | menu                | Pending          |                                         |
 | dropdown            | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
