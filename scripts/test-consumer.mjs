@@ -455,6 +455,16 @@ try {
   await quantity.fill('4.5');
   if ((await quantity.inputValue()) !== '4.5')
     throw new Error('Packaged number input did not respond to native input');
+  const hours = page.getByRole('textbox', { name: 'Hours' });
+  if ((await hours.inputValue()) !== '8')
+    throw new Error('Packaged integer input did not receive the typed form value');
+  await hours.fill('a1-2.3');
+  if ((await hours.inputValue()) !== '123')
+    throw new Error('Packaged integer input did not sanitize pasted text');
+  const decimalQuantity = page.getByRole('textbox', { name: 'Decimal quantity' });
+  await decimalQuantity.fill('12,345x');
+  if ((await decimalQuantity.inputValue()) !== '12,34')
+    throw new Error('Packaged decimal input did not sanitize pasted text');
   const completion = page.getByRole('spinbutton', { name: /Completion \(%\)/ });
   if ((await completion.inputValue()) !== '42.5')
     throw new Error('Packaged percent input did not receive the typed form value');

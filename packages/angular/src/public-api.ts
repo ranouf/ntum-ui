@@ -29,6 +29,7 @@ export {
   type NtumRadioOption,
 } from './lib/components/radio-group/radio-group.component';
 export { NtumNumberInputComponent } from './lib/components/number-input/number-input.component';
+export type { NtumNumberInputVariant } from './lib/components/number-input/number-input.component';
 export { NtumTextInputComponent } from './lib/components/text-input/text-input.component';
 export { NtumEmailInputComponent } from './lib/components/email-input/email-input.component';
 export { NtumPasswordInputComponent } from './lib/components/password-input/password-input.component';

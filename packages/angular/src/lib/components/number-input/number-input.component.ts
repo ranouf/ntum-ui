@@ -22,7 +22,9 @@ import {
 
 let nextNumberInputId = 0;
 
-/** A native numeric field for typed number-or-null reactive form controls. */
+export type NtumNumberInputVariant = 'native' | 'integer' | 'decimal';
+
+/** A numeric field for typed number-or-null reactive form controls. */
 @Component({
   selector: 'ntum-number-input',
   standalone: true,
@@ -50,17 +52,25 @@ let nextNumberInputId = 0;
       <input
         #nativeInput
         [id]="id"
-        type="number"
-        [value]="value ?? ''"
+        [type]="variant === 'native' ? 'number' : 'text'"
+        [value]="displayValue"
+        [attr.inputmode]="
+          variant === 'native' ? null : variant === 'integer' ? 'numeric' : 'decimal'
+        "
+        [attr.pattern]="variant === 'integer' ? '[0-9]*' : null"
         [attr.min]="min"
         [attr.max]="max"
         [attr.step]="step"
         [placeholder]="placeholder"
+        [attr.name]="name"
+        [attr.autocomplete]="autocomplete"
         [required]="required"
         [disabled]="disabled"
+        [readOnly]="readOnly"
         [attr.aria-invalid]="error ? 'true' : null"
         [attr.aria-describedby]="error ? errorId : null"
         (input)="handleInput($event)"
+        (keydown)="handleKeydown($event)"
         (blur)="onTouched()"
       />
       @if (error) {
@@ -97,6 +107,9 @@ let nextNumberInputId = 0;
       opacity: 0.6;
       cursor: not-allowed;
     }
+    .ntum-number-input-field input:read-only {
+      cursor: default;
+    }
     .ntum-number-input-field input[aria-invalid='true'] {
       border-color: var(--ntum-danger);
     }
@@ -111,7 +124,11 @@ export class NtumNumberInputComponent implements ControlValueAccessor, Validator
   @ViewChild('nativeInput') private nativeInput?: ElementRef<HTMLInputElement>;
   @Input({ required: true }) public label!: string;
   @Input() public id = `ntum-number-input-${++nextNumberInputId}`;
+  @Input() public variant: NtumNumberInputVariant = 'native';
   @Input() public placeholder = '';
+  @Input() public name: string | null = null;
+  @Input() public autocomplete: string | null = null;
+  @Input({ transform: booleanAttribute }) public readOnly = false;
   @Input() public min: number | null = null;
   @Input() public max: number | null = null;
   @Input() public step: number | 'any' = 'any';
@@ -126,6 +143,7 @@ export class NtumNumberInputComponent implements ControlValueAccessor, Validator
   }
 
   protected value: number | null = null;
+  protected displayValue = '';
   protected onTouched: () => void = () => {};
   private readonly changeDetector = inject(ChangeDetectorRef);
   private onChange: (value: number | null) => void = () => {};
@@ -137,12 +155,17 @@ export class NtumNumberInputComponent implements ControlValueAccessor, Validator
   }
 
   public ngOnChanges(changes: SimpleChanges): void {
-    if (changes['min'] || changes['max'] || changes['step']) this.onValidatorChange();
+    if (changes['min'] || changes['max'] || changes['step'] || changes['variant'])
+      this.onValidatorChange();
   }
   public writeValue(value: number | null): void {
     this.value = value !== null && Number.isFinite(value) ? value : null;
-    if (this.nativeInput) this.nativeInput.nativeElement.value = this.value?.toString() ?? '';
+    this.displayValue = this.value?.toString() ?? '';
+    if (this.nativeInput) this.nativeInput.nativeElement.value = this.displayValue;
     this.changeDetector.markForCheck();
+  }
+  public focus(): void {
+    this.nativeInput?.nativeElement.focus();
   }
   public registerOnChange(fn: (value: number | null) => void): void {
     this.onChange = fn;
@@ -159,6 +182,9 @@ export class NtumNumberInputComponent implements ControlValueAccessor, Validator
     const value = control.value as number | null;
     if (value === null || value === undefined) return this.required ? { required: true } : null;
     if (!Number.isFinite(value)) return { number: true };
+    if (this.variant === 'integer' && !Number.isInteger(value)) return { integer: true };
+    if (this.variant === 'decimal' && Math.abs(value * 100 - Math.round(value * 100)) > 1e-8)
+      return { decimal: true };
     if (this.min !== null && value < this.min) return { min: { min: this.min, actual: value } };
     if (this.max !== null && value > this.max) return { max: { max: this.max, actual: value } };
     if (this.step !== 'any' && this.step > 0) {
@@ -175,8 +201,48 @@ export class NtumNumberInputComponent implements ControlValueAccessor, Validator
   }
   protected handleInput(event: Event): void {
     const input = event.target as HTMLInputElement;
-    this.value =
-      input.value === '' || !Number.isFinite(input.valueAsNumber) ? null : input.valueAsNumber;
+    if (this.variant === 'native') {
+      this.displayValue = input.value;
+      this.value =
+        input.value === '' || !Number.isFinite(input.valueAsNumber) ? null : input.valueAsNumber;
+    } else {
+      const sanitized =
+        this.variant === 'integer'
+          ? input.value.replace(/\D/g, '')
+          : input.value.replace(/[^\d.,]/g, '').replace(/^(\d*[.,]\d{0,2}).*$/, '$1');
+      if (input.value !== sanitized) input.value = sanitized;
+      this.displayValue = sanitized;
+      const parsed = Number(sanitized.replace(',', '.'));
+      this.value = sanitized && Number.isFinite(parsed) ? parsed : null;
+    }
     this.onChange(this.value);
+  }
+  protected handleKeydown(event: KeyboardEvent): void {
+    if (
+      this.variant === 'native' ||
+      event.isComposing ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.altKey
+    )
+      return;
+    const allowedKeys = new Set([
+      'Backspace',
+      'Delete',
+      'Tab',
+      'Enter',
+      'Escape',
+      'ArrowLeft',
+      'ArrowRight',
+      'Home',
+      'End',
+    ]);
+    if (
+      allowedKeys.has(event.key) ||
+      /^\d$/.test(event.key) ||
+      (this.variant === 'decimal' && /^[.,]$/.test(event.key))
+    )
+      return;
+    event.preventDefault();
   }
 }

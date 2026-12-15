@@ -717,7 +717,10 @@ npx ntum-ui doctor</code></pre>
       </section>
       <section class="component-preview" aria-labelledby="number-input-title">
         <h2 id="number-input-title">Number input</h2>
-        <p>A numeric field with minimum, maximum and step validation.</p>
+        <p>
+          A native numeric field with minimum, maximum and step validation, plus integer and decimal
+          variants.
+        </p>
         <ntum-number-input
           label="Quantity"
           [formControl]="quantityControl"
@@ -726,7 +729,14 @@ npx ntum-ui doctor</code></pre>
           [max]="10"
           [step]="0.5"
         />
+        <ntum-number-input label="Hours" variant="integer" [formControl]="hoursControl" />
+        <ntum-number-input
+          label="Decimal quantity"
+          variant="decimal"
+          [formControl]="decimalQuantityControl"
+        />
         <pre><code>&lt;ntum-number-input label="Quantity" [formControl]="quantityControl" [step]="0.5" /&gt;</code></pre>
+        <pre><code>&lt;ntum-number-input label="Decimal quantity" variant="decimal" [formControl]="decimalQuantityControl" /&gt;</code></pre>
       </section>
       <section class="component-preview" aria-labelledby="percent-input-title">
         <h2 id="percent-input-title">Percent input</h2>

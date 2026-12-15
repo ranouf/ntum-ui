@@ -270,6 +270,8 @@ export class App implements AfterViewInit {
     { value: 'mail', label: 'Mail' },
   ];
   protected readonly quantityControl = new FormControl<number | null>(2.5);
+  protected readonly hoursControl = new FormControl<number | null>(8);
+  protected readonly decimalQuantityControl = new FormControl<number | null>(2.5);
   protected readonly galleryPage$ = new BehaviorSubject(1);
   protected readonly galleryPageSize$ = new BehaviorSubject(10);
   protected readonly projectColumns: readonly NtumTableColumn[] = [

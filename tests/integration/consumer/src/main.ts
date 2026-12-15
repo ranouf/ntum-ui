@@ -344,6 +344,8 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
       [max]="10"
       [step]="0.5"
     />
+    <ntum-number-input label="Hours" variant="integer" [formControl]="hours" />
+    <ntum-number-input label="Decimal quantity" variant="decimal" [formControl]="decimalQuantity" />
     <ntum-percent-input label="Completion" [formControl]="completion" [step]="0.5" />
     <ntum-money-input label="Budget" currency="CAD" [formControl]="budget" [min]="0" />
     <ntum-text-input label="Code name" [formControl]="codeName" [minLength]="3" [maxLength]="8" />
@@ -473,6 +475,8 @@ class App {
     { value: 'mail', label: 'Mail' },
   ];
   protected readonly quantity = new FormControl<number | null>(2.5);
+  protected readonly hours = new FormControl<number | null>(8);
+  protected readonly decimalQuantity = new FormControl<number | null>(2.5);
   protected readonly completion = new FormControl<number | null>(42.5);
   protected readonly budget = new FormControl<number | null>(125.75);
   protected readonly codeName = new FormControl('NTUM', { nonNullable: true });

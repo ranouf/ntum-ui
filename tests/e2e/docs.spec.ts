@@ -487,6 +487,12 @@ test('documents working button variants', async ({ page }, testInfo) => {
   const quantity = page.getByRole('spinbutton', { name: /Quantity/ });
   await quantity.fill('3.5');
   await expect(quantity).toHaveValue('3.5');
+  const hours = page.getByRole('textbox', { name: 'Hours' });
+  await hours.fill('a1-2.3');
+  await expect(hours).toHaveValue('123');
+  const decimalQuantity = page.getByRole('textbox', { name: 'Decimal quantity' });
+  await decimalQuantity.fill('12,345x');
+  await expect(decimalQuantity).toHaveValue('12,34');
   const completion = page.getByRole('spinbutton', { name: /Completion \(%\)/ });
   await completion.fill('62.5');
   await expect(completion).toHaveValue('62.5');
