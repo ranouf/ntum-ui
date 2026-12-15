@@ -54,6 +54,7 @@ import {
   NtumBadgeComponent,
   NtumButtonComponent,
   NtumCheckboxComponent,
+  NtumCheckboxGroupComponent,
   NtumEmailInputComponent,
   NtumInputComponent,
   NtumNumberInputComponent,
@@ -135,6 +136,7 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
     NtumBadgeComponent,
     NtumButtonComponent,
     NtumCheckboxComponent,
+    NtumCheckboxGroupComponent,
     NtumEmailInputComponent,
     NtumInputComponent,
     NtumNumberInputComponent,
@@ -315,6 +317,15 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
     <ntum-textarea label="Rich notes" [formControl]="richNotes" [enableRichContent]="true" />
     <p id="consumer-rich-notes-value">Rich value: {{ richNotes.value }}</p>
     <ntum-checkbox label="Accept terms" [formControl]="accepted" [required]="true" />
+    <ntum-checkbox label="Partial selection" [indeterminate]="true"
+      >Some teams selected</ntum-checkbox
+    >
+    <ntum-checkbox label="Select all teams" [iconOnly]="true" />
+    <ntum-checkbox-group label="Consumer teams" [formControl]="selectedTeams">
+      <ntum-checkbox label="North team" [value]="1" />
+      <ntum-checkbox label="South team" [value]="2" />
+    </ntum-checkbox-group>
+    <p id="consumer-checkbox-group-value">Selected teams: {{ selectedTeams.value?.join(', ') }}</p>
     <ntum-switch label="Notifications" [formControl]="notifications" />
     <ntum-field label="Project code" forId="consumer-project-code" hint="Use 3 to 8 letters">
       <input
@@ -478,6 +489,7 @@ class App {
     nonNullable: true,
   });
   protected readonly accepted = new FormControl(false, { nonNullable: true });
+  protected readonly selectedTeams = new FormControl<unknown[]>([1], { nonNullable: true });
   protected readonly notifications = new FormControl(false, { nonNullable: true });
   protected readonly region = new FormControl('north', { nonNullable: true });
   protected readonly regionOptions: readonly NtumSelectOption[] = [

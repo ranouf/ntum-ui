@@ -87,6 +87,7 @@ import {
   type NtumTableColumn,
   type NtumTableRow,
   NtumCheckboxComponent,
+  NtumCheckboxGroupComponent,
   NtumChipComponent,
   NtumFieldValueComponent,
   NtumFieldComponent,
@@ -174,6 +175,7 @@ import {
     NtumDropdownHeaderComponent,
     NtumDropdownItemComponent,
     NtumCheckboxComponent,
+    NtumCheckboxGroupComponent,
     NtumChipComponent,
     NtumFieldValueComponent,
     NtumFieldComponent,
@@ -261,6 +263,7 @@ export class App implements AfterViewInit {
     nonNullable: true,
   });
   protected readonly acceptedControl = new FormControl(false, { nonNullable: true });
+  protected readonly selectedTeamControl = new FormControl<unknown[]>([1], { nonNullable: true });
   protected readonly notificationsControl = new FormControl(false, { nonNullable: true });
   protected readonly regionControl = new FormControl('', { nonNullable: true });
   protected readonly regionOptions: readonly NtumSelectOption[] = [

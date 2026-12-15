@@ -46,7 +46,7 @@ This tracker covers every component in `packages/registry/components.json`. A re
 | button              | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | button-group        | Pending          |                                         |
 | card                | Pending          |                                         |
-| checkbox            | Pending          |                                         |
+| checkbox            | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | chip                | Pending          |                                         |
 | field-value         | Pending          |                                         |
 | email-input         | Recorded         | [Reference parity](REFERENCE_PARITY.md) |

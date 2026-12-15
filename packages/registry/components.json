@@ -357,9 +357,13 @@
     "checkbox": {
       "sourceDirectory": "packages/angular/src/lib/components/checkbox",
       "entry": "checkbox.component.ts",
-      "files": ["checkbox.component.ts", "checkbox.component.spec.ts"],
+      "files": [
+        "checkbox.component.ts",
+        "checkbox-group.component.ts",
+        "checkbox.component.spec.ts"
+      ],
       "componentExport": "NtumCheckboxComponent",
-      "stableExports": []
+      "stableExports": ["NtumCheckboxGroupComponent"]
     },
     "chip": {
       "sourceDirectory": "packages/angular/src/lib/components/chip",

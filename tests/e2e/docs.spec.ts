@@ -481,6 +481,15 @@ test('documents working button variants', async ({ page }, testInfo) => {
   const checkbox = page.getByRole('checkbox', { name: /Accept the terms/ });
   await checkbox.check();
   await expect(checkbox).toBeChecked();
+  const partialCheckbox = page.getByRole('checkbox', { name: 'Some projects selected' });
+  await expect(partialCheckbox).toHaveJSProperty('indeterminate', true);
+  await partialCheckbox.check();
+  await expect(partialCheckbox).toHaveJSProperty('indeterminate', false);
+  await expect(page.getByRole('checkbox', { name: 'Select all projects' })).toBeVisible();
+  const teamGroup = page.getByRole('group', { name: 'Teams' });
+  await expect(teamGroup.getByRole('checkbox', { name: 'North' })).toBeChecked();
+  await teamGroup.getByRole('checkbox', { name: 'South' }).check();
+  await expect(page.getByText('Selected teams: 1, 2')).toBeVisible();
   const controlSwitch = page.getByRole('switch', { name: 'Notifications' });
   await controlSwitch.check();
   await expect(controlSwitch).toBeChecked();

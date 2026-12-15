@@ -434,6 +434,19 @@ try {
   await checkbox.check();
   if (!(await checkbox.isChecked()))
     throw new Error('Packaged checkbox did not respond to native interaction');
+  const partialCheckbox = page.getByRole('checkbox', { name: 'Some teams selected' });
+  if (!(await partialCheckbox.evaluate((input) => input.indeterminate)))
+    throw new Error('Packaged checkbox did not expose its partial state');
+  await partialCheckbox.check();
+  if (await partialCheckbox.evaluate((input) => input.indeterminate))
+    throw new Error('Packaged checkbox did not clear its partial state');
+  if (!(await page.getByRole('checkbox', { name: 'Select all teams' }).isVisible()))
+    throw new Error('Packaged icon-only checkbox lost its accessible name');
+  const checkboxGroup = page.getByRole('group', { name: 'Consumer teams' });
+  if (!(await checkboxGroup.getByRole('checkbox', { name: 'North team' }).isChecked()))
+    throw new Error('Packaged checkbox group did not receive its typed form value');
+  await checkboxGroup.getByRole('checkbox', { name: 'South team' }).check();
+  await page.getByText('Selected teams: 1, 2').waitFor();
   const controlSwitch = page.getByRole('switch', { name: 'Notifications' });
   await controlSwitch.check();
   if (!(await controlSwitch.isChecked()))

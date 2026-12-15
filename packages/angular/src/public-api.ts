@@ -17,6 +17,7 @@ export { NtumFieldValueComponent } from './lib/components/field-value/field-valu
 export { NtumInputComponent } from './lib/components/input/input.component';
 export { NtumTextareaComponent } from './lib/components/textarea/textarea.component';
 export { NtumCheckboxComponent } from './lib/components/checkbox/checkbox.component';
+export { NtumCheckboxGroupComponent } from './lib/components/checkbox/checkbox-group.component';
 export { NtumSwitchComponent } from './lib/components/switch/switch.component';
 export { NtumFieldComponent } from './lib/components/field/field.component';
 export { NtumFormErrorMessageComponent } from './lib/components/form-error-message/form-error-message.component';

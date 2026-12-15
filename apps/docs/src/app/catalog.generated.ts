@@ -225,12 +225,20 @@ export const componentCatalog = [
         exportName: 'NtumCheckboxComponent',
         types: [],
         inputs: [
-          { name: 'label', type: 'string', required: true },
+          { name: 'label', type: 'string', required: false },
           { name: 'id', type: 'string', required: false },
           { name: 'error', type: 'string | null', required: false },
+          { name: 'invalid', type: 'boolean', required: false },
+          { name: 'indeterminate', type: 'boolean', required: false },
+          { name: 'iconOnly', type: 'boolean', required: false },
+          { name: 'checked', type: 'boolean', required: false },
+          { name: 'value', type: 'unknown', required: false },
           { name: 'disabled', type: 'boolean', required: false },
         ],
-        outputs: [],
+        outputs: [
+          { name: 'checkedChange', type: 'EventEmitter<boolean>', required: false },
+          { name: 'blurred', type: 'EventEmitter<void>', required: false },
+        ],
       },
       {
         slug: 'switch',

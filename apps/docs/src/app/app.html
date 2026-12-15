@@ -690,9 +690,20 @@ npx ntum-ui doctor</code></pre>
       </section>
       <section class="component-preview" aria-labelledby="checkbox-title">
         <h2 id="checkbox-title">Checkbox</h2>
-        <p>A native boolean control with a required validator.</p>
+        <p>A native boolean control with required, partial and icon-only states.</p>
         <ntum-checkbox label="Accept the terms" [formControl]="acceptedControl" [required]="true" />
+        <ntum-checkbox label="Partial selection" [indeterminate]="true">
+          Some projects selected
+        </ntum-checkbox>
+        <ntum-checkbox label="Select all projects" [iconOnly]="true" />
+        <ntum-checkbox-group label="Teams" [formControl]="selectedTeamControl">
+          <ntum-checkbox label="North" [value]="1" />
+          <ntum-checkbox label="South" [value]="2" />
+        </ntum-checkbox-group>
+        <p>Selected teams: {{ selectedTeamControl.value?.join(', ') }}</p>
         <pre><code>&lt;ntum-checkbox label="Accept the terms" [formControl]="acceptedControl" /&gt;</code></pre>
+        <pre><code>&lt;ntum-checkbox label="Partial selection" [indeterminate]="true"&gt;Some projects selected&lt;/ntum-checkbox&gt;</code></pre>
+        <pre><code>&lt;ntum-checkbox-group label="Teams" [formControl]="selectedTeamControl"&gt;&lt;ntum-checkbox label="North" [value]="1" /&gt;&lt;/ntum-checkbox-group&gt;</code></pre>
       </section>
       <section class="component-preview" aria-labelledby="switch-title">
         <h2 id="switch-title">Switch</h2>
