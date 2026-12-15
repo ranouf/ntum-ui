@@ -14,7 +14,7 @@ export { NtumAvatarComponent } from './lib/components/avatar/avatar.component';
 export { NtumIconComponent } from './lib/components/icon/icon.component';
 export type { NtumIconVariant } from './lib/components/icon/icon.component';
 export { NtumSeparatorComponent } from './lib/components/separator/separator.component';
-export { NtumTitleComponent } from './lib/components/title/title.component';
+export { NtumTitleComponent, type NtumTitleVariant } from './lib/components/title/title.component';
 export { NtumFieldValueComponent } from './lib/components/field-value/field-value.component';
 export type { NtumFieldValueVariant } from './lib/components/field-value/field-value.component';
 export { NtumInputComponent } from './lib/components/input/input.component';
@@ -139,7 +139,11 @@ export {
   NtumLanguageSwitcherComponent,
   type NtumLanguageOption,
 } from './lib/components/language-switcher/language-switcher.component';
-export { NtumSectionComponent } from './lib/components/section/section.component';
+export {
+  NtumSectionComponent,
+  type NtumSectionVariant,
+} from './lib/components/section/section.component';
+export { NtumSectionHeaderActionDirective } from './lib/components/section/section-header-action.directive';
 export {
   NtumSidebarComponent,
   type NtumSidebarItem,

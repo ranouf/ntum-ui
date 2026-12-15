@@ -25,9 +25,14 @@
     "section": {
       "sourceDirectory": "packages/angular/src/lib/components/section",
       "entry": "section.component.ts",
-      "files": ["section.component.ts", "section.component.spec.ts"],
+      "files": [
+        "section.component.ts",
+        "section-header-action.directive.ts",
+        "section.component.spec.ts"
+      ],
       "componentExport": "NtumSectionComponent",
-      "stableExports": []
+      "stableExports": ["NtumSectionHeaderActionDirective"],
+      "stableTypeExports": ["NtumSectionVariant"]
     },
     "sidebar": {
       "sourceDirectory": "packages/angular/src/lib/components/sidebar",
@@ -521,7 +526,8 @@
       "entry": "title.component.ts",
       "files": ["title.component.ts", "title.component.spec.ts"],
       "componentExport": "NtumTitleComponent",
-      "stableExports": []
+      "stableExports": [],
+      "stableTypeExports": ["NtumTitleVariant"]
     },
     "textarea": {
       "sourceDirectory": "packages/angular/src/lib/components/textarea",

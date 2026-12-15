@@ -7,7 +7,7 @@ This tracker covers every component in `packages/registry/components.json`. A re
 | metric-card         | Pending          |                                         |
 | theme-toggle        | Pending          |                                         |
 | language-switcher   | Pending          |                                         |
-| section             | Pending          |                                         |
+| section             | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | sidebar             | Pending          |                                         |
 | toolbar             | Pending          |                                         |
 | calendar            | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
@@ -65,7 +65,7 @@ This tracker covers every component in `packages/registry/components.json`. A re
 | select              | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | switch              | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | text-input          | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
-| title               | Pending          |                                         |
+| title               | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | textarea            | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 
 The master plan names 65 components. `IconButton` is intentionally absent: the user chose one Button component with a Lucide `icon` input and an accessible icon-only form. `DataGrid` was removed at the user's request because `ntum-table` supplies the full table behavior.

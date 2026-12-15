@@ -1,7 +1,14 @@
 import { Component } from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { LucideBell, LucideInfo, LucideMoon, LucidePlus, LucideSave } from '@lucide/angular';
+import {
+  LucideBell,
+  LucideInfo,
+  LucideMail,
+  LucideMoon,
+  LucidePlus,
+  LucideSave,
+} from '@lucide/angular';
 import {
   NtumAvatarComponent,
   NtumAlertComponent,
@@ -19,6 +26,8 @@ import {
   NtumThemeToggleComponent,
   NtumLanguageSwitcherComponent,
   NtumSectionComponent,
+  NtumTitleComponent,
+  NtumSectionHeaderActionDirective,
   NtumSidebarComponent,
   NtumToolbarComponent,
   NtumCalendarComponent,
@@ -107,6 +116,8 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
     NtumThemeToggleComponent,
     NtumLanguageSwitcherComponent,
     NtumSectionComponent,
+    NtumTitleComponent,
+    NtumSectionHeaderActionDirective,
     NtumSidebarComponent,
     NtumToolbarComponent,
     NtumCalendarComponent,
@@ -195,6 +206,13 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
     <ntum-avatar name="Ada Lovelace" />
     <ntum-metric-card label="Consumer tasks" [value]="42" change="+12%" trend="up" />
     <ntum-section title="Consumer section" [level]="3"><p>Section body</p></ntum-section>
+    <ntum-title variant="card" [level]="3">Consumer card title</ntum-title>
+    <ntum-section title="Consumer messages" variant="plain" [icon]="mailIcon">
+      <ng-template ntumSectionHeaderAction
+        ><ntum-button [variant]="outlineVariant">See all</ntum-button></ng-template
+      >
+      <p>Recent consumer messages</p>
+    </ntum-section>
     <ntum-sidebar
       label="Consumer navigation"
       [items]="[
@@ -514,6 +532,7 @@ class App {
   protected readonly outlineVariant = NtumButtonVariant.Outline;
   protected groupedClicks = 0;
   protected readonly saveIcon = LucideSave;
+  protected readonly mailIcon = LucideMail;
   protected readonly bellIcon = LucideBell;
   protected readonly infoIcon = LucideInfo;
   protected badgeVisible = true;

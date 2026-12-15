@@ -247,6 +247,9 @@ try {
   await expect(page.locator('#consumer-chip-state')).toHaveText('Chip visible: false');
   if (!(await page.getByRole('img', { name: 'Ada Lovelace' }).isVisible()))
     throw new Error('Packaged avatar is not accessible');
+  await expect(page.locator('ntum-title h3[data-variant="card"]')).toHaveText(
+    'Consumer card title',
+  );
   if (
     !(await page
       .getByRole('img', { name: 'Consumer alerts' })
@@ -291,6 +294,14 @@ try {
       .isVisible())
   )
     throw new Error('Packaged section did not expose its named region');
+  const plainSection = page.locator('ntum-section').getByRole('region', {
+    name: 'Consumer messages',
+  });
+  await expect(plainSection).toHaveAttribute('data-variant', 'plain');
+  await expect(plainSection.locator('ntum-icon svg')).toBeVisible();
+  await expect(plainSection.getByRole('button', { name: 'See all' })).toHaveClass(
+    /ntum-button--outline/,
+  );
   if (
     (await page
       .getByRole('navigation', { name: 'Consumer navigation' })

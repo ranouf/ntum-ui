@@ -292,6 +292,9 @@ test('documents working button variants', async ({ page }, testInfo) => {
     '514 555-0199',
   );
   await expect(page.locator('ntum-metric-card')).toContainText('+12% this week');
+  await expect(page.locator('ntum-title h3[data-variant="card"]')).toHaveText(
+    'Projected card title',
+  );
   await page.getByRole('button', { name: 'Switch to dark theme' }).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await page.getByRole('button', { name: 'Switch to light theme' }).click();
@@ -301,6 +304,12 @@ test('documents working button variants', async ({ page }, testInfo) => {
   await expect(
     page.locator('ntum-section').getByRole('region', { name: 'Project summary' }),
   ).toContainText('Latest project activity');
+  const plainSection = page.locator('ntum-section').getByRole('region', { name: 'Messages' });
+  await expect(plainSection).toHaveAttribute('data-variant', 'plain');
+  await expect(plainSection.locator('ntum-icon svg')).toBeVisible();
+  await expect(plainSection.getByRole('button', { name: 'See all' })).toHaveClass(
+    /ntum-button--outline/,
+  );
   await expect(
     page
       .getByRole('navigation', { name: 'Gallery navigation' })

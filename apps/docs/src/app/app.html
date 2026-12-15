@@ -308,6 +308,7 @@ npx ntum-ui doctor</code></pre>
         <h2 id="title-title">Title</h2>
         <p>Choose a real heading level for the document outline.</p>
         <ntum-title text="Section title" [level]="3" />
+        <ntum-title variant="card" [level]="3">Projected card title</ntum-title>
         <pre><code>&lt;ntum-title text="Section title" [level]="3" /&gt;</code></pre>
       </section>
       <section class="component-preview" aria-labelledby="field-value-title">
@@ -346,10 +347,16 @@ npx ntum-ui doctor</code></pre>
       </section>
       <section class="component-preview" aria-labelledby="section-title">
         <h2 id="section-title">Section</h2>
-        <p>A named content region with a real heading.</p>
+        <p>A named content region with a projected header action and a plain variant.</p>
         <ntum-section title="Project summary" [level]="3"
           ><p>Latest project activity.</p></ntum-section
         >
+        <ntum-section title="Messages" variant="plain" [icon]="mailIcon">
+          <ng-template ntumSectionHeaderAction>
+            <ntum-button [variant]="variants.Outline">See all</ntum-button>
+          </ng-template>
+          <p>Recent messages.</p>
+        </ntum-section>
         <pre><code>&lt;ntum-section title="Summary" [level]="3"&gt;...&lt;/ntum-section&gt;</code></pre>
       </section>
       <section class="component-preview" aria-labelledby="sidebar-title">
