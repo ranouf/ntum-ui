@@ -200,10 +200,17 @@
     "active-filters": {
       "sourceDirectory": "packages/angular/src/lib/components/active-filters",
       "entry": "active-filters.component.ts",
-      "files": ["active-filters.component.ts", "active-filters.component.spec.ts"],
+      "files": [
+        "active-filters.component.ts",
+        "active-filter-value.directive.ts",
+        "active-filters.component.spec.ts"
+      ],
       "componentExport": "NtumActiveFiltersComponent",
-      "stableExports": [],
-      "stableTypeExports": ["NtumActiveFilter"]
+      "stableExports": ["NtumActiveFilterValueDirective"],
+      "stableTypeExports": ["NtumActiveFilter"],
+      "localExportSources": {
+        "NtumActiveFilterValueDirective": "active-filter-value.directive"
+      }
     },
     "tabs": {
       "sourceDirectory": "packages/angular/src/lib/components/tabs",

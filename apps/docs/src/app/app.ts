@@ -7,7 +7,7 @@ import {
   HostListener,
   inject,
 } from '@angular/core';
-import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { BehaviorSubject, startWith } from 'rxjs';
 import {
   LucideBell,
@@ -71,6 +71,7 @@ import {
   NtumTableRowDetailDirective,
   NtumFilterBarComponent,
   NtumActiveFiltersComponent,
+  NtumActiveFilterValueDirective,
   type NtumActiveFilter,
   NtumTabsComponent,
   NtumTabComponent,
@@ -169,6 +170,7 @@ import {
     NtumTableRowDetailDirective,
     NtumFilterBarComponent,
     NtumActiveFiltersComponent,
+    NtumActiveFilterValueDirective,
     NtumTabsComponent,
     NtumTabComponent,
     NtumAccordionComponent,
@@ -319,6 +321,14 @@ export class App implements AfterViewInit {
     { key: 'region', label: 'Region', value: 'North' },
     { key: 'status', label: 'Status', value: 'Open' },
   ]);
+  protected readonly activeFiltersForm = new FormGroup({
+    region: new FormControl<string[] | null>(['North', 'South']),
+    createdRange: new FormControl<{ from: string; to: string } | null>({
+      from: '2026-10-01',
+      to: '2026-10-31',
+    }),
+  });
+  protected activeFormFilterCount = 0;
   protected readonly projectTabs: readonly NtumTab[] = [
     { id: 'overview', label: 'Overview', content: 'Project overview' },
     { id: 'activity', label: 'Activity', content: 'Recent activity' },

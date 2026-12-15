@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
-import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { LucideBell, LucideInfo, LucideMoon, LucidePlus, LucideSave } from '@lucide/angular';
 import {
   NtumAvatarComponent,
@@ -35,6 +35,7 @@ import {
   NtumTableRowDetailDirective,
   NtumFilterBarComponent,
   NtumActiveFiltersComponent,
+  NtumActiveFilterValueDirective,
   NtumTabsComponent,
   NtumTabComponent,
   NtumAccordionComponent,
@@ -122,6 +123,7 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
     NtumTableRowDetailDirective,
     NtumFilterBarComponent,
     NtumActiveFiltersComponent,
+    NtumActiveFilterValueDirective,
     NtumTabsComponent,
     NtumTabComponent,
     NtumAccordionComponent,
@@ -316,6 +318,17 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
       (removed)="removeFilter($event)"
       (cleared)="activeFilters = []"
     />
+    <p>Form active filters: {{ activeFormFilterCount }}</p>
+    <ntum-active-filters
+      label="Consumer form filters"
+      [form]="activeFiltersForm"
+      [controlLabels]="{ region: 'Region', createdRange: 'Date created' }"
+      (activeFiltersCountChange)="activeFormFilterCount = $event"
+    >
+      <ng-template controlName="createdRange" let-range
+        >{{ range.from }} – {{ range.to }}</ng-template
+      >
+    </ntum-active-filters>
     <ntum-tabs
       label="Consumer sections"
       [tabs]="tabs"
@@ -519,6 +532,14 @@ class App {
   protected activeFilters: readonly NtumActiveFilter[] = [
     { key: 'region', label: 'Region', value: 'North' },
   ];
+  protected readonly activeFiltersForm = new FormGroup({
+    region: new FormControl<string[] | null>(['North', 'South']),
+    createdRange: new FormControl<{ from: string; to: string } | null>({
+      from: '2026-10-01',
+      to: '2026-10-31',
+    }),
+  });
+  protected activeFormFilterCount = 0;
   protected readonly tabs: readonly NtumTab[] = [
     { id: 'overview', label: 'Overview', content: 'Consumer overview' },
     { id: 'activity', label: 'Activity', content: 'Consumer activity' },

@@ -600,6 +600,18 @@ npx ntum-ui doctor</code></pre>
           (cleared)="clearActiveFilters()"
         />
         <pre><code>&lt;ntum-active-filters [filters]="activeFilters" (removed)="removeFilter($event)" /&gt;</code></pre>
+        <p>Form active filters: {{ activeFormFilterCount }}</p>
+        <ntum-active-filters
+          label="Form active filters"
+          [form]="activeFiltersForm"
+          [controlLabels]="{ region: 'Region', createdRange: 'Date created' }"
+          (activeFiltersCountChange)="activeFormFilterCount = $event"
+        >
+          <ng-template controlName="createdRange" let-range>
+            {{ range.from }} – {{ range.to }}
+          </ng-template>
+        </ntum-active-filters>
+        <pre><code>&lt;ntum-active-filters [form]="filtersForm" [controlLabels]="labels" (activeFiltersCountChange)="count = $event"&gt;&lt;ng-template controlName="createdRange" let-range&gt;{{ '{' }}{{ '{' }} range.from {{ '}' }}{{ '}' }}&lt;/ng-template&gt;&lt;/ntum-active-filters&gt;</code></pre>
       </section>
       <section class="component-preview" aria-labelledby="tabs-title">
         <h2 id="tabs-title">Tabs</h2>

@@ -87,6 +87,7 @@ export {
   NtumActiveFiltersComponent,
   type NtumActiveFilter,
 } from './lib/components/active-filters/active-filters.component';
+export { NtumActiveFilterValueDirective } from './lib/components/active-filters/active-filter-value.directive';
 export {
   NtumTabComponent,
   NtumTabsComponent,

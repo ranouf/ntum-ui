@@ -501,8 +501,17 @@ try {
     () => globalThis.document.querySelector('#consumer-filter-query')?.value === '',
   );
   const activeFilters = page.getByRole('region', { name: 'Active filters' });
+  if ((await activeFilters.locator('ntum-badge [data-variant="tag"]').count()) !== 1)
+    throw new Error('Packaged active filters did not reuse tag badges');
   await activeFilters.getByRole('button', { name: 'Remove Region filter' }).click();
   await activeFilters.getByText('No active filters').waitFor();
+  const formFilters = page.getByRole('region', { name: 'Consumer form filters' });
+  await page.getByText('Form active filters: 3').waitFor();
+  await formFilters.getByText('2026-10-01 – 2026-10-31').waitFor();
+  await formFilters.getByRole('button', { name: 'Remove Region filter' }).first().click();
+  await formFilters.getByText(/Region:\s*South/).waitFor();
+  await formFilters.getByRole('button', { name: 'Clear all filters' }).click();
+  await page.getByText('Form active filters: 0').waitFor();
   const consumerTabs = page.getByRole('tablist', { name: 'Consumer sections' });
   await consumerTabs.getByRole('tab', { name: 'Activity' }).click();
   await page.getByRole('tabpanel', { name: 'Activity' }).getByText('Consumer activity').waitFor();

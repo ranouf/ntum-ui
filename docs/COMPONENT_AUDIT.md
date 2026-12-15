@@ -26,7 +26,7 @@ This tracker covers every component in `packages/registry/components.json`. A re
 | pagination          | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | table               | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | filter-bar          | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
-| active-filters      | Pending          |                                         |
+| active-filters      | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | tabs                | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | accordion           | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | breadcrumb          | Pending          |                                         |

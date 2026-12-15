@@ -686,11 +686,15 @@ export const componentCatalog = [
         types: ['NtumActiveFilter'],
         inputs: [
           { name: 'label', type: 'string', required: false },
+          { name: 'clearLabel', type: 'string', required: false },
           { name: 'filters', type: 'readonly NtumActiveFilter[]', required: false },
+          { name: 'form', type: 'FormGroup<any> | null', required: false },
+          { name: 'controlLabels', type: 'Readonly<Record<string, string>>', required: false },
         ],
         outputs: [
           { name: 'removed', type: 'EventEmitter<string>', required: false },
           { name: 'cleared', type: 'EventEmitter<void>', required: false },
+          { name: 'activeFiltersCountChange', type: 'EventEmitter<number>', required: false },
         ],
       },
       {
