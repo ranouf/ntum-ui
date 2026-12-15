@@ -216,6 +216,25 @@ try {
     throw new Error(`Packaged badge theme failed: ${officialBadgeColor}`);
   if (!(await page.getByRole('img', { name: 'Ada Lovelace' }).isVisible()))
     throw new Error('Packaged avatar is not accessible');
+  if ((await page.locator('ntum-field-value dl dd').textContent()).trim() !== '42')
+    throw new Error('Packaged field value lost its labelled form');
+  if (
+    (await page.getByRole('link', { name: 'ada@example.com' }).getAttribute('href')) !==
+    'mailto:ada@example.com'
+  )
+    throw new Error('Packaged field value did not render a mailto link');
+  if (
+    !(await page.locator('ntum-field-value [data-variant="phone"]').textContent()).includes(
+      '514 555-0199',
+    )
+  )
+    throw new Error('Packaged field value did not format the phone number');
+  if (
+    !(await page.locator('ntum-field-value [data-variant="date"]').textContent()).includes(
+      '06/15/2026',
+    )
+  )
+    throw new Error('Packaged field value did not format the date');
   if (!(await page.locator('ntum-metric-card').textContent()).includes('+12%'))
     throw new Error('Packaged metric card did not render the comparison');
   await page.getByRole('button', { name: 'Switch to dark theme' }).click();

@@ -287,9 +287,14 @@ npx ntum-ui doctor</code></pre>
       </section>
       <section class="component-preview" aria-labelledby="field-value-title">
         <h2 id="field-value-title">Field value</h2>
-        <p>A read-only label and value pair.</p>
+        <p>A read-only label and value pair, or a standalone formatted value.</p>
         <ntum-field-value label="Open tasks" [value]="42" />
+        <ntum-field-value value="Ada" variant="emphasis" />
+        <ntum-field-value value="ada@example.com" variant="email" />
+        <ntum-field-value value="5145550199" variant="phone" />
+        <ntum-field-value value="2026-06-15" variant="date" locale="en-US" />
         <pre><code>&lt;ntum-field-value label="Open tasks" [value]="42" /&gt;</code></pre>
+        <pre><code>&lt;ntum-field-value value="ada@example.com" variant="email" /&gt;</code></pre>
       </section>
       <section class="component-preview" aria-labelledby="metric-card-title">
         <h2 id="metric-card-title">Metric card</h2>

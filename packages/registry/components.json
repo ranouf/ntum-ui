@@ -377,7 +377,8 @@
       "entry": "field-value.component.ts",
       "files": ["field-value.component.ts", "field-value.component.spec.ts"],
       "componentExport": "NtumFieldValueComponent",
-      "stableExports": []
+      "stableExports": [],
+      "stableTypeExports": ["NtumFieldValueVariant"]
     },
     "email-input": {
       "sourceDirectory": "packages/angular/src/lib/components/email-input",

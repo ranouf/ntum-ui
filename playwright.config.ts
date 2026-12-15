@@ -1,10 +1,13 @@
 import { defineConfig, devices } from '@playwright/test';
 import process from 'node:process';
 
+const docsPort = process.env['NTUM_DOCS_PORT'] ?? '4200';
+const docsUrl = `http://127.0.0.1:${docsPort}`;
+
 export default defineConfig({
   testDir: './tests/e2e',
   use: {
-    baseURL: 'http://127.0.0.1:4200',
+    baseURL: docsUrl,
     browserName: 'chromium',
     channel: process.env['CI'] ? undefined : 'chrome',
   },
@@ -13,8 +16,8 @@ export default defineConfig({
     { name: 'mobile', use: { ...devices['Pixel 7'] } },
   ],
   webServer: {
-    command: 'npm run start:docs -- --host 127.0.0.1',
-    url: 'http://127.0.0.1:4200',
+    command: `npm run start:docs -- --host 127.0.0.1 --port ${docsPort}`,
+    url: docsUrl,
     reuseExistingServer: !process.env['CI'],
     timeout: 120_000,
   },

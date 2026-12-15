@@ -14,6 +14,7 @@ export { NtumIconComponent } from './lib/components/icon/icon.component';
 export { NtumSeparatorComponent } from './lib/components/separator/separator.component';
 export { NtumTitleComponent } from './lib/components/title/title.component';
 export { NtumFieldValueComponent } from './lib/components/field-value/field-value.component';
+export type { NtumFieldValueVariant } from './lib/components/field-value/field-value.component';
 export { NtumInputComponent } from './lib/components/input/input.component';
 export { NtumTextareaComponent } from './lib/components/textarea/textarea.component';
 export { NtumCheckboxComponent } from './lib/components/checkbox/checkbox.component';

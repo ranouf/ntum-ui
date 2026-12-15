@@ -267,6 +267,13 @@ test('documents working button variants', async ({ page }, testInfo) => {
   await expect(page.getByRole('img', { name: 'Featured' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Section title', level: 3 })).toBeVisible();
   await expect(page.locator('ntum-field-value dd')).toHaveText('42');
+  await expect(page.getByRole('link', { name: 'ada@example.com' })).toHaveAttribute(
+    'href',
+    'mailto:ada@example.com',
+  );
+  await expect(page.locator('ntum-field-value [data-variant="phone"]')).toContainText(
+    '514 555-0199',
+  );
   await expect(page.locator('ntum-metric-card')).toContainText('+12% this week');
   await page.getByRole('button', { name: 'Switch to dark theme' }).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');

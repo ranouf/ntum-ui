@@ -63,6 +63,7 @@ import {
   NtumPasswordInputComponent,
   NtumPhoneInputComponent,
   NtumFieldComponent,
+  NtumFieldValueComponent,
   NtumFormErrorMessageComponent,
   NtumRadioGroupComponent,
   NtumRadioComponent,
@@ -146,6 +147,7 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
     NtumPasswordInputComponent,
     NtumPhoneInputComponent,
     NtumFieldComponent,
+    NtumFieldValueComponent,
     NtumFormErrorMessageComponent,
     NtumRadioGroupComponent,
     NtumRadioComponent,
@@ -159,6 +161,10 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
     <ntum-button [icon]="saveIcon">Packaged button</ntum-button>
     <ntum-button [icon]="plusIcon" label="Add package item" />
     <ntum-badge variant="success">Ready</ntum-badge>
+    <ntum-field-value label="Tasks" [value]="42" />
+    <ntum-field-value value="ada@example.com" variant="email" />
+    <ntum-field-value value="5145550199" variant="phone" />
+    <ntum-field-value value="2026-06-15" variant="date" locale="en-US" />
     <ntum-avatar name="Ada Lovelace" />
     <ntum-metric-card label="Consumer tasks" [value]="42" change="+12%" trend="up" />
     <ntum-section title="Consumer section" [level]="3"><p>Section body</p></ntum-section>
