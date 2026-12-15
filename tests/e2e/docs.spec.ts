@@ -559,6 +559,7 @@ test('documents working button variants', async ({ page }, testInfo) => {
   await menu.getByRole('menuitem', { name: 'Edit project' }).click();
   await expect(page.getByText('Last action: edit')).toBeVisible();
   const menuTrigger = page.getByRole('button', { name: 'Project actions' });
+  await expect(menuTrigger).toHaveClass(/ntum-button--outline/);
   await menuTrigger.focus();
   await menuTrigger.press('ArrowDown');
   await expect(menu.getByRole('menuitem', { name: 'Edit project' })).toBeFocused();
@@ -566,6 +567,17 @@ test('documents working button variants', async ({ page }, testInfo) => {
   await expect(menu.getByRole('menuitem', { name: 'Share project' })).toBeFocused();
   await menu.getByRole('menuitem', { name: 'Share project' }).press('Escape');
   await expect(menuTrigger).toBeFocused();
+  const tableMenuTrigger = page.getByRole('button', { name: 'Table actions' });
+  await expect(tableMenuTrigger).toHaveClass(/ntum-button--icon-only/);
+  await expect(tableMenuTrigger).toHaveClass(/ntum-button--ghost/);
+  await expect(tableMenuTrigger.locator('svg')).toBeVisible();
+  await tableMenuTrigger.click();
+  const tableMenuItem = page
+    .getByRole('menu', { name: 'Table actions' })
+    .getByRole('menuitem', { name: 'View row' });
+  await expect(tableMenuItem).toHaveClass(/ntum-button--menu/);
+  await tableMenuItem.click();
+  await expect(page.getByText('Last action: view')).toBeVisible();
   await page.getByRole('button', { name: 'Choose region' }).click();
   const dropdown = page.getByRole('listbox', { name: 'Choose region' });
   await dropdown.getByRole('option', { name: 'South' }).click();

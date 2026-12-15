@@ -202,6 +202,7 @@ npx ntum-ui doctor</code></pre>
         <ntum-button>Primary</ntum-button>
         <ntum-button [variant]="variants.Secondary">Secondary</ntum-button>
         <ntum-button [variant]="variants.Outline">Outline</ntum-button>
+        <ntum-button [variant]="variants.Ghost">Ghost</ntum-button>
         <ntum-button [variant]="variants.Danger">Danger</ntum-button>
         <ntum-button [icon]="saveIcon">Save with icon</ntum-button>
         <ntum-button [icon]="plusIcon" label="Add one" (click)="increment()" />
@@ -682,6 +683,12 @@ npx ntum-ui doctor</code></pre>
         <ntum-menu
           label="Project actions"
           [items]="projectMenuItems"
+          (selected)="chooseMenuAction($event)"
+        />
+        <ntum-menu
+          label="Table actions"
+          variant="table-action"
+          [items]="[{ id: 'view', label: 'View row' }]"
           (selected)="chooseMenuAction($event)"
         />
         @if (lastMenuAction$ | async; as action) {

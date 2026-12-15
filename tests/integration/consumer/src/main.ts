@@ -369,6 +369,12 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
       (currentIdChange)="currentStepId = $event"
     />
     <ntum-menu label="Consumer actions" [items]="menuItems" (selected)="lastMenuAction = $event" />
+    <ntum-menu
+      label="Consumer table actions"
+      variant="table-action"
+      [items]="[{ id: 'view', label: 'View row' }]"
+      (selected)="lastMenuAction = $event"
+    />
     <p>Last menu action: {{ lastMenuAction }}</p>
     <ntum-dropdown
       label="Consumer region choice"

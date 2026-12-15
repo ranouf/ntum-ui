@@ -22,7 +22,9 @@ import { NtumButtonSize, NtumButtonVariant } from './button.types';
       class="ntum-button select-none"
       [class.ntum-button--secondary]="variant === variants.Secondary"
       [class.ntum-button--outline]="variant === variants.Outline"
+      [class.ntum-button--ghost]="variant === variants.Ghost"
       [class.ntum-button--danger]="variant === variants.Danger"
+      [class.ntum-button--menu]="variant === variants.Menu"
       [class.ntum-button--small]="size === sizes.Small"
       [class.ntum-button--large]="size === sizes.Large"
       [class.ntum-button--icon-only]="iconOnly"
@@ -35,6 +37,8 @@ import { NtumButtonSize, NtumButtonVariant } from './button.types';
       [attr.aria-haspopup]="ariaHaspopup"
       [attr.aria-expanded]="ariaExpanded"
       [attr.aria-controls]="ariaControls"
+      [attr.role]="nativeRole"
+      [attr.tabindex]="tabIndex"
     >
       @if (loading) {
         <svg
@@ -87,9 +91,32 @@ import { NtumButtonSize, NtumButtonVariant } from './button.types';
       background: transparent;
       color: var(--ntum-foreground);
     }
+    .ntum-button--ghost {
+      background: transparent;
+      color: var(--ntum-foreground);
+    }
+    .ntum-button--ghost:hover:not(:disabled) {
+      background: var(--ntum-surface);
+      opacity: 1;
+    }
     .ntum-button--danger {
       background: var(--ntum-danger);
       color: var(--ntum-danger-foreground);
+    }
+    .ntum-button--menu {
+      width: 100%;
+      min-height: 2.125rem;
+      justify-content: flex-start;
+      padding: 0 var(--ntum-space-3);
+      border-color: transparent;
+      background: transparent;
+      color: var(--ntum-foreground);
+      font-weight: 400;
+      text-align: left;
+    }
+    .ntum-button--menu:hover:not(:disabled) {
+      background: var(--ntum-surface);
+      opacity: 1;
     }
     .ntum-button--small {
       min-height: var(--ntum-control-height-small);
@@ -145,6 +172,8 @@ export class NtumButtonComponent implements AfterContentChecked {
   @Input() public ariaHaspopup: 'dialog' | 'menu' | 'listbox' | 'tree' | 'grid' | null = null;
   @Input() public ariaExpanded: boolean | null = null;
   @Input() public ariaControls: string | null = null;
+  @Input() public nativeRole: 'menuitem' | null = null;
+  @Input() public tabIndex: number | null = null;
   @Input({ transform: booleanAttribute }) public fullWidth = false;
   @Input() public disabled = false;
   @Input() public loading = false;

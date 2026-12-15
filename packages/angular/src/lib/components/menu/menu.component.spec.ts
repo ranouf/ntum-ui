@@ -23,7 +23,9 @@ describe('NtumMenuComponent', () => {
     await TestBed.configureTestingModule({ imports: [TestHost] }).compileComponents();
     const fixture = TestBed.createComponent(TestHost);
     fixture.detectChanges();
-    const trigger = fixture.nativeElement.querySelector('.ntum-menu-trigger') as HTMLButtonElement;
+    const trigger = fixture.nativeElement.querySelector(
+      '.ntum-menu-trigger button',
+    ) as HTMLButtonElement;
     const menu = fixture.nativeElement.querySelector('[role="menu"]') as HTMLElement;
     expect(trigger.getAttribute('aria-haspopup')).toBe('menu');
     expect(trigger.getAttribute('aria-expanded')).toBe('false');
@@ -32,6 +34,12 @@ describe('NtumMenuComponent', () => {
     expect(menu.hidden).toBe(false);
     expect(trigger.getAttribute('aria-expanded')).toBe('true');
     expect(menu.querySelectorAll('[role="menuitem"]').length).toBe(3);
+    expect(trigger.classList.contains('ntum-button--outline')).toBe(true);
+    expect(
+      (menu.querySelector('[role="menuitem"]') as HTMLButtonElement).classList.contains(
+        'ntum-button--menu',
+      ),
+    ).toBe(true);
     expect((menu.querySelectorAll('button')[1] as HTMLButtonElement).disabled).toBe(true);
     (menu.querySelectorAll('button')[2] as HTMLButtonElement).click();
     fixture.detectChanges();
@@ -43,7 +51,9 @@ describe('NtumMenuComponent', () => {
     await TestBed.configureTestingModule({ imports: [TestHost] }).compileComponents();
     const fixture = TestBed.createComponent(TestHost);
     fixture.detectChanges();
-    const trigger = fixture.nativeElement.querySelector('.ntum-menu-trigger') as HTMLButtonElement;
+    const trigger = fixture.nativeElement.querySelector(
+      '.ntum-menu-trigger button',
+    ) as HTMLButtonElement;
     const menu = fixture.nativeElement.querySelector('[role="menu"]') as HTMLElement;
     trigger.click();
     fixture.detectChanges();

@@ -2,7 +2,9 @@ export enum NtumButtonVariant {
   Primary = 'primary',
   Secondary = 'secondary',
   Outline = 'outline',
+  Ghost = 'ghost',
   Danger = 'danger',
+  Menu = 'menu',
 }
 
 export enum NtumButtonSize {

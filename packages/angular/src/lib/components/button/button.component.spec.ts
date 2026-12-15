@@ -95,4 +95,27 @@ describe('NtumButtonComponent', () => {
     const button = fixture.nativeElement.querySelector('button') as HTMLButtonElement;
     expect(button.classList.contains('ntum-button--danger')).toBe(true);
   });
+
+  it('supports accessible menu items through the menu variant', async () => {
+    const fixture = await renderStandalone(NtumButtonComponent, {
+      variant: NtumButtonVariant.Menu,
+      nativeRole: 'menuitem',
+      tabIndex: -1,
+    });
+    const button = fixture.nativeElement.querySelector('button') as HTMLButtonElement;
+    expect(button.classList.contains('ntum-button--menu')).toBe(true);
+    expect(button.getAttribute('role')).toBe('menuitem');
+    expect(button.tabIndex).toBe(-1);
+  });
+
+  it('supports the reference ghost variant for icon actions', async () => {
+    const fixture = await renderStandalone(NtumButtonComponent, {
+      variant: NtumButtonVariant.Ghost,
+    });
+    expect(
+      (fixture.nativeElement.querySelector('button') as HTMLButtonElement).classList.contains(
+        'ntum-button--ghost',
+      ),
+    ).toBe(true);
+  });
 });

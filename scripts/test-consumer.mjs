@@ -555,6 +555,21 @@ try {
     .getByRole('menuitem', { name: 'Edit project' })
     .click();
   await page.getByText('Last menu action: edit').waitFor();
+  const tableMenuTrigger = page.getByRole('button', { name: 'Consumer table actions' });
+  if (
+    !(await tableMenuTrigger.locator('svg').isVisible()) ||
+    !(await tableMenuTrigger.getAttribute('class')).includes('ntum-button--icon-only') ||
+    !(await tableMenuTrigger.getAttribute('class')).includes('ntum-button--ghost')
+  )
+    throw new Error('Packaged table-action menu did not use the shared icon Button');
+  await tableMenuTrigger.click();
+  const tableMenuItem = page
+    .getByRole('menu', { name: 'Consumer table actions' })
+    .getByRole('menuitem', { name: 'View row' });
+  if (!(await tableMenuItem.getAttribute('class')).includes('ntum-button--menu'))
+    throw new Error('Packaged menu item did not use the shared Button variant');
+  await tableMenuItem.click();
+  await page.getByText('Last menu action: view').waitFor();
   await page.getByRole('button', { name: 'Consumer region choice' }).click();
   await page
     .getByRole('listbox', { name: 'Consumer region choice' })

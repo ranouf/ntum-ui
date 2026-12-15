@@ -9,6 +9,9 @@ import {
   Output,
   ViewChild,
 } from '@angular/core';
+import { LucideEllipsis, type LucideIconInput } from '@lucide/angular';
+import { NtumButtonComponent } from '../button/button.component';
+import { NtumButtonSize, NtumButtonVariant } from '../button/button.types';
 
 export interface NtumMenuItem {
   id: string;
@@ -22,22 +25,28 @@ let nextMenuId = 0;
 @Component({
   selector: 'ntum-menu',
   standalone: true,
+  imports: [NtumButtonComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="ntum-menu">
-      <button
+      <ntum-button
         #trigger
-        type="button"
         class="ntum-menu-trigger"
-        aria-haspopup="menu"
-        [attr.aria-expanded]="open"
-        [attr.aria-controls]="menuId"
+        [variant]="resolvedButtonVariant"
+        [size]="variant === 'table-action' ? smallSize : mediumSize"
+        [icon]="icon ?? (variant === 'table-action' ? ellipsisIcon : null)"
+        [label]="label"
+        [ariaHaspopup]="'menu'"
+        [ariaExpanded]="open"
+        [ariaControls]="menuId"
         (click)="toggleOpen()"
         (keydown.arrowdown)="openFromKey($event, false)"
         (keydown.arrowup)="openFromKey($event, true)"
       >
-        {{ label }}
-      </button>
+        @if (variant !== 'table-action') {
+          {{ label }}
+        }
+      </ntum-button>
       <div
         class="ntum-menu-list"
         [id]="menuId"
@@ -47,15 +56,15 @@ let nextMenuId = 0;
         (keydown)="handleKeydown($event)"
       >
         @for (item of items; track item.id) {
-          <button
-            type="button"
-            role="menuitem"
-            tabindex="-1"
-            [disabled]="item.disabled"
+          <ntum-button
+            [variant]="menuButtonVariant"
+            [nativeRole]="'menuitem'"
+            [tabIndex]="-1"
+            [disabled]="!!item.disabled"
             (click)="choose(item)"
           >
             {{ item.label }}
-          </button>
+          </ntum-button>
         }
       </div>
     </div>
@@ -66,19 +75,6 @@ let nextMenuId = 0;
       display: inline-block;
       color: var(--ntum-foreground);
       font: inherit;
-    }
-    .ntum-menu-trigger,
-    .ntum-menu-list button {
-      min-height: var(--ntum-control-height);
-      padding: 0 var(--ntum-space-3);
-      border: 1px solid var(--ntum-border);
-      background: var(--ntum-background);
-      color: var(--ntum-foreground);
-      font: inherit;
-      cursor: pointer;
-    }
-    .ntum-menu-trigger {
-      border-radius: var(--ntum-radius);
     }
     .ntum-menu-list {
       position: absolute;
@@ -95,29 +91,23 @@ let nextMenuId = 0;
     .ntum-menu-list[hidden] {
       display: none;
     }
-    .ntum-menu-list button {
+    .ntum-menu-list ntum-button {
       display: block;
       width: 100%;
-      border: 0;
-      text-align: left;
-    }
-    .ntum-menu-list button:hover:not(:disabled) {
-      background: var(--ntum-surface);
-    }
-    .ntum-menu-list button:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
-    .ntum-menu button:focus-visible {
-      outline: var(--ntum-focus-ring-width) solid var(--ntum-focus);
-      outline-offset: 2px;
     }
   `,
 })
 export class NtumMenuComponent {
-  @ViewChild('trigger') private trigger?: ElementRef<HTMLButtonElement>;
+  protected readonly ellipsisIcon = LucideEllipsis;
+  protected readonly smallSize = NtumButtonSize.Small;
+  protected readonly mediumSize = NtumButtonSize.Medium;
+  protected readonly menuButtonVariant = NtumButtonVariant.Menu;
+  @ViewChild('trigger', { read: ElementRef }) private trigger?: ElementRef<HTMLElement>;
   @Input({ required: true }) public label!: string;
   @Input() public id = `ntum-menu-${++nextMenuId}`;
+  @Input() public variant: 'default' | 'table-action' = 'default';
+  @Input() public buttonVariant: NtumButtonVariant | null = null;
+  @Input() public icon: LucideIconInput | null = null;
   @Input() public items: readonly NtumMenuItem[] = [];
   @Output() public readonly selected = new EventEmitter<string>();
   protected open = false;
@@ -125,6 +115,12 @@ export class NtumMenuComponent {
 
   protected get menuId(): string {
     return `${this.id}-list`;
+  }
+  protected get resolvedButtonVariant(): NtumButtonVariant {
+    return (
+      this.buttonVariant ??
+      (this.variant === 'table-action' ? NtumButtonVariant.Ghost : NtumButtonVariant.Outline)
+    );
   }
   protected toggleOpen(): void {
     this.open = !this.open;
@@ -184,6 +180,6 @@ export class NtumMenuComponent {
   }
   private close(restoreFocus: boolean): void {
     this.open = false;
-    if (restoreFocus) this.trigger?.nativeElement.focus();
+    if (restoreFocus) this.trigger?.nativeElement.querySelector('button')?.focus();
   }
 }
