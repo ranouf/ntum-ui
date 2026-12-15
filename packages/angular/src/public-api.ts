@@ -81,12 +81,6 @@ export {
   NtumTableActionCellDirective,
   NtumTableRowDetailDirective,
 } from './lib/components/table/table.directives';
-export {
-  NtumDataGridComponent,
-  type NtumDataGridColumn,
-  type NtumDataGridRow,
-  type NtumDataGridSort,
-} from './lib/components/data-grid/data-grid.component';
 export { NtumFilterBarComponent } from './lib/components/filter-bar/filter-bar.component';
 export {
   NtumActiveFiltersComponent,

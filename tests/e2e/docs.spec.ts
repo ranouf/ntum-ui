@@ -180,9 +180,9 @@ test('searches the complete catalog and exposes generated API details', async ({
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.goto('/');
   const search = page.locator('#catalog-search');
-  await expect(page.getByText('64 of 64 components')).toBeVisible();
+  await expect(page.getByText('63 of 63 components')).toBeVisible();
   await search.fill('ntum-chart');
-  await expect(page.getByText('1 of 64 components')).toBeVisible();
+  await expect(page.getByText('1 of 63 components')).toBeVisible();
   await expect(
     page
       .getByRole('navigation', { name: 'Component catalog' })
@@ -208,7 +208,7 @@ test('searches the complete catalog and exposes generated API details', async ({
   await expect(api.getByRole('heading', { name: 'Input', exact: true })).toBeVisible();
   await expect(api.getByRole('rowheader', { name: 'type' })).toHaveCount(0);
   await search.fill('no-such-component');
-  await expect(page.getByText('0 of 64 components')).toBeVisible();
+  await expect(page.getByText('0 of 63 components')).toBeVisible();
   await expect(page.getByText('No components match “no-such-component”.')).toBeVisible();
   await search.clear();
   await page.locator('#primary-color').fill('#ff0000');
@@ -398,14 +398,6 @@ test('documents working button variants', async ({ page }, testInfo) => {
   const projectTable = page.getByRole('table', { name: 'Project summary' });
   await expect(projectTable.getByRole('rowheader', { name: 'Atlas' })).toBeVisible();
   await expect(projectTable.getByRole('columnheader', { name: 'Tasks' })).toBeVisible();
-  const grid = page.getByRole('table', { name: 'Project grid' });
-  await grid.getByRole('button', { name: 'Sort by Tasks' }).click();
-  await expect(grid.getByRole('columnheader', { name: /Tasks/ })).toHaveAttribute(
-    'aria-sort',
-    'ascending',
-  );
-  await grid.getByRole('checkbox', { name: 'Select Atlas' }).check();
-  await expect(grid.getByRole('checkbox', { name: 'Select Atlas' })).toBeChecked();
   const filterBar = page.getByRole('search', { name: 'Project filters' });
   await expect(filterBar.locator('.ntum-filter-bar-fields').getByRole('searchbox')).toBeVisible();
   await expect(

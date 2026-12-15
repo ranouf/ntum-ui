@@ -79,6 +79,9 @@ try {
   if (componentList.trim() !== expectedComponents) {
     throw new Error(`The installed CLI did not read its packaged registry: ${componentList}`);
   }
+  if ('data-grid' in packedRegistry.components || componentList.split('\n').includes('data-grid')) {
+    throw new Error('Removed data-grid is still exposed by the packaged CLI');
+  }
 
   const installedPackage = await realpath(join(temporaryRoot, 'node_modules', 'ntum-ui'));
   if (!installedPackage.startsWith(`${temporaryRoot}${sep}`)) {
@@ -223,8 +226,7 @@ try {
   )
     throw new Error('Packaged button group lost the button variant');
   await groupedActions.getByRole('button', { name: 'Group save' }).click();
-  if ((await page.locator('#grouped-clicks').textContent()).trim() !== 'Grouped clicks: 1')
-    throw new Error('Packaged button group did not preserve native button activation');
+  await expect(page.locator('#grouped-clicks')).toHaveText('Grouped clicks: 1');
   const badge = page.locator('ntum-badge span.ntum-badge');
   await badge.waitFor();
   const officialBadgeColor = await badge.evaluate(
@@ -395,17 +397,6 @@ try {
       `Packaged table did not preserve selection, sorting and projected actions: ${tableState}`,
     );
   }
-  const consumerGrid = page.getByRole('table', { name: 'Consumer grid' });
-  await consumerGrid.getByRole('button', { name: 'Sort by Tasks' }).click();
-  await consumerGrid.locator('th[aria-sort="ascending"]').waitFor();
-  if (
-    (await consumerGrid.getByRole('columnheader', { name: /Tasks/ }).getAttribute('aria-sort')) !==
-    'ascending'
-  )
-    throw new Error('Packaged data grid did not sort');
-  await consumerGrid.getByRole('checkbox', { name: 'Select Atlas' }).check();
-  if (!(await consumerGrid.getByRole('checkbox', { name: 'Select Atlas' }).isChecked()))
-    throw new Error('Packaged data grid did not select a row');
   const consumerFilters = page.getByRole('search', { name: 'Consumer filters' });
   if (
     !(await consumerFilters

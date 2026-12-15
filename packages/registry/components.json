@@ -178,14 +178,6 @@
         "NtumTableSelectionChange": "table.component"
       }
     },
-    "data-grid": {
-      "sourceDirectory": "packages/angular/src/lib/components/data-grid",
-      "entry": "data-grid.component.ts",
-      "files": ["data-grid.component.ts", "data-grid.component.spec.ts"],
-      "componentExport": "NtumDataGridComponent",
-      "stableExports": [],
-      "stableTypeExports": ["NtumDataGridColumn", "NtumDataGridRow", "NtumDataGridSort"]
-    },
     "filter-bar": {
       "sourceDirectory": "packages/angular/src/lib/components/filter-bar",
       "entry": "filter-bar.component.ts",

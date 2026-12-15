@@ -32,7 +32,6 @@ import {
   NtumTableActionHeaderDirective,
   NtumTableActionCellDirective,
   NtumTableRowDetailDirective,
-  NtumDataGridComponent,
   NtumFilterBarComponent,
   NtumActiveFiltersComponent,
   NtumTabsComponent,
@@ -79,7 +78,6 @@ import {
 import type { NtumRadioOption, NtumSelectOption } from '@ntum-ui';
 import type { NtumDateRange } from '@ntum-ui';
 import type { NtumTableColumn, NtumTableRow } from '@ntum-ui';
-import type { NtumDataGridColumn, NtumDataGridRow } from '@ntum-ui';
 import type { NtumActiveFilter } from '@ntum-ui';
 import type { NtumTab } from '@ntum-ui';
 import type { NtumAccordionItem, NtumBreadcrumbItem } from '@ntum-ui';
@@ -119,7 +117,6 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
     NtumTableActionHeaderDirective,
     NtumTableActionCellDirective,
     NtumTableRowDetailDirective,
-    NtumDataGridComponent,
     NtumFilterBarComponent,
     NtumActiveFiltersComponent,
     NtumTabsComponent,
@@ -277,7 +274,6 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
     <p id="consumer-table-state">
       {{ tableSelectedIds.length }} selected, {{ tableSort }}, {{ tableAction }}
     </p>
-    <ntum-data-grid caption="Consumer grid" rowKey="id" [columns]="gridColumns" [rows]="gridRows" />
     <ntum-filter-bar label="Consumer filters" (cleared)="filterQuery = ''">
       <label filterBarMain for="consumer-filter-query">Filter query</label>
       <input
@@ -485,14 +481,6 @@ class App {
   protected tableSelectedIds: readonly (string | number)[] = [];
   protected tableSort = '';
   protected tableAction = '';
-  protected readonly gridColumns: readonly NtumDataGridColumn[] = [
-    { key: 'name', header: 'Project', sortable: true },
-    { key: 'tasks', header: 'Tasks', sortable: true, align: 'right' },
-  ];
-  protected readonly gridRows: readonly NtumDataGridRow[] = [
-    { id: 'orbit', name: 'Orbit', tasks: 7 },
-    { id: 'atlas', name: 'Atlas', tasks: 3 },
-  ];
   protected filterQuery = 'Atlas';
   protected activeFilters: readonly NtumActiveFilter[] = [
     { key: 'region', label: 'Region', value: 'North' },

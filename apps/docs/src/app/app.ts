@@ -61,7 +61,6 @@ import {
   NtumTableActionHeaderDirective,
   NtumTableActionCellDirective,
   NtumTableRowDetailDirective,
-  NtumDataGridComponent,
   NtumFilterBarComponent,
   NtumActiveFiltersComponent,
   type NtumActiveFilter,
@@ -82,8 +81,6 @@ import {
   NtumDropdownHeaderComponent,
   NtumDropdownItemComponent,
   type NtumDropdownOption,
-  type NtumDataGridColumn,
-  type NtumDataGridRow,
   type NtumTableColumn,
   type NtumTableRow,
   NtumCheckboxComponent,
@@ -161,7 +158,6 @@ import {
     NtumTableActionHeaderDirective,
     NtumTableActionCellDirective,
     NtumTableRowDetailDirective,
-    NtumDataGridComponent,
     NtumFilterBarComponent,
     NtumActiveFiltersComponent,
     NtumTabsComponent,
@@ -235,7 +231,7 @@ export class App implements AfterViewInit {
   ];
   protected readonly sidebarItems: readonly NtumSidebarItem[] = [
     { id: 'overview', label: 'Overview', href: '#button-title' },
-    { id: 'activity', label: 'Activity', href: '#data-grid-title' },
+    { id: 'activity', label: 'Activity', href: '#table-title' },
   ];
   protected readonly calendarDate$ = new BehaviorSubject('2026-12-14');
   protected readonly reportRange$ = new BehaviorSubject<NtumDateRangeValue>({
@@ -307,14 +303,6 @@ export class App implements AfterViewInit {
   protected tableSelectedIds: readonly (string | number)[] = [];
   protected tableAction = '';
   protected tableSort = '';
-  protected readonly gridColumns: readonly NtumDataGridColumn[] = [
-    { key: 'name', header: 'Project', sortable: true },
-    { key: 'tasks', header: 'Tasks', sortable: true, align: 'right' },
-  ];
-  protected readonly gridRows: readonly NtumDataGridRow[] = [
-    { id: 'atlas', name: 'Atlas', tasks: 3 },
-    { id: 'orbit', name: 'Orbit', tasks: 7 },
-  ];
   protected readonly filterQueryControl = new FormControl('Atlas', { nonNullable: true });
   protected readonly activeFilters$ = new BehaviorSubject<readonly NtumActiveFilter[]>([
     { key: 'region', label: 'Region', value: 'North' },

@@ -637,35 +637,6 @@ export const componentCatalog = [
         ],
       },
       {
-        slug: 'data-grid',
-        title: 'Data Grid',
-        selector: 'ntum-data-grid',
-        exportName: 'NtumDataGridComponent',
-        types: ['NtumDataGridColumn', 'NtumDataGridRow', 'NtumDataGridSort'],
-        inputs: [
-          { name: 'caption', type: 'string', required: true },
-          { name: 'rowKey', type: 'string', required: true },
-          { name: 'columns', type: 'readonly NtumDataGridColumn[]', required: false },
-          {
-            name: 'rows',
-            type: 'readonly Readonly<Record<string, string | number | boolean | null | undefined>>[]',
-            required: false,
-          },
-          { name: 'selectable', type: 'boolean', required: false },
-          { name: 'selectedKeys', type: 'readonly (string | number)[]', required: false },
-          { name: 'sort', type: 'NtumDataGridSort | null', required: false },
-          { name: 'emptyMessage', type: 'string', required: false },
-        ],
-        outputs: [
-          { name: 'sortChange', type: 'EventEmitter<NtumDataGridSort>', required: false },
-          {
-            name: 'selectedKeysChange',
-            type: 'EventEmitter<readonly (string | number)[]>',
-            required: false,
-          },
-        ],
-      },
-      {
         slug: 'pagination',
         title: 'Pagination',
         selector: 'ntum-pagination',

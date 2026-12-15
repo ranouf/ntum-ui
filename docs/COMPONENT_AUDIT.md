@@ -25,7 +25,6 @@ This tracker covers every component in `packages/registry/components.json`. A re
 | drawer              | Pending          |                                         |
 | pagination          | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | table               | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
-| data-grid           | Pending          |                                         |
 | filter-bar          | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | active-filters      | Pending          |                                         |
 | tabs                | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
@@ -69,4 +68,4 @@ This tracker covers every component in `packages/registry/components.json`. A re
 | title               | Pending          |                                         |
 | textarea            | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 
-The master plan names 65 components. `IconButton` is intentionally absent: the user chose one Button component with a Lucide `icon` input and an accessible icon-only form.
+The master plan names 65 components. `IconButton` is intentionally absent: the user chose one Button component with a Lucide `icon` input and an accessible icon-only form. `DataGrid` was removed at the user's request because `ntum-table` supplies the full table behavior.
