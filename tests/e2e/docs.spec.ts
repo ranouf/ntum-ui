@@ -537,6 +537,9 @@ test('documents working button variants', async ({ page }, testInfo) => {
   await expect(breadcrumb.getByText('Atlas')).toHaveAttribute('aria-current', 'page');
   const stepper = page.getByRole('navigation', { name: 'Project progress' });
   await expect(stepper.getByText('Review')).toHaveAttribute('aria-current', 'step');
+  await expect(stepper.getByRole('button', { name: 'Go to Details' })).toHaveClass(
+    /ntum-button--outline/,
+  );
   await stepper.getByRole('button', { name: 'Go to Details' }).click();
   await expect(stepper.getByText('Details')).toHaveAttribute('aria-current', 'step');
   await page.getByRole('button', { name: 'Project actions' }).click();

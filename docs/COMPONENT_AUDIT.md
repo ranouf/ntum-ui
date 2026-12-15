@@ -30,7 +30,7 @@ This tracker covers every component in `packages/registry/components.json`. A re
 | tabs                | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | accordion           | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | breadcrumb          | Pending          |                                         |
-| stepper             | Pending          |                                         |
+| stepper             | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | menu                | Pending          |                                         |
 | dropdown            | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | empty-state         | Pending          |                                         |

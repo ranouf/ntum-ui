@@ -532,6 +532,12 @@ try {
   )
     throw new Error('Packaged breadcrumb did not preserve native ancestor links');
   const consumerStepper = page.getByRole('navigation', { name: 'Consumer progress' });
+  if (
+    !(
+      await consumerStepper.getByRole('button', { name: 'Go to Details' }).getAttribute('class')
+    ).includes('ntum-button--outline')
+  )
+    throw new Error('Packaged stepper did not reuse the shared Button');
   await consumerStepper.getByRole('button', { name: 'Go to Details' }).click();
   await consumerStepper.locator('[aria-current="step"]').getByText('Details').waitFor();
   await page.getByRole('button', { name: 'Consumer actions' }).click();

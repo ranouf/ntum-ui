@@ -28,6 +28,7 @@ describe('NtumStepperComponent', () => {
     expect(nav.querySelectorAll('ol > li').length).toBe(3);
     expect(nav.querySelector('[aria-current="step"]')?.textContent).toBe('Shipping');
     expect(nav.querySelectorAll('button').length).toBe(1);
+    expect(nav.querySelector('button')?.classList.contains('ntum-button--outline')).toBe(true);
     (nav.querySelector('button') as HTMLButtonElement).click();
     fixture.detectChanges();
     expect(fixture.componentInstance.currentId).toBe('cart');
