@@ -44,7 +44,7 @@ This tracker covers every component in `packages/registry/components.json`. A re
 | avatar              | Pending          |                                         |
 | badge               | Pending          |                                         |
 | button              | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
-| button-group        | Pending          |                                         |
+| button-group        | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | card                | Pending          |                                         |
 | checkbox            | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | chip                | Pending          |                                         |

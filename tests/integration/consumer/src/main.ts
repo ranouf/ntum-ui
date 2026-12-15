@@ -53,6 +53,8 @@ import {
   NtumTimePickerComponent,
   NtumBadgeComponent,
   NtumButtonComponent,
+  NtumButtonGroupComponent,
+  NtumButtonVariant,
   NtumIconComponent,
   NtumCheckboxComponent,
   NtumCheckboxGroupComponent,
@@ -138,6 +140,7 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
     NtumTimePickerComponent,
     NtumBadgeComponent,
     NtumButtonComponent,
+    NtumButtonGroupComponent,
     NtumIconComponent,
     NtumCheckboxComponent,
     NtumCheckboxGroupComponent,
@@ -162,6 +165,11 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
   template: `
     <ntum-button [icon]="saveIcon">Packaged button</ntum-button>
     <ntum-button [icon]="plusIcon" label="Add package item" />
+    <ntum-button-group label="Grouped consumer actions" orientation="vertical">
+      <ntum-button (click)="groupedClicks = groupedClicks + 1">Group save</ntum-button>
+      <ntum-button [variant]="outlineVariant">Group share</ntum-button>
+    </ntum-button-group>
+    <p id="grouped-clicks">Grouped clicks: {{ groupedClicks }}</p>
     <ntum-icon [icon]="bellIcon" [size]="24" [decorative]="false" label="Consumer alerts" />
     <ntum-icon [name]="bellIcon" variant="neutral" />
     <ntum-icon [icon]="bellIcon" variant="inverse" />
@@ -449,6 +457,8 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
   `,
 })
 class App {
+  protected readonly outlineVariant = NtumButtonVariant.Outline;
+  protected groupedClicks = 0;
   protected readonly saveIcon = LucideSave;
   protected readonly bellIcon = LucideBell;
   protected readonly moonIcon = LucideMoon;

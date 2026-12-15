@@ -207,6 +207,24 @@ try {
       `The packed component did not use the local theme and Tailwind: ${JSON.stringify(appearance)}`,
     );
   }
+  const groupedActions = page.getByRole('group', { name: 'Grouped consumer actions' });
+  if (!(await groupedActions.isVisible()))
+    throw new Error('Packaged button group is not accessible');
+  if (
+    !(await groupedActions.evaluate((element) =>
+      element.classList.contains('ntum-button-group--vertical'),
+    ))
+  )
+    throw new Error('Packaged button group lost its vertical orientation');
+  if (
+    !(await groupedActions
+      .getByRole('button', { name: 'Group share' })
+      .evaluate((element) => element.classList.contains('ntum-button--outline')))
+  )
+    throw new Error('Packaged button group lost the button variant');
+  await groupedActions.getByRole('button', { name: 'Group save' }).click();
+  if ((await page.locator('#grouped-clicks').textContent()).trim() !== 'Grouped clicks: 1')
+    throw new Error('Packaged button group did not preserve native button activation');
   const badge = page.locator('ntum-badge span.ntum-badge');
   await badge.waitFor();
   const officialBadgeColor = await badge.evaluate(

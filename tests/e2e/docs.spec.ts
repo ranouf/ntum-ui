@@ -255,6 +255,11 @@ test('documents working button variants', async ({ page }, testInfo) => {
     page.locator('ntum-card').getByRole('heading', { name: 'Project summary' }),
   ).toBeVisible();
   await expect(page.getByRole('group', { name: 'Document actions' })).toBeVisible();
+  const stackedActions = page.getByRole('group', { name: 'Stacked actions' });
+  await expect(stackedActions).toHaveClass(/ntum-button-group--vertical/);
+  await expect(stackedActions.getByRole('button', { name: 'Preview' })).toHaveClass(
+    /ntum-button--outline/,
+  );
   await page.getByRole('button', { name: 'Remove Priority' }).click();
   await expect(page.getByRole('button', { name: 'Restore chip' })).toBeVisible();
   await page.getByRole('button', { name: 'Restore chip' }).click();
