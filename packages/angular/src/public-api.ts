@@ -36,6 +36,7 @@ export { NtumPasswordInputComponent } from './lib/components/password-input/pass
 export { NtumPhoneInputComponent } from './lib/components/phone-input/phone-input.component';
 export { NtumSearchInputComponent } from './lib/components/search-input/search-input.component';
 export { NtumPercentInputComponent } from './lib/components/percent-input/percent-input.component';
+export type { NtumPercentInputVariant } from './lib/components/percent-input/percent-input.component';
 export { NtumMoneyInputComponent } from './lib/components/money-input/money-input.component';
 export {
   NtumAutocompleteComponent,

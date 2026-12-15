@@ -471,6 +471,10 @@ try {
   await completion.fill('62.5');
   if ((await completion.inputValue()) !== '62.5')
     throw new Error('Packaged percent input did not respond to native input');
+  const completionRate = page.getByRole('textbox', { name: /Completion rate/ });
+  await completionRate.fill('42,345x');
+  if ((await completionRate.inputValue()) !== '42.34')
+    throw new Error('Packaged decimal percent input did not normalize and limit the value');
   const budget = page.getByRole('spinbutton', { name: /Budget \(CAD\)/ });
   if ((await budget.inputValue()) !== '125.75')
     throw new Error('Packaged money input did not receive the typed form value');

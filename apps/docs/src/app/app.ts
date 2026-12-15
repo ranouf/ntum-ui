@@ -336,6 +336,7 @@ export class App implements AfterViewInit {
   protected readonly regionChoice$ = new BehaviorSubject('north');
   protected readonly teamControl = new FormControl<number[]>([], { nonNullable: true });
   protected readonly percentControl = new FormControl<number | null>(42.5);
+  protected readonly percentDecimalControl = new FormControl<number | null>(12.5);
   protected readonly moneyControl = new FormControl<number | null>(125.75);
   protected readonly projectCodeControl = new FormControl('NTUM', { nonNullable: true });
   protected readonly chatMessageControl = new FormControl('Hello team', { nonNullable: true });

@@ -740,9 +740,17 @@ npx ntum-ui doctor</code></pre>
       </section>
       <section class="component-preview" aria-labelledby="percent-input-title">
         <h2 id="percent-input-title">Percent input</h2>
-        <p>A percentage in the 0 to 100 scale with boundary validation.</p>
+        <p>
+          A percentage in the 0 to 100 scale with boundary validation and a decimal text variant.
+        </p>
         <ntum-percent-input label="Completion" [formControl]="percentControl" [step]="0.5" />
+        <ntum-percent-input
+          label="Completion rate"
+          variant="decimal"
+          [formControl]="percentDecimalControl"
+        />
         <pre><code>&lt;ntum-percent-input label="Completion" [formControl]="percentControl" /&gt;</code></pre>
+        <pre><code>&lt;ntum-percent-input label="Completion rate" variant="decimal" [formControl]="percentDecimalControl" /&gt;</code></pre>
       </section>
       <section class="component-preview" aria-labelledby="money-input-title">
         <h2 id="money-input-title">Money input</h2>
