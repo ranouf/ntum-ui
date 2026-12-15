@@ -341,11 +341,20 @@ try {
     throw new Error('Packaged progress bar did not render its reference percentage');
   if (!(await page.getByRole('status', { name: 'Loading external data' }).isVisible()))
     throw new Error('Packaged spinner did not announce loading');
-  const consumerTooltip = page.locator('ntum-tooltip .ntum-tooltip-trigger');
+  const legacyTooltip = page.locator('ntum-tooltip').filter({ hasText: 'More info' });
+  const consumerTooltip = legacyTooltip.locator('.ntum-tooltip-trigger');
   await consumerTooltip.focus();
-  await page.locator('ntum-tooltip [role="tooltip"]').waitFor({ state: 'visible' });
+  await legacyTooltip.locator('[role="tooltip"]').waitFor({ state: 'visible' });
   await consumerTooltip.press('Escape');
-  await page.locator('ntum-tooltip [role="tooltip"]').waitFor({ state: 'hidden' });
+  await legacyTooltip.locator('[role="tooltip"]').waitFor({ state: 'hidden' });
+  const warningTooltip = page
+    .locator('ntum-tooltip')
+    .filter({ hasText: 'Manager approval required.' });
+  const warningTrigger = page.getByRole('button', { name: 'Review tooltip' });
+  await warningTrigger.focus();
+  await warningTooltip.locator('[role="tooltip"]').waitFor({ state: 'visible' });
+  await warningTrigger.press('Escape');
+  await warningTooltip.locator('[role="tooltip"]').waitFor({ state: 'hidden' });
   const loadingRegion = page.locator('ntum-loading-overlay .ntum-loading-region');
   if (
     !(await loadingRegion.locator('ntum-spinner > .ntum-spinner[aria-hidden="true"]').isVisible())
@@ -876,6 +885,13 @@ try {
     ['exec', '--', 'ntum-ui', 'add', 'phone-input', '--project', 'consumer'],
     temporaryRoot,
   );
+  await run(['exec', '--', 'ntum-ui', 'add', 'tooltip', '--project', 'consumer'], temporaryRoot);
+  const localTooltipFacade = await readFile(join(facade, 'index.ts'), 'utf8');
+  if (
+    !localTooltipFacade.includes('NtumTooltipTriggerDirective') ||
+    !localTooltipFacade.includes('./components/tooltip/tooltip.component')
+  )
+    throw new Error('Local tooltip override did not export its trigger directive');
   const localLoadingOverlay = await readFile(
     join(facade, 'components', 'loading-overlay', 'loading-overlay.component.ts'),
     'utf8',

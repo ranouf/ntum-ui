@@ -95,7 +95,12 @@
       "entry": "tooltip.component.ts",
       "files": ["tooltip.component.ts", "tooltip.component.spec.ts"],
       "componentExport": "NtumTooltipComponent",
-      "stableExports": []
+      "stableExports": ["NtumTooltipTriggerDirective"],
+      "stableTypeExports": ["NtumTooltipVariant"],
+      "localExportSources": {
+        "NtumTooltipTriggerDirective": "tooltip.component",
+        "NtumTooltipVariant": "tooltip.component"
+      }
     },
     "loading-overlay": {
       "sourceDirectory": "packages/angular/src/lib/components/loading-overlay",

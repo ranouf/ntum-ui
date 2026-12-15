@@ -8,6 +8,7 @@ import {
   NtumProgressBarComponent,
   NtumSpinnerComponent,
   NtumTooltipComponent,
+  NtumTooltipTriggerDirective,
   NtumLoadingOverlayComponent,
   NtumToastComponent,
   NtumPopoverComponent,
@@ -94,6 +95,7 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
     NtumProgressBarComponent,
     NtumSpinnerComponent,
     NtumTooltipComponent,
+    NtumTooltipTriggerDirective,
     NtumLoadingOverlayComponent,
     NtumToastComponent,
     NtumPopoverComponent,
@@ -229,6 +231,10 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
     <ntum-progress-bar label="Messages read" [value]="83" [max]="120" variant="max" />
     <ntum-spinner label="Loading external data" />
     <ntum-tooltip text="Consumer hint">More info</ntum-tooltip>
+    <ntum-tooltip #consumerWarning variant="warning">Manager approval required.</ntum-tooltip>
+    <ntum-button [ntumTooltipTrigger]="consumerWarning" [variant]="outlineVariant"
+      >Review tooltip</ntum-button
+    >
     <ntum-loading-overlay [loading]="true" label="Loading consumer content"
       ><button>Pending action</button></ntum-loading-overlay
     >

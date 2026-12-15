@@ -887,10 +887,11 @@ export const componentCatalog = [
         title: 'Tooltip',
         selector: 'ntum-tooltip',
         exportName: 'NtumTooltipComponent',
-        types: [],
+        types: ['NtumTooltipVariant'],
         inputs: [
-          { name: 'text', type: 'string', required: true },
+          { name: 'text', type: 'string | null', required: false },
           { name: 'id', type: 'string', required: false },
+          { name: 'variant', type: 'NtumTooltipVariant', required: false },
         ],
         outputs: [],
       },

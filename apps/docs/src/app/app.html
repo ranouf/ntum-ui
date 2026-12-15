@@ -448,6 +448,10 @@ npx ntum-ui doctor</code></pre>
         <h2 id="tooltip-title">Tooltip</h2>
         <p>Hover or focus the trigger to read a short hint; Escape dismisses it.</p>
         <ntum-tooltip text="Available in the settings page">More information</ntum-tooltip>
+        <ntum-tooltip #warningTooltip variant="warning">Manager approval required.</ntum-tooltip>
+        <ntum-button [ntumTooltipTrigger]="warningTooltip" [variant]="variants.Outline">
+          Review details
+        </ntum-button>
         <pre><code>&lt;ntum-tooltip text="Helpful detail"&gt;More information&lt;/ntum-tooltip&gt;</code></pre>
       </section>
       <section class="component-preview" aria-labelledby="loading-overlay-title">

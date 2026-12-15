@@ -356,11 +356,47 @@ test('documents working button variants', async ({ page }, testInfo) => {
     '69%',
   );
   await expect(page.getByRole('status', { name: 'Loading gallery' })).toBeVisible();
-  const tooltipTrigger = page.locator('ntum-tooltip .ntum-tooltip-trigger');
+  const legacyTooltip = page.locator('ntum-tooltip').filter({ hasText: 'More information' });
+  const tooltipTrigger = legacyTooltip.locator('.ntum-tooltip-trigger');
   await tooltipTrigger.focus();
-  await expect(page.getByRole('tooltip')).toBeVisible();
+  await expect(legacyTooltip.getByRole('tooltip')).toBeVisible();
   await tooltipTrigger.press('Escape');
-  await expect(page.getByRole('tooltip')).toBeHidden();
+  await expect(legacyTooltip.locator('[role="tooltip"]')).toBeHidden();
+  const warningTooltip = page
+    .locator('ntum-tooltip')
+    .filter({ hasText: 'Manager approval required.' });
+  const warningTrigger = page.getByRole('button', { name: 'Review details' });
+  expect(await warningTrigger.getAttribute('aria-describedby')).toBe(
+    await warningTooltip.locator('[role="tooltip"]').getAttribute('id'),
+  );
+  await warningTrigger.focus();
+  await expect(warningTooltip.getByRole('tooltip')).toBeVisible();
+  await expect(warningTooltip.getByRole('tooltip')).toHaveClass(/ntum-tooltip--warning/);
+  await expect(warningTooltip.getByRole('tooltip')).toHaveCSS('position', 'fixed');
+  await expect
+    .poll(() =>
+      warningTooltip
+        .getByRole('tooltip')
+        .evaluate((element) => Number.parseFloat((element as HTMLElement).style.top)),
+    )
+    .toBeGreaterThan(0);
+  const tooltipBounds = await warningTooltip.getByRole('tooltip').evaluate((element) => {
+    const bounds = element.getBoundingClientRect();
+    return {
+      left: bounds.left,
+      right: bounds.right,
+      top: bounds.top,
+      bottom: bounds.bottom,
+      width: window.innerWidth,
+      height: window.innerHeight,
+    };
+  });
+  expect(tooltipBounds.left).toBeGreaterThanOrEqual(0);
+  expect(tooltipBounds.right).toBeLessThanOrEqual(tooltipBounds.width + 1);
+  expect(tooltipBounds.top).toBeGreaterThanOrEqual(0);
+  expect(tooltipBounds.bottom).toBeLessThanOrEqual(tooltipBounds.height + 1);
+  await warningTrigger.press('Escape');
+  await expect(warningTooltip.locator('[role="tooltip"]')).toBeHidden();
   const loadingRegion = page.locator('ntum-loading-overlay .ntum-loading-region');
   await expect(loadingRegion).toHaveAttribute('aria-busy', 'true');
   await expect(loadingRegion.locator('.ntum-loading-content')).toHaveAttribute('inert', '');
