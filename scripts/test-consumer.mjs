@@ -348,6 +348,10 @@ try {
   await page.locator('ntum-tooltip [role="tooltip"]').waitFor({ state: 'hidden' });
   const loadingRegion = page.locator('ntum-loading-overlay .ntum-loading-region');
   if (
+    !(await loadingRegion.locator('ntum-spinner > .ntum-spinner[aria-hidden="true"]').isVisible())
+  )
+    throw new Error('Packaged loading overlay did not reuse the decorative spinner');
+  if (
     (await loadingRegion.getAttribute('aria-busy')) !== 'true' ||
     (await loadingRegion.locator('.ntum-loading-content').getAttribute('inert')) !== ''
   )
@@ -864,6 +868,26 @@ try {
     ['exec', '--', 'ntum-ui', 'add', 'date-picker', '--project', 'consumer'],
     temporaryRoot,
   );
+  await run(
+    ['exec', '--', 'ntum-ui', 'add', 'loading-overlay', '--project', 'consumer'],
+    temporaryRoot,
+  );
+  await run(
+    ['exec', '--', 'ntum-ui', 'add', 'phone-input', '--project', 'consumer'],
+    temporaryRoot,
+  );
+  const localLoadingOverlay = await readFile(
+    join(facade, 'components', 'loading-overlay', 'loading-overlay.component.ts'),
+    'utf8',
+  );
+  if (localLoadingOverlay.includes("from '../spinner/"))
+    throw new Error('Local loading overlay has an unresolved spinner import');
+  const localPhoneInput = await readFile(
+    join(facade, 'components', 'phone-input', 'phone-input.component.ts'),
+    'utf8',
+  );
+  if (localPhoneInput.includes("from '../dropdown/"))
+    throw new Error('Local phone input has an unresolved dropdown import');
   const localDatePicker = await readFile(
     join(facade, 'components', 'date-picker', 'date-picker.component.ts'),
     'utf8',

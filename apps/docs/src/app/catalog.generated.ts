@@ -951,6 +951,7 @@ export const componentCatalog = [
         inputs: [
           { name: 'label', type: 'string', required: false },
           { name: 'size', type: '"small" | "medium"', required: false },
+          { name: 'decorative', type: 'boolean', required: false },
         ],
         outputs: [],
       },

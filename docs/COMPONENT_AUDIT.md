@@ -15,9 +15,9 @@ This tracker covers every component in `packages/registry/components.json`. A re
 | chart               | Pending          |                                         |
 | alert               | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | progress-bar        | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
-| spinner             | Pending          |                                         |
+| spinner             | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | tooltip             | Pending          |                                         |
-| loading-overlay     | Pending          |                                         |
+| loading-overlay     | Recorded         | [Reference parity](REFERENCE_PARITY.md) |
 | toast               | Pending          |                                         |
 | popover             | Pending          |                                         |
 | dialog              | Pending          |                                         |

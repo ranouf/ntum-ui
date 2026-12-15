@@ -364,6 +364,10 @@ test('documents working button variants', async ({ page }, testInfo) => {
   const loadingRegion = page.locator('ntum-loading-overlay .ntum-loading-region');
   await expect(loadingRegion).toHaveAttribute('aria-busy', 'true');
   await expect(loadingRegion.locator('.ntum-loading-content')).toHaveAttribute('inert', '');
+  await expect(
+    loadingRegion.locator('ntum-spinner > .ntum-spinner[aria-hidden="true"]'),
+  ).toHaveCount(1);
+  await expect(loadingRegion.getByRole('status')).toHaveCount(1);
   await expect(page.locator('ntum-toast').getByRole('status')).toContainText('Profile updated');
   await page.locator('ntum-toast').getByRole('button', { name: 'Dismiss Profile updated' }).click();
   await expect(page.locator('ntum-toast').getByRole('status')).toHaveCount(0);
