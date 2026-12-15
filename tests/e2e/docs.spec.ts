@@ -338,7 +338,13 @@ test('documents working button variants', async ({ page }, testInfo) => {
     'Create one to get started',
   );
   await expect(page.getByRole('status', { name: 'Loading project' })).toBeVisible();
-  await expect(page.locator('ntum-alert').getByRole('status')).toContainText('Changes saved');
+  await expect(
+    page.locator('ntum-alert').filter({ hasText: 'Changes saved' }).getByRole('status'),
+  ).toContainText('Changes saved');
+  const reviewAlert = page.locator('ntum-alert').filter({ hasText: 'Review needed' });
+  await expect(reviewAlert.locator('svg').first()).toBeVisible();
+  await reviewAlert.getByRole('button', { name: 'Dismiss alert' }).click();
+  await expect(reviewAlert.getByRole('status')).toHaveCount(0);
   await expect(page.getByRole('progressbar', { name: 'Upload progress' })).toHaveAttribute(
     'aria-valuenow',
     '65',

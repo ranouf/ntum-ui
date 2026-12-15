@@ -426,6 +426,9 @@ npx ntum-ui doctor</code></pre>
         <h2 id="alert-title">Alert</h2>
         <p>A contextual message with an assertive error variant.</p>
         <ntum-alert title="Changes saved" variant="success">Your profile is up to date.</ntum-alert>
+        <ntum-alert title="Review needed" variant="warning" [icon]="infoIcon" [dismissible]="true">
+          Please check the remaining fields.
+        </ntum-alert>
         <pre><code>&lt;ntum-alert title="Saved" variant="success"&gt;Done.&lt;/ntum-alert&gt;</code></pre>
       </section>
       <section class="component-preview" aria-labelledby="progress-bar-title">

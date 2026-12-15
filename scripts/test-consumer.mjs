@@ -322,6 +322,11 @@ try {
     throw new Error('Packaged chart did not expose its values');
   if (!(await page.getByRole('status').filter({ hasText: 'External consumer ready' }).isVisible()))
     throw new Error('Packaged alert did not render its message');
+  const reviewAlert = page.locator('ntum-alert').filter({ hasText: 'Review needed' });
+  if (!(await reviewAlert.locator('svg').first().isVisible()))
+    throw new Error('Packaged alert did not render its Lucide icon');
+  await reviewAlert.getByRole('button', { name: 'Dismiss alert' }).click();
+  await reviewAlert.getByRole('status').waitFor({ state: 'detached' });
   const upload = page.getByRole('progressbar', { name: 'Consumer upload' });
   if ((await upload.getAttribute('aria-valuenow')) !== '65')
     throw new Error('Packaged progress bar did not announce its value');

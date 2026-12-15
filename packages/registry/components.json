@@ -72,7 +72,8 @@
       "entry": "alert.component.ts",
       "files": ["alert.component.ts", "alert.component.spec.ts"],
       "componentExport": "NtumAlertComponent",
-      "stableExports": []
+      "stableExports": [],
+      "stableTypeExports": ["NtumAlertVariant"]
     },
     "progress-bar": {
       "sourceDirectory": "packages/angular/src/lib/components/progress-bar",

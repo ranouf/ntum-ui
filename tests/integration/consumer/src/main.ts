@@ -222,6 +222,9 @@ import type { NtumMenuItem, NtumDropdownOption } from '@ntum-ui';
     />
     <p id="consumer-language">{{ language }}</p>
     <ntum-alert title="External consumer ready" variant="success">Package works.</ntum-alert>
+    <ntum-alert title="Review needed" variant="warning" [icon]="infoIcon" [dismissible]="true">
+      Check the form.
+    </ntum-alert>
     <ntum-progress-bar label="Consumer upload" [value]="65" />
     <ntum-spinner label="Loading external data" />
     <ntum-tooltip text="Consumer hint">More info</ntum-tooltip>
