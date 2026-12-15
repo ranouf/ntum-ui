@@ -9,6 +9,9 @@ import {
   Output,
   ViewChild,
 } from '@angular/core';
+import { LucideIconInput } from '@lucide/angular';
+import { NtumButtonComponent } from '../button/button.component';
+import { NtumButtonVariant } from '../button/button.types';
 
 let nextPopoverId = 0;
 
@@ -16,20 +19,21 @@ let nextPopoverId = 0;
 @Component({
   selector: 'ntum-popover',
   standalone: true,
+  imports: [NtumButtonComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="ntum-popover">
-      <button
+      <ntum-button
         #trigger
-        type="button"
-        class="ntum-popover-trigger"
-        aria-haspopup="dialog"
-        [attr.aria-expanded]="open"
-        [attr.aria-controls]="panelId"
+        [variant]="variant"
+        [icon]="icon"
+        [ariaHaspopup]="'dialog'"
+        [ariaExpanded]="open"
+        [ariaControls]="panelId"
         (click)="toggle()"
       >
         {{ label }}
-      </button>
+      </ntum-button>
       <div
         #panel
         class="ntum-popover-panel"
@@ -49,16 +53,6 @@ let nextPopoverId = 0;
       position: relative;
       display: inline-block;
     }
-    .ntum-popover-trigger {
-      min-height: var(--ntum-control-height);
-      padding: 0 var(--ntum-space-3);
-      border: 1px solid var(--ntum-border);
-      border-radius: var(--ntum-radius);
-      background: var(--ntum-background);
-      color: var(--ntum-foreground);
-      font: inherit;
-      cursor: pointer;
-    }
     .ntum-popover-panel {
       position: absolute;
       z-index: var(--ntum-z-dropdown);
@@ -76,7 +70,6 @@ let nextPopoverId = 0;
     .ntum-popover-panel[hidden] {
       display: none;
     }
-    .ntum-popover-trigger:focus-visible,
     .ntum-popover-panel:focus-visible {
       outline: var(--ntum-focus-ring-width) solid var(--ntum-focus);
       outline-offset: 2px;
@@ -84,10 +77,12 @@ let nextPopoverId = 0;
   `,
 })
 export class NtumPopoverComponent {
-  @ViewChild('trigger') private trigger?: ElementRef<HTMLButtonElement>;
+  @ViewChild('trigger', { read: ElementRef }) private trigger?: ElementRef<HTMLElement>;
   @ViewChild('panel') private panel?: ElementRef<HTMLElement>;
   @Input({ required: true }) public label!: string;
   @Input() public id = `ntum-popover-${++nextPopoverId}`;
+  @Input() public variant: NtumButtonVariant = NtumButtonVariant.Outline;
+  @Input() public icon: LucideIconInput | null = null;
   @Input() public open = false;
   @Output() public readonly openChange = new EventEmitter<boolean>();
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
@@ -107,7 +102,7 @@ export class NtumPopoverComponent {
     if (!this.open) return;
     this.open = false;
     this.openChange.emit(false);
-    if (restoreFocus) this.trigger?.nativeElement.focus();
+    if (restoreFocus) this.trigger?.nativeElement.querySelector('button')?.focus();
   }
   @HostListener('document:pointerdown', ['$event'])
   protected onDocumentPointerDown(event: PointerEvent): void {

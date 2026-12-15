@@ -2,7 +2,7 @@
 
 ## Table
 
-`NtumTableComponent` (`ntum-table`, CLI name `table`) renders a native read-only table with a required `caption`. Pass `columns: readonly NtumTableColumn[]` and `rows: readonly NtumTableRow[]`. Each column has a `key`, visible `header`, and optional right alignment. The first column becomes a row header. An empty table shows `emptyMessage` (default `No results`) across all columns. The table scrolls horizontally when necessary.
+`NtumTableComponent` (`ntum-table`, CLI name `table`) renders a native table with a required `caption`. For a simple read-only table, pass `columns: readonly NtumTableColumn[]` and `rows: readonly NtumTableRow[]`. For interactive tables, use `data` and `fields` with projected header, cell, action and row-detail templates. The component supports sorting, row selection, column and row movement, resizing, empty and loading states, plus `flow`, `header-fix`, `timesheet` and `skeleton` variants. The table scrolls horizontally when necessary.
 
 ```ts
 import type { NtumTableColumn, NtumTableRow } from '@ntum-ui';
@@ -19,31 +19,6 @@ readonly rows: readonly NtumTableRow[] = [{ name: 'Atlas', tasks: 3 }];
 ```
 
 The types remain importable through `@ntum-ui` after a local override. Use `npx ntum-ui add table` to customize its source and `npx ntum-ui remove table` to restore the package version.
-
-## Data grid
-
-`NtumDataGridComponent` (`ntum-data-grid`, CLI name `data-grid`) renders an interactive native table. Set a required `caption` and `rowKey`, plus `columns: readonly NtumDataGridColumn[]` and `rows: readonly NtumDataGridRow[]`. The `rowKey` field must contain a unique string or number in every row. Mark a column `sortable: true` to show a keyboard-accessible sort button. The component sorts its current in-memory rows and emits `sortChange: NtumDataGridSort` when the sort changes. A second click reverses direction; the active column exposes `aria-sort`.
-
-Row selection uses named native checkboxes. Set `selectable` to `false` to hide them. `selectedKeys` is the current selection; `selectedKeysChange` emits its replacement array after a change. The first data column is a row header. Empty data displays `emptyMessage` across the table.
-
-```ts
-import type { NtumDataGridColumn, NtumDataGridRow } from '@ntum-ui';
-
-readonly columns: readonly NtumDataGridColumn[] = [
-  { key: 'name', header: 'Project', sortable: true },
-  { key: 'tasks', header: 'Tasks', sortable: true, align: 'right' },
-];
-readonly rows: readonly NtumDataGridRow[] = [
-  { id: 'atlas', name: 'Atlas', tasks: 3 },
-  { id: 'orbit', name: 'Orbit', tasks: 7 },
-];
-```
-
-```html
-<ntum-data-grid caption="Projects" rowKey="id" [columns]="columns" [rows]="rows" />
-```
-
-The types `NtumDataGridColumn`, `NtumDataGridRow` and `NtumDataGridSort` remain available through `@ntum-ui` after a local override. Use `npx ntum-ui add data-grid` to customize the source and `npx ntum-ui remove data-grid` to restore the package version.
 
 ## Filter bar
 

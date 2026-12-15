@@ -17,6 +17,8 @@ describe('NtumLoadingOverlayComponent', () => {
     expect(region.querySelector('[role="status"]')?.getAttribute('aria-label')).toBe(
       'Refreshing report',
     );
+    expect(region.querySelectorAll('[role="status"]')).toHaveLength(1);
+    expect(region.querySelector('ntum-spinner [aria-hidden="true"]')).not.toBeNull();
     fixture.componentRef.setInput('loading', false);
     fixture.detectChanges();
     expect(region.getAttribute('aria-busy')).toBe('false');

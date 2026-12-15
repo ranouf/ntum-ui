@@ -7,9 +7,16 @@ import {
   HostListener,
   inject,
 } from '@angular/core';
-import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { BehaviorSubject, startWith } from 'rxjs';
-import { LucidePlus, LucideSave } from '@lucide/angular';
+import {
+  LucideBell,
+  LucideInfo,
+  LucideMail,
+  LucideMoon,
+  LucidePlus,
+  LucideSave,
+} from '@lucide/angular';
 import { catalog, type CatalogComponent } from './catalog';
 import { LocalButtonDemoComponent } from './local-button-demo.component';
 import {
@@ -18,6 +25,7 @@ import {
   NtumProgressBarComponent,
   NtumSpinnerComponent,
   NtumTooltipComponent,
+  NtumTooltipTriggerDirective,
   NtumLoadingOverlayComponent,
   NtumToastComponent,
   NtumPopoverComponent,
@@ -29,6 +37,7 @@ import {
   NtumLanguageSwitcherComponent,
   type NtumLanguageOption,
   NtumSectionComponent,
+  NtumSectionHeaderActionDirective,
   NtumSidebarComponent,
   type NtumSidebarItem,
   NtumToolbarComponent,
@@ -38,6 +47,10 @@ import {
   NtumChartComponent,
   type NtumChartPoint,
   NtumAutocompleteComponent,
+  NtumAutocompleteContentComponent,
+  NtumAutocompleteItemComponent,
+  NtumAutocompleteEmptyComponent,
+  NtumAutocompleteFooterComponent,
   NtumDatePickerComponent,
   NtumDateRangePickerComponent,
   type NtumDateRange,
@@ -57,9 +70,9 @@ import {
   NtumTableActionHeaderDirective,
   NtumTableActionCellDirective,
   NtumTableRowDetailDirective,
-  NtumDataGridComponent,
   NtumFilterBarComponent,
   NtumActiveFiltersComponent,
+  NtumActiveFilterValueDirective,
   type NtumActiveFilter,
   NtumTabsComponent,
   NtumTabComponent,
@@ -68,17 +81,26 @@ import {
   type NtumAccordionItem,
   NtumBreadcrumbComponent,
   type NtumBreadcrumbItem,
+  type NtumBreadcrumbRouteSnapshot,
   NtumStepperComponent,
   type NtumStep,
   NtumMenuComponent,
+  NtumMenuTriggerComponent,
+  NtumMenuContentComponent,
+  NtumMenuItemComponent,
+  NtumMenuSeparatorComponent,
+  NtumMenuSubmenuComponent,
   type NtumMenuItem,
   NtumDropdownComponent,
+  NtumDropdownTriggerComponent,
+  NtumDropdownContentComponent,
+  NtumDropdownHeaderComponent,
+  NtumDropdownItemComponent,
   type NtumDropdownOption,
-  type NtumDataGridColumn,
-  type NtumDataGridRow,
   type NtumTableColumn,
   type NtumTableRow,
   NtumCheckboxComponent,
+  NtumCheckboxGroupComponent,
   NtumChipComponent,
   NtumFieldValueComponent,
   NtumFieldComponent,
@@ -93,6 +115,7 @@ import {
   NtumPasswordInputComponent,
   NtumPhoneInputComponent,
   NtumRadioGroupComponent,
+  NtumRadioComponent,
   NtumSearchInputComponent,
   type NtumRadioOption,
   NtumSeparatorComponent,
@@ -114,6 +137,7 @@ import {
     NtumProgressBarComponent,
     NtumSpinnerComponent,
     NtumTooltipComponent,
+    NtumTooltipTriggerDirective,
     NtumLoadingOverlayComponent,
     NtumToastComponent,
     NtumPopoverComponent,
@@ -124,12 +148,17 @@ import {
     NtumThemeToggleComponent,
     NtumLanguageSwitcherComponent,
     NtumSectionComponent,
+    NtumSectionHeaderActionDirective,
     NtumSidebarComponent,
     NtumToolbarComponent,
     NtumCalendarComponent,
     NtumDateRangeComponent,
     NtumChartComponent,
     NtumAutocompleteComponent,
+    NtumAutocompleteContentComponent,
+    NtumAutocompleteItemComponent,
+    NtumAutocompleteEmptyComponent,
+    NtumAutocompleteFooterComponent,
     NtumDatePickerComponent,
     NtumDateRangePickerComponent,
     NtumFileUploadComponent,
@@ -147,17 +176,27 @@ import {
     NtumTableActionHeaderDirective,
     NtumTableActionCellDirective,
     NtumTableRowDetailDirective,
-    NtumDataGridComponent,
     NtumFilterBarComponent,
     NtumActiveFiltersComponent,
+    NtumActiveFilterValueDirective,
     NtumTabsComponent,
     NtumTabComponent,
     NtumAccordionComponent,
     NtumBreadcrumbComponent,
     NtumStepperComponent,
     NtumMenuComponent,
+    NtumMenuTriggerComponent,
+    NtumMenuContentComponent,
+    NtumMenuItemComponent,
+    NtumMenuSeparatorComponent,
+    NtumMenuSubmenuComponent,
     NtumDropdownComponent,
+    NtumDropdownTriggerComponent,
+    NtumDropdownContentComponent,
+    NtumDropdownHeaderComponent,
+    NtumDropdownItemComponent,
     NtumCheckboxComponent,
+    NtumCheckboxGroupComponent,
     NtumChipComponent,
     NtumFieldValueComponent,
     NtumFieldComponent,
@@ -172,6 +211,7 @@ import {
     NtumPasswordInputComponent,
     NtumPhoneInputComponent,
     NtumRadioGroupComponent,
+    NtumRadioComponent,
     NtumSearchInputComponent,
     NtumSeparatorComponent,
     NtumSelectComponent,
@@ -214,8 +254,16 @@ export class App implements AfterViewInit {
     { code: 'fr', label: 'Français' },
   ];
   protected readonly sidebarItems: readonly NtumSidebarItem[] = [
-    { id: 'overview', label: 'Overview', href: '#button-title' },
-    { id: 'activity', label: 'Activity', href: '#data-grid-title' },
+    { id: 'overview', label: 'Overview', href: '#button-title', icon: LucideBell },
+    {
+      id: 'monitoring',
+      label: 'Monitoring',
+      icon: LucideInfo,
+      children: [
+        { id: 'activity', label: 'Activity', href: '#table-title' },
+        { id: 'reports', label: 'Reports', href: '#chart-title' },
+      ],
+    },
   ];
   protected readonly calendarDate$ = new BehaviorSubject('2026-12-14');
   protected readonly reportRange$ = new BehaviorSubject<NtumDateRangeValue>({
@@ -233,7 +281,12 @@ export class App implements AfterViewInit {
   protected readonly count$ = new BehaviorSubject(0);
   protected readonly plusIcon = LucidePlus;
   protected readonly saveIcon = LucideSave;
+  protected readonly moonIcon = LucideMoon;
+  protected readonly bellIcon = LucideBell;
+  protected readonly infoIcon = LucideInfo;
+  protected readonly mailIcon = LucideMail;
   protected readonly chipVisible$ = new BehaviorSubject(true);
+  protected readonly badgeVisible$ = new BehaviorSubject(true);
   protected readonly nameControl = new FormControl('Ada', { nonNullable: true });
   protected readonly nameValue$ = this.nameControl.valueChanges.pipe(
     startWith(this.nameControl.value),
@@ -241,19 +294,32 @@ export class App implements AfterViewInit {
   protected readonly notesControl = new FormControl('A note about the project', {
     nonNullable: true,
   });
+  protected readonly richNotesControl = new FormControl('<p>Rich project notes</p>', {
+    nonNullable: true,
+  });
   protected readonly acceptedControl = new FormControl(false, { nonNullable: true });
+  protected readonly selectedTeamControl = new FormControl<unknown[]>([1], { nonNullable: true });
   protected readonly notificationsControl = new FormControl(false, { nonNullable: true });
+  protected readonly darkModeSettingControl = new FormControl(false, { nonNullable: true });
+  protected readonly fieldDarkModeControl = new FormControl(false, { nonNullable: true });
+  protected readonly fieldEmailControl = new FormControl('', {
+    nonNullable: true,
+    validators: Validators.required,
+  });
   protected readonly regionControl = new FormControl('', { nonNullable: true });
   protected readonly regionOptions: readonly NtumSelectOption[] = [
     { value: 'north', label: 'North' },
     { value: 'south', label: 'South' },
   ];
   protected readonly deliveryControl = new FormControl('pickup', { nonNullable: true });
+  protected readonly priorityControl = new FormControl<unknown>(1);
   protected readonly deliveryOptions: readonly NtumRadioOption[] = [
     { value: 'pickup', label: 'Pickup' },
     { value: 'mail', label: 'Mail' },
   ];
   protected readonly quantityControl = new FormControl<number | null>(2.5);
+  protected readonly hoursControl = new FormControl<number | null>(8);
+  protected readonly decimalQuantityControl = new FormControl<number | null>(2.5);
   protected readonly galleryPage$ = new BehaviorSubject(1);
   protected readonly galleryPageSize$ = new BehaviorSubject(10);
   protected readonly projectColumns: readonly NtumTableColumn[] = [
@@ -270,20 +336,22 @@ export class App implements AfterViewInit {
   ];
   protected tableSelectedIds: readonly (string | number)[] = [];
   protected tableAction = '';
+  protected lastLinkNavigation = '';
+  protected linkActionCount = 0;
   protected tableSort = '';
-  protected readonly gridColumns: readonly NtumDataGridColumn[] = [
-    { key: 'name', header: 'Project', sortable: true },
-    { key: 'tasks', header: 'Tasks', sortable: true, align: 'right' },
-  ];
-  protected readonly gridRows: readonly NtumDataGridRow[] = [
-    { id: 'atlas', name: 'Atlas', tasks: 3 },
-    { id: 'orbit', name: 'Orbit', tasks: 7 },
-  ];
   protected readonly filterQueryControl = new FormControl('Atlas', { nonNullable: true });
   protected readonly activeFilters$ = new BehaviorSubject<readonly NtumActiveFilter[]>([
     { key: 'region', label: 'Region', value: 'North' },
     { key: 'status', label: 'Status', value: 'Open' },
   ]);
+  protected readonly activeFiltersForm = new FormGroup({
+    region: new FormControl<string[] | null>(['North', 'South']),
+    createdRange: new FormControl<{ from: string; to: string } | null>({
+      from: '2026-10-01',
+      to: '2026-10-31',
+    }),
+  });
+  protected activeFormFilterCount = 0;
   protected readonly projectTabs: readonly NtumTab[] = [
     { id: 'overview', label: 'Overview', content: 'Project overview' },
     { id: 'activity', label: 'Activity', content: 'Recent activity' },
@@ -295,11 +363,25 @@ export class App implements AfterViewInit {
     { id: 'details', title: 'Details', content: 'More information about the project.' },
   ];
   protected readonly expandedAccordionIds$ = new BehaviorSubject<readonly string[]>([]);
+  protected projectedAccordionOpen = false;
   protected readonly breadcrumbItems: readonly NtumBreadcrumbItem[] = [
     { label: 'Home', href: '#button-title' },
     { label: 'Projects', href: '#table-title' },
     { label: 'Atlas' },
   ];
+  protected readonly breadcrumbRoute: NtumBreadcrumbRouteSnapshot = {
+    url: [],
+    firstChild: {
+      data: { title: 'routes.projects' },
+      url: [{ path: 'projects' }],
+      firstChild: { data: { title: 'routes.atlas' }, url: [{ path: 'atlas' }] },
+    },
+  };
+  protected readonly breadcrumbTitleMap = {
+    'routes.projects': 'Projects',
+    'routes.atlas': 'Atlas',
+  };
+  protected lastBreadcrumbNavigation = '';
   protected readonly projectSteps: readonly NtumStep[] = [
     { id: 'details', label: 'Details' },
     { id: 'review', label: 'Review' },
@@ -316,15 +398,35 @@ export class App implements AfterViewInit {
     { value: 'south', label: 'South' },
   ];
   protected readonly regionChoice$ = new BehaviorSubject('north');
+  protected readonly teamControl = new FormControl<number[]>([], { nonNullable: true });
   protected readonly percentControl = new FormControl<number | null>(42.5);
+  protected readonly percentDecimalControl = new FormControl<number | null>(12.5);
   protected readonly moneyControl = new FormControl<number | null>(125.75);
+  protected readonly hourlyRateControl = new FormControl<number | null>(16.6);
+  protected readonly calculatedAmountControl = new FormControl<number | null>(9);
   protected readonly projectCodeControl = new FormControl('NTUM', { nonNullable: true });
+  protected readonly chatMessageControl = new FormControl('Hello team', { nonNullable: true });
   protected readonly emailControl = new FormControl('ada@example.com', { nonNullable: true });
   protected readonly passwordControl = new FormControl('secret123', { nonNullable: true });
   protected readonly phoneControl = new FormControl('+14165550123', { nonNullable: true });
+  protected readonly formattedPhoneControl = new FormControl('123 456-789', { nonNullable: true });
+  protected galleryCountryCode = '+1';
   protected readonly searchControl = new FormControl('components', { nonNullable: true });
   protected readonly frameworkControl = new FormControl('Angular', { nonNullable: true });
   protected readonly frameworkOptions = ['Angular', 'React', 'Vue'];
+  protected readonly recipientControl = new FormControl<number | null>(null);
+  protected readonly recipientOptions = [
+    { id: 1, name: 'Ada Lovelace', role: 'Engineer' },
+    { id: 2, name: 'Grace Hopper', role: 'Designer' },
+    { id: 3, name: 'Margaret Hamilton', role: 'Architect' },
+  ];
+  protected recipientQuery = '';
+  protected get filteredRecipients(): typeof this.recipientOptions {
+    const query = this.recipientQuery.toLocaleLowerCase();
+    return this.recipientOptions.filter((person) =>
+      person.name.toLocaleLowerCase().includes(query),
+    );
+  }
   protected readonly startDateControl = new FormControl('2026-12-14', { nonNullable: true });
   protected readonly startTimeControl = new FormControl('09:30', { nonNullable: true });
   protected readonly tripDatesControl = new FormControl<NtumDateRange | null>({
@@ -335,6 +437,7 @@ export class App implements AfterViewInit {
     nonNullable: true,
   });
   protected readonly lastSearch$ = new BehaviorSubject<string | null>(null);
+  protected readonly debouncedSearch$ = new BehaviorSubject<string | null>(null);
   private readonly document = inject(DOCUMENT);
   protected readonly localButtonComponent = LocalButtonDemoComponent;
   protected readonly localButtonInputs = { icon: LucideSave };
@@ -501,6 +604,14 @@ export class App implements AfterViewInit {
 
   protected removeChip(): void {
     this.chipVisible$.next(false);
+  }
+
+  protected removeBadge(): void {
+    this.badgeVisible$.next(false);
+  }
+
+  protected restoreBadge(): void {
+    this.badgeVisible$.next(true);
   }
 
   protected restoreChip(): void {

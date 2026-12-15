@@ -1,6 +1,13 @@
 import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { NtumDropdownComponent } from './dropdown.component';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import {
+  NtumDropdownComponent,
+  NtumDropdownContentComponent,
+  NtumDropdownHeaderComponent,
+  NtumDropdownItemComponent,
+  NtumDropdownTriggerComponent,
+} from './dropdown.component';
 
 @Component({
   imports: [NtumDropdownComponent],
@@ -16,6 +23,58 @@ import { NtumDropdownComponent } from './dropdown.component';
 })
 class TestHost {
   public region = 'north';
+}
+
+@Component({
+  imports: [
+    ReactiveFormsModule,
+    NtumDropdownComponent,
+    NtumDropdownContentComponent,
+    NtumDropdownHeaderComponent,
+    NtumDropdownItemComponent,
+    NtumDropdownTriggerComponent,
+  ],
+  template: `
+    <ntum-dropdown
+      label="Team"
+      placeholder="Team"
+      [multiple]="true"
+      [maxItemSelected]="2"
+      [closeOnSelect]="false"
+      [formControl]="teams"
+    >
+      <ntum-dropdown-trigger>Teams</ntum-dropdown-trigger>
+      <ntum-dropdown-content>
+        <ntum-dropdown-header>Choose teams</ntum-dropdown-header>
+        <ntum-dropdown-item [value]="1" label="North">North team</ntum-dropdown-item>
+        <ntum-dropdown-item [value]="2" label="South">South team</ntum-dropdown-item>
+        <ntum-dropdown-item [value]="3" label="West">West team</ntum-dropdown-item>
+      </ntum-dropdown-content>
+    </ntum-dropdown>
+  `,
+})
+class ProjectedHost {
+  public readonly teams = new FormControl<number[]>([], { nonNullable: true });
+}
+
+@Component({
+  imports: [
+    ReactiveFormsModule,
+    NtumDropdownComponent,
+    NtumDropdownContentComponent,
+    NtumDropdownItemComponent,
+  ],
+  template: `
+    <ntum-dropdown placeholder="Choose region" [formControl]="region">
+      <ntum-dropdown-content>
+        <ntum-dropdown-item [value]="1" label="North team">North team</ntum-dropdown-item>
+        <ntum-dropdown-item [value]="2" label="South team">South team</ntum-dropdown-item>
+      </ntum-dropdown-content>
+    </ntum-dropdown>
+  `,
+})
+class ProjectedSingleHost {
+  public readonly region = new FormControl<number | null>(2);
 }
 
 describe('NtumDropdownComponent', () => {
@@ -55,5 +114,50 @@ describe('NtumDropdownComponent', () => {
     fixture.detectChanges();
     expect(list.hidden).toBe(true);
     expect(fixture.nativeElement.ownerDocument.activeElement).toBe(trigger);
+  });
+
+  it('writes typed projected values to a form and limits multiple selection', async () => {
+    await TestBed.configureTestingModule({ imports: [ProjectedHost] }).compileComponents();
+    const fixture = TestBed.createComponent(ProjectedHost);
+    fixture.detectChanges();
+    const trigger = fixture.nativeElement.querySelector(
+      '.ntum-dropdown-trigger',
+    ) as HTMLButtonElement;
+    trigger.click();
+    fixture.detectChanges();
+    const options = Array.from(
+      fixture.nativeElement.querySelectorAll('[role="option"]'),
+    ) as HTMLButtonElement[];
+    expect(options).toHaveLength(3);
+    expect(fixture.nativeElement.querySelector('.ntum-dropdown-header').textContent).toContain(
+      'Choose teams',
+    );
+    options[0]?.click();
+    fixture.detectChanges();
+    options[1]?.click();
+    fixture.detectChanges();
+    expect(fixture.componentInstance.teams.value).toEqual([1, 2]);
+    expect(options[2]?.disabled).toBe(true);
+    options[0]?.click();
+    fixture.detectChanges();
+    expect(fixture.componentInstance.teams.value).toEqual([2]);
+    expect(options[2]?.disabled).toBe(false);
+  });
+
+  it('shows the display label for a selected typed value', async () => {
+    await TestBed.configureTestingModule({ imports: [ProjectedSingleHost] }).compileComponents();
+    const fixture = TestBed.createComponent(ProjectedSingleHost);
+    fixture.detectChanges();
+    const trigger = fixture.nativeElement.querySelector(
+      '.ntum-dropdown-trigger',
+    ) as HTMLButtonElement;
+    expect(trigger.textContent).toContain('South team');
+    trigger.click();
+    fixture.detectChanges();
+    const north = fixture.nativeElement.querySelector('[role="option"]') as HTMLButtonElement;
+    north.click();
+    fixture.detectChanges();
+    expect(fixture.componentInstance.region.value).toBe(1);
+    expect(trigger.textContent).toContain('North team');
   });
 });

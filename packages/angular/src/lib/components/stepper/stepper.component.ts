@@ -1,4 +1,6 @@
 import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
+import { NtumButtonComponent } from '../button/button.component';
+import { NtumButtonSize, NtumButtonVariant } from '../button/button.types';
 
 export interface NtumStep {
   id: string;
@@ -9,6 +11,7 @@ export interface NtumStep {
 @Component({
   selector: 'ntum-stepper',
   standalone: true,
+  imports: [NtumButtonComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <nav class="ntum-stepper" [attr.aria-label]="label">
@@ -17,13 +20,14 @@ export interface NtumStep {
           <li [class.ntum-stepper-complete]="index < currentIndex">
             <span class="ntum-stepper-number" aria-hidden="true">{{ index + 1 }}</span>
             @if (index < currentIndex && allowPrevious) {
-              <button
-                type="button"
-                [attr.aria-label]="'Go to ' + step.label"
+              <ntum-button
+                [variant]="outlineVariant"
+                [size]="smallSize"
+                [label]="'Go to ' + step.label"
                 (click)="goTo(step.id)"
               >
                 {{ step.label }}
-              </button>
+              </ntum-button>
             } @else if (index === currentIndex) {
               <span aria-current="step">{{ step.label }}</span>
             } @else {
@@ -68,21 +72,11 @@ export interface NtumStep {
     .ntum-stepper [aria-current='step'] {
       font-weight: 700;
     }
-    .ntum-stepper button {
-      border: 0;
-      background: transparent;
-      color: var(--ntum-primary);
-      font: inherit;
-      text-decoration: underline;
-      cursor: pointer;
-    }
-    .ntum-stepper button:focus-visible {
-      outline: var(--ntum-focus-ring-width) solid var(--ntum-focus);
-      outline-offset: 2px;
-    }
   `,
 })
 export class NtumStepperComponent {
+  protected readonly outlineVariant = NtumButtonVariant.Outline;
+  protected readonly smallSize = NtumButtonSize.Small;
   @Input() public label = 'Progress';
   @Input() public steps: readonly NtumStep[] = [];
   @Input() public currentId = '';

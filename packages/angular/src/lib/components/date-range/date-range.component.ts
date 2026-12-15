@@ -1,144 +1,229 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
+import {
+  booleanAttribute,
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  EventEmitter,
+  forwardRef,
+  HostBinding,
+  inject,
+  Input,
+  OnChanges,
+  Output,
+  SimpleChanges,
+} from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import {
+  AbstractControl,
+  ControlValueAccessor,
+  FormControl,
+  NG_VALIDATORS,
+  NG_VALUE_ACCESSOR,
+  ReactiveFormsModule,
+  ValidationErrors,
+  Validator,
+} from '@angular/forms';
+import { NtumButtonComponent } from '../button/button.component';
+import { NtumButtonVariant } from '../button/button.types';
+import {
+  NtumDateRange,
+  NtumDateRangePickerComponent,
+} from '../date-range-picker/date-range-picker.component';
 
 export interface NtumDateRangeValue {
   start: string;
   end: string;
 }
 
+export interface NtumDateRangeDates {
+  from?: Date;
+  to?: Date;
+}
+
 let nextRangeId = 0;
 
-/** Date interval selector with native fields and common quick ranges. */
+/** Compact calendar range with optional presets and a two-way value API. */
 @Component({
   selector: 'ntum-date-range',
   standalone: true,
+  imports: [NtumButtonComponent, NtumDateRangePickerComponent, ReactiveFormsModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [
+    {
+      provide: NG_VALUE_ACCESSOR,
+      useExisting: forwardRef(() => NtumDateRangeComponent),
+      multi: true,
+    },
+    {
+      provide: NG_VALIDATORS,
+      useExisting: forwardRef(() => NtumDateRangeComponent),
+      multi: true,
+    },
+  ],
   template: `
-    <fieldset class="ntum-date-range">
-      <legend>{{ label }}</legend>
-      <div class="ntum-date-range-fields">
-        <label [for]="startId"
-          >Start
-          <input
-            [id]="startId"
-            type="date"
-            [value]="value.start"
-            [attr.aria-invalid]="invalid"
-            (change)="updateStart($event)"
-        /></label>
-        <label [for]="endId"
-          >End
-          <input
-            [id]="endId"
-            type="date"
-            [value]="value.end"
-            [attr.aria-invalid]="invalid"
-            (change)="updateEnd($event)"
-        /></label>
-      </div>
-      <div class="ntum-date-range-presets">
-        <button type="button" (click)="applyPreset(0)">Today</button>
-        <button type="button" (click)="applyPreset(6)">Last 7 days</button>
+    <div class="ntum-date-range">
+      <ntum-date-range-picker
+        [id]="id"
+        [label]="label"
+        [locale]="locale"
+        [placeholder]="placeholder"
+        [variant]="variant"
+        [min]="min"
+        [max]="max"
+        [required]="required"
+        [formControl]="rangeControl"
+      />
+      <div class="ntum-date-range-presets" role="group" [attr.aria-label]="label + ' presets'">
+        <ntum-button [variant]="outlineVariant" [disabled]="disabled" (click)="applyPreset(0)"
+          >Today</ntum-button
+        >
+        <ntum-button [variant]="outlineVariant" [disabled]="disabled" (click)="applyPreset(6)"
+          >Last 7 days</ntum-button
+        >
       </div>
       @if (invalid) {
         <p class="ntum-date-range-error" role="alert">End date must be on or after start date.</p>
       }
-    </fieldset>
+    </div>
   `,
   styles: `
     .ntum-date-range {
       display: grid;
       gap: var(--ntum-space-3);
       max-width: 100%;
-      margin: 0;
-      padding: var(--ntum-space-4);
-      border: 1px solid var(--ntum-border);
-      border-radius: var(--ntum-radius);
       color: var(--ntum-foreground);
-    }
-    .ntum-date-range legend {
-      padding: 0 var(--ntum-space-1);
-      font-weight: 600;
-    }
-    .ntum-date-range-fields {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--ntum-space-3);
-    }
-    .ntum-date-range-fields label {
-      display: grid;
-      gap: var(--ntum-space-1);
-      font-size: var(--ntum-font-size-small);
-    }
-    .ntum-date-range-fields input {
-      min-height: var(--ntum-control-height);
-      padding: 0 var(--ntum-space-2);
-      border: 1px solid var(--ntum-border);
-      border-radius: var(--ntum-radius-small);
-      background: var(--ntum-background);
-      color: var(--ntum-foreground);
-      font: inherit;
-    }
-    .ntum-date-range-fields input[aria-invalid='true'] {
-      border-color: var(--ntum-danger);
     }
     .ntum-date-range-presets {
       display: flex;
       flex-wrap: wrap;
       gap: var(--ntum-space-2);
     }
-    .ntum-date-range-presets button {
-      min-height: 2rem;
-      padding: 0 var(--ntum-space-2);
-      border: 1px solid var(--ntum-border);
-      border-radius: var(--ntum-radius-small);
-      background: var(--ntum-surface);
-      color: var(--ntum-foreground);
-      font: inherit;
-      cursor: pointer;
-    }
     .ntum-date-range-error {
       margin: 0;
       color: var(--ntum-danger);
       font-size: var(--ntum-font-size-small);
     }
-    .ntum-date-range button:focus-visible,
-    .ntum-date-range input:focus-visible {
-      outline: var(--ntum-focus-ring-width) solid var(--ntum-focus);
-      outline-offset: 2px;
-    }
   `,
 })
-export class NtumDateRangeComponent {
+export class NtumDateRangeComponent implements ControlValueAccessor, Validator, OnChanges {
   @Input({ required: true }) public label!: string;
   @Input() public id = `ntum-date-range-${++nextRangeId}`;
   @Input() public value: NtumDateRangeValue = { start: '', end: '' };
+  @Input() public from?: Date;
+  @Input() public to?: Date;
+  @Input() public variant: 'default' | 'filter' = 'default';
+  @Input({ transform: booleanAttribute }) public fullWidth = false;
+  @Input() public locale = 'en-CA';
+  @Input() public placeholder = 'Choose dates';
+  @Input() public min: string | null = null;
+  @Input() public max: string | null = null;
+  @Input({ transform: booleanAttribute }) public required = false;
+  @Input({ transform: booleanAttribute }) public disabled = false;
   @Output() public readonly valueChange = new EventEmitter<NtumDateRangeValue>();
+  @Output() public readonly fromChange = new EventEmitter<Date | undefined>();
+  @Output() public readonly toChange = new EventEmitter<Date | undefined>();
+  @Output() public readonly rangeChange = new EventEmitter<NtumDateRangeDates>();
 
-  protected get startId(): string {
-    return `${this.id}-start`;
+  protected readonly rangeControl = new FormControl<NtumDateRange | null>(null);
+  protected readonly outlineVariant = NtumButtonVariant.Outline;
+  private onChange: (value: NtumDateRangeValue) => void = () => {};
+  private onTouched: () => void = () => {};
+  private onValidatorChange: () => void = () => {};
+
+  public constructor() {
+    const destroyRef = inject(DestroyRef);
+    this.rangeControl.valueChanges.pipe(takeUntilDestroyed(destroyRef)).subscribe((range) => {
+      const value = range ?? { start: '', end: '' };
+      this.value = value;
+      this.valueChange.emit(value);
+      this.from = this.parseDate(value.start);
+      this.to = this.parseDate(value.end);
+      this.fromChange.emit(this.from);
+      this.toChange.emit(this.to);
+      this.rangeChange.emit({ from: this.from, to: this.to });
+      this.onChange(value);
+      this.onTouched();
+    });
   }
-  protected get endId(): string {
-    return `${this.id}-end`;
-  }
+
   protected get invalid(): boolean {
     return !!this.value.start && !!this.value.end && this.value.end < this.value.start;
   }
-  protected updateStart(event: Event): void {
-    this.update({ start: (event.target as HTMLInputElement).value, end: this.value.end });
+
+  @HostBinding('style.display')
+  protected get hostDisplay(): string {
+    return this.fullWidth ? 'block' : 'inline-block';
   }
-  protected updateEnd(event: Event): void {
-    this.update({ start: this.value.start, end: (event.target as HTMLInputElement).value });
+
+  public ngOnChanges(changes: SimpleChanges): void {
+    if (changes['from'] || changes['to']) {
+      this.value = {
+        start: this.from ? this.iso(this.from) : '',
+        end: this.to ? this.iso(this.to) : '',
+      };
+      this.syncControl(this.value);
+    } else if (changes['value']) this.syncControl(this.value);
+    if (changes['disabled']) this.setDisabledState(this.disabled);
+    if (changes['required'] || changes['min'] || changes['max']) this.onValidatorChange();
   }
+
+  public writeValue(value: NtumDateRangeValue | null): void {
+    this.value = value ?? { start: '', end: '' };
+    this.syncControl(this.value);
+  }
+
+  public registerOnChange(fn: (value: NtumDateRangeValue) => void): void {
+    this.onChange = fn;
+  }
+
+  public registerOnTouched(fn: () => void): void {
+    this.onTouched = fn;
+  }
+
+  public setDisabledState(disabled: boolean): void {
+    this.disabled = disabled;
+    if (disabled) this.rangeControl.disable({ emitEvent: false });
+    else this.rangeControl.enable({ emitEvent: false });
+  }
+
+  public validate(control: AbstractControl): ValidationErrors | null {
+    const value = control.value as NtumDateRangeValue | null;
+    if (!value || (!value.start && !value.end)) return this.required ? { required: true } : null;
+    if (!value.start || !value.end) return { dateRangeIncomplete: true };
+    if (value.start > value.end) return { dateRangeOrder: true };
+    if (this.min && (value.start < this.min || value.end < this.min)) return { min: true };
+    if (this.max && (value.start > this.max || value.end > this.max)) return { max: true };
+    return null;
+  }
+
+  public registerOnValidatorChange(fn: () => void): void {
+    this.onValidatorChange = fn;
+  }
+
   protected applyPreset(daysBack: number): void {
+    if (this.disabled) return;
     const end = new Date();
     const start = new Date(end.getFullYear(), end.getMonth(), end.getDate() - daysBack);
-    this.update({ start: this.iso(start), end: this.iso(end) });
+    this.rangeControl.setValue({ start: this.iso(start), end: this.iso(end) });
   }
-  private update(value: NtumDateRangeValue): void {
-    this.value = value;
-    this.valueChange.emit(value);
+
+  private syncControl(value: NtumDateRangeValue): void {
+    this.rangeControl.setValue(
+      value.start || value.end ? { start: value.start, end: value.end } : null,
+      { emitEvent: false },
+    );
   }
+
   private iso(date: Date): string {
     return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+  }
+
+  private parseDate(value: string): Date | undefined {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return undefined;
+    const [year, month, day] = value.split('-').map(Number);
+    const date = new Date(year, month - 1, day, 12);
+    return date.getFullYear() === year && date.getMonth() === month - 1 && date.getDate() === day
+      ? date
+      : undefined;
   }
 }

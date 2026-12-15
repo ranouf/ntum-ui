@@ -11,12 +11,14 @@ import { NtumDatePickerComponent } from './date-picker.component';
     [required]="true"
     min="2026-01-01"
     max="2026-12-31"
+    [allowedDates]="allowedDates"
     [error]="error"
   />`,
 })
 class TestHost {
   public readonly date = new FormControl('', { nonNullable: true });
   public error: string | null = null;
+  public allowedDates: readonly string[] | null = null;
 }
 
 describe('NtumDatePickerComponent', () => {
@@ -56,5 +58,40 @@ describe('NtumDatePickerComponent', () => {
     const error = fixture.nativeElement.querySelector('[role="alert"]') as HTMLElement;
     expect(input.getAttribute('aria-invalid')).toBe('true');
     expect(input.getAttribute('aria-describedby')).toBe(error.id);
+  });
+
+  it('selects an allowed day from the calendar and returns focus to its trigger', async () => {
+    await TestBed.configureTestingModule({ imports: [TestHost] }).compileComponents();
+    const fixture = TestBed.createComponent(TestHost);
+    fixture.componentInstance.date.setValue('2026-06-15');
+    fixture.componentInstance.allowedDates = ['2026-06-15', '2026-06-16'];
+    fixture.detectChanges();
+    const trigger = fixture.nativeElement.querySelector(
+      '.ntum-date-picker-trigger',
+    ) as HTMLButtonElement;
+    trigger.click();
+    fixture.detectChanges();
+    const panel = fixture.nativeElement.querySelector('[role="dialog"]') as HTMLElement;
+    expect(panel.getAttribute('aria-label')).toBe('Start date calendar');
+    expect((panel.querySelector('[data-date="2026-06-17"]') as HTMLButtonElement).disabled).toBe(
+      true,
+    );
+    (panel.querySelector('[data-date="2026-06-16"]') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    expect(fixture.componentInstance.date.value).toBe('2026-06-16');
+    expect((fixture.nativeElement.querySelector('input') as HTMLInputElement).value).toBe(
+      '2026-06-16',
+    );
+    expect(fixture.nativeElement.querySelector('[role="dialog"]')).toBeNull();
+    expect(fixture.nativeElement.ownerDocument.activeElement).toBe(trigger);
+    fixture.componentInstance.date.setValue('2026-06-17');
+    expect(fixture.componentInstance.date.hasError('allowedDates')).toBe(true);
+    trigger.click();
+    fixture.detectChanges();
+    fixture.nativeElement.ownerDocument.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }),
+    );
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('[role="dialog"]')).toBeNull();
   });
 });

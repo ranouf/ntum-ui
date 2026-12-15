@@ -140,6 +140,7 @@ export class NtumCalendarComponent {
   @Input() public locale = 'en-CA';
   @Input() public min = '';
   @Input() public max = '';
+  @Input() public allowedDates: readonly string[] | null = null;
   @Input() public rangeStart = '';
   @Input() public rangeEnd = '';
   @Output() public readonly valueChange = new EventEmitter<string>();
@@ -200,7 +201,11 @@ export class NtumCalendarComponent {
           iso,
           day: date.getDate(),
           inMonth,
-          disabled: !inMonth || (!!this.min && iso < this.min) || (!!this.max && iso > this.max),
+          disabled:
+            !inMonth ||
+            (!!this.min && iso < this.min) ||
+            (!!this.max && iso > this.max) ||
+            (this.allowedDates !== null && !this.allowedDates.includes(iso)),
           today: iso === today,
         };
       }),
@@ -217,7 +222,12 @@ export class NtumCalendarComponent {
     this.viewed = new Date(this.viewed.getFullYear(), this.viewed.getMonth() + delta, 1);
   }
   protected select(iso: string): void {
-    if ((this.min && iso < this.min) || (this.max && iso > this.max)) return;
+    if (
+      (this.min && iso < this.min) ||
+      (this.max && iso > this.max) ||
+      (this.allowedDates !== null && !this.allowedDates.includes(iso))
+    )
+      return;
     this.selected = iso;
     this.valueChange.emit(iso);
   }
@@ -237,7 +247,12 @@ export class NtumCalendarComponent {
     const [year, month, day] = iso.split('-').map(Number);
     const target = new Date(year, month - 1, day + shift);
     const targetIso = this.iso(target);
-    if ((this.min && targetIso < this.min) || (this.max && targetIso > this.max)) return;
+    if (
+      (this.min && targetIso < this.min) ||
+      (this.max && targetIso > this.max) ||
+      (this.allowedDates !== null && !this.allowedDates.includes(targetIso))
+    )
+      return;
     if (target.getMonth() !== this.viewed.getMonth())
       this.viewed = new Date(target.getFullYear(), target.getMonth(), 1);
     setTimeout(() => {

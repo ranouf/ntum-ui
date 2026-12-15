@@ -19,6 +19,9 @@ import {
   ValidationErrors,
   Validator,
 } from '@angular/forms';
+import { LucideX } from '@lucide/angular';
+import { NtumButtonComponent } from '../button/button.component';
+import { NtumButtonVariant } from '../button/button.types';
 
 let nextFileUploadId = 0;
 
@@ -26,6 +29,7 @@ let nextFileUploadId = 0;
 @Component({
   selector: 'ntum-file-upload',
   standalone: true,
+  imports: [NtumButtonComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [
     {
@@ -66,7 +70,13 @@ let nextFileUploadId = 0;
             <li>{{ file.name }}</li>
           }
         </ul>
-        <button type="button" [disabled]="disabled" (click)="clear()">Clear files</button>
+        <ntum-button
+          [variant]="outlineVariant"
+          [icon]="clearIcon"
+          [disabled]="disabled"
+          (click)="clear()"
+          >Clear files</ntum-button
+        >
       }
       @if (error) {
         <p class="ntum-file-upload-error" [id]="errorId" role="alert">{{ error }}</p>
@@ -94,13 +104,11 @@ let nextFileUploadId = 0;
       color: var(--ntum-foreground);
       font: inherit;
     }
-    .ntum-file-upload-field input:focus-visible,
-    .ntum-file-upload-field button:focus-visible {
+    .ntum-file-upload-field input:focus-visible {
       outline: var(--ntum-focus-ring-width) solid var(--ntum-focus);
       outline-offset: 2px;
     }
-    .ntum-file-upload-field input:disabled,
-    .ntum-file-upload-field button:disabled {
+    .ntum-file-upload-field input:disabled {
       opacity: 0.6;
       cursor: not-allowed;
     }
@@ -108,15 +116,8 @@ let nextFileUploadId = 0;
       margin: 0;
       padding-left: var(--ntum-space-5);
     }
-    .ntum-file-upload-field button {
+    .ntum-file-upload-field ntum-button {
       justify-self: start;
-      padding: var(--ntum-space-2) var(--ntum-space-3);
-      border: 1px solid var(--ntum-border);
-      border-radius: var(--ntum-radius);
-      background: var(--ntum-surface);
-      color: var(--ntum-foreground);
-      font: inherit;
-      cursor: pointer;
     }
     .ntum-file-upload-field input[aria-invalid='true'] {
       border-color: var(--ntum-danger);
@@ -129,6 +130,8 @@ let nextFileUploadId = 0;
   `,
 })
 export class NtumFileUploadComponent implements ControlValueAccessor, Validator, OnChanges {
+  protected readonly outlineVariant = NtumButtonVariant.Outline;
+  protected readonly clearIcon = LucideX;
   @ViewChild('nativeInput') private nativeInput?: ElementRef<HTMLInputElement>;
   @Input({ required: true }) public label!: string;
   @Input() public id = `ntum-file-upload-${++nextFileUploadId}`;

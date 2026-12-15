@@ -60,7 +60,6 @@ const categories = [
     title: 'Data and navigation',
     slugs: [
       'table',
-      'data-grid',
       'pagination',
       'filter-bar',
       'active-filters',

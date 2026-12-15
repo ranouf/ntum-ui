@@ -3,6 +3,7 @@ import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
+  ContentChildren,
   ElementRef,
   forwardRef,
   inject,
@@ -19,6 +20,11 @@ import {
   ValidationErrors,
   Validator,
 } from '@angular/forms';
+import {
+  NTUM_RADIO_GROUP_ACCESSOR,
+  NtumRadioComponent,
+  NtumRadioGroupAccessor,
+} from './radio.component';
 
 let nextRadioGroupId = 0;
 
@@ -40,6 +46,10 @@ export interface NtumRadioOption {
       multi: true,
     },
     { provide: NG_VALIDATORS, useExisting: forwardRef(() => NtumRadioGroupComponent), multi: true },
+    {
+      provide: NTUM_RADIO_GROUP_ACCESSOR,
+      useExisting: forwardRef(() => NtumRadioGroupComponent),
+    },
   ],
   template: `
     <fieldset
@@ -70,6 +80,7 @@ export interface NtumRadioOption {
           <span>{{ option.label }}</span>
         </label>
       }
+      <ng-content />
       @if (error) {
         <p [id]="errorId" class="ntum-radio-error" role="alert">{{ error }}</p>
       }
@@ -117,9 +128,16 @@ export interface NtumRadioOption {
     }
   `,
 })
-export class NtumRadioGroupComponent implements ControlValueAccessor, Validator {
+export class NtumRadioGroupComponent
+  implements ControlValueAccessor, Validator, NtumRadioGroupAccessor
+{
   @ViewChild('nativeFieldset') private nativeFieldset?: ElementRef<HTMLFieldSetElement>;
   @ViewChildren('nativeRadio') private nativeRadios?: QueryList<ElementRef<HTMLInputElement>>;
+  @ContentChildren(NtumRadioComponent, { descendants: true })
+  public set projectedRadios(value: QueryList<NtumRadioComponent>) {
+    this.projectedChoices = value;
+    this.refreshProjectedChoices();
+  }
   @Input({ required: true }) public label!: string;
   @Input() public name = `ntum-radio-group-${++nextRadioGroupId}`;
   @Input() public options: readonly NtumRadioOption[] = [];
@@ -133,25 +151,27 @@ export class NtumRadioGroupComponent implements ControlValueAccessor, Validator 
     return this.isRequired;
   }
 
-  protected value = '';
+  protected value: unknown = '';
   protected onTouched: () => void = () => {};
   private readonly changeDetector = inject(ChangeDetectorRef);
-  private onChange: (value: string) => void = () => {};
+  private onChange: (value: unknown) => void = () => {};
   private onValidatorChange: () => void = () => {};
   private isRequired = false;
+  private projectedChoices?: QueryList<NtumRadioComponent>;
 
   protected get errorId(): string {
     return `${this.name}-error`;
   }
 
-  public writeValue(value: string | null): void {
+  public writeValue(value: unknown): void {
     this.value = value ?? '';
     this.nativeRadios?.forEach(({ nativeElement }) => {
       nativeElement.checked = nativeElement.value === this.value;
     });
+    this.refreshProjectedChoices();
     this.changeDetector.markForCheck();
   }
-  public registerOnChange(fn: (value: string) => void): void {
+  public registerOnChange(fn: (value: unknown) => void): void {
     this.onChange = fn;
   }
   public registerOnTouched(fn: () => void): void {
@@ -160,6 +180,7 @@ export class NtumRadioGroupComponent implements ControlValueAccessor, Validator 
   public setDisabledState(disabled: boolean): void {
     this.disabled = disabled;
     if (this.nativeFieldset) this.nativeFieldset.nativeElement.disabled = disabled;
+    this.refreshProjectedChoices();
     this.changeDetector.markForCheck();
   }
   public validate(control: AbstractControl): ValidationErrors | null {
@@ -175,5 +196,33 @@ export class NtumRadioGroupComponent implements ControlValueAccessor, Validator 
     if (!radio.checked) return;
     this.value = radio.value;
     this.onChange(this.value);
+    this.refreshProjectedChoices();
+  }
+
+  public isDisabled(): boolean {
+    return this.disabled;
+  }
+
+  public isSelected(value: unknown): boolean {
+    return this.value === value;
+  }
+
+  public select(value: unknown): void {
+    if (this.disabled || this.value === value) return;
+    this.value = value;
+    this.onChange(value);
+    this.nativeRadios?.forEach(({ nativeElement }) => {
+      nativeElement.checked = nativeElement.value === value;
+    });
+    this.refreshProjectedChoices();
+    this.changeDetector.markForCheck();
+  }
+
+  public touch(): void {
+    this.onTouched();
+  }
+
+  private refreshProjectedChoices(): void {
+    this.projectedChoices?.forEach((choice) => choice.refreshFromGroup());
   }
 }

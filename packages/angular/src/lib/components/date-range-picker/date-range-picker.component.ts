@@ -72,6 +72,7 @@ function isoDate(date: Date): string {
         [id]="triggerId"
         type="button"
         class="ntum-date-range-picker-trigger"
+        [class.is-filter]="variant === 'filter'"
         [disabled]="disabled"
         [attr.aria-expanded]="open"
         [attr.aria-controls]="panelId"
@@ -187,6 +188,11 @@ function isoDate(date: Date): string {
     .ntum-date-range-picker-trigger:hover:not(:disabled) {
       border-color: var(--ntum-primary);
     }
+    .ntum-date-range-picker-trigger.is-filter {
+      min-height: var(--ntum-control-height);
+      border-color: transparent;
+      background: var(--ntum-surface);
+    }
     .ntum-date-range-picker-trigger:disabled {
       opacity: 0.55;
       cursor: not-allowed;
@@ -272,6 +278,7 @@ export class NtumDateRangePickerComponent implements ControlValueAccessor, Valid
   @Input() public id = `ntum-date-range-picker-${++nextDateRangeId}`;
   @Input() public locale = 'en-CA';
   @Input() public placeholder = 'Choose dates';
+  @Input() public variant: 'default' | 'filter' = 'default';
   @Input() public min: string | null = null;
   @Input() public max: string | null = null;
   @Input() public error: string | null = null;

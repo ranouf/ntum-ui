@@ -50,14 +50,17 @@ let nextTextInputId = 0;
         [value]="value"
         [placeholder]="placeholder"
         [attr.autocomplete]="autocomplete"
+        [attr.name]="name"
         [attr.minlength]="minLength"
         [attr.maxlength]="maxLength"
+        [attr.data-variant]="variant"
         [required]="required"
         [disabled]="disabled"
+        [readOnly]="readOnly"
         [attr.aria-invalid]="error ? 'true' : null"
         [attr.aria-describedby]="error ? errorId : null"
         (input)="handleInput($event)"
-        (blur)="onTouched()"
+        (blur)="handleBlur()"
       />
       @if (error) {
         <p class="ntum-text-input-error" [id]="errorId" role="alert">{{ error }}</p>
@@ -93,6 +96,18 @@ let nextTextInputId = 0;
       opacity: 0.6;
       cursor: not-allowed;
     }
+    .ntum-text-input-field input:read-only {
+      cursor: default;
+    }
+    .ntum-text-input-field input[data-variant='chat'] {
+      min-height: var(--ntum-control-height-small);
+      border-radius: 9999px;
+      background: var(--ntum-surface);
+      font-size: var(--ntum-font-size-small);
+    }
+    .ntum-text-input-field input[data-variant='value'] {
+      font-weight: 700;
+    }
     .ntum-text-input-field input[aria-invalid='true'] {
       border-color: var(--ntum-danger);
     }
@@ -109,6 +124,10 @@ export class NtumTextInputComponent implements ControlValueAccessor, Validator, 
   @Input() public id = `ntum-text-input-${++nextTextInputId}`;
   @Input() public placeholder = '';
   @Input() public autocomplete: string | null = null;
+  @Input() public name: string | null = null;
+  @Input() public variant: 'default' | 'chat' | 'value' = 'default';
+  @Input({ transform: booleanAttribute }) public readOnly = false;
+  @Input({ transform: booleanAttribute }) public trimOnBlur = true;
   @Input() public minLength: number | null = null;
   @Input() public maxLength: number | null = null;
   @Input() public error: string | null = null;
@@ -169,5 +188,16 @@ export class NtumTextInputComponent implements ControlValueAccessor, Validator, 
   protected handleInput(event: Event): void {
     this.value = (event.target as HTMLInputElement).value;
     this.onChange(this.value);
+  }
+  protected handleBlur(): void {
+    if (this.trimOnBlur && !this.readOnly && !this.disabled) {
+      const trimmed = this.value.trim();
+      if (trimmed !== this.value) {
+        this.value = trimmed;
+        if (this.nativeInput) this.nativeInput.nativeElement.value = trimmed;
+        this.onChange(trimmed);
+      }
+    }
+    this.onTouched();
   }
 }

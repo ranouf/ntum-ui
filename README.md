@@ -2,9 +2,9 @@
 
 **Use it. Customize it. Own it.**
 
-NtumUI is an Angular component library. The package contains 64 components and a CLI that initializes an application-local `@ntum-ui` facade. The CLI can copy, customize, and restore individual components while keeping application imports unchanged.
+NtumUI is an Angular component library. The package contains 63 components and a CLI that initializes an application-local `@ntum-ui` facade. The CLI can copy, customize, and restore individual components while keeping application imports unchanged.
 
-The project has an Angular Package Format library, an [interactive 64-component catalog](https://ranouf.github.io/ntum-ui/), and a playground application. The [npm package](https://www.npmjs.com/package/ntum-ui) is published automatically after validated merges to `main` through the [release workflow](.github/workflows/release.yml).
+The project has an Angular Package Format library, an [interactive 63-component catalog](https://ranouf.github.io/ntum-ui/), and a playground application. The [npm package](https://www.npmjs.com/package/ntum-ui) is published automatically after validated merges to `main` through the [release workflow](.github/workflows/release.yml).
 
 ## Workspace
 

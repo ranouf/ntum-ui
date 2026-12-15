@@ -19,13 +19,17 @@ import {
   ValidationErrors,
   Validator,
 } from '@angular/forms';
+import { LucideDynamicIcon, LucidePercent } from '@lucide/angular';
 
 let nextPercentInputId = 0;
+
+export type NtumPercentInputVariant = 'native' | 'decimal';
 
 /** A percentage in the 0–100 scale, exposed as a number-or-null form value. */
 @Component({
   selector: 'ntum-percent-input',
   standalone: true,
+  imports: [LucideDynamicIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [
     {
@@ -51,20 +55,24 @@ let nextPercentInputId = 0;
         <input
           #nativeInput
           [id]="id"
-          type="number"
-          [value]="value ?? ''"
+          [type]="variant === 'native' ? 'number' : 'text'"
+          [attr.inputmode]="variant === 'decimal' ? 'decimal' : null"
+          [value]="displayValue"
           [attr.min]="min"
           [attr.max]="max"
           [attr.step]="step"
           [placeholder]="placeholder"
+          [attr.name]="name"
+          [attr.autocomplete]="autocomplete"
           [required]="required"
           [disabled]="disabled"
+          [readOnly]="readOnly"
           [attr.aria-invalid]="error ? 'true' : null"
           [attr.aria-describedby]="error ? errorId : null"
           (input)="handleInput($event)"
           (blur)="onTouched()"
         />
-        <span aria-hidden="true">%</span>
+        <svg class="ntum-percent-input-icon" [lucideIcon]="percentIcon" aria-hidden="true"></svg>
       </div>
       @if (error) {
         <p class="ntum-percent-input-error" [id]="errorId" role="alert">{{ error }}</p>
@@ -103,12 +111,19 @@ let nextPercentInputId = 0;
       outline: var(--ntum-focus-ring-width) solid var(--ntum-focus);
       outline-offset: 2px;
     }
-    .ntum-percent-input-control span {
-      padding-right: var(--ntum-space-3);
+    .ntum-percent-input-icon {
+      width: 1.1rem;
+      height: 1.1rem;
+      margin-right: var(--ntum-space-3);
+      color: var(--ntum-muted);
+      flex: none;
     }
     .ntum-percent-input-field input:disabled {
       opacity: 0.6;
       cursor: not-allowed;
+    }
+    .ntum-percent-input-field input:read-only {
+      cursor: default;
     }
     .ntum-percent-input-control:has(input[aria-invalid='true']) {
       border-color: var(--ntum-danger);
@@ -124,7 +139,11 @@ export class NtumPercentInputComponent implements ControlValueAccessor, Validato
   @ViewChild('nativeInput') private nativeInput?: ElementRef<HTMLInputElement>;
   @Input({ required: true }) public label!: string;
   @Input() public id = `ntum-percent-input-${++nextPercentInputId}`;
+  @Input() public variant: NtumPercentInputVariant = 'native';
   @Input() public placeholder = '';
+  @Input() public name: string | null = null;
+  @Input() public autocomplete: string | null = null;
+  @Input({ transform: booleanAttribute }) public readOnly = false;
   @Input() public min = 0;
   @Input() public max = 100;
   @Input() public step: number | 'any' = 'any';
@@ -139,6 +158,8 @@ export class NtumPercentInputComponent implements ControlValueAccessor, Validato
   }
 
   protected value: number | null = null;
+  protected displayValue = '';
+  protected readonly percentIcon = LucidePercent;
   protected onTouched: () => void = () => {};
   private readonly changeDetector = inject(ChangeDetectorRef);
   private onChange: (value: number | null) => void = () => {};
@@ -150,11 +171,13 @@ export class NtumPercentInputComponent implements ControlValueAccessor, Validato
   }
 
   public ngOnChanges(changes: SimpleChanges): void {
-    if (changes['min'] || changes['max'] || changes['step']) this.onValidatorChange();
+    if (changes['min'] || changes['max'] || changes['step'] || changes['variant'])
+      this.onValidatorChange();
   }
   public writeValue(value: number | null): void {
     this.value = value !== null && Number.isFinite(value) ? value : null;
-    if (this.nativeInput) this.nativeInput.nativeElement.value = this.value?.toString() ?? '';
+    this.displayValue = this.value?.toString() ?? '';
+    if (this.nativeInput) this.nativeInput.nativeElement.value = this.displayValue;
     this.changeDetector.markForCheck();
   }
   public registerOnChange(fn: (value: number | null) => void): void {
@@ -172,6 +195,8 @@ export class NtumPercentInputComponent implements ControlValueAccessor, Validato
     const value = control.value as number | null;
     if (value === null || value === undefined) return this.required ? { required: true } : null;
     if (!Number.isFinite(value)) return { number: true };
+    if (this.variant === 'decimal' && Math.abs(value * 100 - Math.round(value * 100)) > 1e-8)
+      return { decimal: true };
     if (value < this.min) return { min: { min: this.min, actual: value } };
     if (value > this.max) return { max: { max: this.max, actual: value } };
     if (this.step !== 'any' && this.step > 0) {
@@ -187,8 +212,24 @@ export class NtumPercentInputComponent implements ControlValueAccessor, Validato
   }
   protected handleInput(event: Event): void {
     const input = event.target as HTMLInputElement;
-    this.value =
-      input.value === '' || !Number.isFinite(input.valueAsNumber) ? null : input.valueAsNumber;
+    if (this.variant === 'native') {
+      this.displayValue = input.value;
+      this.value =
+        input.value === '' || !Number.isFinite(input.valueAsNumber) ? null : input.valueAsNumber;
+    } else {
+      this.displayValue = this.sanitize(input.value);
+      if (input.value !== this.displayValue) input.value = this.displayValue;
+      const parsed = Number(this.displayValue);
+      this.value = this.displayValue && Number.isFinite(parsed) ? parsed : null;
+    }
     this.onChange(this.value);
+  }
+  private sanitize(rawValue: string): string {
+    const normalized = rawValue.replace(',', '.').replace(/[^\d.]/g, '');
+    const [wholePart, ...decimalParts] = normalized.split('.');
+    const decimalPart = decimalParts.join('').slice(0, 2);
+    if (normalized.startsWith('.')) return decimalPart ? `0.${decimalPart}` : '0.';
+    if (decimalParts.length === 0) return wholePart;
+    return `${wholePart}.${decimalPart}`;
   }
 }

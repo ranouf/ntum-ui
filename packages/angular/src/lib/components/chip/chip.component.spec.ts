@@ -13,6 +13,7 @@ describe('NtumChipComponent', () => {
     const removed = vi.fn();
     fixture.componentInstance.removed.subscribe(removed);
     expect(remove.getAttribute('aria-label')).toBe('Remove Priority');
+    expect(remove.querySelector('svg path')).not.toBeNull();
     remove.click();
     expect(removed).toHaveBeenCalledOnce();
     fixture.componentRef.setInput('disabled', true);
